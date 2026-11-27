@@ -1,5 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Unit 2 DBMS Lessons</title>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Unit 2 DBMS Lessons</title><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
@@ -14,6 +13,7 @@
   --olive:#4f6f0a; --olive-soft:#e8f2cc;
   --sienna:#8c3f1a; --sienna-soft:#f5e2d6;
   --gold:#7d6400; --gold-soft:#f8f0c8;
+  --indigo:#3f51b5; --indigo-soft:#e8eaf6;
   --f-mono:"JetBrains Mono",ui-monospace,Consolas,"Courier New",monospace;
   --pink:#b0125f; --pink-soft:#fbe3ee;
   --ok:#0d7a3b; --ok-soft:#dcf3e4; --bad:#b3261e; --bad-soft:#fbe4e2;
@@ -229,8 +229,20 @@ body[data-lesson="9"]{--accent:var(--indigo); --accent-soft:var(--indigo-soft)}
   .tools button { padding: .3em .6em; font-size: .78em; }
 }
 
+
+/* Practice Set Sub-Tabs (Practice 1 - Practice 9) */
+.ddl-tabs{display:flex; flex-wrap:wrap; gap:.45em; margin-bottom:1em}
+.ddl-tab{background:#fff; color:var(--fg); border:1.5px solid #222; border-radius:.55em; padding:.38em .9em; font:600 .88em/1.2 var(--f-body); cursor:pointer; transition:background .15s, color .15s}
+.ddl-tab:hover:not(.active){background:var(--panel-2)}
+.ddl-tab.active{background:#8bd968; color:#0f1a35; font-weight:700; border-color:#1f3a15}
+.ddl-panel{display:none}
+.ddl-panel.active{display:block}
+.ddl-ref-box{background:var(--panel); border:1px solid var(--line); border-radius:.5em; padding:.6em .8em; margin-bottom:1em; overflow-x:auto}
+.ddl-ref-box table{font-size:.88em}
+.ddl-ref-box th,.ddl-ref-box td{padding:.3em .55em}
+
 /* ── Practice DDL Q&A Sheet ─────────────────────────── */
-.ddl-sheet-slide{overflow-y:auto !important; display:block !important}
+.ddl-sheet-slide.active{display:block; overflow-y:auto}
 .ddl-sheet{max-width:720px; margin:0 auto; font-size:1em; padding-bottom:1em}
 .ddl-sheet-title{font:800 1.15em/1.3 var(--f-display); margin:0 0 .9em; color:var(--fg)}
 .ddl-section-heading{font:800 1em var(--f-display); margin:1.1em 0 .45em; color:var(--fg); letter-spacing:.01em}
@@ -284,7 +296,7 @@ body[data-lesson="9"]{--accent:var(--indigo); --accent-soft:var(--indigo-soft)}
     <button class="card f" type="button" data-go="6"><h3>2.6</h3><p style="color:var(--fg);font-size:1em">Introduction to MySQL, Query and SQL</p></button>
     <button class="card g" type="button" data-go="7"><h3>2.7</h3><p style="color:var(--fg);font-size:1em">DDL: CREATE, DROP, ALTER, TRUNCATE</p></button>
     <button class="card h" type="button" data-go="8"><h3>2.8</h3><p style="color:var(--fg);font-size:1em">DML: INSERT, SELECT, UPDATE, DELETE, Constraints, Operators</p></button>
-    <button class="card i" type="button" data-go="9"><h3>Practice DDL</h3><p style="color:var(--fg);font-size:1em">Interactive SQL Terminal: CREATE, ALTER, TRUNCATE, DROP with instant feedback</p></button>
+    <button class="card i" type="button" data-go="9"><h3>Practice SQL</h3><p style="color:var(--fg);font-size:1em">Interactive SQL Terminal: CREATE, ALTER, TRUNCATE, DROP with instant feedback</p></button>
   </div>
   <p class="hint">Pick a lesson above or in the top bar. Arrow keys or the Next button move one slide. Press 1 to 4 (or A to D) to answer a question.</p>
 </section>
@@ -1248,7 +1260,7 @@ body[data-lesson="9"]{--accent:var(--indigo); --accent-soft:var(--indigo-soft)}
       <div class="scroll">
         <table>
           <thead><tr><th>Stdid</th><th>Name</th><th>Address</th><th>Class</th></tr></thead>
-          <tbody><tr><td class="note">NULL</td><td class="note">NULL</td><td class="note">NULL</td><td class="note">NULL</td></tr></tbody>
+          <tbody><tr><td colspan="4" class="note" style="text-align:center">0 rows (empty table)</td></tr></tbody>
         </table>
       </div>
     </div>
@@ -2140,87 +2152,485 @@ WHERE Age &lt; 40;</pre></div>
 
 
 <!-- ========================================================
-     LESSON 9: PRACTICE DDL
+     LESSON 9: PRACTICE SQL (9 INTERACTIVE SETS)
      ======================================================== -->
 
-<section class="slide ddl-sheet-slide" data-lesson="9" data-title="Practice DDL">
-  <span class="eyebrow">2.9 · SQL Practice · DDL Operations</span>
+<section class="slide ddl-sheet-slide" data-lesson="9" data-title="Practice SQL">
   <div class="ddl-sheet">
-    <p class="ddl-sheet-title">Perform the following SQL (DDL) operations:</p>
-
-    <!-- CREATE -->
-    <div class="ddl-section-heading">CREATE</div>
-
-    <div class="ddl-task">
-      <p class="ddl-task-label"><b>a.</b>&nbsp; Write a SQL statement to create a database named <u><b>SchoolPortal</b></u>.</p>
-      <input type="text" id="ddl_a" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
-      <button class="ddl-check-btn" type="button" onclick="ddlCheck('a')">Check</button>
-      <div class="ddl-feedback" id="ddl_fb_a"></div>
+    <div class="ddl-tabs" id="ddlTabs" role="tablist" aria-label="Practice sets">
+      <button class="ddl-tab active" type="button" data-pset="1">Practice 1</button>
+      <button class="ddl-tab" type="button" data-pset="2">Practice 2</button>
+      <button class="ddl-tab" type="button" data-pset="3">Practice 3</button>
+      <button class="ddl-tab" type="button" data-pset="4">Practice 4</button>
+      <button class="ddl-tab" type="button" data-pset="5">Practice 5</button>
+      <button class="ddl-tab" type="button" data-pset="6">Practice 6</button>
+      <button class="ddl-tab" type="button" data-pset="7">Practice 7</button>
+      <button class="ddl-tab" type="button" data-pset="8">Practice 8</button>
+      <button class="ddl-tab" type="button" data-pset="9">Practice 9</button>
     </div>
 
-    <div class="ddl-task">
-      <p class="ddl-task-label"><b>b.</b>&nbsp; Switch to or select <u><b>SchoolPortal</b></u> as the active database.</p>
-      <input type="text" id="ddl_b" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
-      <button class="ddl-check-btn" type="button" onclick="ddlCheck('b')">Check</button>
-      <div class="ddl-feedback" id="ddl_fb_b"></div>
+    <!-- ================= PRACTICE 1: DDL BASICS (SchoolPortal) ================= -->
+    <div class="ddl-panel active" data-panel="1">
+      <span class="eyebrow">2.9 · SQL PRACTICE 1 · DDL OPERATIONS</span>
+      <p class="ddl-sheet-title" style="margin-top:.35em">Perform the following SQL (DDL) operations:</p>
+
+      <div class="ddl-section-heading">CREATE</div>
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>a.</b>&nbsp; Write a SQL statement to create a database named <u><b>SchoolPortal</b></u>.</p>
+        <input type="text" id="ddl_p1_a" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p1_a')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p1_a"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>b.</b>&nbsp; Switch to or select <u><b>SchoolPortal</b></u> as the active database.</p>
+        <input type="text" id="ddl_p1_b" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p1_b')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p1_b"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>c.</b>&nbsp; Create a table named <u><b>Students</b></u> inside <u><b>SchoolPortal</b></u> with:</p>
+        <ul style="margin:.2em 0 .5em 1.5em; font-size:.93em; color:var(--fg); line-height:1.7">
+          <li><code>student_id</code> &mdash; integer, primary key</li>
+          <li><code>full_name</code> &mdash; string up to 80 characters, cannot be empty (<code>NOT NULL</code>)</li>
+          <li><code>grade_level</code> &mdash; integer</li>
+          <li><code>email</code> &mdash; string up to 100 characters, must be unique</li>
+        </ul>
+        <textarea id="ddl_p1_c" class="ddl-answer-box ddl-box-textarea" placeholder="CREATE TABLE Students (&#10;    student_id INT PRIMARY KEY,&#10;    …&#10;);" autocomplete="off" spellcheck="false"></textarea>
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p1_c')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p1_c"></div>
+      </div>
+
+      <div class="ddl-section-heading">ALTER</div>
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>d.</b>&nbsp; Add a new column to the <u><b>Students</b></u> table: <code>Date_of_birth</code> &mdash; date.</p>
+        <input type="text" id="ddl_p1_d" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p1_d')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p1_d"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>e.</b>&nbsp; Remove the <code>grade_level</code> column from the <u><b>Students</b></u> table.</p>
+        <input type="text" id="ddl_p1_e" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p1_e')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p1_e"></div>
+      </div>
+
+      <div class="ddl-section-heading">TRUNCATE</div>
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>f.</b>&nbsp; Write a statement to remove all rows from <u><b>Students</b></u> while keeping the table structure intact.</p>
+        <input type="text" id="ddl_p1_f" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p1_f')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p1_f"></div>
+      </div>
+
+      <div class="ddl-section-heading">DROP</div>
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>g.</b>&nbsp; Delete the <u><b>Students</b></u> table completely.</p>
+        <input type="text" id="ddl_p1_g" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p1_g')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p1_g"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>h.</b>&nbsp; Delete the <u><b>SchoolPortal</b></u> database completely.</p>
+        <input type="text" id="ddl_p1_h" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p1_h')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p1_h"></div>
+      </div>
     </div>
 
-    <div class="ddl-task">
-      <p class="ddl-task-label"><b>c.</b>&nbsp; Create a table named <u><b>Students</b></u> inside <u><b>SchoolPortal</b></u> with:</p>
-      <ul style="margin:.2em 0 .5em 1.5em; font-size:.93em; color:var(--fg); line-height:1.7">
-        <li><code>student_id</code> &mdash; integer, primary key</li>
-        <li><code>full_name</code> &mdash; string up to 80 characters, cannot be empty</li>
-        <li><code>grade_level</code> &mdash; integer</li>
-        <li><code>email</code> &mdash; string up to 100 characters, must be unique</li>
-      </ul>
-      <textarea id="ddl_c" class="ddl-answer-box ddl-box-textarea" placeholder="CREATE TABLE Students (&#10;    student_id INT PRIMARY KEY,&#10;    …&#10;);" autocomplete="off" spellcheck="false"></textarea>
-      <button class="ddl-check-btn" type="button" onclick="ddlCheck('c')">Check</button>
-      <div class="ddl-feedback" id="ddl_fb_c"></div>
+    <!-- ================= PRACTICE 2: DDL MODIFY & RENAME (LibraryDB) ================= -->
+    <div class="ddl-panel" data-panel="2">
+      <span class="eyebrow">2.9 · SQL PRACTICE 2 · DDL ALTER, MODIFY &amp; RENAME</span>
+      <p class="ddl-sheet-title" style="margin-top:.35em">Perform the following DDL operations for a library database:</p>
+
+      <div class="ddl-section-heading">CREATE &amp; USE</div>
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>a.</b>&nbsp; Create a database named <u><b>LibraryDB</b></u>.</p>
+        <input type="text" id="ddl_p2_a" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p2_a')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p2_a"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>b.</b>&nbsp; Select <u><b>LibraryDB</b></u> as the active database.</p>
+        <input type="text" id="ddl_p2_b" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p2_b')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p2_b"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>c.</b>&nbsp; Create a table named <u><b>Books</b></u> with:</p>
+        <ul style="margin:.2em 0 .5em 1.5em; font-size:.93em; color:var(--fg); line-height:1.7">
+          <li><code>book_id</code> &mdash; integer, primary key</li>
+          <li><code>title</code> &mdash; string up to 120 characters, cannot be empty (<code>NOT NULL</code>)</li>
+          <li><code>price</code> &mdash; integer</li>
+        </ul>
+        <textarea id="ddl_p2_c" class="ddl-answer-box ddl-box-textarea" placeholder="CREATE TABLE Books (&#10;    …&#10;);" autocomplete="off" spellcheck="false"></textarea>
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p2_c')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p2_c"></div>
+      </div>
+
+      <div class="ddl-section-heading">ALTER (ADD, MODIFY, RENAME)</div>
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>d.</b>&nbsp; Add a new column <code>author</code> of type <code>VARCHAR(80)</code> to the <u><b>Books</b></u> table.</p>
+        <input type="text" id="ddl_p2_d" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p2_d')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p2_d"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>e.</b>&nbsp; Change the data type of <code>price</code> in <u><b>Books</b></u> to <code>DECIMAL(8,2)</code> using <code>MODIFY</code>.</p>
+        <input type="text" id="ddl_p2_e" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p2_e')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p2_e"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>f.</b>&nbsp; Rename the column <code>title</code> to <code>book_title</code> in the <u><b>Books</b></u> table.</p>
+        <input type="text" id="ddl_p2_f" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p2_f')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p2_f"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>g.</b>&nbsp; Rename the table <u><b>Books</b></u> to <u><b>LibraryBooks</b></u>.</p>
+        <input type="text" id="ddl_p2_g" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p2_g')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p2_g"></div>
+      </div>
     </div>
 
-    <!-- ALTER -->
-    <div class="ddl-section-heading">ALTER</div>
+    <!-- ================= PRACTICE 3: DML INSERT & BASIC SELECT ================= -->
+    <div class="ddl-panel" data-panel="3">
+      <span class="eyebrow">2.9 · SQL PRACTICE 3 · INSERT &amp; BASIC SELECT</span>
+      <p class="ddl-sheet-title" style="margin-top:.35em">Work with the <u><b>Students</b></u> table (<code>Std_Id</code>, <code>Name</code>, <code>Address</code>, <code>Class</code>):</p>
 
-    <div class="ddl-task">
-      <p class="ddl-task-label"><b>d.</b>&nbsp; Add a new column to the <u><b>Students</b></u> table: <code>Date_of_birth</code> &mdash; date.</p>
-      <input type="text" id="ddl_d" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
-      <button class="ddl-check-btn" type="button" onclick="ddlCheck('d')">Check</button>
-      <div class="ddl-feedback" id="ddl_fb_d"></div>
+      <div class="ddl-ref-box">
+        <table>
+          <thead><tr><th>Std_Id</th><th>Name</th><th>Address</th><th>Class</th></tr></thead>
+          <tbody>
+            <tr><td>101</td><td>Aarav</td><td>Pokhara</td><td>10</td></tr>
+            <tr><td>102</td><td>Bina</td><td>Kathmandu</td><td>9</td></tr>
+            <tr><td>103</td><td>Chirag</td><td>Lalitpur</td><td>10</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ddl-section-heading">INSERT</div>
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>a.</b>&nbsp; Insert a new student record into <u><b>Students</b></u> with values: <code>104</code>, <code>'Diya'</code>, <code>'Bharatpur'</code>, <code>10</code>.</p>
+        <input type="text" id="ddl_p3_a" class="ddl-answer-box" placeholder="INSERT INTO Students (Std_Id, Name, Address, Class) VALUES (...);" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p3_a')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p3_a"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>b.</b>&nbsp; Insert another student record with <code>Std_Id = 105</code>, <code>Name = 'Eshan'</code>, <code>Address = 'Butwal'</code>, <code>Class = 8</code>.</p>
+        <input type="text" id="ddl_p3_b" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p3_b')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p3_b"></div>
+      </div>
+
+      <div class="ddl-section-heading">SELECT</div>
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>c.</b>&nbsp; Display all columns and all records from the <u><b>Students</b></u> table.</p>
+        <input type="text" id="ddl_p3_c" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p3_c')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p3_c"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>d.</b>&nbsp; Display only the <code>Name</code> and <code>Address</code> of all students from <u><b>Students</b></u>.</p>
+        <input type="text" id="ddl_p3_d" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p3_d')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p3_d"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>e.</b>&nbsp; Display <code>Std_Id</code>, <code>Name</code>, and <code>Class</code> of all students from <u><b>Students</b></u>.</p>
+        <input type="text" id="ddl_p3_e" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p3_e')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p3_e"></div>
+      </div>
     </div>
 
-    <div class="ddl-task">
-      <p class="ddl-task-label"><b>e.</b>&nbsp; Remove the <code>grade_level</code> column from the <u><b>Students</b></u> table.</p>
-      <input type="text" id="ddl_e" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
-      <button class="ddl-check-btn" type="button" onclick="ddlCheck('e')">Check</button>
-      <div class="ddl-feedback" id="ddl_fb_e"></div>
+    <!-- ================= PRACTICE 4: WHERE & COMPARISON OPERATORS ================= -->
+    <div class="ddl-panel" data-panel="4">
+      <span class="eyebrow">2.9 · SQL PRACTICE 4 · WHERE &amp; COMPARISON OPERATORS</span>
+      <p class="ddl-sheet-title" style="margin-top:.35em">Query the <u><b>Employee</b></u> table using <code>WHERE</code> and comparison operators (<code>=</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>!=</code> / <code>&lt;&gt;</code>):</p>
+
+      <div class="ddl-ref-box">
+        <table>
+          <thead><tr><th>Emp_Id</th><th>Name</th><th>Post</th><th>Address</th><th>Age</th><th>Salary</th></tr></thead>
+          <tbody>
+            <tr><td>1011</td><td>Ramesh</td><td>Manager</td><td>Kathmandu</td><td>60</td><td>65000</td></tr>
+            <tr><td>326</td><td>Bhuvan</td><td>Officer</td><td>Pokhara</td><td>45</td><td>55000</td></tr>
+            <tr><td>2100</td><td>Shyam</td><td>Programmer</td><td>Kathmandu</td><td>40</td><td>90000</td></tr>
+            <tr><td>532</td><td>Kamal</td><td>DBA</td><td>Bhaktapur</td><td>33</td><td>68000</td></tr>
+            <tr><td>590</td><td>Amit</td><td>DBA</td><td>Dharan</td><td>40</td><td>50000</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>a.</b>&nbsp; Display all records of employees whose <code>Post</code> is <code>'DBA'</code>.</p>
+        <input type="text" id="ddl_p4_a" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p4_a')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p4_a"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>b.</b>&nbsp; Display all records of employees whose <code>Salary</code> is greater than <code>60000</code>.</p>
+        <input type="text" id="ddl_p4_b" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p4_b')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p4_b"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>c.</b>&nbsp; Display <code>Emp_Id</code>, <code>Name</code>, and <code>Age</code> of employees whose <code>Age</code> is less than or equal to <code>40</code>.</p>
+        <input type="text" id="ddl_p4_c" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p4_c')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p4_c"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>d.</b>&nbsp; Display all records of employees who do not live in <code>'Kathmandu'</code> (use <code>!=</code> or <code>&lt;&gt;</code>).</p>
+        <input type="text" id="ddl_p4_d" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p4_d')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p4_d"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>e.</b>&nbsp; Display <code>Name</code> and <code>Salary</code> of employees whose <code>Address</code> is <code>'Pokhara'</code>.</p>
+        <input type="text" id="ddl_p4_e" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p4_e')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p4_e"></div>
+      </div>
     </div>
 
-    <!-- TRUNCATE -->
-    <div class="ddl-section-heading">TRUNCATE</div>
+    <!-- ================= PRACTICE 5: LIKE & WILDCARDS (%, _) ================= -->
+    <div class="ddl-panel" data-panel="5">
+      <span class="eyebrow">2.9 · SQL PRACTICE 5 · PATTERN MATCHING WITH LIKE</span>
+      <p class="ddl-sheet-title" style="margin-top:.35em">Use <code>LIKE</code> with <code>%</code> and <code>_</code> wildcards on the <u><b>Students</b></u> table (<code>Std_Id</code>, <code>Name</code>, <code>Address</code>, <code>Class</code>):</p>
 
-    <div class="ddl-task">
-      <p class="ddl-task-label"><b>f.</b>&nbsp; Write a statement to remove all rows from <u><b>Students</b></u> while keeping the table structure intact.</p>
-      <input type="text" id="ddl_f" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
-      <button class="ddl-check-btn" type="button" onclick="ddlCheck('f')">Check</button>
-      <div class="ddl-feedback" id="ddl_fb_f"></div>
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>a.</b>&nbsp; Display all records from <u><b>Students</b></u> whose <code>Name</code> starts with <code>'S'</code>.</p>
+        <input type="text" id="ddl_p5_a" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p5_a')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p5_a"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>b.</b>&nbsp; Display all records from <u><b>Students</b></u> whose <code>Name</code> ends with <code>'a'</code>.</p>
+        <input type="text" id="ddl_p5_b" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p5_b')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p5_b"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>c.</b>&nbsp; Display all records from <u><b>Students</b></u> whose <code>Address</code> has <code>'a'</code> as the second letter.</p>
+        <input type="text" id="ddl_p5_c" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p5_c')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p5_c"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>d.</b>&nbsp; Display all records from <u><b>Students</b></u> whose <code>Name</code> contains <code>'am'</code> anywhere in the name.</p>
+        <input type="text" id="ddl_p5_d" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p5_d')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p5_d"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>e.</b>&nbsp; Display all records from <u><b>Students</b></u> whose <code>Name</code> has exact length of 4 characters (use four underscores <code>____</code>).</p>
+        <input type="text" id="ddl_p5_e" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p5_e')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p5_e"></div>
+      </div>
     </div>
 
-    <!-- DROP -->
-    <div class="ddl-section-heading">DROP</div>
+    <!-- ================= PRACTICE 6: ORDER BY & LOGICAL OPERATORS ================= -->
+    <div class="ddl-panel" data-panel="6">
+      <span class="eyebrow">2.9 · SQL PRACTICE 6 · ORDER BY &amp; LOGICAL OPERATORS</span>
+      <p class="ddl-sheet-title" style="margin-top:.35em">Sort and combine conditions using <code>ORDER BY</code>, <code>AND</code>, <code>OR</code>, and <code>NOT</code> on <u><b>Employee</b></u>:</p>
 
-    <div class="ddl-task">
-      <p class="ddl-task-label"><b>g.</b>&nbsp; Delete the <u><b>Students</b></u> table completely.</p>
-      <input type="text" id="ddl_g" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
-      <button class="ddl-check-btn" type="button" onclick="ddlCheck('g')">Check</button>
-      <div class="ddl-feedback" id="ddl_fb_g"></div>
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>a.</b>&nbsp; Display all records from <u><b>Employee</b></u> sorted by <code>Name</code> in ascending order (<code>ASC</code>).</p>
+        <input type="text" id="ddl_p6_a" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p6_a')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p6_a"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>b.</b>&nbsp; Display all records from <u><b>Employee</b></u> sorted by <code>Salary</code> in descending order (<code>DESC</code>).</p>
+        <input type="text" id="ddl_p6_b" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p6_b')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p6_b"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>c.</b>&nbsp; Display all records from <u><b>Employee</b></u> whose <code>Post</code> is <code>'Manager'</code> <code>AND</code> <code>Address</code> is <code>'Kathmandu'</code>.</p>
+        <input type="text" id="ddl_p6_c" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p6_c')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p6_c"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>d.</b>&nbsp; Display all records from <u><b>Employee</b></u> who live in <code>'Dharan'</code> <code>OR</code> <code>'Surkhet'</code>.</p>
+        <input type="text" id="ddl_p6_d" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p6_d')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p6_d"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>e.</b>&nbsp; Display all records from <u><b>Employee</b></u> where <code>NOT Address = 'Pokhara'</code>.</p>
+        <input type="text" id="ddl_p6_e" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p6_e')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p6_e"></div>
+      </div>
     </div>
 
-    <div class="ddl-task">
-      <p class="ddl-task-label"><b>h.</b>&nbsp; Delete the <u><b>SchoolPortal</b></u> database completely.</p>
-      <input type="text" id="ddl_h" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
-      <button class="ddl-check-btn" type="button" onclick="ddlCheck('h')">Check</button>
-      <div class="ddl-feedback" id="ddl_fb_h"></div>
+    <!-- ================= PRACTICE 7: SPECIAL OPERATORS (BETWEEN, IN, IS NULL) ================= -->
+    <div class="ddl-panel" data-panel="7">
+      <span class="eyebrow">2.9 · SQL PRACTICE 7 · SPECIAL OPERATORS</span>
+      <p class="ddl-sheet-title" style="margin-top:.35em">Use <code>BETWEEN</code>, <code>IN</code>, and <code>IS NULL</code> on the <u><b>Employee</b></u> table (<code>Emp_Id</code>, <code>Name</code>, <code>Post</code>, <code>Address</code>, <code>Age</code>, <code>Salary</code>):</p>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>a.</b>&nbsp; Display all records from <u><b>Employee</b></u> whose <code>Salary</code> lies <code>BETWEEN 50000 AND 75000</code>.</p>
+        <input type="text" id="ddl_p7_a" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p7_a')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p7_a"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>b.</b>&nbsp; Display <code>Emp_Id</code>, <code>Name</code>, and <code>Age</code> from <u><b>Employee</b></u> whose <code>Age</code> is <code>BETWEEN 30 AND 45</code>.</p>
+        <input type="text" id="ddl_p7_b" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p7_b')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p7_b"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>c.</b>&nbsp; Display all records from <u><b>Employee</b></u> whose <code>Post</code> is in the list <code>('Manager', 'DBA')</code> using <code>IN</code>.</p>
+        <input type="text" id="ddl_p7_c" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p7_c')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p7_c"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>d.</b>&nbsp; Display all records from <u><b>Employee</b></u> whose <code>Address</code> is in <code>('Kathmandu', 'Pokhara', 'Lalitpur')</code>.</p>
+        <input type="text" id="ddl_p7_d" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p7_d')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p7_d"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>e.</b>&nbsp; Display all records from <u><b>Employee</b></u> where <code>Address</code> has no value (<code>IS NULL</code>).</p>
+        <input type="text" id="ddl_p7_e" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p7_e')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p7_e"></div>
+      </div>
     </div>
+
+    <!-- ================= PRACTICE 8: UPDATE & DELETE ================= -->
+    <div class="ddl-panel" data-panel="8">
+      <span class="eyebrow">2.9 · SQL PRACTICE 8 · UPDATE &amp; DELETE</span>
+      <p class="ddl-sheet-title" style="margin-top:.35em">Modify and remove records in the <u><b>Employee</b></u> table (<code>Emp_Id</code>, <code>Name</code>, <code>Post</code>, <code>Address</code>, <code>Age</code>, <code>Salary</code>):</p>
+
+      <div class="ddl-section-heading">UPDATE</div>
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>a.</b>&nbsp; Change the <code>Address</code> of employee with <code>Emp_Id = 326</code> to <code>'Lalitpur'</code>.</p>
+        <input type="text" id="ddl_p8_a" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p8_a')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p8_a"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>b.</b>&nbsp; Increase the <code>Salary</code> by <code>5000</code> (<code>Salary = Salary + 5000</code>) for employees whose <code>Post</code> is <code>'Officer'</code>.</p>
+        <input type="text" id="ddl_p8_b" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p8_b')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p8_b"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>c.</b>&nbsp; Increase the <code>Salary</code> by 10% (<code>Salary = Salary + 0.1 * Salary</code> or <code>Salary * 1.1</code>) for employees whose <code>Post</code> is <code>'DBA'</code>.</p>
+        <input type="text" id="ddl_p8_c" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p8_c')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p8_c"></div>
+      </div>
+
+      <div class="ddl-section-heading">DELETE</div>
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>d.</b>&nbsp; Delete the record from <u><b>Employee</b></u> where <code>Emp_Id = 590</code>.</p>
+        <input type="text" id="ddl_p8_d" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p8_d')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p8_d"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>e.</b>&nbsp; Delete all records from <u><b>Employee</b></u> whose <code>Age</code> is greater than <code>58</code>.</p>
+        <input type="text" id="ddl_p8_e" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p8_e')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p8_e"></div>
+      </div>
+    </div>
+
+    <!-- ================= PRACTICE 9: EXAM-STYLE MIXED SQL CHALLENGE ================= -->
+    <div class="ddl-panel" data-panel="9">
+      <span class="eyebrow">2.9 · SQL PRACTICE 9 · MIXED EXAM CHALLENGE</span>
+      <p class="ddl-sheet-title" style="margin-top:.35em">Complete this full SEE-style SQL scenario for a <u><b>Teachers</b></u> table:</p>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>a.</b>&nbsp; Create a table named <u><b>Teachers</b></u> with:</p>
+        <ul style="margin:.2em 0 .5em 1.5em; font-size:.93em; color:var(--fg); line-height:1.7">
+          <li><code>teacher_id</code> &mdash; integer, primary key</li>
+          <li><code>teacher_name</code> &mdash; string up to 60 characters, <code>NOT NULL</code></li>
+          <li><code>subject</code> &mdash; string up to 40 characters, default value <code>'Computer'</code></li>
+          <li><code>salary</code> &mdash; integer, must be greater than <code>0</code> using <code>CHECK (salary &gt; 0)</code></li>
+        </ul>
+        <textarea id="ddl_p9_a" class="ddl-answer-box ddl-box-textarea" placeholder="CREATE TABLE Teachers (&#10;    …&#10;);" autocomplete="off" spellcheck="false"></textarea>
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p9_a')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p9_a"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>b.</b>&nbsp; Insert one record into <u><b>Teachers</b></u>: <code>teacher_id = 1</code>, <code>teacher_name = 'Suman'</code>, <code>subject = 'Science'</code>, <code>salary = 45000</code>.</p>
+        <input type="text" id="ddl_p9_b" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p9_b')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p9_b"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>c.</b>&nbsp; Display <code>teacher_id</code>, <code>teacher_name</code>, and <code>salary</code> of teachers whose <code>subject</code> is <code>'Computer'</code> and <code>salary</code> is at least <code>40000</code>.</p>
+        <input type="text" id="ddl_p9_c" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p9_c')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p9_c"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>d.</b>&nbsp; Add a column <code>phone</code> of type <code>VARCHAR(15)</code> to the <u><b>Teachers</b></u> table.</p>
+        <input type="text" id="ddl_p9_d" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p9_d')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p9_d"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>e.</b>&nbsp; Update <code>salary</code> to <code>50000</code> in <u><b>Teachers</b></u> where <code>teacher_id = 1</code>.</p>
+        <input type="text" id="ddl_p9_e" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p9_e')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p9_e"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>f.</b>&nbsp; Delete all records from <u><b>Teachers</b></u> where <code>salary &lt; 30000</code>.</p>
+        <input type="text" id="ddl_p9_f" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p9_f')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p9_f"></div>
+      </div>
+    </div>
+
   </div>
 </section>
 </main>
@@ -2251,7 +2661,7 @@ WHERE Age &lt; 40;</pre></div>
     6: "2.6 Introduction to MySQL",
     7: "2.7 DDL (Data Definition Language)",
     8: "2.8 DML (Data Manipulation Language)",
-    9: "2.9 Practice DDL (Interactive SQL Lab)"
+    9: "2.9 Practice SQL (9 Interactive Sets)"
   };
   var MCQ = {
     m1:{q:"Which area uses a database to store student records, accounting and grades?",o:["Banking","Education","Transportation","Social Media"],a:1,
@@ -2460,10 +2870,10 @@ WHERE Age &lt; 40;</pre></div>
   }
   document.querySelectorAll("pre.code").forEach(function(c){
     var t = c.textContent.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-    c.innerHTML = t.replace(/\b(CREATE|DATABASE|TABLE|USE|DROP|ALTER|ADD|MODIFY|COLUMN|RENAME|TO|TRUNCATE|INSERT|INTO|VALUES|SELECT|FROM|WHERE|LIKE|ORDER|BY|ASC|DESC|UPDATE|SET|DELETE|NOT|NULL|UNIQUE|CHECK|DEFAULT|PRIMARY|KEY|AND|OR|BETWEEN|IN|IS|GROUP|HAVING|AS)\b/g,"<b>$1</b>");
+    c.innerHTML = t.replace(/\b(CREATE|DATABASE|TABLE|USE|DROP|ALTER|ADD|MODIFY|COLUMN|RENAME|TO|TRUNCATE|INSERT|INTO|VALUES|SELECT|FROM|WHERE|LIKE|ORDER|BY|ASC|DESC|UPDATE|SET|DELETE|NOT|NULL|UNIQUE|CHECK|DEFAULT|PRIMARY|KEY|AND|OR|BETWEEN|IN|IS|GROUP|HAVING|AS|INT|VARCHAR|DATE)\b/g,"<b>$1</b>");
   });
   var selBox = document.getElementById("sel");
-  var SELS = [["0","Overview"],["1","2.1 Database"],["2","2.2 Terminologies"],["3","2.3 Data Types"],["4","2.4 Elements"],["5","2.5 Keys"],["6","2.6 MySQL"],["7","2.7 DDL"],["8","2.8 DML"],["9","Practice DDL"]];
+  var SELS = [["0","Overview"],["1","2.1 Database"],["2","2.2 Terminologies"],["3","2.3 Data Types"],["4","2.4 Elements"],["5","2.5 Keys"],["6","2.6 MySQL"],["7","2.7 DDL"],["8","2.8 DML"],["9","Practice SQL"]];
   var selBtns = SELS.map(function(x){
     var b = document.createElement("button");
     b.type = "button"; b.dataset.l = x[0]; b.textContent = x[1]; b.title = LESSONS[x[0]];
@@ -2641,10 +3051,6 @@ WHERE Age &lt; 40;</pre></div>
   document.addEventListener("keydown", function(e){
     var tag = document.activeElement && document.activeElement.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA") {
-      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
-        var activeBtn = document.querySelector(".ddl-run-active");
-        if (activeBtn) { e.preventDefault(); activeBtn.click(); }
-      }
       return;
     }
     if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -2671,89 +3077,8 @@ WHERE Age &lt; 40;</pre></div>
   show(fromHash(), true);
 
   /* ========================================================
-     INTERACTIVE DDL ENGINE & WORKBENCH CONTROLLER
+     INTERACTIVE SQL VALIDATOR (PRACTICE 1 TO PRACTICE 9)
      ======================================================== */
-  var DDL_TASKS = {
-    a: {
-      category: "CREATE",
-      title: "Task a: Create Database",
-      desc: "Write a SQL statement to create a database named <code>SchoolPortal</code>.",
-      hint: "Use the CREATE DATABASE command followed by the database name.<br>Syntax: <code>CREATE DATABASE SchoolPortal;</code>",
-      solution: "CREATE DATABASE SchoolPortal;",
-      placeholder: "CREATE DATABASE SchoolPortal;"
-    },
-    b: {
-      category: "CREATE",
-      title: "Task b: Select Active Database",
-      desc: "Switch to or select <code>SchoolPortal</code> as the active database.",
-      hint: "In MySQL, the USE command activates a database for subsequent operations.<br>Syntax: <code>USE SchoolPortal;</code>",
-      solution: "USE SchoolPortal;",
-      placeholder: "USE SchoolPortal;"
-    },
-    c: {
-      category: "CREATE",
-      title: "Task c: Create Students Table",
-      desc: "Create a table named <code>Students</code> inside <code>SchoolPortal</code> with:<br><ul class='ddl-spec-list'><li><code>student_id</code>: integer, primary key</li><li><code>full_name</code>: string up to 80 chars, cannot be empty</li><li><code>grade_level</code>: integer</li><li><code>email</code>: string up to 100 chars, must be unique</li></ul>",
-      hint: "Enclose column definitions within parentheses separated by commas.<br>Types: <code>INT</code>, <code>VARCHAR(80) NOT NULL</code>, <code>INT</code>, <code>VARCHAR(100) UNIQUE</code>.<br>Primary key on <code>student_id</code>.",
-      solution: "CREATE TABLE Students (\n    student_id INT PRIMARY KEY,\n    full_name VARCHAR(80) NOT NULL,\n    grade_level INT,\n    email VARCHAR(100) UNIQUE\n);",
-      placeholder: "CREATE TABLE Students (\n    student_id INT PRIMARY KEY,\n    full_name VARCHAR(80) NOT NULL,\n    grade_level INT,\n    email VARCHAR(100) UNIQUE\n);"
-    },
-    d: {
-      category: "ALTER",
-      title: "Task d: Add Date_of_birth Column",
-      desc: "Add a new column to the <code>Students</code> table: <code>Date_of_birth date</code>.",
-      hint: "Use ALTER TABLE table_name ADD column_name datatype.<br>Syntax: <code>ALTER TABLE Students ADD Date_of_birth DATE;</code>",
-      solution: "ALTER TABLE Students ADD Date_of_birth DATE;",
-      placeholder: "ALTER TABLE Students ADD Date_of_birth DATE;"
-    },
-    e: {
-      category: "ALTER",
-      title: "Task e: Remove grade_level Column",
-      desc: "Remove the <code>grade_level</code> column from the <code>Students</code> table.",
-      hint: "Use ALTER TABLE table_name DROP COLUMN column_name.<br>Syntax: <code>ALTER TABLE Students DROP COLUMN grade_level;</code>",
-      solution: "ALTER TABLE Students DROP COLUMN grade_level;",
-      placeholder: "ALTER TABLE Students DROP COLUMN grade_level;"
-    },
-    f: {
-      category: "TRUNCATE",
-      title: "Task f: Truncate Students Table",
-      desc: "Write a statement to remove all rows from <code>Students</code> while keeping the table structure intact.",
-      hint: "TRUNCATE TABLE removes all rows instantly without deleting column schema.<br>Syntax: <code>TRUNCATE TABLE Students;</code>",
-      solution: "TRUNCATE TABLE Students;",
-      placeholder: "TRUNCATE TABLE Students;"
-    },
-    g: {
-      category: "DROP",
-      title: "Task g: Delete Students Table",
-      desc: "Delete the <code>Students</code> table completely from the database.",
-      hint: "DROP TABLE destroys both data and structure.<br>Syntax: <code>DROP TABLE Students;</code>",
-      solution: "DROP TABLE Students;",
-      placeholder: "DROP TABLE Students;"
-    },
-    h: {
-      category: "DROP",
-      title: "Task h: Delete SchoolPortal Database",
-      desc: "Delete the <code>SchoolPortal</code> database completely.",
-      hint: "DROP DATABASE permanently removes the database catalog.<br>Syntax: <code>DROP DATABASE SchoolPortal;</code>",
-      solution: "DROP DATABASE SchoolPortal;",
-      placeholder: "DROP DATABASE SchoolPortal;"
-    }
-  };
-
-  var ddlState = {
-    currentTask: "a",
-    passedTasks: {},
-    schema: {
-      dbCreated: false,
-      dbActive: false,
-      dbDropped: false,
-      tableCreated: false,
-      columns: [],
-      truncated: false,
-      tableDropped: false
-    }
-  };
-
   function normalizeSql(sql){
     var s = (sql || "").trim();
     if (s.endsWith(";")) s = s.slice(0, -1).trim();
@@ -2764,486 +3089,357 @@ WHERE Age &lt; 40;</pre></div>
     return (str || "").replace(/`/g, "");
   }
 
-  function validateDdl(taskId, sql){
+  function normExpr(str){
+    return (str || "").toLowerCase().replace(/\s+/g, "");
+  }
+
+  function validateSqlTask(taskId, sql){
     var s = normalizeSql(sql);
     var lower = s.toLowerCase();
+    var compact = normExpr(s);
     if (!s) return { ok: false, msg: "Please enter a SQL statement." };
 
-    if (taskId === "a") {
-      if (!lower.startsWith("create")) return { ok: false, msg: "ERROR 1064 (42000): You must begin with the DDL keyword 'CREATE'." };
-      if (lower.indexOf("database") === -1 && lower.indexOf("schema") === -1) return { ok: false, msg: "ERROR 1064 (42000): Missing keyword 'DATABASE'. Syntax: CREATE DATABASE <db_name>;" };
+    /* ---- PRACTICE 1: DDL (SchoolPortal) ---- */
+    if (taskId === "p1_a") {
       var m = s.match(/^create\s+(?:database|schema)(?:\s+if\s+not\s+exists)?\s+(`?[\w$]+`?)$/i);
-      if (!m) {
-        if (lower.indexOf("schoolportal") !== -1) return { ok: false, msg: "Syntax error. Expected: CREATE DATABASE SchoolPortal;" };
-        return { ok: false, msg: "ERROR 1049 (42000): Incorrect database name. Expected 'SchoolPortal'." };
-      }
-      var dbName = unquoteIdent(m[1]);
-      if (dbName !== "SchoolPortal") {
-        return { ok: false, msg: "Database name is case-sensitive: expected 'SchoolPortal', but got '" + dbName + "'." };
-      }
-      return { ok: true, msg: "Query OK, 1 row affected (0.01 sec)\nDatabase 'SchoolPortal' created successfully in MySQL catalog." };
+      if (!m) return { ok: false, msg: "Syntax error. Expected: CREATE DATABASE SchoolPortal;" };
+      if (unquoteIdent(m[1]).toLowerCase() !== "schoolportal") return { ok: false, msg: "Expected database name 'SchoolPortal'." };
+      return { ok: true };
     }
-
-    if (taskId === "b") {
-      if (lower.startsWith("select")) return { ok: false, msg: "ERROR: In MySQL, to switch active database use 'USE SchoolPortal;', not SELECT." };
-      if (!lower.startsWith("use")) return { ok: false, msg: "ERROR 1064 (42000): Statement must begin with 'USE'." };
+    if (taskId === "p1_b") {
       var m = s.match(/^use\s+(`?[\w$]+`?)$/i);
-      if (!m) {
-        if (lower.indexOf("schoolportal") !== -1) return { ok: false, msg: "Syntax error. Expected: USE SchoolPortal;" };
-        return { ok: false, msg: "ERROR 1049 (42000): Unknown database. Expected 'USE SchoolPortal;'." };
-      }
-      var dbName = unquoteIdent(m[1]);
-      if (dbName !== "SchoolPortal") {
-        return { ok: false, msg: "Database name is case-sensitive: expected 'SchoolPortal', but got '" + dbName + "'." };
-      }
-      return { ok: true, msg: "Database changed.\nActive database is now 'SchoolPortal'." };
+      if (!m) return { ok: false, msg: "Syntax error. Expected: USE SchoolPortal;" };
+      if (unquoteIdent(m[1]).toLowerCase() !== "schoolportal") return { ok: false, msg: "Expected database name 'SchoolPortal'." };
+      return { ok: true };
     }
-
-    if (taskId === "c") {
-      if (!lower.startsWith("create table")) return { ok: false, msg: "ERROR 1064 (42000): Statement must begin with 'CREATE TABLE Students (...)'." };
-      
-      var tm = s.match(/create\s+table(?:\s+if\s+not\s+exists)?\s+(?:(`?[\w$]+`?)\.)?(`?[\w$]+`?)/i);
-      if (!tm) return { ok: false, msg: "ERROR 1064 (42000): Syntax error in CREATE TABLE definition." };
-      var dbPrefix = tm[1] ? unquoteIdent(tm[1]) : null;
-      var tblName = unquoteIdent(tm[2]);
-      if (dbPrefix && dbPrefix !== "SchoolPortal") {
-        return { ok: false, msg: "Database name is case-sensitive: expected 'SchoolPortal', but got '" + dbPrefix + "'." };
-      }
-      if (tblName.toLowerCase() === "students" && tblName !== "Students") {
-        return { ok: false, msg: "Table name is case-sensitive: expected 'Students', but got '" + tblName + "'." };
-      }
-      if (tblName !== "Students") {
-        return { ok: false, msg: "ERROR 1064 (42000): Target table name must be 'Students'." };
-      }
-
-      // Check column names case-sensitivity
-      if (lower.indexOf("student_id") !== -1 && s.indexOf("student_id") === -1) {
-        return { ok: false, msg: "Column name is case-sensitive: please use lowercase 'student_id'." };
-      }
-      if (lower.indexOf("student_id") === -1 || !/student_id\s+(int|integer)/i.test(lower)) {
-        return { ok: false, msg: "ERROR: Column 'student_id' must be of type INT or INTEGER." };
-      }
-      if (lower.indexOf("primary") === -1 || lower.indexOf("key") === -1) {
-        return { ok: false, msg: "ERROR: 'student_id' must be defined as PRIMARY KEY." };
-      }
-
-      if (lower.indexOf("full_name") !== -1 && s.indexOf("full_name") === -1) {
-        return { ok: false, msg: "Column name is case-sensitive: please use lowercase 'full_name'." };
-      }
-      if (lower.indexOf("full_name") === -1 || !/full_name\s+(varchar|char)\s*\(\s*80\s*\)/i.test(lower)) {
-        return { ok: false, msg: "ERROR: Column 'full_name' must be VARCHAR(80)." };
-      }
-      if (lower.indexOf("not null") === -1) {
-        return { ok: false, msg: "ERROR: Column 'full_name' cannot be empty (must specify NOT NULL constraint)." };
-      }
-
-      if (lower.indexOf("grade_level") !== -1 && s.indexOf("grade_level") === -1) {
-        return { ok: false, msg: "Column name is case-sensitive: please use lowercase 'grade_level'." };
-      }
-      if (lower.indexOf("grade_level") === -1 || !/grade_level\s+(int|integer)/i.test(lower)) {
-        return { ok: false, msg: "ERROR: Column 'grade_level' must be of type INT or INTEGER." };
-      }
-
-      if (lower.indexOf("email") !== -1 && s.indexOf("email") === -1) {
-        return { ok: false, msg: "Column name is case-sensitive: please use lowercase 'email'." };
-      }
-      if (lower.indexOf("email") === -1 || !/email\s+(varchar|char)\s*\(\s*100\s*\)/i.test(lower)) {
-        return { ok: false, msg: "ERROR: Column 'email' must be VARCHAR(100)." };
-      }
-      if (lower.indexOf("unique") === -1) {
-        return { ok: false, msg: "ERROR: Column 'email' must have the UNIQUE constraint." };
-      }
-
-      return { ok: true, msg: "Query OK, 0 rows affected (0.02 sec)\nTable 'Students' created with 4 columns and constraints (PRIMARY KEY, NOT NULL, UNIQUE)." };
+    if (taskId === "p1_c") {
+      var tm = s.match(/^create\s+table(?:\s+if\s+not\s+exists)?\s+(?:(`?[\w$]+`?)\.)?(`?[\w$]+`?)\s*\((.+)\)$/i);
+      if (!tm) return { ok: false, msg: "Check your CREATE TABLE syntax and parentheses." };
+      if (tm[1] && unquoteIdent(tm[1]).toLowerCase() !== "schoolportal") return { ok: false, msg: "Database prefix must be 'SchoolPortal'." };
+      if (unquoteIdent(tm[2]).toLowerCase() !== "students") return { ok: false, msg: "Table name must be 'Students'." };
+      if (!/student_id\s+(int|integer)/i.test(lower) || lower.indexOf("primary") === -1 || lower.indexOf("key") === -1)
+        return { ok: false, msg: "Column 'student_id' must be INT PRIMARY KEY." };
+      if (!/full_name\s+(varchar|char)\s*\(\s*80\s*\)/i.test(lower) || lower.indexOf("not null") === -1)
+        return { ok: false, msg: "Column 'full_name' must be VARCHAR(80) NOT NULL." };
+      if (!/grade_level\s+(int|integer)/i.test(lower))
+        return { ok: false, msg: "Column 'grade_level' must be INT." };
+      if (!/email\s+(varchar|char)\s*\(\s*100\s*\)/i.test(lower) || lower.indexOf("unique") === -1)
+        return { ok: false, msg: "Column 'email' must be VARCHAR(100) UNIQUE." };
+      return { ok: true };
     }
-
-    if (taskId === "d") {
-      if (!lower.startsWith("alter table")) return { ok: false, msg: "ERROR 1064 (42000): Statement must begin with 'ALTER TABLE Students'." };
-      var m = s.match(/^alter\s+table\s+(`?[\w$]+`?)\s+add(?:\s+column)?\s+(`?[\w$]+`?)\s+(\w+)/i);
-      if (!m) {
-        if (lower.indexOf("students") !== -1 && s.indexOf("Students") === -1) {
-          return { ok: false, msg: "Table name is case-sensitive: please use 'Students'." };
-        }
-        if (lower.indexOf("date_of_birth") !== -1 && s.indexOf("Date_of_birth") === -1) {
-          return { ok: false, msg: "Column name is case-sensitive: please use 'Date_of_birth'." };
-        }
-        return { ok: false, msg: "ERROR: Syntax should be 'ALTER TABLE Students ADD Date_of_birth DATE;'." };
-      }
-      var tbl = unquoteIdent(m[1]);
-      var col = unquoteIdent(m[2]);
-      var dtype = m[3].toUpperCase();
-      if (tbl !== "Students") {
-        return { ok: false, msg: "Table name is case-sensitive: expected 'Students', but got '" + tbl + "'." };
-      }
-      if (col !== "Date_of_birth") {
-        return { ok: false, msg: "Column name is case-sensitive: expected 'Date_of_birth', but got '" + col + "'." };
-      }
-      if (dtype !== "DATE") {
-        return { ok: false, msg: "ERROR: Data type for Date_of_birth must be DATE, got " + dtype + "." };
-      }
-      return { ok: true, msg: "Query OK, 0 rows affected (0.02 sec)\nRecords: 0  Duplicates: 0  Warnings: 0\nColumn 'Date_of_birth' (DATE) added to table 'Students'." };
+    if (taskId === "p1_d") {
+      var m = s.match(/^alter\s+table\s+(`?[\w$]+`?)\s+add(?:\s+column)?\s+(`?[\w$]+`?)\s+(\w+)$/i);
+      if (!m || unquoteIdent(m[1]).toLowerCase() !== "students" || unquoteIdent(m[2]).toLowerCase() !== "date_of_birth" || m[3].toUpperCase() !== "DATE")
+        return { ok: false, msg: "Expected: ALTER TABLE Students ADD Date_of_birth DATE;" };
+      return { ok: true };
     }
-
-    if (taskId === "e") {
-      if (!lower.startsWith("alter table")) return { ok: false, msg: "ERROR 1064 (42000): Statement must begin with 'ALTER TABLE Students'." };
+    if (taskId === "p1_e") {
       var m = s.match(/^alter\s+table\s+(`?[\w$]+`?)\s+drop(?:\s+column)?\s+(`?[\w$]+`?)$/i);
-      if (!m) {
-        if (lower.indexOf("students") !== -1 && s.indexOf("Students") === -1) {
-          return { ok: false, msg: "Table name is case-sensitive: please use 'Students'." };
-        }
-        if (lower.indexOf("grade_level") !== -1 && s.indexOf("grade_level") === -1) {
-          return { ok: false, msg: "Column name is case-sensitive: please use 'grade_level'." };
-        }
-        return { ok: false, msg: "ERROR: Syntax should be 'ALTER TABLE Students DROP COLUMN grade_level;'." };
-      }
-      var tbl = unquoteIdent(m[1]);
-      var col = unquoteIdent(m[2]);
-      if (tbl !== "Students") {
-        return { ok: false, msg: "Table name is case-sensitive: expected 'Students', but got '" + tbl + "'." };
-      }
-      if (col !== "grade_level") {
-        return { ok: false, msg: "Column name is case-sensitive: expected 'grade_level', but got '" + col + "'." };
-      }
-      return { ok: true, msg: "Query OK, 0 rows affected (0.02 sec)\nRecords: 0  Duplicates: 0  Warnings: 0\nColumn 'grade_level' dropped from table 'Students'." };
+      if (!m || unquoteIdent(m[1]).toLowerCase() !== "students" || unquoteIdent(m[2]).toLowerCase() !== "grade_level")
+        return { ok: false, msg: "Expected: ALTER TABLE Students DROP COLUMN grade_level;" };
+      return { ok: true };
     }
-
-    if (taskId === "f") {
+    if (taskId === "p1_f") {
       var m = s.match(/^truncate(?:\s+table)?\s+(`?[\w$]+`?)$/i);
-      if (!m) {
-        if (lower.indexOf("delete") !== -1) return { ok: false, msg: "Hint: DELETE is a DML statement. This DDL exercise requires 'TRUNCATE TABLE Students;'." };
-        if (!lower.startsWith("truncate")) return { ok: false, msg: "ERROR 1064 (42000): Must begin with 'TRUNCATE TABLE Students'." };
-        return { ok: false, msg: "Syntax error. Expected: TRUNCATE TABLE Students;" };
-      }
-      var tbl = unquoteIdent(m[1]);
-      if (tbl !== "Students") {
-        return { ok: false, msg: "Table name is case-sensitive: expected 'Students', but got '" + tbl + "'." };
-      }
-      return { ok: true, msg: "Query OK, 0 rows affected (0.01 sec)\nTable 'Students' truncated. All rows removed, structure and constraints preserved." };
+      if (!m || unquoteIdent(m[1]).toLowerCase() !== "students")
+        return { ok: false, msg: "Expected: TRUNCATE TABLE Students;" };
+      return { ok: true };
     }
-
-    if (taskId === "g") {
+    if (taskId === "p1_g") {
       var m = s.match(/^drop\s+table(?:\s+if\s+exists)?\s+(`?[\w$]+`?)$/i);
-      if (!m) {
-        if (!lower.startsWith("drop table")) return { ok: false, msg: "ERROR 1064 (42000): DDL command to delete a table is 'DROP TABLE Students;'." };
-        return { ok: false, msg: "Syntax error. Expected: DROP TABLE Students;" };
-      }
-      var tbl = unquoteIdent(m[1]);
-      if (tbl !== "Students") {
-        return { ok: false, msg: "Table name is case-sensitive: expected 'Students', but got '" + tbl + "'." };
-      }
-      return { ok: true, msg: "Query OK, 0 rows affected (0.02 sec)\nTable 'Students' dropped. Table structure and metadata completely removed." };
+      if (!m || unquoteIdent(m[1]).toLowerCase() !== "students")
+        return { ok: false, msg: "Expected: DROP TABLE Students;" };
+      return { ok: true };
+    }
+    if (taskId === "p1_h") {
+      var m = s.match(/^drop\s+(?:database|schema)(?:\s+if\s+exists)?\s+(`?[\w$]+`?)$/i);
+      if (!m || unquoteIdent(m[1]).toLowerCase() !== "schoolportal")
+        return { ok: false, msg: "Expected: DROP DATABASE SchoolPortal;" };
+      return { ok: true };
     }
 
-    if (taskId === "h") {
-      var m = s.match(/^drop\s+(?:database|schema)(?:\s+if\s+exists)?\s+(`?[\w$]+`?)$/i);
-      if (!m) {
-        if (!lower.startsWith("drop")) return { ok: false, msg: "ERROR 1064 (42000): Must begin with 'DROP DATABASE SchoolPortal;'." };
-        if (lower.indexOf("database") === -1 && lower.indexOf("schema") === -1) return { ok: false, msg: "ERROR 1064 (42000): Missing keyword 'DATABASE'. Syntax: DROP DATABASE SchoolPortal;" };
-        return { ok: false, msg: "Syntax error. Expected: DROP DATABASE SchoolPortal;" };
-      }
-      var db = unquoteIdent(m[1]);
-      if (db !== "SchoolPortal") {
-        return { ok: false, msg: "Database name is case-sensitive: expected 'SchoolPortal', but got '" + db + "'." };
-      }
-      return { ok: true, msg: "Query OK, 1 row affected (0.03 sec)\nDatabase 'SchoolPortal' dropped completely." };
+    /* ---- PRACTICE 2: DDL ALTER, MODIFY & RENAME (LibraryDB) ---- */
+    if (taskId === "p2_a") {
+      var m = s.match(/^create\s+(?:database|schema)(?:\s+if\s+not\s+exists)?\s+(`?[\w$]+`?)$/i);
+      if (!m || unquoteIdent(m[1]).toLowerCase() !== "librarydb")
+        return { ok: false, msg: "Expected: CREATE DATABASE LibraryDB;" };
+      return { ok: true };
+    }
+    if (taskId === "p2_b") {
+      var m = s.match(/^use\s+(`?[\w$]+`?)$/i);
+      if (!m || unquoteIdent(m[1]).toLowerCase() !== "librarydb")
+        return { ok: false, msg: "Expected: USE LibraryDB;" };
+      return { ok: true };
+    }
+    if (taskId === "p2_c") {
+      var tm = s.match(/^create\s+table(?:\s+if\s+not\s+exists)?\s+(?:(`?[\w$]+`?)\.)?(`?[\w$]+`?)\s*\((.+)\)$/i);
+      if (!tm || unquoteIdent(tm[2]).toLowerCase() !== "books")
+        return { ok: false, msg: "Check CREATE TABLE Books (...) syntax." };
+      if (!/book_id\s+(int|integer)/i.test(lower) || lower.indexOf("primary") === -1 || lower.indexOf("key") === -1)
+        return { ok: false, msg: "Column 'book_id' must be INT PRIMARY KEY." };
+      if (!/title\s+(varchar|char)\s*\(\s*120\s*\)/i.test(lower) || lower.indexOf("not null") === -1)
+        return { ok: false, msg: "Column 'title' must be VARCHAR(120) NOT NULL." };
+      if (!/price\s+(int|integer)/i.test(lower))
+        return { ok: false, msg: "Column 'price' must be INT." };
+      return { ok: true };
+    }
+    if (taskId === "p2_d") {
+      var m = s.match(/^alter\s+table\s+(`?[\w$]+`?)\s+add(?:\s+column)?\s+(`?[\w$]+`?)\s+varchar\s*\(\s*80\s*\)$/i);
+      if (!m || unquoteIdent(m[1]).toLowerCase() !== "books" || unquoteIdent(m[2]).toLowerCase() !== "author")
+        return { ok: false, msg: "Expected: ALTER TABLE Books ADD author VARCHAR(80);" };
+      return { ok: true };
+    }
+    if (taskId === "p2_e") {
+      var m = s.match(/^alter\s+table\s+(`?[\w$]+`?)\s+modify(?:\s+column)?\s+(`?[\w$]+`?)\s+decimal\s*\(\s*8\s*,\s*2\s*\)$/i);
+      if (!m || unquoteIdent(m[1]).toLowerCase() !== "books" || unquoteIdent(m[2]).toLowerCase() !== "price")
+        return { ok: false, msg: "Expected: ALTER TABLE Books MODIFY price DECIMAL(8,2);" };
+      return { ok: true };
+    }
+    if (taskId === "p2_f") {
+      var m = s.match(/^alter\s+table\s+(`?[\w$]+`?)\s+rename\s+column\s+(`?[\w$]+`?)\s+to\s+(`?[\w$]+`?)$/i);
+      if (!m || unquoteIdent(m[1]).toLowerCase() !== "books" || unquoteIdent(m[2]).toLowerCase() !== "title" || unquoteIdent(m[3]).toLowerCase() !== "book_title")
+        return { ok: false, msg: "Expected: ALTER TABLE Books RENAME COLUMN title TO book_title;" };
+      return { ok: true };
+    }
+    if (taskId === "p2_g") {
+      var m = s.match(/^alter\s+table\s+(`?[\w$]+`?)\s+rename\s+to\s+(`?[\w$]+`?)$/i);
+      if (!m || unquoteIdent(m[1]).toLowerCase() !== "books" || unquoteIdent(m[2]).toLowerCase() !== "librarybooks")
+        return { ok: false, msg: "Expected: ALTER TABLE Books RENAME TO LibraryBooks;" };
+      return { ok: true };
+    }
+
+    /* ---- PRACTICE 3: INSERT & BASIC SELECT ---- */
+    if (taskId === "p3_a") {
+      var m = s.match(/^insert\s+into\s+(`?students`?)(?:\s*\(\s*std_id\s*,\s*name\s*,\s*address\s*,\s*class\s*\))?\s+values\s*\(\s*104\s*,\s*'diya'\s*,\s*'bharatpur'\s*,\s*10\s*\)$/i);
+      if (!m) return { ok: false, msg: "Expected: INSERT INTO Students (Std_Id, Name, Address, Class) VALUES (104, 'Diya', 'Bharatpur', 10);" };
+      return { ok: true };
+    }
+    if (taskId === "p3_b") {
+      var m = s.match(/^insert\s+into\s+(`?students`?)(?:\s*\(\s*std_id\s*,\s*name\s*,\s*address\s*,\s*class\s*\))?\s+values\s*\(\s*105\s*,\s*'eshan'\s*,\s*'butwal'\s*,\s*8\s*\)$/i);
+      if (!m) return { ok: false, msg: "Expected: INSERT INTO Students (Std_Id, Name, Address, Class) VALUES (105, 'Eshan', 'Butwal', 8);" };
+      return { ok: true };
+    }
+    if (taskId === "p3_c") {
+      if (!/^select\s+\*\s+from\s+`?students`?$/i.test(s))
+        return { ok: false, msg: "Expected: SELECT * FROM Students;" };
+      return { ok: true };
+    }
+    if (taskId === "p3_d") {
+      if (!/^select\s+name\s*,\s*address\s+from\s+`?students`?$/i.test(s))
+        return { ok: false, msg: "Expected: SELECT Name, Address FROM Students;" };
+      return { ok: true };
+    }
+    if (taskId === "p3_e") {
+      if (!/^select\s+std_id\s*,\s*name\s*,\s*class\s+from\s+`?students`?$/i.test(s))
+        return { ok: false, msg: "Expected: SELECT Std_Id, Name, Class FROM Students;" };
+      return { ok: true };
+    }
+
+    /* ---- PRACTICE 4: WHERE & COMPARISON OPERATORS ---- */
+    if (taskId === "p4_a") {
+      if (!/^select\s+\*\s+from\s+`?employee`?\s+where\s+post\s*=\s*'dba'$/i.test(s))
+        return { ok: false, msg: "Expected: SELECT * FROM Employee WHERE Post = 'DBA';" };
+      return { ok: true };
+    }
+    if (taskId === "p4_b") {
+      if (!/^select\s+\*\s+from\s+`?employee`?\s+where\s+salary\s*>\s*60000$/i.test(s))
+        return { ok: false, msg: "Expected: SELECT * FROM Employee WHERE Salary > 60000;" };
+      return { ok: true };
+    }
+    if (taskId === "p4_c") {
+      if (!/^select\s+emp_id\s*,\s*name\s*,\s*age\s+from\s+`?employee`?\s+where\s+age\s*<=\s*40$/i.test(s))
+        return { ok: false, msg: "Expected: SELECT Emp_Id, Name, Age FROM Employee WHERE Age <= 40;" };
+      return { ok: true };
+    }
+    if (taskId === "p4_d") {
+      if (!/^select\s+\*\s+from\s+`?employee`?\s+where\s+address\s*(?:!=|<>)\s*'kathmandu'$/i.test(s))
+        return { ok: false, msg: "Expected: SELECT * FROM Employee WHERE Address != 'Kathmandu'; (or <>)" };
+      return { ok: true };
+    }
+    if (taskId === "p4_e") {
+      if (!/^select\s+name\s*,\s*salary\s+from\s+`?employee`?\s+where\s+address\s*=\s*'pokhara'$/i.test(s))
+        return { ok: false, msg: "Expected: SELECT Name, Salary FROM Employee WHERE Address = 'Pokhara';" };
+      return { ok: true };
+    }
+
+    /* ---- PRACTICE 5: LIKE & WILDCARDS ---- */
+    if (taskId === "p5_a") {
+      if (!/^select\s+\*\s+from\s+`?students`?\s+where\s+name\s+like\s+'s%'$/i.test(s))
+        return { ok: false, msg: "Expected: SELECT * FROM Students WHERE Name LIKE 'S%';" };
+      return { ok: true };
+    }
+    if (taskId === "p5_b") {
+      if (!/^select\s+\*\s+from\s+`?students`?\s+where\s+name\s+like\s+'%a'$/i.test(s))
+        return { ok: false, msg: "Expected: SELECT * FROM Students WHERE Name LIKE '%a';" };
+      return { ok: true };
+    }
+    if (taskId === "p5_c") {
+      if (!/^select\s+\*\s+from\s+`?students`?\s+where\s+address\s+like\s+'_a%'$/i.test(s))
+        return { ok: false, msg: "Expected: SELECT * FROM Students WHERE Address LIKE '_a%';" };
+      return { ok: true };
+    }
+    if (taskId === "p5_d") {
+      if (!/^select\s+\*\s+from\s+`?students`?\s+where\s+name\s+like\s+'%am%'$/i.test(s))
+        return { ok: false, msg: "Expected: SELECT * FROM Students WHERE Name LIKE '%am%';" };
+      return { ok: true };
+    }
+    if (taskId === "p5_e") {
+      if (!/^select\s+\*\s+from\s+`?students`?\s+where\s+name\s+like\s+'____'$/i.test(s))
+        return { ok: false, msg: "Expected: SELECT * FROM Students WHERE Name LIKE '____';" };
+      return { ok: true };
+    }
+
+    /* ---- PRACTICE 6: ORDER BY & LOGICAL OPERATORS ---- */
+    if (taskId === "p6_a") {
+      if (!/^select\s+\*\s+from\s+`?employee`?\s+order\s+by\s+name(?:\s+asc)?$/i.test(s))
+        return { ok: false, msg: "Expected: SELECT * FROM Employee ORDER BY Name ASC;" };
+      return { ok: true };
+    }
+    if (taskId === "p6_b") {
+      if (!/^select\s+\*\s+from\s+`?employee`?\s+order\s+by\s+salary\s+desc$/i.test(s))
+        return { ok: false, msg: "Expected: SELECT * FROM Employee ORDER BY Salary DESC;" };
+      return { ok: true };
+    }
+    if (taskId === "p6_c") {
+      if (!/^select\s+\*\s+from\s+`?employee`?\s+where\s+post\s*=\s*'manager'\s+and\s+address\s*=\s*'kathmandu'$/i.test(s))
+        return { ok: false, msg: "Expected: SELECT * FROM Employee WHERE Post = 'Manager' AND Address = 'Kathmandu';" };
+      return { ok: true };
+    }
+    if (taskId === "p6_d") {
+      if (!/^select\s+\*\s+from\s+`?employee`?\s+where\s+address\s*=\s*'dharan'\s+or\s+address\s*=\s*'surkhet'$/i.test(s))
+        return { ok: false, msg: "Expected: SELECT * FROM Employee WHERE Address = 'Dharan' OR Address = 'Surkhet';" };
+      return { ok: true };
+    }
+    if (taskId === "p6_e") {
+      if (!/^select\s+\*\s+from\s+`?employee`?\s+where\s+not\s+address\s*=\s*'pokhara'$/i.test(s))
+        return { ok: false, msg: "Expected: SELECT * FROM Employee WHERE NOT Address = 'Pokhara';" };
+      return { ok: true };
+    }
+
+    /* ---- PRACTICE 7: SPECIAL OPERATORS (BETWEEN, IN, IS NULL) ---- */
+    if (taskId === "p7_a") {
+      if (!/^select\s+\*\s+from\s+`?employee`?\s+where\s+salary\s+between\s+50000\s+and\s+75000$/i.test(s))
+        return { ok: false, msg: "Expected: SELECT * FROM Employee WHERE Salary BETWEEN 50000 AND 75000;" };
+      return { ok: true };
+    }
+    if (taskId === "p7_b") {
+      if (!/^select\s+emp_id\s*,\s*name\s*,\s*age\s+from\s+`?employee`?\s+where\s+age\s+between\s+30\s+and\s+45$/i.test(s))
+        return { ok: false, msg: "Expected: SELECT Emp_Id, Name, Age FROM Employee WHERE Age BETWEEN 30 AND 45;" };
+      return { ok: true };
+    }
+    if (taskId === "p7_c") {
+      if (!/^select\s+\*\s+from\s+`?employee`?\s+where\s+post\s+in\s*\(\s*'manager'\s*,\s*'dba'\s*\)$/i.test(s))
+        return { ok: false, msg: "Expected: SELECT * FROM Employee WHERE Post IN ('Manager', 'DBA');" };
+      return { ok: true };
+    }
+    if (taskId === "p7_d") {
+      if (!/^select\s+\*\s+from\s+`?employee`?\s+where\s+address\s+in\s*\(\s*'kathmandu'\s*,\s*'pokhara'\s*,\s*'lalitpur'\s*\)$/i.test(s))
+        return { ok: false, msg: "Expected: SELECT * FROM Employee WHERE Address IN ('Kathmandu', 'Pokhara', 'Lalitpur');" };
+      return { ok: true };
+    }
+    if (taskId === "p7_e") {
+      if (!/^select\s+\*\s+from\s+`?employee`?\s+where\s+address\s+is\s+null$/i.test(s))
+        return { ok: false, msg: "Expected: SELECT * FROM Employee WHERE Address IS NULL;" };
+      return { ok: true };
+    }
+
+    /* ---- PRACTICE 8: UPDATE & DELETE ---- */
+    if (taskId === "p8_a") {
+      if (!/^update\s+`?employee`?\s+set\s+address\s*=\s*'lalitpur'\s+where\s+emp_id\s*=\s*326$/i.test(s))
+        return { ok: false, msg: "Expected: UPDATE Employee SET Address = 'Lalitpur' WHERE Emp_Id = 326;" };
+      return { ok: true };
+    }
+    if (taskId === "p8_b") {
+      if (!/^update\s+`?employee`?\s+set\s+salary\s*=\s*salary\s*\+\s*5000\s+where\s+post\s*=\s*'officer'$/i.test(s))
+        return { ok: false, msg: "Expected: UPDATE Employee SET Salary = Salary + 5000 WHERE Post = 'Officer';" };
+      return { ok: true };
+    }
+    if (taskId === "p8_c") {
+      var okPct = compact === "updateemployeesetsalary=salary+0.1*salarywherepost='dba'" ||
+                  compact === "updateemployeesetsalary=salary+salary*0.1wherepost='dba'" ||
+                  compact === "updateemployeesetsalary=salary*1.1wherepost='dba'" ||
+                  compact === "updateemployeesetsalary=salary+salary*10/100wherepost='dba'" ||
+                  compact === "updateemployeesetsalary=salary+(salary*10/100)wherepost='dba'";
+      if (!okPct)
+        return { ok: false, msg: "Expected: UPDATE Employee SET Salary = Salary + 0.1 * Salary WHERE Post = 'DBA';" };
+      return { ok: true };
+    }
+    if (taskId === "p8_d") {
+      if (!/^delete\s+from\s+`?employee`?\s+where\s+emp_id\s*=\s*590$/i.test(s))
+        return { ok: false, msg: "Expected: DELETE FROM Employee WHERE Emp_Id = 590;" };
+      return { ok: true };
+    }
+    if (taskId === "p8_e") {
+      if (!/^delete\s+from\s+`?employee`?\s+where\s+age\s*>\s*58$/i.test(s))
+        return { ok: false, msg: "Expected: DELETE FROM Employee WHERE Age > 58;" };
+      return { ok: true };
+    }
+
+    /* ---- PRACTICE 9: MIXED EXAM CHALLENGE ---- */
+    if (taskId === "p9_a") {
+      var tm = s.match(/^create\s+table(?:\s+if\s+not\s+exists)?\s+(?:(`?[\w$]+`?)\.)?(`?[\w$]+`?)\s*\((.+)\)$/i);
+      if (!tm || unquoteIdent(tm[2]).toLowerCase() !== "teachers")
+        return { ok: false, msg: "Check CREATE TABLE Teachers (...) syntax." };
+      if (!/teacher_id\s+(int|integer)/i.test(lower) || lower.indexOf("primary") === -1 || lower.indexOf("key") === -1)
+        return { ok: false, msg: "Column 'teacher_id' must be INT PRIMARY KEY." };
+      if (!/teacher_name\s+(varchar|char)\s*\(\s*60\s*\)/i.test(lower) || lower.indexOf("not null") === -1)
+        return { ok: false, msg: "Column 'teacher_name' must be VARCHAR(60) NOT NULL." };
+      if (!/subject\s+(varchar|char)\s*\(\s*40\s*\)\s+default\s+'computer'/i.test(lower))
+        return { ok: false, msg: "Column 'subject' must be VARCHAR(40) DEFAULT 'Computer'." };
+      if (!/salary\s+(int|integer)/i.test(lower) || !/check\s*\(\s*salary\s*>\s*0\s*\)/i.test(lower))
+        return { ok: false, msg: "Column 'salary' must be INT with CHECK (salary > 0)." };
+      return { ok: true };
+    }
+    if (taskId === "p9_b") {
+      var m = s.match(/^insert\s+into\s+`?teachers`?(?:\s*\(\s*teacher_id\s*,\s*teacher_name\s*,\s*subject\s*,\s*salary\s*\))?\s+values\s*\(\s*1\s*,\s*'suman'\s*,\s*'science'\s*,\s*45000\s*\)$/i);
+      if (!m) return { ok: false, msg: "Expected: INSERT INTO Teachers (teacher_id, teacher_name, subject, salary) VALUES (1, 'Suman', 'Science', 45000);" };
+      return { ok: true };
+    }
+    if (taskId === "p9_c") {
+      if (!/^select\s+teacher_id\s*,\s*teacher_name\s*,\s*salary\s+from\s+`?teachers`?\s+where\s+subject\s*=\s*'computer'\s+and\s+salary\s*>=\s*40000$/i.test(s))
+        return { ok: false, msg: "Expected: SELECT teacher_id, teacher_name, salary FROM Teachers WHERE subject = 'Computer' AND salary >= 40000;" };
+      return { ok: true };
+    }
+    if (taskId === "p9_d") {
+      var m = s.match(/^alter\s+table\s+`?teachers`?\s+add(?:\s+column)?\s+`?phone`?\s+varchar\s*\(\s*15\s*\)$/i);
+      if (!m) return { ok: false, msg: "Expected: ALTER TABLE Teachers ADD phone VARCHAR(15);" };
+      return { ok: true };
+    }
+    if (taskId === "p9_e") {
+      if (!/^update\s+`?teachers`?\s+set\s+salary\s*=\s*50000\s+where\s+teacher_id\s*=\s*1$/i.test(s))
+        return { ok: false, msg: "Expected: UPDATE Teachers SET salary = 50000 WHERE teacher_id = 1;" };
+      return { ok: true };
+    }
+    if (taskId === "p9_f") {
+      if (!/^delete\s+from\s+`?teachers`?\s+where\s+salary\s*<\s*30000$/i.test(s))
+        return { ok: false, msg: "Expected: DELETE FROM Teachers WHERE salary < 30000;" };
+      return { ok: true };
     }
 
     return { ok: false, msg: "Unknown task." };
   }
 
-  function applySchemaChange(taskId){
-    var sc = ddlState.schema;
-    if (taskId === "a") { sc.dbCreated = true; }
-    else if (taskId === "b") { sc.dbActive = true; }
-    else if (taskId === "c") {
-      sc.tableCreated = true;
-      sc.columns = [
-        { name: "student_id", type: "INT", tag: "PK", tagClass: "tag-pk" },
-        { name: "full_name", type: "VARCHAR(80)", tag: "NOT NULL", tagClass: "tag-req" },
-        { name: "grade_level", type: "INT", tag: "", tagClass: "" },
-        { name: "email", type: "VARCHAR(100)", tag: "UNIQUE", tagClass: "tag-uniq" }
-      ];
-    }
-    else if (taskId === "d") {
-      var exists = sc.columns.some(function(c){ return c.name.toLowerCase() === "date_of_birth"; });
-      if (!exists) sc.columns.push({ name: "Date_of_birth", type: "DATE", tag: "", tagClass: "", isNew: true });
-    }
-    else if (taskId === "e") {
-      sc.columns = sc.columns.filter(function(c){ return c.name.toLowerCase() !== "grade_level"; });
-    }
-    else if (taskId === "f") {
-      sc.truncated = true;
-    }
-    else if (taskId === "g") {
-      sc.tableDropped = true;
-    }
-    else if (taskId === "h") {
-      sc.dbDropped = true;
-    }
-  }
-
-  function renderSchemaView(){
-    var sc = ddlState.schema;
-    var chipDb = document.getElementById("chipDb");
-    var tableBox = document.getElementById("tableInspectorContainer");
-    var promptDb = document.getElementById("ddlDbPrompt");
-
-    if (chipDb) {
-      if (sc.dbDropped) {
-        chipDb.className = "ddl-schema-chip dropped";
-        chipDb.textContent = "SchoolPortal (DROPPED)";
-        if (promptDb) promptDb.textContent = "database: (none)";
-      } else if (sc.dbActive) {
-        chipDb.className = "ddl-schema-chip active";
-        chipDb.textContent = "SchoolPortal (ACTIVE)";
-        if (promptDb) promptDb.textContent = "database: SchoolPortal";
-      } else if (sc.dbCreated) {
-        chipDb.className = "ddl-schema-chip inactive";
-        chipDb.textContent = "SchoolPortal (Created, Inactive)";
-        if (promptDb) promptDb.textContent = "database: (none)";
-      } else {
-        chipDb.className = "ddl-schema-chip inactive";
-        chipDb.textContent = "None (Not Selected)";
-        if (promptDb) promptDb.textContent = "database: (none)";
-      }
-    }
-
-    if (tableBox) {
-      if (sc.tableDropped) {
-        tableBox.innerHTML = '<div style="padding:.75em; background:var(--bad-soft); border:1px solid var(--bad); border-radius:.5em; color:var(--bad); font-size:.88em; text-align:center"><b>Table &apos;Students&apos; has been completely DROPPED.</b></div>';
-      } else if (sc.tableCreated) {
-        var html = '<div class="ddl-table-view">';
-        html += '<div class="ddl-table-header"><span>Table: <b>Students</b></span><span>' + (sc.truncated ? '<span style="color:var(--amber); font-weight:700">TRUNCATED (0 rows)</span>' : 'Structure Active') + '</span></div>';
-        html += '<table class="ddl-cols-table"><thead><tr><th>Column</th><th>Type</th><th>Constraint</th></tr></thead><tbody>';
-        sc.columns.forEach(function(col){
-          html += '<tr class="' + (col.isNew ? 'col-added' : '') + '"><td><code>' + col.name + '</code></td><td>' + col.type + '</td><td>' + (col.tag ? '<span class="' + col.tagClass + '">' + col.tag + '</span>' : '-') + '</td></tr>';
-        });
-        html += '</tbody></table></div>';
-        tableBox.innerHTML = html;
-      } else {
-        tableBox.innerHTML = '<div style="padding:.75em; background:var(--panel-2); border-radius:.5em; color:var(--muted); font-size:.88em; text-align:center">Table <code>Students</code> not yet created.<br>Complete Task (c) to inspect schema.</div>';
-      }
-    }
-
-    // Update progress score
-    var passedCount = Object.keys(ddlState.passedTasks).length;
-    var scoreText = document.getElementById("ddlScoreText");
-    var progressFill = document.getElementById("ddlProgressFill");
-    if (scoreText) scoreText.textContent = passedCount + " / 8 Tasks Done";
-    if (progressFill) progressFill.style.width = (passedCount / 8 * 100) + "%";
-  }
-
-  function selectDdlTask(taskId, shouldFocus){
-    ddlState.currentTask = taskId;
-    var task = DDL_TASKS[taskId];
-    if (!task) return;
-
-    // Update UI headers
-    var cat = document.getElementById("ddlTaskCat");
-    var heading = document.getElementById("ddlTaskHeading");
-    var desc = document.getElementById("ddlTaskDesc");
-    var badge = document.getElementById("ddlTaskBadge");
-    var input = document.getElementById("ddlSqlInput");
-
-    if (cat) cat.textContent = task.category;
-    if (heading) heading.textContent = task.title;
-    if (desc) desc.innerHTML = task.desc;
-    if (input) {
-      input.value = "";
-      input.placeholder = "/* Enter SQL statement for " + task.title + " */";
-      if (shouldFocus) input.focus();
-    }
-
-    if (badge) {
-      if (ddlState.passedTasks[taskId]) {
-        badge.className = "ddl-status-badge passed";
-        badge.textContent = "✓ Passed";
-      } else {
-        badge.className = "ddl-status-badge pending";
-        badge.textContent = "Incomplete";
-      }
-    }
-
-    // Update pills active state
-    document.querySelectorAll(".ddl-pill").forEach(function(btn){
-      btn.classList.toggle("active", btn.dataset.task === taskId);
+  /* ── Practice Set Tab Switching (Practice 1 .. Practice 9) ─── */
+  document.querySelectorAll(".ddl-tab").forEach(function(tab){
+    tab.addEventListener("click", function(){
+      var pset = tab.dataset.pset;
+      document.querySelectorAll(".ddl-tab").forEach(function(t){
+        t.classList.toggle("active", t === tab);
+      });
+      document.querySelectorAll(".ddl-panel").forEach(function(p){
+        p.classList.toggle("active", p.dataset.panel === pset);
+      });
+      main.scrollTop = 0;
     });
-  }
+  });
 
-  function runWorkbenchQuery(){
-    var taskId = ddlState.currentTask;
-    var input = document.getElementById("ddlSqlInput");
-    var consoleOut = document.getElementById("ddlConsoleOut");
-    var badge = document.getElementById("ddlTaskBadge");
-    var pill = document.querySelector('.ddl-pill[data-task="' + taskId + '"]');
-    var sql = input ? input.value : "";
-
-    var res = validateDdl(taskId, sql);
-    if (consoleOut) {
-      if (res.ok) {
-        consoleOut.innerHTML = '<span class="c-prompt">mysql&gt;</span> ' + escapeHtml(sql) + '\n<span class="c-ok">✓ ' + escapeHtml(res.msg) + '</span>';
-        ddlState.passedTasks[taskId] = true;
-        if (badge) { badge.className = "ddl-status-badge passed"; badge.textContent = "✓ Passed"; }
-        if (pill) pill.classList.add("passed");
-        applySchemaChange(taskId);
-        renderSchemaView();
-      } else {
-        consoleOut.innerHTML = '<span class="c-prompt">mysql&gt;</span> ' + escapeHtml(sql) + '\n<span class="c-err">✗ ' + escapeHtml(res.msg) + '</span>';
-        if (badge && !ddlState.passedTasks[taskId]) { badge.className = "ddl-status-badge error"; badge.textContent = "Needs Revision"; }
-      }
-    }
-  }
-
-  function escapeHtml(str){
-    return (str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  }
-
-  window.runStandaloneStep = function(taskId){
-    var input = document.getElementById("step_sql_" + taskId);
-    var msg = document.getElementById("step_msg_" + taskId);
-    if (!input || !msg) return;
-    var res = validateDdl(taskId, input.value);
-    if (res.ok) {
-      msg.style.color = "var(--ok)";
-      msg.textContent = "✓ Correct! " + res.msg.split("\n")[0];
-      ddlState.passedTasks[taskId] = true;
-      var pill = document.querySelector('.ddl-pill[data-task="' + taskId + '"]');
-      if (pill) pill.classList.add("passed");
-      applySchemaChange(taskId);
-      renderSchemaView();
-    } else {
-      msg.style.color = "var(--bad)";
-      msg.textContent = "✗ " + res.msg;
-    }
-  };
-
-  window.copyMasterScript = function(){
-    var code = document.getElementById("masterDdlScript");
-    var msg = document.getElementById("copyConfirmMsg");
-    if (!code) return;
-    navigator.clipboard.writeText(code.innerText).then(function(){
-      if (msg) {
-        msg.textContent = "✓ SQL Script Copied!";
-        setTimeout(function(){ msg.textContent = ""; }, 3000);
-      }
-    }).catch(function(){
-      if (msg) msg.textContent = "Press Ctrl+C to copy manually.";
-    });
-  };
-
-  function initDdlWorkbench(){
-    var root = document.getElementById("ddlWorkbenchRoot");
-    if (!root) return;
-
-    // Attach pill clicks
-    document.querySelectorAll(".ddl-pill").forEach(function(btn){
-      btn.addEventListener("click", function(){
-        selectDdlTask(btn.dataset.task, true);
-      });
-    });
-
-    // Launch workbench button from overview slide
-    var launchWorkbenchBtn = document.getElementById("launchWorkbenchBtn");
-    if (launchWorkbenchBtn) {
-      launchWorkbenchBtn.addEventListener("click", function(){
-        for (var i = 0; i < slides.length; i++) {
-          if (slides[i].dataset.title === "Interactive DDL Workbench") { show(i); return; }
-        }
-        goLesson("9");
-      });
-    }
-
-    // Run button
-    var runBtn = document.getElementById("ddlRunBtn");
-    if (runBtn) runBtn.addEventListener("click", runWorkbenchQuery);
-
-    // Hint button
-    var hintBtn = document.getElementById("ddlHintBtn");
-    if (hintBtn) {
-      hintBtn.addEventListener("click", function(){
-        var t = DDL_TASKS[ddlState.currentTask];
-        var consoleOut = document.getElementById("ddlConsoleOut");
-        if (consoleOut && t) {
-          consoleOut.innerHTML += '\n<span class="c-info">💡 <b>Hint for ' + t.title + ':</b> ' + t.hint + '</span>';
-        }
-      });
-    }
-
-    // Solution button
-    var solBtn = document.getElementById("ddlSolutionBtn");
-    if (solBtn) {
-      solBtn.addEventListener("click", function(){
-        var t = DDL_TASKS[ddlState.currentTask];
-        var input = document.getElementById("ddlSqlInput");
-        if (t && input) {
-          input.value = t.solution;
-          input.focus();
-        }
-      });
-    }
-
-    // Clear button
-    var clearBtn = document.getElementById("ddlClearBtn");
-    if (clearBtn) {
-      clearBtn.addEventListener("click", function(){
-        var input = document.getElementById("ddlSqlInput");
-        if (input) { input.value = ""; input.focus(); }
-      });
-    }
-
-    // Next button
-    var nextBtn = document.getElementById("ddlNextTaskBtn");
-    if (nextBtn) {
-      nextBtn.addEventListener("click", function(){
-        var keys = Object.keys(DDL_TASKS);
-        var idx = keys.indexOf(ddlState.currentTask);
-        if (idx < keys.length - 1) {
-          selectDdlTask(keys[idx + 1], true);
-        } else {
-          selectDdlTask(keys[0], true);
-        }
-      });
-    }
-
-    // Reset All button
-    var resetBtn = document.getElementById("ddlResetAllBtn");
-    if (resetBtn) {
-      resetBtn.addEventListener("click", function(){
-        ddlState.passedTasks = {};
-        ddlState.schema = {
-          dbCreated: false,
-          dbActive: false,
-          dbDropped: false,
-          tableCreated: false,
-          columns: [],
-          truncated: false,
-          tableDropped: false
-        };
-        document.querySelectorAll(".ddl-pill").forEach(function(p){ p.classList.remove("passed"); });
-        selectDdlTask("a", false);
-        renderSchemaView();
-        var consoleOut = document.getElementById("ddlConsoleOut");
-        if (consoleOut) consoleOut.innerHTML = '<span class="c-info">Lab reset. Select Task (a) to begin again!</span>';
-      });
-    }
-
-    selectDdlTask("a", false);
-    renderSchemaView();
-  }
-
-  try {
-    initDdlWorkbench();
-  } catch (err) {
-    console.error("DDL Workbench init error:", err);
-  }
-
-  /* ── Simple Q&A Check for the Practice DDL sheet ─── */
+  /* ── Q&A Check for all Practice SQL boxes ─── */
   window.ddlCheck = function(task) {
     var input = document.getElementById("ddl_" + task);
     var fb    = document.getElementById("ddl_fb_" + task);
     if (!input || !fb) return;
     var sql = (input.value || "").trim();
-    var res = validateDdl(task, sql);
+    var res = validateSqlTask(task, sql);
     fb.className = "ddl-feedback " + (res.ok ? "ok" : "err");
     fb.textContent = res.ok ? "Yes. Correct." : res.msg;
   };
