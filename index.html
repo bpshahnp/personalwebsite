@@ -480,28 +480,19 @@
   <script src="js/script.js"></script>
 
   <script>
-  /* ---- CS Float Card dismiss ---- */
+  /* ---- CS Float Card dismiss (reappears on every refresh) ---- */
   (function(){
-    var STORAGE_KEY = 'cs_float_dismissed';
     var card = document.querySelector('.cs-float-card');
     var closeBtn = document.getElementById('csFloatClose');
-    if(!card) return;
-    // If previously dismissed this session, hide immediately
-    if(sessionStorage.getItem(STORAGE_KEY)){
-      card.classList.add('cs-float-hidden');
-      return;
-    }
-    if(closeBtn){
-      closeBtn.addEventListener('click', function(e){
-        e.preventDefault();
-        e.stopPropagation();
-        card.style.transition = 'opacity 0.25s, transform 0.25s';
-        card.style.opacity = '0';
-        card.style.transform = 'translateY(10px) scale(0.95)';
-        setTimeout(function(){ card.classList.add('cs-float-hidden'); }, 260);
-        sessionStorage.setItem(STORAGE_KEY, '1');
-      });
-    }
+    if(!card || !closeBtn) return;
+    closeBtn.addEventListener('click', function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      card.style.transition = 'opacity 0.25s, transform 0.25s';
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(10px) scale(0.95)';
+      setTimeout(function(){ card.classList.add('cs-float-hidden'); }, 260);
+    });
   })();
   </script>
 </body>
