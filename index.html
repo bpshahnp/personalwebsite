@@ -45,10 +45,10 @@
         <div class="dropdown">
           <button class="dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false">More ▾</button>
           <div class="dropdown-menu">
+            <a href="computer/class10/">💻 Computer Science Study</a>
             <a href="algorithm.html">📊 Algorithm &amp; Flowchart</a>
             <a href="python-tutorial/">🐍 Python Tutorial (Grades 4-12)</a>
-            <a href="algorithm.html">📊 Algorithm &amp; Flowchart</a>
-          <a href="shapes/">📐 Shapes &amp; Diagrams</a>
+            <a href="shapes/">📐 Shapes &amp; Diagrams</a>
             <a href="mcqmaker/">📝 MCQ Paper Maker</a>
             <a href="resources.html">Additional Resources</a>
             <a href="#updates">Latest Updates</a>
@@ -87,12 +87,15 @@
       <a href="premium.html">Premium Quiz</a>
       <a href="mcq.html">MCQ Hub</a>
       <a href="python.html">Python Hub</a>
+      <a href="computer/class10/">Computer Science Study</a>
       <a href="video.html">Video Hub</a>
       <a href="leaderboard.html">Leaderboard</a>
       <div class="dropdown">
         <button class="dropdown-toggle" type="button">More ▾</button>
         <div class="dropdown-menu">
+          <a href="computer/class10/">💻 Computer Science Study</a>
           <a href="algorithm.html">📊 Algorithm &amp; Flowchart</a>
+          <a href="python-tutorial/">🐍 Python Tutorial (Grades 4-12)</a>
           <a href="shapes/">📐 Shapes &amp; Diagrams</a>
           <a href="mcqmaker/">📝 MCQ Paper Maker</a>
           <a href="resources.html">Additional Resources</a>
@@ -133,6 +136,24 @@
         </div>
       </div>
     </div>
+
+    <!-- ===== CS Study Floating Card ===== -->
+    <a href="computer/class10/" class="cs-float-card" aria-label="Open Computer Science Study — Grade 10">
+      <button class="cs-float-close" id="csFloatClose" aria-label="Dismiss" title="Dismiss">×</button>
+      <div class="cs-float-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+          <line x1="8" y1="21" x2="16" y2="21"></line>
+          <line x1="12" y1="17" x2="12" y2="21"></line>
+        </svg>
+      </div>
+      <div class="cs-float-body">
+        <span class="cs-float-eyebrow">Grade 10 · CDC</span>
+        <span class="cs-float-title">Computer Science Study</span>
+        <span class="cs-float-sub">5 units · 60 MCQs · Projector mode</span>
+      </div>
+      <div class="cs-float-arrow" aria-hidden="true">→</div>
+    </a>
   </section>
 
   <!-- ===== Featured Hubs ===== -->
@@ -352,6 +373,29 @@
             <a href="mcqmaker/" class="btn btn-secondary">Launch Paper Maker <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
           </div>
         </article>
+
+        <article class="hub-card" id="computer-study-hub">
+          <div class="hub-card-header">
+            <div class="hub-icon" data-icon="computer">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <span class="hub-pill">Grade 10 · CDC Curriculum</span>
+          </div>
+          <h3>Computer Science Study</h3>
+          <p>Full-screen interactive classroom slides for Grade 10 Computer Science — 5 units covering Networking, DBMS, Multimedia, Python, and AI &amp; Contemporary Technologies.</p>
+          <div class="hub-tags">
+            <span class="hub-tag">🖥️ 5 Units Ready</span>
+            <span class="hub-tag">✅ Checkpoint MCQs</span>
+            <span class="hub-tag">📽️ Projector Mode</span>
+          </div>
+          <div class="hub-card-footer">
+            <a href="computer/class10/" class="btn btn-secondary">Open CS Lessons <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -434,5 +478,31 @@
   <script src="js/auth-widget.js"></script>
   <script src="js/nav-drawer.js"></script>
   <script src="js/script.js"></script>
+
+  <script>
+  /* ---- CS Float Card dismiss ---- */
+  (function(){
+    var STORAGE_KEY = 'cs_float_dismissed';
+    var card = document.querySelector('.cs-float-card');
+    var closeBtn = document.getElementById('csFloatClose');
+    if(!card) return;
+    // If previously dismissed this session, hide immediately
+    if(sessionStorage.getItem(STORAGE_KEY)){
+      card.classList.add('cs-float-hidden');
+      return;
+    }
+    if(closeBtn){
+      closeBtn.addEventListener('click', function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        card.style.transition = 'opacity 0.25s, transform 0.25s';
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(10px) scale(0.95)';
+        setTimeout(function(){ card.classList.add('cs-float-hidden'); }, 260);
+        sessionStorage.setItem(STORAGE_KEY, '1');
+      });
+    }
+  })();
+  </script>
 </body>
 </html>
