@@ -1,0 +1,937 @@
+<!doctype html>
+<html>
+<head>
+<meta charset=utf8>
+<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lesson 2.7: DDL: CREATE, DROP, ALTER, TRUNCATE</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+
+/* Layout: one lesson slide at a time on a full-height stage. Blue marks lesson 2.1, green marks lesson 2.2, magenta marks textbook definitions. */
+:root{
+  --bg:#f3f6fb; --panel:#ffffff; --panel-2:#e8eef8; --fg:#0f1a35; --muted:#475674; --line:#c9d4e6;
+  --blue:#1a4fb0; --blue-soft:#e1eafb;
+  --green:#0a7556; --green-soft:#dcf2e9;
+  --amber:#a64f08; --amber-soft:#fdebd5;
+  --teal:#0a6f86; --teal-soft:#d8f0f5;
+  --violet:#6a3cc0; --violet-soft:#ebe3fb;
+  --olive:#4f6f0a; --olive-soft:#e8f2cc;
+  --sienna:#8c3f1a; --sienna-soft:#f5e2d6;
+  --gold:#7d6400; --gold-soft:#f8f0c8;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,"Courier New",monospace;
+  --pink:#b0125f; --pink-soft:#fbe3ee;
+  --ok:#0d7a3b; --ok-soft:#dcf3e4; --bad:#b3261e; --bad-soft:#fbe4e2;
+  --on-accent:#ffffff; --scrim:rgba(15,26,53,.55);
+  --f-display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --base:clamp(18px, 1vw + 10px, 34px);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font:400 var(--base)/1.45 var(--f-body);
+  display:grid; grid-template-rows:auto 1fr auto; overflow:hidden;
+}
+header,footer{font-size:clamp(13px,.7vw + 6px,19px)}
+html.fs header, html.fs footer{display:none}
+@supports (height:100dvh){html,body{height:100dvh}}
+main{touch-action:pan-y}
+.scroll,.code{touch-action:pan-x pan-y}
+.fsx{display:none; position:fixed; z-index:15; top:calc(env(safe-area-inset-top,0px) + 6px); right:max(8px,env(safe-area-inset-right,0px)); width:2.4em; height:2.4em; place-items:center; border-radius:50%; background:var(--panel); border:1px solid var(--line); color:var(--fg); font:700 16px/1 var(--f-body); opacity:.65}
+@media (pointer:coarse){html.fs .fsx{display:grid}}
+html.fs body{grid-template-rows:1fr}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit; color:inherit; cursor:pointer}
+:focus-visible{outline:3px solid var(--pink); outline-offset:3px}
+
+/* header */
+header{background:var(--panel); border-bottom:1px solid var(--line)}
+.top{display:flex; align-items:center; gap:.6em 1em; flex-wrap:wrap; padding-block:.55em}
+.brand{font:800 .8em/1 var(--f-display); letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+.sel{display:flex; flex-wrap:wrap; gap:.4em; min-width:0}
+.sel button{--c:var(--muted); --cs:var(--panel-2); background:var(--cs); color:var(--c); border:2px solid var(--c); border-radius:.55em; padding:.3em .85em; font:700 .8em/1.2 var(--f-body)}
+.sel button[data-l="1"]{--c:var(--blue); --cs:var(--blue-soft)}
+.sel button[data-l="2"]{--c:var(--green); --cs:var(--green-soft)}
+.sel button[data-l="3"]{--c:var(--amber); --cs:var(--amber-soft)}
+.sel button[data-l="4"]{--c:var(--teal); --cs:var(--teal-soft)}
+.sel button[data-l="5"]{--c:var(--violet); --cs:var(--violet-soft)}
+.sel button[data-l="6"]{--c:var(--olive); --cs:var(--olive-soft)}
+.sel button[data-l="7"]{--c:var(--sienna); --cs:var(--sienna-soft)}
+.sel button[data-l="8"]{--c:var(--gold); --cs:var(--gold-soft)}
+.sel button.on{background:var(--c); color:var(--on-accent)}
+.sel button:hover:not(.on){background:var(--panel)}
+body[data-lesson="1"]{--accent:var(--blue); --accent-soft:var(--blue-soft)}
+body[data-lesson="2"]{--accent:var(--green); --accent-soft:var(--green-soft)}
+body[data-lesson="3"]{--accent:var(--amber); --accent-soft:var(--amber-soft)}
+body[data-lesson="4"]{--accent:var(--teal); --accent-soft:var(--teal-soft)}
+body[data-lesson="5"]{--accent:var(--violet); --accent-soft:var(--violet-soft)}
+body[data-lesson="6"]{--accent:var(--olive); --accent-soft:var(--olive-soft)}
+body[data-lesson="7"]{--accent:var(--sienna); --accent-soft:var(--sienna-soft)}
+body[data-lesson="8"]{--accent:var(--gold); --accent-soft:var(--gold-soft)}
+.tools{margin-left:auto; display:flex; align-items:center; gap:.5em}
+.count{font:700 .8em var(--f-body); color:var(--muted); font-variant-numeric:tabular-nums; min-width:4.2em; text-align:right}
+.ghost{background:transparent; border:1.5px solid var(--line); border-radius:.5em; padding:.3em .75em; font-size:.75em; font-weight:600}
+.ghost:hover{border-color:var(--accent,var(--blue))}
+a.ghost{color:inherit; text-decoration:none; display:inline-flex; align-items:center}
+.bar{height:6px; background:var(--panel-2)}
+.bar i{display:block; height:100%; width:0; background:var(--accent,var(--blue)); transition:width .3s ease}
+
+/* stage */
+main{display:flex; flex-direction:column; overflow-y:auto; min-height:0}
+.slide{display:none; --accent:var(--blue); --accent-soft:var(--blue-soft)}
+.slide[data-lesson="2"]{--accent:var(--green); --accent-soft:var(--green-soft)}
+.slide[data-lesson="3"]{--accent:var(--amber); --accent-soft:var(--amber-soft)}
+.slide[data-lesson="4"]{--accent:var(--teal); --accent-soft:var(--teal-soft)}
+.slide[data-lesson="5"]{--accent:var(--violet); --accent-soft:var(--violet-soft)}
+.slide[data-lesson="6"]{--accent:var(--olive); --accent-soft:var(--olive-soft)}
+.slide[data-lesson="7"]{--accent:var(--sienna); --accent-soft:var(--sienna-soft)}
+.slide[data-lesson="8"]{--accent:var(--gold); --accent-soft:var(--gold-soft)}
+.slide.active{display:flex; flex-direction:column; gap:.8em; margin:auto; width:100%; max-width:76em; padding-block:1.1em; animation:rise .35s ease both}
+@keyframes rise{from{opacity:0; transform:translateY(.4em)} to{opacity:1; transform:none}}
+@media (prefers-reduced-motion: reduce){.slide.active{animation:none} .bar i{transition:none}}
+
+.eyebrow{font:700 .85em/1 var(--f-body); letter-spacing:.12em; text-transform:uppercase; color:var(--accent)}
+h1,h2,h3{font-family:var(--f-display); margin:0; text-wrap:balance; line-height:1.08}
+h1{font-size:3em; font-weight:800}
+h2{font-size:2.15em; font-weight:800}
+h3{font-size:1.2em; font-weight:800; color:var(--accent)}
+p{margin:0}
+.lead{font-size:1.15em; color:var(--muted); max-width:44em}
+b,strong{font-weight:700}
+
+.def{background:var(--pink-soft); border-left:.3em solid var(--pink); border-radius:.3em; padding:.7em 1em; font-size:1.12em; font-weight:600; color:var(--pink)}
+.def small{display:block; font-size:.7em; letter-spacing:.1em; text-transform:uppercase; margin-bottom:.35em; opacity:.85}
+.cols{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr)); gap:.8em}
+.card{background:var(--panel); border:1px solid var(--line); border-radius:.6em; padding:.8em 1em; min-width:0}
+.card p{font-size:1em; color:var(--muted); margin-top:.25em}
+.card.hl{border-color:var(--accent); background:var(--accent-soft)}
+.pts{margin:0; padding:0; list-style:none; display:grid; gap:.55em}
+.pts li{position:relative; padding-left:1.3em}
+.pts li::before{content:""; position:absolute; left:0; top:.55em; width:.55em; height:.55em; border-radius:50%; background:var(--accent)}
+.chips{display:flex; flex-wrap:wrap; gap:.45em}
+.tag{background:var(--accent-soft); color:var(--accent); border-radius:.4em; padding:.2em .7em; font-weight:700}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse; width:100%; background:var(--panel)}
+th,td{border:1px solid var(--line); padding:.45em .8em; text-align:left; vertical-align:top}
+th{background:var(--accent); color:var(--on-accent); font-family:var(--f-display)}
+td:first-child{font-weight:700}
+.note{color:var(--muted); font-size:.95em}
+svg.flow{width:100%; height:auto; max-height:26vh}
+.bx{fill:var(--accent-soft); stroke:var(--accent); stroke-width:3}
+.bx.on{fill:var(--accent)}
+.tx{fill:var(--fg); font:800 28px var(--f-display); text-anchor:middle}
+.tx.on{fill:var(--on-accent)}
+.st{fill:var(--muted); font:600 19px var(--f-body); text-anchor:middle}
+.st.on{fill:var(--on-accent)}
+.ar{stroke:var(--accent); stroke-width:4; fill:none}
+.mk{fill:var(--accent)}
+.split{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr)); gap:1em; align-items:start}
+.vs{display:grid; gap:.4em}
+.example{display:flex; flex-wrap:wrap; align-items:center; gap:.7em}
+.arrow{font:800 1.4em var(--f-display); color:var(--accent)}
+.sample td,.sample th{font-size:1em}
+.sample{max-width:none}
+
+/* title slide */
+.hero{display:grid; gap:.5em}
+.hero h1{color:var(--fg)}
+.hero h1 span{color:var(--blue)}
+.lessons{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18em),1fr)); gap:.8em; margin-top:.6em}
+.lessons .card{border-width:2px; display:block; width:100%; text-align:left}
+.lessons .card:hover{background:var(--panel-2)}
+.lessons .card.a{border-color:var(--blue)} .lessons .card.b{border-color:var(--green)} .lessons .card.c{border-color:var(--amber)} .lessons .card.d{border-color:var(--teal)} .lessons .card.e{border-color:var(--violet)} .lessons .card.f{border-color:var(--olive)} .lessons .card.g{border-color:var(--sienna)} .lessons .card.h{border-color:var(--gold)}
+.lessons h3{font-size:1.1em}
+.lessons .card.a h3{color:var(--blue)} .lessons .card.b h3{color:var(--green)} .lessons .card.c h3{color:var(--amber)} .lessons .card.d h3{color:var(--teal)} .lessons .card.e h3{color:var(--violet)} .lessons .card.f h3{color:var(--olive)} .lessons .card.g h3{color:var(--sienna)} .lessons .card.h h3{color:var(--gold)}
+.ans{visibility:hidden}
+.shown .ans{visibility:visible}
+.reveal{width:max-content}
+table{font-variant-numeric:tabular-nums}
+tr.hirow td{background:var(--pink-soft); color:var(--pink); font-weight:700}
+td.col{background:var(--accent-soft); font-weight:700}
+td.fk{background:var(--pink-soft); color:var(--pink); font-weight:700}
+.tbl-sm table{font-size:.95em}
+.tbl-sm th,.tbl-sm td{padding:.35em .6em}
+.cap{font-weight:700; margin-bottom:.3em}
+.code{margin:0; background:var(--panel); border:1px solid var(--line); border-left:.3em solid var(--accent); border-radius:.4em; padding:.5em .9em; font:500 .95em/1.45 var(--f-mono); white-space:pre; overflow-x:auto; color:var(--fg)}
+.code b{color:var(--accent); font-weight:700}
+.lbl{font:800 .8em/1 var(--f-body); letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin:0 0 .35em}
+.lbl.ex{color:var(--pink)}
+.pair{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr)); gap:.9em}
+.pair > div{min-width:0}
+.pts.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr)); column-gap:1.4em}
+.res{font-size:.95em}
+.prow{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr)); gap:.3em .9em; align-items:center; padding:.35em 0; border-bottom:1px solid var(--line)}
+.prow p{margin:0; font-weight:600}
+.prow .code{font-size:.85em; padding:.3em .7em}
+.prow .q{color:var(--accent); font-family:var(--f-display); font-weight:800; margin-right:.4em}
+.stack{display:grid; gap:.8em}
+svg.er{max-height:26vh}
+.eb{fill:var(--panel); stroke:var(--accent); stroke-width:3}
+.eb.j{fill:var(--accent-soft)}
+.et{fill:var(--accent); font:800 26px var(--f-display)}
+.ef{fill:var(--fg); font:600 20px var(--f-body)}
+.cd{fill:var(--fg); font:800 28px var(--f-display); text-anchor:middle}
+.eg{font-size:1em; color:var(--muted)}
+.hint{font-size:.9em; color:var(--muted)}
+
+/* checkpoint */
+.q-tag{display:inline-flex; align-items:center; gap:.5em; width:max-content; background:var(--pink-soft); color:var(--pink); font:800 .9em/1 var(--f-body); letter-spacing:.12em; text-transform:uppercase; padding:.5em .9em; border-radius:99px}
+.q-text{font:800 2.4em/1.12 var(--f-display); text-wrap:balance}
+.opts{display:grid; gap:.5em; margin-top:.2em}
+@media (min-width:900px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.opt{display:flex; align-items:center; gap:.8em; text-align:left; background:var(--panel); border:2px solid var(--line); border-radius:.6em; padding:.5em .8em; font-size:1.5em; font-weight:600; width:100%; line-height:1.25}
+.opt:hover{border-color:var(--accent)}
+.opt .k{flex:none; width:1.7em; height:1.7em; border-radius:.4em; display:grid; place-items:center; background:var(--panel-2); font:800 .9em var(--f-display)}
+.opt.correct{border-color:var(--ok); background:var(--ok-soft)}
+.opt.correct .k{background:var(--ok); color:var(--on-accent)}
+.opt.wrong{border-color:var(--bad); background:var(--bad-soft)}
+.opt.wrong .k{background:var(--bad); color:var(--on-accent)}
+.opt.dim{opacity:.55}
+.opt:disabled{cursor:default}
+.explain{border-radius:.5em; padding:.5em 1em; background:var(--panel); border:1px solid var(--line); font-size:1.3em}
+.explain b{display:block; margin-bottom:.15em}
+.explain.good b{color:var(--ok)} .explain.bad b{color:var(--bad)}
+.reset{width:max-content}
+
+/* footer */
+footer{background:var(--panel); border-top:1px solid var(--line)}
+.nav{display:flex; align-items:center; gap:.8em; padding-block:.6em}
+.nav .hint{flex:1; text-align:center}
+.btn{background:var(--accent,var(--blue)); color:var(--on-accent); border:0; border-radius:.55em; padding:.55em 1.4em; font-weight:700; font-size:1em}
+.btn.sec{background:transparent; color:var(--fg); border:2px solid var(--line)}
+.btn:disabled{opacity:.35; cursor:default}
+
+/* contents panel */
+.toc{position:fixed; inset:0; z-index:20; background:var(--scrim); padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px)); overflow-y:auto}
+.toc-panel{max-width:40em; margin:0 auto; background:var(--panel); border:1px solid var(--line); border-radius:.8em; padding:1em 1.2em; display:grid; gap:.3em; font-size:.85em}
+.toc-panel h3{margin-top:.7em; font-size:1em}
+.toc-panel h3:first-child{margin-top:0}
+.toc-item{display:flex; gap:.7em; align-items:baseline; background:none; border:0; text-align:left; padding:.25em .4em; border-radius:.35em; width:100%}
+.toc-item:hover{background:var(--panel-2)}
+.toc-item.now{background:var(--panel-2); font-weight:700}
+.toc-item .n{flex:none; width:2em; color:var(--muted); font-variant-numeric:tabular-nums}
+.toc-item.q{color:var(--pink)}
+@media (max-width:560px){h1{font-size:2.3em} h2{font-size:1.7em} .q-text{font-size:1.5em} .nav .hint{display:none} .nav{justify-content:space-between}}
+
+
+
+/* Database specific table and interactive styles */
+table { border-collapse: collapse; width: 100%; background: var(--panel); font-variant-numeric: tabular-nums; }
+th, td { border: 1px solid var(--line); padding: .45em .8em; text-align: left; vertical-align: top; }
+th { background: var(--accent); color: var(--on-accent); font-family: var(--f-display); }
+td:first-child { font-weight: 700; }
+.sample td, .sample th { font-size: 1em; }
+.sample { max-width: none; }
+.tbl-sm table { font-size: 0.9em; }
+tr.hirow td { background: var(--pink-soft); color: var(--pink); font-weight: 700; }
+.ans { visibility: hidden; }
+.shown .ans { visibility: visible; }
+.reveal { width: max-content; }
+
+/* Interactive DDL Sheet */
+.ddl-sheet-slide.active { display: block !important; overflow-y: auto !important; }
+.ddl-sheet { max-width: 76em; margin: 0 auto; padding-bottom: 2em; }
+.ddl-sheet-title { font-size: 2.2em; font-weight: 800; font-family: var(--f-display); margin: .2em 0 .4em; }
+.ddl-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; gap: .4em; margin-bottom: 1em; padding-bottom: 4px; scrollbar-width: thin; }
+.ddl-tab { flex-shrink: 0; white-space: nowrap; background: #fff; color: var(--fg); border: 1.5px solid #222; border-radius: .55em; padding: .38em .9em; font: 600 .95em/1.2 var(--f-body); cursor: pointer; transition: background .15s, color .15s; }
+.ddl-tab:hover:not(.active) { background: var(--panel-2); }
+.ddl-tab.active { background: #8bd968; color: #0f1a35; font-weight: 700; border-color: #1f3a15; }
+.ddl-panel { display: none; }
+.ddl-panel.active { display: block; }
+.ddl-section-heading { font-size: 1.4em; font-weight: 800; font-family: var(--f-display); color: var(--blue); margin: 1em 0 .4em; }
+.ddl-ref-box { background: var(--panel); border: 1px solid var(--line); border-radius: .5em; padding: .6em .8em; margin-bottom: 1em; overflow-x: auto; }
+.ddl-ref-box table { font-size: .88em; }
+.ddl-ref-box th, .ddl-ref-box td { padding: .3em .55em; }
+.ddl-task { background: var(--panel); border: 1px solid var(--line); border-radius: .6em; padding: .8em 1em; margin-bottom: .8em; }
+.ddl-task-label { font-size: 1.05em; margin-bottom: .45em; line-height: 1.4; }
+.ddl-task-label b { color: var(--blue); }
+.ddl-answer-box { width: 100%; border: 1.5px solid var(--line); border-radius: .4em; padding: .5em .75em; font: 600 1.05em/1.3 var(--f-mono); background: #fdfefe; margin-bottom: .45em; }
+.ddl-answer-box:focus { border-color: var(--blue); outline: none; }
+.ddl-check-btn { background: var(--blue); color: #fff; border: none; border-radius: .4em; padding: .4em 1em; font-weight: 700; font-size: .95em; cursor: pointer; }
+.ddl-check-btn:hover { opacity: .9; }
+.ddl-feedback { font-size: .95em; font-weight: 700; margin-top: .4em; }
+.ddl-feedback.ok { color: var(--ok); }
+.ddl-feedback.err { color: var(--bad); }
+
+</style>
+</head>
+<body>
+<header>
+  <div class="top wrap">
+    <a class="ghost" href="index.html">← Unit 2 Hub</a>
+    <span class="brand">Unit 2 · Lesson 2.7 · Grade 10</span>
+    <nav class="sel" id="sel" aria-label="Choose a lesson"></nav>
+    <div class="tools">
+      <span class="count" id="count">1 / 1</span>
+      <button class="ghost" id="tocBtn" type="button">Contents</button>
+      <button class="ghost" id="fsBtn" type="button">Full screen</button>
+    </div>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+</header>
+
+<main id="main" class="wrap">
+
+<section class="slide active" data-lesson="0" data-title="Overview">
+  <div class="hero">
+    <span class="eyebrow" style="color:var(--muted)">Unit 2 · Lesson 2.7</span>
+    <h1>DDL: CREATE, DROP, ALTER, <span>TRUNCATE</span></h1>
+    <p class="lead">Data Definition Language commands in MySQL: CREATE DATABASE, CREATE TABLE, DROP, ALTER (ADD, DROP, MODIFY, RENAME), and TRUNCATE.</p>
+  </div>
+  <div class="lessons">
+    <button class="card a" type="button" data-go="1"><h3>DDL Overview</h3><p style="color:var(--fg);font-size:1em">Purpose and characteristics of DDL</p></button>
+    <button class="card b" type="button" data-go="2"><h3>CREATE</h3><p style="color:var(--fg);font-size:1em">Creating databases and tables with column specifications</p></button>
+    <button class="card c" type="button" data-go="3"><h3>DROP</h3><p style="color:var(--fg);font-size:1em">Permanently removing databases and tables</p></button>
+    <button class="card d" type="button" data-go="4"><h3>ALTER</h3><p style="color:var(--fg);font-size:1em">Modifying existing tables: add, drop, modify, rename</p></button>
+    <button class="card e" type="button" data-go="5"><h3>TRUNCATE & Review</h3><p style="color:var(--fg);font-size:1em">Deleting all records with TRUNCATE and summary</p></button>
+  </div>
+  <p class="hint">Pick a topic above or in the top bar. Arrow keys, a swipe or the Next button move one slide. Press 1 to 4 (or A to D) to answer a question.</p>
+</section>
+
+<section class="slide " data-lesson="1" data-title="DDL">
+  <span class="eyebrow">2.7 · DDL</span>
+  <h2>DDL (Data Definition Language)</h2>
+  <p class="def"><small>Definition</small>DDL is used to create, change or delete database structures like databases and tables.</p>
+  <ul class="pts">
+    <li>It works on structure, not just data.</li>
+    <li>It defines the structure of data containers and objects within the database. It does not deal with the data itself.</li>
+    <li>DDL implements the database schema at the <b>physical, logical and external level</b>.</li>
+  </ul>
+  <div>
+    <p class="note" style="margin-bottom:.4em">Examples of DDL commands</p>
+    <div class="chips"><span class="tag">CREATE</span><span class="tag">DROP</span><span class="tag">ALTER</span><span class="tag">TRUNCATE</span></div>
+  </div>
+</section>
+<section class="slide mcq" data-lesson="1" data-q="m41"></section>
+<section class="slide " data-lesson="2" data-title="CREATE">
+  <span class="eyebrow">2.7 · DDL</span>
+  <h2>CREATE</h2>
+  <p class="def"><small>Command</small>CREATE is a DDL command used to create new database objects. It builds the structure of a database before any data can be stored.</p>
+  <p class="lead">With the CREATE command, users can create these database components:</p>
+  <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr))">
+    <div class="card hl"><h3>Database</h3><p>To create a new database.</p></div>
+    <div class="card hl"><h3>Table</h3><p>To create a new table with columns and data types.</p></div>
+    <div class="card hl"><h3>Index</h3><p>To create indexes for faster data retrieval.</p></div>
+    <div class="card hl"><h3>View</h3><p>To create a virtual table based on a query.</p></div>
+  </div>
+</section>
+<section class="slide " data-lesson="2" data-title="Creating a database">
+  <span class="eyebrow">2.7 · CREATE</span>
+  <h2>Creating a database</h2>
+  <p class="lead">The CREATE DATABASE command is used to create a database.</p>
+  <div class="pair">
+    <div><p class="lbl">Syntax</p><pre class="code">CREATE DATABASE database_name;</pre></div>
+    <div><p class="lbl ex">Example</p><pre class="code">CREATE DATABASE School;</pre></div>
+  </div>
+  <p class="lead">This statement creates a database named School.</p>
+</section>
+<section class="slide " data-lesson="2" data-title="Use database">
+  <span class="eyebrow">2.7 · CREATE</span>
+  <h2>Use database</h2>
+  <p class="lead">The USE command is used to select a database to work in.</p>
+  <div class="pair">
+    <div><p class="lbl">Syntax</p><pre class="code">USE database_name;</pre></div>
+    <div><p class="lbl ex">Example</p><pre class="code">USE School;</pre></div>
+  </div>
+  <p class="lead">All tables you create, or data you insert, will go into this database.</p>
+</section>
+<section class="slide mcq" data-lesson="2" data-q="m42"></section>
+<section class="slide mcq" data-lesson="2" data-q="m43"></section>
+<section class="slide " data-lesson="2" data-title="Creating a table">
+  <span class="eyebrow">2.7 · CREATE</span>
+  <h2>Creating a table</h2>
+  <p class="lead">The CREATE TABLE command is used to create a table.</p>
+  <div class="split">
+    <div><p class="lbl">Syntax</p><pre class="code">CREATE TABLE table_name(
+    column1 datatype,
+    column2 datatype,
+    column3 datatype,
+    ....
+);</pre></div>
+    <ul class="pts">
+      <li><b>table_name</b> specifies the name of the table to be created.</li>
+      <li><b>column</b> parameters specify the names of the columns of the table.</li>
+      <li><b>datatype</b> parameter specifies the type of data the column can hold (e.g. varchar, integer, date, etc.).</li>
+    </ul>
+  </div>
+</section>
+<section class="slide " data-lesson="2" data-title="Create table example">
+  <span class="eyebrow">2.7 · CREATE</span>
+  <h2>Create table example</h2>
+  <div class="split">
+    <div><p class="lbl ex">Example</p><pre class="code">CREATE TABLE students (
+    Stdid int,
+    Name varchar(255),
+    Address varchar(255),
+    Class int
+);</pre></div>
+    <div class="tbl-sm res">
+      <p class="cap">Result: an empty table named students</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Stdid</th><th>Name</th><th>Address</th><th>Class</th></tr></thead>
+          <tbody><tr><td class="note">NULL</td><td class="note">NULL</td><td class="note">NULL</td><td class="note">NULL</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="slide mcq" data-lesson="2" data-q="m44"></section>
+<section class="slide " data-lesson="3" data-title="DROP">
+  <span class="eyebrow">2.7 · DDL</span>
+  <h2>DROP</h2>
+  <p class="def"><small>Command</small>DROP is a DDL command used to permanently delete or remove existing database objects.</p>
+  <p class="lead">Once a DROP command is executed, the entire structure along with all its data is removed from the database and cannot be recovered (unless you have a backup). It is a powerful command and should be used with caution.</p>
+  <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr))">
+    <div class="card hl"><h3>Database</h3><p>Deletes an entire database.</p></div>
+    <div class="card hl"><h3>Table</h3><p>Permanently removes a table and all its data.</p></div>
+    <div class="card hl"><h3>Index</h3><p>Deletes an index.</p></div>
+    <div class="card hl"><h3>View</h3><p>Removes a view.</p></div>
+  </div>
+</section>
+<section class="slide " data-lesson="3" data-title="Drop database">
+  <span class="eyebrow">2.7 · DROP</span>
+  <h2>Drop database</h2>
+  <p class="lead">This command permanently deletes an existing database along with all its tables and data.</p>
+  <div class="pair">
+    <div><p class="lbl">Syntax</p><pre class="code">DROP DATABASE database_name;</pre></div>
+    <div><p class="lbl ex">Example</p><pre class="code">DROP DATABASE School;</pre></div>
+  </div>
+  <p class="lead">This statement permanently deletes the database named School and all the data inside it.</p>
+</section>
+<section class="slide " data-lesson="3" data-title="Drop table">
+  <span class="eyebrow">2.7 · DROP</span>
+  <h2>Drop table</h2>
+  <p class="lead">This command permanently deletes an existing table along with all its data from the database.</p>
+  <div class="pair">
+    <div><p class="lbl">Syntax</p><pre class="code">DROP TABLE table_name;</pre></div>
+    <div><p class="lbl ex">Example</p><pre class="code">DROP TABLE students;</pre></div>
+  </div>
+  <p class="lead">This statement permanently deletes the table named students and all its records from the database.</p>
+</section>
+<section class="slide mcq" data-lesson="3" data-q="m45"></section>
+<section class="slide mcq" data-lesson="3" data-q="m46"></section>
+<section class="slide " data-lesson="4" data-title="ALTER">
+  <span class="eyebrow">2.7 · DDL</span>
+  <h2>ALTER</h2>
+  <p class="def"><small>Command</small>ALTER is a DDL command used to modify the structure of an existing database object, usually a table. It allows users to add, delete or modify columns in an existing table.</p>
+  <p class="lead">With the ALTER command, users can:</p>
+  <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr))">
+    <div class="card hl"><h3>ADD</h3><p>a new column to a table</p></div>
+    <div class="card hl"><h3>MODIFY</h3><p>the data type or size of an existing column</p></div>
+    <div class="card hl"><h3>DROP</h3><p>a column from a table</p></div>
+    <div class="card hl"><h3>RENAME</h3><p>a column or table</p></div>
+  </div>
+</section>
+<section class="slide " data-lesson="4" data-title="Adding a column">
+  <span class="eyebrow">2.7 · ALTER</span>
+  <h2>Adding a column in the table</h2>
+  <div class="pair">
+    <div><p class="lbl">Syntax</p><pre class="code">ALTER TABLE table_name
+ADD column_name datatype;</pre></div>
+    <div><p class="lbl ex">Example</p><pre class="code">ALTER TABLE students
+ADD College VARCHAR(255);</pre></div>
+  </div>
+  <p class="lead">The field name College will be added in the table named students.</p>
+  <div class="tbl-sm res">
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Std_Id</th><th>Name</th><th>Address</th><th>Class</th><th>College</th></tr></thead>
+        <tbody><tr><td class="note">NULL</td><td class="note">NULL</td><td class="note">NULL</td><td class="note">NULL</td><td style="background:var(--accent-soft);font-weight:700">NULL</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section class="slide mcq" data-lesson="4" data-q="m47"></section>
+<section class="slide " data-lesson="4" data-title="Deleting a column">
+  <span class="eyebrow">2.7 · ALTER</span>
+  <h2>Deleting a column in a table</h2>
+  <div class="pair">
+    <div><p class="lbl">Syntax</p><pre class="code">ALTER TABLE table_name
+DROP COLUMN column_name;</pre></div>
+    <div><p class="lbl ex">Example</p><pre class="code">ALTER TABLE students
+DROP COLUMN College;</pre></div>
+  </div>
+  <p class="lead">The field name College will be deleted from the table named students.</p>
+</section>
+<section class="slide " data-lesson="4" data-title="Change data type of a column">
+  <span class="eyebrow">2.7 · ALTER</span>
+  <h2>Change the data type of a column</h2>
+  <div class="pair">
+    <div><p class="lbl">Syntax</p><pre class="code">ALTER TABLE table_name
+MODIFY column_name datatype;</pre></div>
+    <div><p class="lbl ex">Example</p><pre class="code">ALTER TABLE students
+MODIFY gpa int;</pre></div>
+  </div>
+  <p class="lead">The data type of the field name gpa will be changed into int.</p>
+</section>
+<section class="slide mcq" data-lesson="4" data-q="m48"></section>
+<section class="slide " data-lesson="4" data-title="Rename a column">
+  <span class="eyebrow">2.7 · ALTER</span>
+  <h2>Rename a column</h2>
+  <div class="pair">
+    <div><p class="lbl">Syntax</p><pre class="code">ALTER TABLE table_name
+RENAME COLUMN old_column_name TO new_column_name;</pre></div>
+    <div><p class="lbl ex">Example</p><pre class="code">ALTER TABLE students
+RENAME COLUMN Std_Id TO Roll_no;</pre></div>
+  </div>
+  <p class="lead">This statement renames the field name Std_Id to Roll_no.</p>
+</section>
+<section class="slide " data-lesson="4" data-title="Renaming a table">
+  <span class="eyebrow">2.7 · ALTER</span>
+  <h2>Renaming a table</h2>
+  <div class="pair">
+    <div><p class="lbl">Syntax</p><pre class="code">ALTER TABLE old_table_name
+RENAME TO new_table_name;</pre></div>
+    <div><p class="lbl ex">Example</p><pre class="code">ALTER TABLE students
+RENAME TO SchoolStudent;</pre></div>
+  </div>
+  <p class="lead">This statement renames the students table to SchoolStudent.</p>
+  <p class="note"><b style="color:var(--pink)">Note:</b> In MySQL, a semicolon ( ; ) is not mandatory for a single line query, but it is best to use it for safety.</p>
+</section>
+<section class="slide mcq" data-lesson="4" data-q="m49"></section>
+<section class="slide " data-lesson="5" data-title="TRUNCATE">
+  <span class="eyebrow">2.7 · DDL</span>
+  <h2>TRUNCATE</h2>
+  <p class="def"><small>Command</small>TRUNCATE is used to remove all the records from a table, but it will not destroy the table's structure.</p>
+  <div class="pair">
+    <div><p class="lbl">Syntax</p><pre class="code">TRUNCATE TABLE table_name;</pre></div>
+    <div><p class="lbl ex">Example</p><pre class="code">TRUNCATE TABLE students;</pre></div>
+  </div>
+  <p class="lead">The records stored in the table named students will be deleted.</p>
+</section>
+<section class="slide mcq" data-lesson="5" data-q="m50"></section>
+<section class="slide " data-lesson="5" data-title="DDL commands at a glance">
+  <span class="eyebrow">2.7 · Review</span>
+  <h2>DDL commands at a glance</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>CREATE</td><td>Creates new database objects: database, table, index, view.</td></tr>
+        <tr><td>DROP</td><td>Permanently removes a database, table, index or view, with all its data.</td></tr>
+        <tr><td>ALTER</td><td>Changes the structure of a table: add, modify, drop or rename a column, or rename the table.</td></tr>
+        <tr><td>TRUNCATE</td><td>Removes all records from a table but keeps the table structure.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="nav wrap">
+    <button class="btn sec" id="prev" type="button">← Back</button>
+    <span class="hint">← → keys or swipe to move · F for full screen · T for contents</span>
+    <button class="btn" id="next" type="button">Next →</button>
+  </div>
+</footer>
+
+<button class="fsx" id="fsExit" type="button" aria-label="Exit full screen">✕</button>
+
+<div class="toc" id="toc" hidden>
+  <div class="toc-panel" id="tocPanel"></div>
+</div>
+
+<script>
+(function(){
+  var LESSONS = {
+  "0": "Overview and summary",
+  "1": "2.7 DDL Commands",
+  "2": "2.7 CREATE Command",
+  "3": "2.7 DROP Command",
+  "4": "2.7 ALTER Command",
+  "5": "2.7 TRUNCATE & Review"
+};
+  var MCQ = {
+  "m41": {
+    "q": "DDL commands mainly deal with:",
+    "o": [
+      "Only the data inside tables",
+      "The structure of databases and tables",
+      "Only passwords",
+      "Only reports"
+    ],
+    "a": 1,
+    "e": "DDL works on structure, not just data. It is used to create, change or delete database structures like databases and tables."
+  },
+  "m42": {
+    "q": "Which statement creates a database named School?",
+    "o": [
+      "MAKE DATABASE School;",
+      "NEW DATABASE School;",
+      "CREATE DATABASE School;",
+      "OPEN DATABASE School;"
+    ],
+    "a": 2,
+    "e": "CREATE DATABASE database_name; is the syntax. For School it is CREATE DATABASE School;"
+  },
+  "m43": {
+    "q": "Which command is used to select a database to work in?",
+    "o": [
+      "USE database_name;",
+      "SELECT database_name;",
+      "START database_name;",
+      "ENTER database_name;"
+    ],
+    "a": 0,
+    "e": "The USE command selects the database to work in. Tables and data you add afterwards go into this database."
+  },
+  "m44": {
+    "q": "Which line starts creating a table in MySQL?",
+    "o": [
+      "MAKE TABLE table_name(",
+      "ADD TABLE table_name(",
+      "NEW TABLE table_name(",
+      "CREATE TABLE table_name("
+    ],
+    "a": 3,
+    "e": "CREATE TABLE table_name( is followed by the column names with their data types."
+  },
+  "m45": {
+    "q": "Which command permanently deletes a table along with all its data?",
+    "o": [
+      "TRUNCATE TABLE",
+      "DROP TABLE",
+      "ALTER TABLE",
+      "RENAME TABLE"
+    ],
+    "a": 1,
+    "e": "DROP TABLE removes the table and all its data. TRUNCATE TABLE removes only the records and keeps the structure."
+  },
+  "m46": {
+    "q": "After a DROP command is executed, the structure and data:",
+    "o": [
+      "Move to a recycle bin",
+      "Are hidden but safe",
+      "Are removed and cannot be recovered unless you have a backup",
+      "Are copied automatically"
+    ],
+    "a": 2,
+    "e": "DROP is a powerful command. The structure and its data are removed and cannot be recovered unless you have a backup, so use it with caution."
+  },
+  "m47": {
+    "q": "Which statement adds a column named College to the students table?",
+    "o": [
+      "CREATE COLUMN College;",
+      "ALTER TABLE students ADD College VARCHAR(255);",
+      "DROP TABLE College;",
+      "TRUNCATE TABLE students;"
+    ],
+    "a": 1,
+    "e": "ALTER TABLE table_name ADD column_name datatype; adds a new column to an existing table."
+  },
+  "m48": {
+    "q": "Which keyword is used with ALTER TABLE to change the data type of a column?",
+    "o": [
+      "RENAME",
+      "ADD",
+      "MODIFY",
+      "TRUNCATE"
+    ],
+    "a": 2,
+    "e": "ALTER TABLE table_name MODIFY column_name datatype; changes the data type or size of an existing column."
+  },
+  "m49": {
+    "q": "Which statement renames the table students to SchoolStudent?",
+    "o": [
+      "ALTER TABLE students RENAME TO SchoolStudent;",
+      "DROP TABLE students TO SchoolStudent;",
+      "CREATE TABLE students RENAME SchoolStudent;",
+      "TRUNCATE TABLE students TO SchoolStudent;"
+    ],
+    "a": 0,
+    "e": "ALTER TABLE old_table_name RENAME TO new_table_name; renames a table."
+  },
+  "m50": {
+    "q": "What does TRUNCATE TABLE students; do?",
+    "o": [
+      "Deletes the table and its structure",
+      "Renames the table",
+      "Adds a new column",
+      "Removes all records but keeps the table structure"
+    ],
+    "a": 3,
+    "e": "TRUNCATE removes all the records from a table but does not destroy the table's structure."
+  }
+};
+  var LETTERS = ["A","B","C","D"];
+
+  var main = document.getElementById("main");
+  var slides = Array.prototype.slice.call(main.querySelectorAll(".slide"));
+  var cur = 0;
+
+  function buildMcq(s, key){
+    var d = MCQ[key];
+    if (!d) return;
+    s.dataset.title = "Checkpoint";
+    s.setAttribute("data-title", "Checkpoint: " + d.q);
+    var html = '<span class="q-tag">Checkpoint</span><h2 class="q-text"></h2><div class="opts"></div><div class="explain" hidden></div><button class="ghost reset" type="button" hidden>Reset question</button>';
+    s.innerHTML = html;
+    s.querySelector(".q-text").textContent = d.q;
+    var box = s.querySelector(".opts");
+    d.o.forEach(function(t, i){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "opt"; b.dataset.i = i;
+      var k = document.createElement("span"); k.className = "k"; k.textContent = LETTERS[i];
+      var tx = document.createElement("span"); tx.textContent = t;
+      b.appendChild(k); b.appendChild(tx);
+      b.addEventListener("click", function(){ answer(s, key, i); });
+      box.appendChild(b);
+    });
+    s.querySelector(".reset").addEventListener("click", function(){ reset(s); });
+  }
+
+  function answer(s, key, i){
+    if (s._done) return;
+    s._done = true;
+    var d = MCQ[key];
+    var opts = s.querySelectorAll(".opt");
+    opts.forEach(function(b, j){
+      b.disabled = true;
+      if (j === d.a) b.classList.add("correct");
+      else if (j === i) b.classList.add("wrong");
+      else b.classList.add("dim");
+    });
+    var ex = s.querySelector(".explain");
+    var good = i === d.a;
+    ex.className = "explain " + (good ? "good" : "bad");
+    ex.innerHTML = "";
+    var h = document.createElement("b"); h.textContent = good ? "Correct" : "Not quite. The answer is " + LETTERS[d.a] + ".";
+    var p = document.createElement("span"); p.textContent = d.e;
+    ex.appendChild(h); ex.appendChild(p);
+    ex.hidden = false;
+    s.querySelector(".reset").hidden = false;
+  }
+
+  function reset(s){
+    s._done = false;
+    s.querySelectorAll(".opt").forEach(function(b){ b.disabled = false; b.className = "opt"; });
+    s.querySelector(".explain").hidden = true;
+    s.querySelector(".reset").hidden = true;
+  }
+
+  slides.forEach(function(s){ if (s.dataset.q) buildMcq(s, s.dataset.q); });
+
+  function goLesson(l){
+    for (var i = 0; i < slides.length; i++) {
+      if ((slides[i].dataset.lesson || "0") === String(l)) { show(i); return; }
+    }
+  }
+
+  document.querySelectorAll("pre.code").forEach(function(c){
+    var t = c.textContent.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    c.innerHTML = t.replace(/\b(CREATE|DATABASE|TABLE|USE|DROP|ALTER|ADD|MODIFY|COLUMN|RENAME|TO|TRUNCATE|INSERT|INTO|VALUES|SELECT|FROM|WHERE|LIKE|ORDER|BY|ASC|DESC|UPDATE|SET|DELETE|NOT|NULL|UNIQUE|CHECK|DEFAULT|PRIMARY|KEY|AND|OR|BETWEEN|IN|IS|GROUP|HAVING|AS)\b/g,"<b>$1</b>");
+  });
+
+  var selBox = document.getElementById("sel");
+  var SELS = [["0", "Overview"], ["1", "DDL Overview"], ["2", "CREATE"], ["3", "DROP"], ["4", "ALTER"], ["5", "TRUNCATE & Review"]];
+  var selBtns = SELS.map(function(x){
+    var b = document.createElement("button");
+    b.type = "button"; b.dataset.l = x[0]; b.textContent = x[1]; b.title = LESSONS[x[0]] || x[1];
+    b.addEventListener("click", function(){ goLesson(x[0]); });
+    selBox.appendChild(b);
+    return b;
+  });
+
+  document.querySelectorAll("[data-go]").forEach(function(el){
+    el.addEventListener("click", function(){
+      goLesson(el.getAttribute("data-go"));
+    });
+  });
+
+  var count = document.getElementById("count");
+  var bar = document.getElementById("bar");
+  var prev = document.getElementById("prev");
+  var next = document.getElementById("next");
+
+  /* Full-page slide auto-scaler matching Unit 1 and Unit 3 */
+  function reserveAnswer(s){
+    if (!s.dataset.q || s._done) return function(){};
+    var ex = s.querySelector(".explain"), rs = s.querySelector(".reset");
+    var h0 = ex.hidden, r0 = rs.hidden, html0 = ex.innerHTML;
+    ex.innerHTML = "<b>Not quite. The answer is A.</b><span></span>";
+    ex.lastChild.textContent = MCQ[s.dataset.q].e;
+    ex.hidden = false; rs.hidden = false;
+    return function(){ ex.hidden = h0; rs.hidden = r0; ex.innerHTML = html0; };
+  }
+
+  function fitSlide(){
+    var s = slides[cur];
+    if (!s) return;
+    if (s.classList.contains("ddl-sheet-slide")) {
+      s.style.fontSize = "";
+      return;
+    }
+    var base = parseFloat(getComputedStyle(document.body).fontSize) || 22;
+    var lo = Math.max(16, base * 0.7), hi = base * 1.85;
+    var restore = reserveAnswer(s);
+    function fits(px){
+      s.style.fontSize = px + "px";
+      if (s.offsetHeight > main.clientHeight + 1) return false;
+      if (s.scrollWidth > s.clientWidth + 1) return false;
+      var sc = s.querySelectorAll(".scroll, .code");
+      for (var k = 0; k < sc.length; k++) if (sc[k].scrollWidth > sc[k].clientWidth + 1) return false;
+      return true;
+    }
+    var best;
+    if (fits(hi)) best = hi;
+    else if (!fits(lo)) best = lo;
+    else {
+      for (var n = 0; n < 10; n++) {
+        var mid = (lo + hi) / 2;
+        if (fits(mid)) lo = mid; else hi = mid;
+      }
+      best = lo;
+    }
+    s.style.fontSize = best + "px";
+    restore();
+  }
+
+  var fitTimer = null;
+  function refit(){ cancelAnimationFrame(fitTimer); fitTimer = requestAnimationFrame(fitSlide); }
+  window.addEventListener("resize", refit);
+  document.addEventListener("fullscreenchange", function(){ setTimeout(refit, 120); setTimeout(refit, 600); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
+
+  function show(i, noHash){
+    if (i < 0) i = 0;
+    if (i >= slides.length) i = slides.length - 1;
+    slides[cur].classList.remove("active");
+    cur = i;
+    slides[cur].classList.add("active");
+    var l = slides[cur].dataset.lesson || "0";
+    document.body.dataset.lesson = l;
+    selBtns.forEach(function(b){
+      var on = b.dataset.l === l;
+      b.classList.toggle("on", on);
+      if (on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+    });
+    bar.style.width = ((cur + 1) / slides.length * 100) + "%";
+    count.textContent = (cur + 1) + " / " + slides.length;
+    prev.disabled = cur === 0;
+    next.disabled = cur === slides.length - 1;
+    main.scrollTop = 0;
+    fitSlide();
+    if (!noHash) {
+      try { if (location.hash !== "#slide-" + (cur + 1)) location.hash = "slide-" + (cur + 1); } catch (e) {}
+    }
+    markToc();
+  }
+
+  function fromHash(){
+    var m = /^#slide-(\d+)$/.exec(location.hash || "");
+    return m ? parseInt(m[1], 10) - 1 : 0;
+  }
+  window.addEventListener("hashchange", function(){ var i = fromHash(); if (i !== cur) show(i, true); });
+
+  prev.addEventListener("click", function(){ show(cur - 1); });
+  next.addEventListener("click", function(){ show(cur + 1); });
+
+  /* contents */
+  var toc = document.getElementById("toc");
+  var panel = document.getElementById("tocPanel");
+  var items = [];
+  function buildToc(){
+    var last = null;
+    slides.forEach(function(s, i){
+      var l = s.dataset.lesson || "0";
+      if (l !== last) {
+        var h = document.createElement("h3");
+        h.textContent = LESSONS[l] || ("Topic " + l);
+        panel.appendChild(h);
+        last = l;
+      }
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "toc-item" + (s.dataset.q ? " q" : "");
+      var n = document.createElement("span"); n.className = "n"; n.textContent = i + 1;
+      var t = document.createElement("span"); t.textContent = s.dataset.q ? "Checkpoint question" : (s.dataset.title || ("Slide " + (i+1)));
+      b.appendChild(n); b.appendChild(t);
+      b.addEventListener("click", function(){ toc.hidden = true; show(i); });
+      panel.appendChild(b);
+      items.push(b);
+    });
+  }
+  function markToc(){ items.forEach(function(b, i){ b.classList.toggle("now", i === cur); }); }
+  buildToc();
+  document.getElementById("tocBtn").addEventListener("click", function(){ toc.hidden = !toc.hidden; if (!toc.hidden && items[cur]) items[cur].scrollIntoView({block:"center"}); });
+  toc.addEventListener("click", function(e){ if (e.target === toc) toc.hidden = true; });
+
+  /* full screen */
+  var fs = document.getElementById("fsBtn");
+  var root = document.documentElement;
+  function inFs(){ return root.classList.contains("fs"); }
+  function enterFs(){
+    root.classList.add("fs");
+    try {
+      if (root.requestFullscreen) { var p = root.requestFullscreen(); if (p && p.catch) p.catch(function(){}); }
+    } catch (e) {}
+    setTimeout(refit, 150); setTimeout(refit, 600);
+  }
+  function exitFs(){
+    root.classList.remove("fs");
+    try { if (document.fullscreenElement) { var p = document.exitFullscreen(); if (p && p.catch) p.catch(function(){}); } } catch (e) {}
+    setTimeout(refit, 150); setTimeout(refit, 600);
+  }
+  function toggleFs(){ if (inFs()) exitFs(); else enterFs(); }
+  fs.addEventListener("click", toggleFs);
+  document.getElementById("fsExit").addEventListener("click", exitFs);
+  document.addEventListener("fullscreenchange", function(){
+    root.classList.toggle("fs", !!document.fullscreenElement);
+    setTimeout(refit, 150); setTimeout(refit, 600);
+  });
+
+  /* swipe left / right */
+  var tx = 0, ty = 0, tt = 0, tracking = false;
+  main.addEventListener("touchstart", function(e){
+    tracking = false;
+    if (e.touches.length !== 1 || !toc.hidden) return;
+    var t = e.touches[0]; tx = t.clientX; ty = t.clientY; tt = Date.now(); tracking = true;
+    var el = e.target.closest ? e.target.closest(".scroll, .code") : null;
+    if (el && el.scrollWidth > el.clientWidth + 1) tracking = false;
+  }, {passive:true});
+  main.addEventListener("touchend", function(e){
+    if (!tracking) return;
+    tracking = false;
+    var t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - tt < 900) {
+      if (dx < 0) show(cur + 1); else show(cur - 1);
+    }
+  }, {passive:true});
+
+  /* keyboard */
+  document.addEventListener("keydown", function(e){
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = e.key;
+    if (k === "Escape") { if (!toc.hidden) toc.hidden = true; else if (inFs() && !document.fullscreenElement) exitFs(); return; }
+    if (!toc.hidden) return;
+    var tag = document.activeElement && document.activeElement.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    if (k === "ArrowRight" || k === "PageDown") { e.preventDefault(); show(cur + 1); }
+    else if (k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); show(cur - 1); }
+    else if (k === " " && tag !== "BUTTON") { e.preventDefault(); show(cur + 1); }
+    else if (k === "Home") { show(0); }
+    else if (k === "End") { show(slides.length - 1); }
+    else if (k === "f" || k === "F") { toggleFs(); }
+    else if (k === "t" || k === "T") { toc.hidden = false; if (items[cur]) items[cur].scrollIntoView({block:"center"}); }
+    else {
+      var s = slides[cur];
+      if (s && s.dataset.q) {
+        var idx = "1234".indexOf(k);
+        if (idx < 0) idx = "abcd".indexOf(k.toLowerCase());
+        if (idx > -1) { var b = s.querySelectorAll(".opt")[idx]; if (b && !b.disabled) b.click(); }
+      }
+    }
+  });
+
+  
+
+  show(fromHash(), true);
+})();
+</script>
+</body>
+</html>

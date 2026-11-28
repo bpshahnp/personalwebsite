@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 2 DBMS Lessons</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one hub page, a grid of large lesson cards that open each lesson page. Light only, for classroom glare. */
+:root{
+  --bg:#f3f6fb; --fg:#0f1b3a; --muted:#4a587a; --card:#ffffff; --line:#cdd7ea;
+  --c1:#1f5fbf; --c2:#0b7a56; --c3:#b45309; --c4:#0e7490; --c5:#6d3fc0; --c6:#5c6f12; --c7:#9a3d17; --c8:#8a6d00; --c9:#a21d6b;
+  --display:'Atkinson Hyperlegible',system-ui,sans-serif; --body:'Atkinson Hyperlegible',system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.45 var(--body);padding-block:28px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:1180px;margin:0 auto}
+.eyebrow{font-size:.85rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c1)}
+h1{font:700 clamp(2rem,5vw,3.4rem)/1.1 var(--display);margin:.15em 0 .3em;text-wrap:balance}
+.lead{color:var(--muted);font-size:1.15rem;max-width:48em;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17.5rem),1fr));gap:16px}
+a.card{display:flex;flex-direction:column;gap:6px;min-width:0;background:var(--card);border:2px solid var(--a);border-radius:14px;padding:18px 18px 16px;color:inherit;text-decoration:none;transition:transform .12s,box-shadow .12s}
+a.card:hover,a.card:focus-visible{transform:translateY(-2px);box-shadow:0 6px 18px rgba(15,27,58,.14);outline:3px solid var(--a);outline-offset:2px}
+.num{font-weight:700;font-size:1.05rem;color:var(--a);letter-spacing:.06em}
+.t{font:700 1.45rem/1.2 var(--display);text-wrap:balance}
+.d{color:var(--muted);font-size:1rem}
+.go{margin-top:auto;padding-top:10px;font-weight:700;color:var(--a)}
+.tip{margin-top:26px;color:var(--muted);font-size:.95rem}
+.back-btn{display:inline-flex;align-items:center;gap:6px;margin-bottom:14px;padding:6px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--muted);font-weight:700;font-size:.9rem;text-decoration:none;transition:all .15s}
+.back-btn:hover,.back-btn:focus-visible{color:var(--c1);border-color:var(--c1);transform:translateX(-2px);outline:none}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+</head>
+<body>
+<main>
+<a class="back-btn" href="../index.html">← Back to Dashboard</a>
+<div class="eyebrow">Computer Science, Grade 10 · Unit 2</div>
+<h1>Database Management System</h1>
+<p class="lead">Eight comprehensive lessons plus an interactive practice terminal. Tap a lesson to open its presentation slides. Each contains checkpoint quiz questions in the middle of every topic.</p>
+<div class="grid">
+  <a class="card" style="--a:var(--c1)" href="ch2-1.html">
+    <span class="num">2.1</span>
+    <span class="t">Definition, Importance and Application of Database</span>
+    <span class="d">Introduction to data, manual vs computerized systems, definition of database, where databases are used, and their importance.</span>
+    <span class="go">Open lesson slides →</span>
+  </a>
+  <a class="card" style="--a:var(--c2)" href="ch2-2.html">
+    <span class="num">2.2</span>
+    <span class="t">Database Terminologies, DBMS and RDBMS</span>
+    <span class="d">Data, data processing, information, DBMS concepts, examples, key features, advantages, disadvantages, and relational database systems.</span>
+    <span class="go">Open lesson slides →</span>
+  </a>
+  <a class="card" style="--a:var(--c3)" href="ch2-3.html">
+    <span class="num">2.3</span>
+    <span class="t">Data Types: String, Numeric, Date and Time</span>
+    <span class="d">Complete overview of MySQL data types: String (CHAR/VARCHAR/TEXT), Numeric (INT/BIGINT/DECIMAL/FLOAT), Date and Time, and practical classification.</span>
+    <span class="go">Open lesson slides →</span>
+  </a>
+  <a class="card" style="--a:var(--c4)" href="ch2-4.html">
+    <span class="num">2.4</span>
+    <span class="t">Elements of Database: Field, Record, Table</span>
+    <span class="d">Core building blocks of relational databases: fields (attributes), records (tuples), tables (relations), and the database system hierarchy.</span>
+    <span class="go">Open lesson slides →</span>
+  </a>
+  <a class="card" style="--a:var(--c5)" href="ch2-5.html">
+    <span class="num">2.5</span>
+    <span class="t">Keys and Relationships</span>
+    <span class="d">Primary keys, foreign keys, composite keys, and table relationships (One-to-One, One-to-Many, Many-to-Many) in relational database design.</span>
+    <span class="go">Open lesson slides →</span>
+  </a>
+  <a class="card" style="--a:var(--c6)" href="ch2-6.html">
+    <span class="num">2.6</span>
+    <span class="t">Introduction to MySQL, Query and SQL</span>
+    <span class="d">MySQL RDBMS overview, installation steps, query concepts, advantages and types of queries, and SQL language categories (DDL and DML).</span>
+    <span class="go">Open lesson slides →</span>
+  </a>
+  <a class="card" style="--a:var(--c7)" href="ch2-7.html">
+    <span class="num">2.7</span>
+    <span class="t">DDL: CREATE, DROP, ALTER, TRUNCATE</span>
+    <span class="d">Data Definition Language commands in MySQL: CREATE DATABASE, CREATE TABLE, DROP, ALTER (ADD, DROP, MODIFY, RENAME), and TRUNCATE.</span>
+    <span class="go">Open lesson slides →</span>
+  </a>
+  <a class="card" style="--a:var(--c8)" href="ch2-8.html">
+    <span class="num">2.8</span>
+    <span class="t">DML: INSERT, SELECT, UPDATE, DELETE, Constraints, Operators</span>
+    <span class="d">Data Manipulation Language commands, clauses (WHERE, LIKE, ORDER BY), SQL constraints, operators, database reports, and query practice exercises.</span>
+    <span class="go">Open lesson slides →</span>
+  </a>
+  <a class="card" style="--a:var(--c9)" href="ch2-9.html">
+    <span class="num">2.9</span>
+    <span class="t">Practice SQL: Interactive DDL & SQL Terminal</span>
+    <span class="d">Interactive browser-based SQL Terminal to write, test, and verify CREATE, ALTER, TRUNCATE, and DROP statements with instant automated feedback across 9 practice sets.</span>
+    <span class="go">Open lesson slides →</span>
+  </a>
+</div>
+<p class="tip">Inside any lesson, press <kbd>F</kbd> for full screen, <kbd>T</kbd> for contents, and <kbd>1</kbd> to <kbd>4</kbd> (or <kbd>A</kbd> to <kbd>D</kbd>) to answer checkpoint questions.</p>
+</main>
+</body>
+</html>

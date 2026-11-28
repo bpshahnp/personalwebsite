@@ -1,0 +1,1543 @@
+<!doctype html>
+<html>
+<head>
+<meta charset=utf8>
+<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lesson 2.9: Practice SQL: Interactive DDL & SQL Terminal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+
+/* Layout: one lesson slide at a time on a full-height stage. Blue marks lesson 2.1, green marks lesson 2.2, magenta marks textbook definitions. */
+:root{
+  --bg:#f3f6fb; --panel:#ffffff; --panel-2:#e8eef8; --fg:#0f1a35; --muted:#475674; --line:#c9d4e6;
+  --blue:#1a4fb0; --blue-soft:#e1eafb;
+  --green:#0a7556; --green-soft:#dcf2e9;
+  --amber:#a64f08; --amber-soft:#fdebd5;
+  --teal:#0a6f86; --teal-soft:#d8f0f5;
+  --violet:#6a3cc0; --violet-soft:#ebe3fb;
+  --olive:#4f6f0a; --olive-soft:#e8f2cc;
+  --sienna:#8c3f1a; --sienna-soft:#f5e2d6;
+  --gold:#7d6400; --gold-soft:#f8f0c8;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,"Courier New",monospace;
+  --pink:#b0125f; --pink-soft:#fbe3ee;
+  --ok:#0d7a3b; --ok-soft:#dcf3e4; --bad:#b3261e; --bad-soft:#fbe4e2;
+  --on-accent:#ffffff; --scrim:rgba(15,26,53,.55);
+  --f-display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --base:clamp(18px, 1vw + 10px, 34px);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font:400 var(--base)/1.45 var(--f-body);
+  display:grid; grid-template-rows:auto 1fr auto; overflow:hidden;
+}
+header,footer{font-size:clamp(13px,.7vw + 6px,19px)}
+html.fs header, html.fs footer{display:none}
+@supports (height:100dvh){html,body{height:100dvh}}
+main{touch-action:pan-y}
+.scroll,.code{touch-action:pan-x pan-y}
+.fsx{display:none; position:fixed; z-index:15; top:calc(env(safe-area-inset-top,0px) + 6px); right:max(8px,env(safe-area-inset-right,0px)); width:2.4em; height:2.4em; place-items:center; border-radius:50%; background:var(--panel); border:1px solid var(--line); color:var(--fg); font:700 16px/1 var(--f-body); opacity:.65}
+@media (pointer:coarse){html.fs .fsx{display:grid}}
+html.fs body{grid-template-rows:1fr}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit; color:inherit; cursor:pointer}
+:focus-visible{outline:3px solid var(--pink); outline-offset:3px}
+
+/* header */
+header{background:var(--panel); border-bottom:1px solid var(--line)}
+.top{display:flex; align-items:center; gap:.6em 1em; flex-wrap:wrap; padding-block:.55em}
+.brand{font:800 .8em/1 var(--f-display); letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+.sel{display:flex; flex-wrap:wrap; gap:.4em; min-width:0}
+.sel button{--c:var(--muted); --cs:var(--panel-2); background:var(--cs); color:var(--c); border:2px solid var(--c); border-radius:.55em; padding:.3em .85em; font:700 .8em/1.2 var(--f-body)}
+.sel button[data-l="1"]{--c:var(--blue); --cs:var(--blue-soft)}
+.sel button[data-l="2"]{--c:var(--green); --cs:var(--green-soft)}
+.sel button[data-l="3"]{--c:var(--amber); --cs:var(--amber-soft)}
+.sel button[data-l="4"]{--c:var(--teal); --cs:var(--teal-soft)}
+.sel button[data-l="5"]{--c:var(--violet); --cs:var(--violet-soft)}
+.sel button[data-l="6"]{--c:var(--olive); --cs:var(--olive-soft)}
+.sel button[data-l="7"]{--c:var(--sienna); --cs:var(--sienna-soft)}
+.sel button[data-l="8"]{--c:var(--gold); --cs:var(--gold-soft)}
+.sel button.on{background:var(--c); color:var(--on-accent)}
+.sel button:hover:not(.on){background:var(--panel)}
+body[data-lesson="1"]{--accent:var(--blue); --accent-soft:var(--blue-soft)}
+body[data-lesson="2"]{--accent:var(--green); --accent-soft:var(--green-soft)}
+body[data-lesson="3"]{--accent:var(--amber); --accent-soft:var(--amber-soft)}
+body[data-lesson="4"]{--accent:var(--teal); --accent-soft:var(--teal-soft)}
+body[data-lesson="5"]{--accent:var(--violet); --accent-soft:var(--violet-soft)}
+body[data-lesson="6"]{--accent:var(--olive); --accent-soft:var(--olive-soft)}
+body[data-lesson="7"]{--accent:var(--sienna); --accent-soft:var(--sienna-soft)}
+body[data-lesson="8"]{--accent:var(--gold); --accent-soft:var(--gold-soft)}
+.tools{margin-left:auto; display:flex; align-items:center; gap:.5em}
+.count{font:700 .8em var(--f-body); color:var(--muted); font-variant-numeric:tabular-nums; min-width:4.2em; text-align:right}
+.ghost{background:transparent; border:1.5px solid var(--line); border-radius:.5em; padding:.3em .75em; font-size:.75em; font-weight:600}
+.ghost:hover{border-color:var(--accent,var(--blue))}
+a.ghost{color:inherit; text-decoration:none; display:inline-flex; align-items:center}
+.bar{height:6px; background:var(--panel-2)}
+.bar i{display:block; height:100%; width:0; background:var(--accent,var(--blue)); transition:width .3s ease}
+
+/* stage */
+main{display:flex; flex-direction:column; overflow-y:auto; min-height:0}
+.slide{display:none; --accent:var(--blue); --accent-soft:var(--blue-soft)}
+.slide[data-lesson="2"]{--accent:var(--green); --accent-soft:var(--green-soft)}
+.slide[data-lesson="3"]{--accent:var(--amber); --accent-soft:var(--amber-soft)}
+.slide[data-lesson="4"]{--accent:var(--teal); --accent-soft:var(--teal-soft)}
+.slide[data-lesson="5"]{--accent:var(--violet); --accent-soft:var(--violet-soft)}
+.slide[data-lesson="6"]{--accent:var(--olive); --accent-soft:var(--olive-soft)}
+.slide[data-lesson="7"]{--accent:var(--sienna); --accent-soft:var(--sienna-soft)}
+.slide[data-lesson="8"]{--accent:var(--gold); --accent-soft:var(--gold-soft)}
+.slide.active{display:flex; flex-direction:column; gap:.8em; margin:auto; width:100%; max-width:76em; padding-block:1.1em; animation:rise .35s ease both}
+@keyframes rise{from{opacity:0; transform:translateY(.4em)} to{opacity:1; transform:none}}
+@media (prefers-reduced-motion: reduce){.slide.active{animation:none} .bar i{transition:none}}
+
+.eyebrow{font:700 .85em/1 var(--f-body); letter-spacing:.12em; text-transform:uppercase; color:var(--accent)}
+h1,h2,h3{font-family:var(--f-display); margin:0; text-wrap:balance; line-height:1.08}
+h1{font-size:3em; font-weight:800}
+h2{font-size:2.15em; font-weight:800}
+h3{font-size:1.2em; font-weight:800; color:var(--accent)}
+p{margin:0}
+.lead{font-size:1.15em; color:var(--muted); max-width:44em}
+b,strong{font-weight:700}
+
+.def{background:var(--pink-soft); border-left:.3em solid var(--pink); border-radius:.3em; padding:.7em 1em; font-size:1.12em; font-weight:600; color:var(--pink)}
+.def small{display:block; font-size:.7em; letter-spacing:.1em; text-transform:uppercase; margin-bottom:.35em; opacity:.85}
+.cols{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr)); gap:.8em}
+.card{background:var(--panel); border:1px solid var(--line); border-radius:.6em; padding:.8em 1em; min-width:0}
+.card p{font-size:1em; color:var(--muted); margin-top:.25em}
+.card.hl{border-color:var(--accent); background:var(--accent-soft)}
+.pts{margin:0; padding:0; list-style:none; display:grid; gap:.55em}
+.pts li{position:relative; padding-left:1.3em}
+.pts li::before{content:""; position:absolute; left:0; top:.55em; width:.55em; height:.55em; border-radius:50%; background:var(--accent)}
+.chips{display:flex; flex-wrap:wrap; gap:.45em}
+.tag{background:var(--accent-soft); color:var(--accent); border-radius:.4em; padding:.2em .7em; font-weight:700}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse; width:100%; background:var(--panel)}
+th,td{border:1px solid var(--line); padding:.45em .8em; text-align:left; vertical-align:top}
+th{background:var(--accent); color:var(--on-accent); font-family:var(--f-display)}
+td:first-child{font-weight:700}
+.note{color:var(--muted); font-size:.95em}
+svg.flow{width:100%; height:auto; max-height:26vh}
+.bx{fill:var(--accent-soft); stroke:var(--accent); stroke-width:3}
+.bx.on{fill:var(--accent)}
+.tx{fill:var(--fg); font:800 28px var(--f-display); text-anchor:middle}
+.tx.on{fill:var(--on-accent)}
+.st{fill:var(--muted); font:600 19px var(--f-body); text-anchor:middle}
+.st.on{fill:var(--on-accent)}
+.ar{stroke:var(--accent); stroke-width:4; fill:none}
+.mk{fill:var(--accent)}
+.split{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr)); gap:1em; align-items:start}
+.vs{display:grid; gap:.4em}
+.example{display:flex; flex-wrap:wrap; align-items:center; gap:.7em}
+.arrow{font:800 1.4em var(--f-display); color:var(--accent)}
+.sample td,.sample th{font-size:1em}
+.sample{max-width:none}
+
+/* title slide */
+.hero{display:grid; gap:.5em}
+.hero h1{color:var(--fg)}
+.hero h1 span{color:var(--blue)}
+.lessons{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18em),1fr)); gap:.8em; margin-top:.6em}
+.lessons .card{border-width:2px; display:block; width:100%; text-align:left}
+.lessons .card:hover{background:var(--panel-2)}
+.lessons .card.a{border-color:var(--blue)} .lessons .card.b{border-color:var(--green)} .lessons .card.c{border-color:var(--amber)} .lessons .card.d{border-color:var(--teal)} .lessons .card.e{border-color:var(--violet)} .lessons .card.f{border-color:var(--olive)} .lessons .card.g{border-color:var(--sienna)} .lessons .card.h{border-color:var(--gold)}
+.lessons h3{font-size:1.1em}
+.lessons .card.a h3{color:var(--blue)} .lessons .card.b h3{color:var(--green)} .lessons .card.c h3{color:var(--amber)} .lessons .card.d h3{color:var(--teal)} .lessons .card.e h3{color:var(--violet)} .lessons .card.f h3{color:var(--olive)} .lessons .card.g h3{color:var(--sienna)} .lessons .card.h h3{color:var(--gold)}
+.ans{visibility:hidden}
+.shown .ans{visibility:visible}
+.reveal{width:max-content}
+table{font-variant-numeric:tabular-nums}
+tr.hirow td{background:var(--pink-soft); color:var(--pink); font-weight:700}
+td.col{background:var(--accent-soft); font-weight:700}
+td.fk{background:var(--pink-soft); color:var(--pink); font-weight:700}
+.tbl-sm table{font-size:.95em}
+.tbl-sm th,.tbl-sm td{padding:.35em .6em}
+.cap{font-weight:700; margin-bottom:.3em}
+.code{margin:0; background:var(--panel); border:1px solid var(--line); border-left:.3em solid var(--accent); border-radius:.4em; padding:.5em .9em; font:500 .95em/1.45 var(--f-mono); white-space:pre; overflow-x:auto; color:var(--fg)}
+.code b{color:var(--accent); font-weight:700}
+.lbl{font:800 .8em/1 var(--f-body); letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin:0 0 .35em}
+.lbl.ex{color:var(--pink)}
+.pair{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr)); gap:.9em}
+.pair > div{min-width:0}
+.pts.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr)); column-gap:1.4em}
+.res{font-size:.95em}
+.prow{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr)); gap:.3em .9em; align-items:center; padding:.35em 0; border-bottom:1px solid var(--line)}
+.prow p{margin:0; font-weight:600}
+.prow .code{font-size:.85em; padding:.3em .7em}
+.prow .q{color:var(--accent); font-family:var(--f-display); font-weight:800; margin-right:.4em}
+.stack{display:grid; gap:.8em}
+svg.er{max-height:26vh}
+.eb{fill:var(--panel); stroke:var(--accent); stroke-width:3}
+.eb.j{fill:var(--accent-soft)}
+.et{fill:var(--accent); font:800 26px var(--f-display)}
+.ef{fill:var(--fg); font:600 20px var(--f-body)}
+.cd{fill:var(--fg); font:800 28px var(--f-display); text-anchor:middle}
+.eg{font-size:1em; color:var(--muted)}
+.hint{font-size:.9em; color:var(--muted)}
+
+/* checkpoint */
+.q-tag{display:inline-flex; align-items:center; gap:.5em; width:max-content; background:var(--pink-soft); color:var(--pink); font:800 .9em/1 var(--f-body); letter-spacing:.12em; text-transform:uppercase; padding:.5em .9em; border-radius:99px}
+.q-text{font:800 2.4em/1.12 var(--f-display); text-wrap:balance}
+.opts{display:grid; gap:.5em; margin-top:.2em}
+@media (min-width:900px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.opt{display:flex; align-items:center; gap:.8em; text-align:left; background:var(--panel); border:2px solid var(--line); border-radius:.6em; padding:.5em .8em; font-size:1.5em; font-weight:600; width:100%; line-height:1.25}
+.opt:hover{border-color:var(--accent)}
+.opt .k{flex:none; width:1.7em; height:1.7em; border-radius:.4em; display:grid; place-items:center; background:var(--panel-2); font:800 .9em var(--f-display)}
+.opt.correct{border-color:var(--ok); background:var(--ok-soft)}
+.opt.correct .k{background:var(--ok); color:var(--on-accent)}
+.opt.wrong{border-color:var(--bad); background:var(--bad-soft)}
+.opt.wrong .k{background:var(--bad); color:var(--on-accent)}
+.opt.dim{opacity:.55}
+.opt:disabled{cursor:default}
+.explain{border-radius:.5em; padding:.5em 1em; background:var(--panel); border:1px solid var(--line); font-size:1.3em}
+.explain b{display:block; margin-bottom:.15em}
+.explain.good b{color:var(--ok)} .explain.bad b{color:var(--bad)}
+.reset{width:max-content}
+
+/* footer */
+footer{background:var(--panel); border-top:1px solid var(--line)}
+.nav{display:flex; align-items:center; gap:.8em; padding-block:.6em}
+.nav .hint{flex:1; text-align:center}
+.btn{background:var(--accent,var(--blue)); color:var(--on-accent); border:0; border-radius:.55em; padding:.55em 1.4em; font-weight:700; font-size:1em}
+.btn.sec{background:transparent; color:var(--fg); border:2px solid var(--line)}
+.btn:disabled{opacity:.35; cursor:default}
+
+/* contents panel */
+.toc{position:fixed; inset:0; z-index:20; background:var(--scrim); padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px)); overflow-y:auto}
+.toc-panel{max-width:40em; margin:0 auto; background:var(--panel); border:1px solid var(--line); border-radius:.8em; padding:1em 1.2em; display:grid; gap:.3em; font-size:.85em}
+.toc-panel h3{margin-top:.7em; font-size:1em}
+.toc-panel h3:first-child{margin-top:0}
+.toc-item{display:flex; gap:.7em; align-items:baseline; background:none; border:0; text-align:left; padding:.25em .4em; border-radius:.35em; width:100%}
+.toc-item:hover{background:var(--panel-2)}
+.toc-item.now{background:var(--panel-2); font-weight:700}
+.toc-item .n{flex:none; width:2em; color:var(--muted); font-variant-numeric:tabular-nums}
+.toc-item.q{color:var(--pink)}
+@media (max-width:560px){h1{font-size:2.3em} h2{font-size:1.7em} .q-text{font-size:1.5em} .nav .hint{display:none} .nav{justify-content:space-between}}
+
+
+
+/* Database specific table and interactive styles */
+table { border-collapse: collapse; width: 100%; background: var(--panel); font-variant-numeric: tabular-nums; }
+th, td { border: 1px solid var(--line); padding: .45em .8em; text-align: left; vertical-align: top; }
+th { background: var(--accent); color: var(--on-accent); font-family: var(--f-display); }
+td:first-child { font-weight: 700; }
+.sample td, .sample th { font-size: 1em; }
+.sample { max-width: none; }
+.tbl-sm table { font-size: 0.9em; }
+tr.hirow td { background: var(--pink-soft); color: var(--pink); font-weight: 700; }
+.ans { visibility: hidden; }
+.shown .ans { visibility: visible; }
+.reveal { width: max-content; }
+
+/* Interactive DDL Sheet */
+.ddl-sheet-slide.active { display: block !important; overflow-y: auto !important; }
+.ddl-sheet { max-width: 76em; margin: 0 auto; padding-bottom: 2em; }
+.ddl-sheet-title { font-size: 2.2em; font-weight: 800; font-family: var(--f-display); margin: .2em 0 .4em; }
+.ddl-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; gap: .4em; margin-bottom: 1em; padding-bottom: 4px; scrollbar-width: thin; }
+.ddl-tab { flex-shrink: 0; white-space: nowrap; background: #fff; color: var(--fg); border: 1.5px solid #222; border-radius: .55em; padding: .38em .9em; font: 600 .95em/1.2 var(--f-body); cursor: pointer; transition: background .15s, color .15s; }
+.ddl-tab:hover:not(.active) { background: var(--panel-2); }
+.ddl-tab.active { background: #8bd968; color: #0f1a35; font-weight: 700; border-color: #1f3a15; }
+.ddl-panel { display: none; }
+.ddl-panel.active { display: block; }
+.ddl-section-heading { font-size: 1.4em; font-weight: 800; font-family: var(--f-display); color: var(--blue); margin: 1em 0 .4em; }
+.ddl-ref-box { background: var(--panel); border: 1px solid var(--line); border-radius: .5em; padding: .6em .8em; margin-bottom: 1em; overflow-x: auto; }
+.ddl-ref-box table { font-size: .88em; }
+.ddl-ref-box th, .ddl-ref-box td { padding: .3em .55em; }
+.ddl-task { background: var(--panel); border: 1px solid var(--line); border-radius: .6em; padding: .8em 1em; margin-bottom: .8em; }
+.ddl-task-label { font-size: 1.05em; margin-bottom: .45em; line-height: 1.4; }
+.ddl-task-label b { color: var(--blue); }
+.ddl-answer-box { width: 100%; border: 1.5px solid var(--line); border-radius: .4em; padding: .5em .75em; font: 600 1.05em/1.3 var(--f-mono); background: #fdfefe; margin-bottom: .45em; }
+.ddl-answer-box:focus { border-color: var(--blue); outline: none; }
+.ddl-check-btn { background: var(--blue); color: #fff; border: none; border-radius: .4em; padding: .4em 1em; font-weight: 700; font-size: .95em; cursor: pointer; }
+.ddl-check-btn:hover { opacity: .9; }
+.ddl-feedback { font-size: .95em; font-weight: 700; margin-top: .4em; }
+.ddl-feedback.ok { color: var(--ok); }
+.ddl-feedback.err { color: var(--bad); }
+
+</style>
+</head>
+<body>
+<header>
+  <div class="top wrap">
+    <a class="ghost" href="index.html">← Unit 2 Hub</a>
+    <span class="brand">Unit 2 · Lesson 2.9 · Grade 10</span>
+    <nav class="sel" id="sel" aria-label="Choose a lesson"></nav>
+    <div class="tools">
+      <span class="count" id="count">1 / 1</span>
+      <button class="ghost" id="tocBtn" type="button">Contents</button>
+      <button class="ghost" id="fsBtn" type="button">Full screen</button>
+    </div>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+</header>
+
+<main id="main" class="wrap">
+
+<section class="slide active" data-lesson="0" data-title="Overview">
+  <div class="hero">
+    <span class="eyebrow" style="color:var(--muted)">Unit 2 · Lesson 2.9</span>
+    <h1>Practice SQL: Interactive DDL & SQL <span>Terminal</span></h1>
+    <p class="lead">Interactive browser-based SQL Terminal to write, test, and verify CREATE, ALTER, TRUNCATE, and DROP statements with instant automated feedback across 9 practice sets.</p>
+  </div>
+  <div class="lessons">
+    <button class="card a" type="button" data-go="1"><h3>Terminal</h3><p style="color:var(--fg);font-size:1em">9 interactive practice sets with instant verification</p></button>
+  </div>
+  <p class="hint">Pick a topic above or in the top bar. Arrow keys, a swipe or the Next button move one slide. Press 1 to 4 (or A to D) to answer a question.</p>
+</section>
+
+<section class="slide ddl-sheet-slide" data-lesson="1" data-title="Practice SQL">
+  <div class="ddl-sheet">
+    <div class="ddl-tabs" id="ddlTabs" role="tablist" aria-label="Practice sets">
+      <button class="ddl-tab active" type="button" data-pset="1">Practice 1</button>
+      <button class="ddl-tab" type="button" data-pset="2">Practice 2</button>
+      <button class="ddl-tab" type="button" data-pset="3">Practice 3</button>
+      <button class="ddl-tab" type="button" data-pset="4">Practice 4</button>
+      <button class="ddl-tab" type="button" data-pset="5">Practice 5</button>
+      <button class="ddl-tab" type="button" data-pset="6">Practice 6</button>
+      <button class="ddl-tab" type="button" data-pset="7">Practice 7</button>
+      <button class="ddl-tab" type="button" data-pset="8">Practice 8</button>
+      <button class="ddl-tab" type="button" data-pset="9">Practice 9</button>
+    </div>
+
+    <!-- ================= PRACTICE 1: DDL BASICS (SchoolPortal) ================= -->
+    <div class="ddl-panel active" data-panel="1">
+      <span class="eyebrow">2.9 · SQL PRACTICE 1 · DDL OPERATIONS</span>
+      <p class="ddl-sheet-title" style="margin-top:.35em">Perform the following SQL (DDL) operations:</p>
+
+      <div class="ddl-section-heading">CREATE</div>
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>a.</b>&nbsp; Write a SQL statement to create a database named <u><b>SchoolPortal</b></u>.</p>
+        <input type="text" id="ddl_p1_a" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p1_a')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p1_a"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>b.</b>&nbsp; Switch to or select <u><b>SchoolPortal</b></u> as the active database.</p>
+        <input type="text" id="ddl_p1_b" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p1_b')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p1_b"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>c.</b>&nbsp; Create a table named <u><b>Students</b></u> inside <u><b>SchoolPortal</b></u> with:</p>
+        <ul style="margin:.2em 0 .5em 1.5em; font-size:.93em; color:var(--fg); line-height:1.7">
+          <li><code>student_id</code> &mdash; integer, primary key</li>
+          <li><code>full_name</code> &mdash; string up to 80 characters, cannot be empty (<code>NOT NULL</code>)</li>
+          <li><code>grade_level</code> &mdash; integer</li>
+          <li><code>email</code> &mdash; string up to 100 characters, must be unique</li>
+        </ul>
+        <textarea id="ddl_p1_c" class="ddl-answer-box ddl-box-textarea" placeholder="CREATE TABLE Students (&#10;    student_id INT PRIMARY KEY,&#10;    …&#10;);" autocomplete="off" spellcheck="false"></textarea>
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p1_c')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p1_c"></div>
+      </div>
+
+      <div class="ddl-section-heading">ALTER</div>
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>d.</b>&nbsp; Add a new column to the <u><b>Students</b></u> table: <code>Date_of_birth</code> &mdash; date.</p>
+        <input type="text" id="ddl_p1_d" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p1_d')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p1_d"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>e.</b>&nbsp; Remove the <code>grade_level</code> column from the <u><b>Students</b></u> table.</p>
+        <input type="text" id="ddl_p1_e" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p1_e')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p1_e"></div>
+      </div>
+
+      <div class="ddl-section-heading">TRUNCATE</div>
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>f.</b>&nbsp; Write a statement to remove all rows from <u><b>Students</b></u> while keeping the table structure intact.</p>
+        <input type="text" id="ddl_p1_f" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p1_f')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p1_f"></div>
+      </div>
+
+      <div class="ddl-section-heading">DROP</div>
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>g.</b>&nbsp; Delete the <u><b>Students</b></u> table completely.</p>
+        <input type="text" id="ddl_p1_g" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p1_g')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p1_g"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>h.</b>&nbsp; Delete the <u><b>SchoolPortal</b></u> database completely.</p>
+        <input type="text" id="ddl_p1_h" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p1_h')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p1_h"></div>
+      </div>
+    </div>
+
+    <!-- ================= PRACTICE 2: DDL MODIFY & RENAME (LibraryDB) ================= -->
+    <div class="ddl-panel" data-panel="2">
+      <span class="eyebrow">2.9 · SQL PRACTICE 2 · DDL ALTER, MODIFY &amp; RENAME</span>
+      <p class="ddl-sheet-title" style="margin-top:.35em">Perform the following DDL operations for a library database:</p>
+
+      <div class="ddl-section-heading">CREATE &amp; USE</div>
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>a.</b>&nbsp; Create a database named <u><b>LibraryDB</b></u>.</p>
+        <input type="text" id="ddl_p2_a" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p2_a')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p2_a"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>b.</b>&nbsp; Select <u><b>LibraryDB</b></u> as the active database.</p>
+        <input type="text" id="ddl_p2_b" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p2_b')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p2_b"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>c.</b>&nbsp; Create a table named <u><b>Books</b></u> with:</p>
+        <ul style="margin:.2em 0 .5em 1.5em; font-size:.93em; color:var(--fg); line-height:1.7">
+          <li><code>book_id</code> &mdash; integer, primary key</li>
+          <li><code>title</code> &mdash; string up to 120 characters, cannot be empty (<code>NOT NULL</code>)</li>
+          <li><code>price</code> &mdash; integer</li>
+        </ul>
+        <textarea id="ddl_p2_c" class="ddl-answer-box ddl-box-textarea" placeholder="CREATE TABLE Books (&#10;    …&#10;);" autocomplete="off" spellcheck="false"></textarea>
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p2_c')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p2_c"></div>
+      </div>
+
+      <div class="ddl-section-heading">ALTER (ADD, MODIFY, RENAME)</div>
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>d.</b>&nbsp; Add a new column <code>author</code> of type <code>VARCHAR(80)</code> to the <u><b>Books</b></u> table.</p>
+        <input type="text" id="ddl_p2_d" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p2_d')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p2_d"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>e.</b>&nbsp; Change the data type of <code>price</code> in <u><b>Books</b></u> to <code>DECIMAL(8,2)</code> using <code>MODIFY</code>.</p>
+        <input type="text" id="ddl_p2_e" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p2_e')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p2_e"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>f.</b>&nbsp; Rename the column <code>title</code> to <code>book_title</code> in the <u><b>Books</b></u> table.</p>
+        <input type="text" id="ddl_p2_f" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p2_f')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p2_f"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>g.</b>&nbsp; Rename the table <u><b>Books</b></u> to <u><b>LibraryBooks</b></u>.</p>
+        <input type="text" id="ddl_p2_g" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p2_g')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p2_g"></div>
+      </div>
+    </div>
+
+    <!-- ================= PRACTICE 3: DML INSERT & BASIC SELECT ================= -->
+    <div class="ddl-panel" data-panel="3">
+      <span class="eyebrow">2.9 · SQL PRACTICE 3 · INSERT &amp; BASIC SELECT</span>
+      <p class="ddl-sheet-title" style="margin-top:.35em">Work with the <u><b>Students</b></u> table (<code>Std_Id</code>, <code>Name</code>, <code>Address</code>, <code>Class</code>):</p>
+
+      <div class="ddl-ref-box">
+        <table>
+          <thead><tr><th>Std_Id</th><th>Name</th><th>Address</th><th>Class</th></tr></thead>
+          <tbody>
+            <tr><td>101</td><td>Aarav</td><td>Pokhara</td><td>10</td></tr>
+            <tr><td>102</td><td>Bina</td><td>Kathmandu</td><td>9</td></tr>
+            <tr><td>103</td><td>Chirag</td><td>Lalitpur</td><td>10</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ddl-section-heading">INSERT</div>
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>a.</b>&nbsp; Insert a new student record into <u><b>Students</b></u> with values: <code>104</code>, <code>'Diya'</code>, <code>'Bharatpur'</code>, <code>10</code>.</p>
+        <input type="text" id="ddl_p3_a" class="ddl-answer-box" placeholder="INSERT INTO Students (Std_Id, Name, Address, Class) VALUES (...);" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p3_a')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p3_a"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>b.</b>&nbsp; Insert another student record with <code>Std_Id = 105</code>, <code>Name = 'Eshan'</code>, <code>Address = 'Butwal'</code>, <code>Class = 8</code>.</p>
+        <input type="text" id="ddl_p3_b" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p3_b')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p3_b"></div>
+      </div>
+
+      <div class="ddl-section-heading">SELECT</div>
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>c.</b>&nbsp; Display all columns and all records from the <u><b>Students</b></u> table.</p>
+        <input type="text" id="ddl_p3_c" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p3_c')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p3_c"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>d.</b>&nbsp; Display only the <code>Name</code> and <code>Address</code> of all students from <u><b>Students</b></u>.</p>
+        <input type="text" id="ddl_p3_d" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p3_d')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p3_d"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>e.</b>&nbsp; Display <code>Std_Id</code>, <code>Name</code>, and <code>Class</code> of all students from <u><b>Students</b></u>.</p>
+        <input type="text" id="ddl_p3_e" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p3_e')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p3_e"></div>
+      </div>
+    </div>
+
+    <!-- ================= PRACTICE 4: WHERE & COMPARISON OPERATORS ================= -->
+    <div class="ddl-panel" data-panel="4">
+      <span class="eyebrow">2.9 · SQL PRACTICE 4 · WHERE &amp; COMPARISON OPERATORS</span>
+      <p class="ddl-sheet-title" style="margin-top:.35em">Query the <u><b>Employee</b></u> table using <code>WHERE</code> and comparison operators (<code>=</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>!=</code> / <code>&lt;&gt;</code>):</p>
+
+      <div class="ddl-ref-box">
+        <table>
+          <thead><tr><th>Emp_Id</th><th>Name</th><th>Post</th><th>Address</th><th>Age</th><th>Salary</th></tr></thead>
+          <tbody>
+            <tr><td>1011</td><td>Ramesh</td><td>Manager</td><td>Kathmandu</td><td>60</td><td>65000</td></tr>
+            <tr><td>326</td><td>Bhuvan</td><td>Officer</td><td>Pokhara</td><td>45</td><td>55000</td></tr>
+            <tr><td>2100</td><td>Shyam</td><td>Programmer</td><td>Kathmandu</td><td>40</td><td>90000</td></tr>
+            <tr><td>532</td><td>Kamal</td><td>DBA</td><td>Bhaktapur</td><td>33</td><td>68000</td></tr>
+            <tr><td>590</td><td>Amit</td><td>DBA</td><td>Dharan</td><td>40</td><td>50000</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>a.</b>&nbsp; Display all records of employees whose <code>Post</code> is <code>'DBA'</code>.</p>
+        <input type="text" id="ddl_p4_a" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p4_a')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p4_a"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>b.</b>&nbsp; Display all records of employees whose <code>Salary</code> is greater than <code>60000</code>.</p>
+        <input type="text" id="ddl_p4_b" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p4_b')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p4_b"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>c.</b>&nbsp; Display <code>Emp_Id</code>, <code>Name</code>, and <code>Age</code> of employees whose <code>Age</code> is less than or equal to <code>40</code>.</p>
+        <input type="text" id="ddl_p4_c" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p4_c')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p4_c"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>d.</b>&nbsp; Display all records of employees who do not live in <code>'Kathmandu'</code> (use <code>!=</code> or <code>&lt;&gt;</code>).</p>
+        <input type="text" id="ddl_p4_d" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p4_d')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p4_d"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>e.</b>&nbsp; Display <code>Name</code> and <code>Salary</code> of employees whose <code>Address</code> is <code>'Pokhara'</code>.</p>
+        <input type="text" id="ddl_p4_e" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p4_e')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p4_e"></div>
+      </div>
+    </div>
+
+    <!-- ================= PRACTICE 5: LIKE & WILDCARDS (%, _) ================= -->
+    <div class="ddl-panel" data-panel="5">
+      <span class="eyebrow">2.9 · SQL PRACTICE 5 · PATTERN MATCHING WITH LIKE</span>
+      <p class="ddl-sheet-title" style="margin-top:.35em">Use <code>LIKE</code> with <code>%</code> and <code>_</code> wildcards on the <u><b>Students</b></u> table (<code>Std_Id</code>, <code>Name</code>, <code>Address</code>, <code>Class</code>):</p>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>a.</b>&nbsp; Display all records from <u><b>Students</b></u> whose <code>Name</code> starts with <code>'S'</code>.</p>
+        <input type="text" id="ddl_p5_a" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p5_a')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p5_a"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>b.</b>&nbsp; Display all records from <u><b>Students</b></u> whose <code>Name</code> ends with <code>'a'</code>.</p>
+        <input type="text" id="ddl_p5_b" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p5_b')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p5_b"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>c.</b>&nbsp; Display all records from <u><b>Students</b></u> whose <code>Address</code> has <code>'a'</code> as the second letter.</p>
+        <input type="text" id="ddl_p5_c" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p5_c')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p5_c"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>d.</b>&nbsp; Display all records from <u><b>Students</b></u> whose <code>Name</code> contains <code>'am'</code> anywhere in the name.</p>
+        <input type="text" id="ddl_p5_d" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p5_d')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p5_d"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>e.</b>&nbsp; Display all records from <u><b>Students</b></u> whose <code>Name</code> has exact length of 4 characters (use four underscores <code>____</code>).</p>
+        <input type="text" id="ddl_p5_e" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p5_e')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p5_e"></div>
+      </div>
+    </div>
+
+    <!-- ================= PRACTICE 6: ORDER BY & LOGICAL OPERATORS ================= -->
+    <div class="ddl-panel" data-panel="6">
+      <span class="eyebrow">2.9 · SQL PRACTICE 6 · ORDER BY &amp; LOGICAL OPERATORS</span>
+      <p class="ddl-sheet-title" style="margin-top:.35em">Sort and combine conditions using <code>ORDER BY</code>, <code>AND</code>, <code>OR</code>, and <code>NOT</code> on <u><b>Employee</b></u>:</p>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>a.</b>&nbsp; Display all records from <u><b>Employee</b></u> sorted by <code>Name</code> in ascending order (<code>ASC</code>).</p>
+        <input type="text" id="ddl_p6_a" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p6_a')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p6_a"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>b.</b>&nbsp; Display all records from <u><b>Employee</b></u> sorted by <code>Salary</code> in descending order (<code>DESC</code>).</p>
+        <input type="text" id="ddl_p6_b" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p6_b')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p6_b"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>c.</b>&nbsp; Display all records from <u><b>Employee</b></u> whose <code>Post</code> is <code>'Manager'</code> <code>AND</code> <code>Address</code> is <code>'Kathmandu'</code>.</p>
+        <input type="text" id="ddl_p6_c" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p6_c')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p6_c"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>d.</b>&nbsp; Display all records from <u><b>Employee</b></u> who live in <code>'Dharan'</code> <code>OR</code> <code>'Surkhet'</code>.</p>
+        <input type="text" id="ddl_p6_d" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p6_d')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p6_d"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>e.</b>&nbsp; Display all records from <u><b>Employee</b></u> where <code>NOT Address = 'Pokhara'</code>.</p>
+        <input type="text" id="ddl_p6_e" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p6_e')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p6_e"></div>
+      </div>
+    </div>
+
+    <!-- ================= PRACTICE 7: SPECIAL OPERATORS (BETWEEN, IN, IS NULL) ================= -->
+    <div class="ddl-panel" data-panel="7">
+      <span class="eyebrow">2.9 · SQL PRACTICE 7 · SPECIAL OPERATORS</span>
+      <p class="ddl-sheet-title" style="margin-top:.35em">Use <code>BETWEEN</code>, <code>IN</code>, and <code>IS NULL</code> on the <u><b>Employee</b></u> table (<code>Emp_Id</code>, <code>Name</code>, <code>Post</code>, <code>Address</code>, <code>Age</code>, <code>Salary</code>):</p>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>a.</b>&nbsp; Display all records from <u><b>Employee</b></u> whose <code>Salary</code> lies <code>BETWEEN 50000 AND 75000</code>.</p>
+        <input type="text" id="ddl_p7_a" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p7_a')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p7_a"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>b.</b>&nbsp; Display <code>Emp_Id</code>, <code>Name</code>, and <code>Age</code> from <u><b>Employee</b></u> whose <code>Age</code> is <code>BETWEEN 30 AND 45</code>.</p>
+        <input type="text" id="ddl_p7_b" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p7_b')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p7_b"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>c.</b>&nbsp; Display all records from <u><b>Employee</b></u> whose <code>Post</code> is in the list <code>('Manager', 'DBA')</code> using <code>IN</code>.</p>
+        <input type="text" id="ddl_p7_c" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p7_c')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p7_c"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>d.</b>&nbsp; Display all records from <u><b>Employee</b></u> whose <code>Address</code> is in <code>('Kathmandu', 'Pokhara', 'Lalitpur')</code>.</p>
+        <input type="text" id="ddl_p7_d" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p7_d')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p7_d"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>e.</b>&nbsp; Display all records from <u><b>Employee</b></u> where <code>Address</code> has no value (<code>IS NULL</code>).</p>
+        <input type="text" id="ddl_p7_e" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p7_e')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p7_e"></div>
+      </div>
+    </div>
+
+    <!-- ================= PRACTICE 8: UPDATE & DELETE ================= -->
+    <div class="ddl-panel" data-panel="8">
+      <span class="eyebrow">2.9 · SQL PRACTICE 8 · UPDATE &amp; DELETE</span>
+      <p class="ddl-sheet-title" style="margin-top:.35em">Modify and remove records in the <u><b>Employee</b></u> table (<code>Emp_Id</code>, <code>Name</code>, <code>Post</code>, <code>Address</code>, <code>Age</code>, <code>Salary</code>):</p>
+
+      <div class="ddl-section-heading">UPDATE</div>
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>a.</b>&nbsp; Change the <code>Address</code> of employee with <code>Emp_Id = 326</code> to <code>'Lalitpur'</code>.</p>
+        <input type="text" id="ddl_p8_a" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p8_a')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p8_a"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>b.</b>&nbsp; Increase the <code>Salary</code> by <code>5000</code> (<code>Salary = Salary + 5000</code>) for employees whose <code>Post</code> is <code>'Officer'</code>.</p>
+        <input type="text" id="ddl_p8_b" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p8_b')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p8_b"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>c.</b>&nbsp; Increase the <code>Salary</code> by 10% (<code>Salary = Salary + 0.1 * Salary</code> or <code>Salary * 1.1</code>) for employees whose <code>Post</code> is <code>'DBA'</code>.</p>
+        <input type="text" id="ddl_p8_c" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p8_c')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p8_c"></div>
+      </div>
+
+      <div class="ddl-section-heading">DELETE</div>
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>d.</b>&nbsp; Delete the record from <u><b>Employee</b></u> where <code>Emp_Id = 590</code>.</p>
+        <input type="text" id="ddl_p8_d" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p8_d')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p8_d"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>e.</b>&nbsp; Delete all records from <u><b>Employee</b></u> whose <code>Age</code> is greater than <code>58</code>.</p>
+        <input type="text" id="ddl_p8_e" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p8_e')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p8_e"></div>
+      </div>
+    </div>
+
+    <!-- ================= PRACTICE 9: EXAM-STYLE MIXED SQL CHALLENGE ================= -->
+    <div class="ddl-panel" data-panel="9">
+      <span class="eyebrow">2.9 · SQL PRACTICE 9 · MIXED EXAM CHALLENGE</span>
+      <p class="ddl-sheet-title" style="margin-top:.35em">Complete this full SEE-style SQL scenario for a <u><b>Teachers</b></u> table:</p>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>a.</b>&nbsp; Create a table named <u><b>Teachers</b></u> with:</p>
+        <ul style="margin:.2em 0 .5em 1.5em; font-size:.93em; color:var(--fg); line-height:1.7">
+          <li><code>teacher_id</code> &mdash; integer, primary key</li>
+          <li><code>teacher_name</code> &mdash; string up to 60 characters, <code>NOT NULL</code></li>
+          <li><code>subject</code> &mdash; string up to 40 characters, default value <code>'Computer'</code></li>
+          <li><code>salary</code> &mdash; integer, must be greater than <code>0</code> using <code>CHECK (salary &gt; 0)</code></li>
+        </ul>
+        <textarea id="ddl_p9_a" class="ddl-answer-box ddl-box-textarea" placeholder="CREATE TABLE Teachers (&#10;    …&#10;);" autocomplete="off" spellcheck="false"></textarea>
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p9_a')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p9_a"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>b.</b>&nbsp; Insert one record into <u><b>Teachers</b></u>: <code>teacher_id = 1</code>, <code>teacher_name = 'Suman'</code>, <code>subject = 'Science'</code>, <code>salary = 45000</code>.</p>
+        <input type="text" id="ddl_p9_b" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p9_b')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p9_b"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>c.</b>&nbsp; Display <code>teacher_id</code>, <code>teacher_name</code>, and <code>salary</code> of teachers whose <code>subject</code> is <code>'Computer'</code> and <code>salary</code> is at least <code>40000</code>.</p>
+        <input type="text" id="ddl_p9_c" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p9_c')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p9_c"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>d.</b>&nbsp; Add a column <code>phone</code> of type <code>VARCHAR(15)</code> to the <u><b>Teachers</b></u> table.</p>
+        <input type="text" id="ddl_p9_d" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p9_d')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p9_d"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>e.</b>&nbsp; Update <code>salary</code> to <code>50000</code> in <u><b>Teachers</b></u> where <code>teacher_id = 1</code>.</p>
+        <input type="text" id="ddl_p9_e" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p9_e')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p9_e"></div>
+      </div>
+
+      <div class="ddl-task">
+        <p class="ddl-task-label"><b>f.</b>&nbsp; Delete all records from <u><b>Teachers</b></u> where <code>salary &lt; 30000</code>.</p>
+        <input type="text" id="ddl_p9_f" class="ddl-answer-box" placeholder="Type your SQL here…" autocomplete="off" spellcheck="false">
+        <button class="ddl-check-btn" type="button" onclick="ddlCheck('p9_f')">Check</button>
+        <div class="ddl-feedback" id="ddl_fb_p9_f"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="nav wrap">
+    <button class="btn sec" id="prev" type="button">← Back</button>
+    <span class="hint">← → keys or swipe to move · F for full screen · T for contents</span>
+    <button class="btn" id="next" type="button">Next →</button>
+  </div>
+</footer>
+
+<button class="fsx" id="fsExit" type="button" aria-label="Exit full screen">✕</button>
+
+<div class="toc" id="toc" hidden>
+  <div class="toc-panel" id="tocPanel"></div>
+</div>
+
+<script>
+(function(){
+  var LESSONS = {
+  "0": "Overview and summary",
+  "1": "2.9 Interactive SQL Terminal"
+};
+  var MCQ = {};
+  var LETTERS = ["A","B","C","D"];
+
+  var main = document.getElementById("main");
+  var slides = Array.prototype.slice.call(main.querySelectorAll(".slide"));
+  var cur = 0;
+
+  function buildMcq(s, key){
+    var d = MCQ[key];
+    if (!d) return;
+    s.dataset.title = "Checkpoint";
+    s.setAttribute("data-title", "Checkpoint: " + d.q);
+    var html = '<span class="q-tag">Checkpoint</span><h2 class="q-text"></h2><div class="opts"></div><div class="explain" hidden></div><button class="ghost reset" type="button" hidden>Reset question</button>';
+    s.innerHTML = html;
+    s.querySelector(".q-text").textContent = d.q;
+    var box = s.querySelector(".opts");
+    d.o.forEach(function(t, i){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "opt"; b.dataset.i = i;
+      var k = document.createElement("span"); k.className = "k"; k.textContent = LETTERS[i];
+      var tx = document.createElement("span"); tx.textContent = t;
+      b.appendChild(k); b.appendChild(tx);
+      b.addEventListener("click", function(){ answer(s, key, i); });
+      box.appendChild(b);
+    });
+    s.querySelector(".reset").addEventListener("click", function(){ reset(s); });
+  }
+
+  function answer(s, key, i){
+    if (s._done) return;
+    s._done = true;
+    var d = MCQ[key];
+    var opts = s.querySelectorAll(".opt");
+    opts.forEach(function(b, j){
+      b.disabled = true;
+      if (j === d.a) b.classList.add("correct");
+      else if (j === i) b.classList.add("wrong");
+      else b.classList.add("dim");
+    });
+    var ex = s.querySelector(".explain");
+    var good = i === d.a;
+    ex.className = "explain " + (good ? "good" : "bad");
+    ex.innerHTML = "";
+    var h = document.createElement("b"); h.textContent = good ? "Correct" : "Not quite. The answer is " + LETTERS[d.a] + ".";
+    var p = document.createElement("span"); p.textContent = d.e;
+    ex.appendChild(h); ex.appendChild(p);
+    ex.hidden = false;
+    s.querySelector(".reset").hidden = false;
+  }
+
+  function reset(s){
+    s._done = false;
+    s.querySelectorAll(".opt").forEach(function(b){ b.disabled = false; b.className = "opt"; });
+    s.querySelector(".explain").hidden = true;
+    s.querySelector(".reset").hidden = true;
+  }
+
+  slides.forEach(function(s){ if (s.dataset.q) buildMcq(s, s.dataset.q); });
+
+  function goLesson(l){
+    for (var i = 0; i < slides.length; i++) {
+      if ((slides[i].dataset.lesson || "0") === String(l)) { show(i); return; }
+    }
+  }
+
+  document.querySelectorAll("pre.code").forEach(function(c){
+    var t = c.textContent.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    c.innerHTML = t.replace(/\b(CREATE|DATABASE|TABLE|USE|DROP|ALTER|ADD|MODIFY|COLUMN|RENAME|TO|TRUNCATE|INSERT|INTO|VALUES|SELECT|FROM|WHERE|LIKE|ORDER|BY|ASC|DESC|UPDATE|SET|DELETE|NOT|NULL|UNIQUE|CHECK|DEFAULT|PRIMARY|KEY|AND|OR|BETWEEN|IN|IS|GROUP|HAVING|AS)\b/g,"<b>$1</b>");
+  });
+
+  var selBox = document.getElementById("sel");
+  var SELS = [["0", "Overview"], ["1", "Terminal"]];
+  var selBtns = SELS.map(function(x){
+    var b = document.createElement("button");
+    b.type = "button"; b.dataset.l = x[0]; b.textContent = x[1]; b.title = LESSONS[x[0]] || x[1];
+    b.addEventListener("click", function(){ goLesson(x[0]); });
+    selBox.appendChild(b);
+    return b;
+  });
+
+  document.querySelectorAll("[data-go]").forEach(function(el){
+    el.addEventListener("click", function(){
+      goLesson(el.getAttribute("data-go"));
+    });
+  });
+
+  var count = document.getElementById("count");
+  var bar = document.getElementById("bar");
+  var prev = document.getElementById("prev");
+  var next = document.getElementById("next");
+
+  /* Full-page slide auto-scaler matching Unit 1 and Unit 3 */
+  function reserveAnswer(s){
+    if (!s.dataset.q || s._done) return function(){};
+    var ex = s.querySelector(".explain"), rs = s.querySelector(".reset");
+    var h0 = ex.hidden, r0 = rs.hidden, html0 = ex.innerHTML;
+    ex.innerHTML = "<b>Not quite. The answer is A.</b><span></span>";
+    ex.lastChild.textContent = MCQ[s.dataset.q].e;
+    ex.hidden = false; rs.hidden = false;
+    return function(){ ex.hidden = h0; rs.hidden = r0; ex.innerHTML = html0; };
+  }
+
+  function fitSlide(){
+    var s = slides[cur];
+    if (!s) return;
+    if (s.classList.contains("ddl-sheet-slide")) {
+      s.style.fontSize = "";
+      return;
+    }
+    var base = parseFloat(getComputedStyle(document.body).fontSize) || 22;
+    var lo = Math.max(16, base * 0.7), hi = base * 1.85;
+    var restore = reserveAnswer(s);
+    function fits(px){
+      s.style.fontSize = px + "px";
+      if (s.offsetHeight > main.clientHeight + 1) return false;
+      if (s.scrollWidth > s.clientWidth + 1) return false;
+      var sc = s.querySelectorAll(".scroll, .code");
+      for (var k = 0; k < sc.length; k++) if (sc[k].scrollWidth > sc[k].clientWidth + 1) return false;
+      return true;
+    }
+    var best;
+    if (fits(hi)) best = hi;
+    else if (!fits(lo)) best = lo;
+    else {
+      for (var n = 0; n < 10; n++) {
+        var mid = (lo + hi) / 2;
+        if (fits(mid)) lo = mid; else hi = mid;
+      }
+      best = lo;
+    }
+    s.style.fontSize = best + "px";
+    restore();
+  }
+
+  var fitTimer = null;
+  function refit(){ cancelAnimationFrame(fitTimer); fitTimer = requestAnimationFrame(fitSlide); }
+  window.addEventListener("resize", refit);
+  document.addEventListener("fullscreenchange", function(){ setTimeout(refit, 120); setTimeout(refit, 600); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
+
+  function show(i, noHash){
+    if (i < 0) i = 0;
+    if (i >= slides.length) i = slides.length - 1;
+    slides[cur].classList.remove("active");
+    cur = i;
+    slides[cur].classList.add("active");
+    var l = slides[cur].dataset.lesson || "0";
+    document.body.dataset.lesson = l;
+    selBtns.forEach(function(b){
+      var on = b.dataset.l === l;
+      b.classList.toggle("on", on);
+      if (on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+    });
+    bar.style.width = ((cur + 1) / slides.length * 100) + "%";
+    count.textContent = (cur + 1) + " / " + slides.length;
+    prev.disabled = cur === 0;
+    next.disabled = cur === slides.length - 1;
+    main.scrollTop = 0;
+    fitSlide();
+    if (!noHash) {
+      try { if (location.hash !== "#slide-" + (cur + 1)) location.hash = "slide-" + (cur + 1); } catch (e) {}
+    }
+    markToc();
+  }
+
+  function fromHash(){
+    var m = /^#slide-(\d+)$/.exec(location.hash || "");
+    return m ? parseInt(m[1], 10) - 1 : 0;
+  }
+  window.addEventListener("hashchange", function(){ var i = fromHash(); if (i !== cur) show(i, true); });
+
+  prev.addEventListener("click", function(){ show(cur - 1); });
+  next.addEventListener("click", function(){ show(cur + 1); });
+
+  /* contents */
+  var toc = document.getElementById("toc");
+  var panel = document.getElementById("tocPanel");
+  var items = [];
+  function buildToc(){
+    var last = null;
+    slides.forEach(function(s, i){
+      var l = s.dataset.lesson || "0";
+      if (l !== last) {
+        var h = document.createElement("h3");
+        h.textContent = LESSONS[l] || ("Topic " + l);
+        panel.appendChild(h);
+        last = l;
+      }
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "toc-item" + (s.dataset.q ? " q" : "");
+      var n = document.createElement("span"); n.className = "n"; n.textContent = i + 1;
+      var t = document.createElement("span"); t.textContent = s.dataset.q ? "Checkpoint question" : (s.dataset.title || ("Slide " + (i+1)));
+      b.appendChild(n); b.appendChild(t);
+      b.addEventListener("click", function(){ toc.hidden = true; show(i); });
+      panel.appendChild(b);
+      items.push(b);
+    });
+  }
+  function markToc(){ items.forEach(function(b, i){ b.classList.toggle("now", i === cur); }); }
+  buildToc();
+  document.getElementById("tocBtn").addEventListener("click", function(){ toc.hidden = !toc.hidden; if (!toc.hidden && items[cur]) items[cur].scrollIntoView({block:"center"}); });
+  toc.addEventListener("click", function(e){ if (e.target === toc) toc.hidden = true; });
+
+  /* full screen */
+  var fs = document.getElementById("fsBtn");
+  var root = document.documentElement;
+  function inFs(){ return root.classList.contains("fs"); }
+  function enterFs(){
+    root.classList.add("fs");
+    try {
+      if (root.requestFullscreen) { var p = root.requestFullscreen(); if (p && p.catch) p.catch(function(){}); }
+    } catch (e) {}
+    setTimeout(refit, 150); setTimeout(refit, 600);
+  }
+  function exitFs(){
+    root.classList.remove("fs");
+    try { if (document.fullscreenElement) { var p = document.exitFullscreen(); if (p && p.catch) p.catch(function(){}); } } catch (e) {}
+    setTimeout(refit, 150); setTimeout(refit, 600);
+  }
+  function toggleFs(){ if (inFs()) exitFs(); else enterFs(); }
+  fs.addEventListener("click", toggleFs);
+  document.getElementById("fsExit").addEventListener("click", exitFs);
+  document.addEventListener("fullscreenchange", function(){
+    root.classList.toggle("fs", !!document.fullscreenElement);
+    setTimeout(refit, 150); setTimeout(refit, 600);
+  });
+
+  /* swipe left / right */
+  var tx = 0, ty = 0, tt = 0, tracking = false;
+  main.addEventListener("touchstart", function(e){
+    tracking = false;
+    if (e.touches.length !== 1 || !toc.hidden) return;
+    var t = e.touches[0]; tx = t.clientX; ty = t.clientY; tt = Date.now(); tracking = true;
+    var el = e.target.closest ? e.target.closest(".scroll, .code") : null;
+    if (el && el.scrollWidth > el.clientWidth + 1) tracking = false;
+  }, {passive:true});
+  main.addEventListener("touchend", function(e){
+    if (!tracking) return;
+    tracking = false;
+    var t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - tt < 900) {
+      if (dx < 0) show(cur + 1); else show(cur - 1);
+    }
+  }, {passive:true});
+
+  /* keyboard */
+  document.addEventListener("keydown", function(e){
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = e.key;
+    if (k === "Escape") { if (!toc.hidden) toc.hidden = true; else if (inFs() && !document.fullscreenElement) exitFs(); return; }
+    if (!toc.hidden) return;
+    var tag = document.activeElement && document.activeElement.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    if (k === "ArrowRight" || k === "PageDown") { e.preventDefault(); show(cur + 1); }
+    else if (k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); show(cur - 1); }
+    else if (k === " " && tag !== "BUTTON") { e.preventDefault(); show(cur + 1); }
+    else if (k === "Home") { show(0); }
+    else if (k === "End") { show(slides.length - 1); }
+    else if (k === "f" || k === "F") { toggleFs(); }
+    else if (k === "t" || k === "T") { toc.hidden = false; if (items[cur]) items[cur].scrollIntoView({block:"center"}); }
+    else {
+      var s = slides[cur];
+      if (s && s.dataset.q) {
+        var idx = "1234".indexOf(k);
+        if (idx < 0) idx = "abcd".indexOf(k.toLowerCase());
+        if (idx > -1) { var b = s.querySelectorAll(".opt")[idx]; if (b && !b.disabled) b.click(); }
+      }
+    }
+  });
+
+  
+  document.querySelectorAll(".ddl-tab").forEach(function(tab){
+    tab.addEventListener("click", function(){
+      var pset = tab.dataset.pset;
+      document.querySelectorAll(".ddl-tab").forEach(function(t){
+        t.classList.toggle("active", t === tab);
+      });
+      document.querySelectorAll(".ddl-panel").forEach(function(p){
+        p.classList.toggle("active", p.dataset.panel === pset);
+      });
+      main.scrollTop = 0;
+    });
+  });
+
+  /* ── Q&A Check for all Practice SQL boxes ─── */
+  window.ddlCheck = function(task) {
+    var input = document.getElementById("ddl_" + task);
+    var fb    = document.getElementById("ddl_fb_" + task);
+    if (!input || !fb) return;
+    var sql = (input.value || "").trim();
+    var res = validateSqlTask(task, sql);
+    fb.className = "ddl-feedback " + (res.ok ? "ok" : "err");
+    fb.textContent = res.ok ? "Yes. Correct." : res.msg;
+  };
+
+  document.querySelectorAll("input.ddl-answer-box").forEach(function(inp){
+    inp.addEventListener("keydown", function(e){
+      if (e.key === "Enter") {
+        e.preventDefault();
+        var id = inp.id.replace("ddl_", "");
+        if (window.ddlCheck) window.ddlCheck(id);
+      }
+    });
+  });
+
+  function normalizeSql(sql){
+    var s = (sql || "").trim();
+    if (s.endsWith(";")) s = s.slice(0, -1).trim();
+    return s.replace(/\s+/g, " ");
+  }
+
+  function unquoteIdent(str){
+    return (str || "").replace(/`/g, "");
+  }
+
+  function normExpr(str){
+    return (str || "").toLowerCase().replace(/\s+/g, "");
+  }
+
+  function validateSqlTask(taskId, sql){
+    var s = normalizeSql(sql);
+    var lower = s.toLowerCase();
+    var compact = normExpr(s);
+    if (!s) return { ok: false, msg: "Please enter a SQL statement." };
+
+    /* ---- PRACTICE 1: DDL (SchoolPortal) ---- */
+    if (taskId === "p1_a") {
+      var m = s.match(/^create\s+(?:database|schema)(?:\s+if\s+not\s+exists)?\s+(`?[\w$]+`?)$/i);
+      if (!m) return { ok: false, msg: "Syntax error. Expected: CREATE DATABASE SchoolPortal;" };
+      var db = unquoteIdent(m[1]);
+      if (db !== "SchoolPortal") return { ok: false, msg: "Database name is case-sensitive: expected 'SchoolPortal', but got '" + db + "'." };
+      return { ok: true };
+    }
+    if (taskId === "p1_b") {
+      var m = s.match(/^use\s+(`?[\w$]+`?)$/i);
+      if (!m) return { ok: false, msg: "Syntax error. Expected: USE SchoolPortal;" };
+      var db = unquoteIdent(m[1]);
+      if (db !== "SchoolPortal") return { ok: false, msg: "Database name is case-sensitive: expected 'SchoolPortal', but got '" + db + "'." };
+      return { ok: true };
+    }
+    if (taskId === "p1_c") {
+      var tm = s.match(/^create\s+table(?:\s+if\s+not\s+exists)?\s+(?:(`?[\w$]+`?)\.)?(`?[\w$]+`?)\s*\((.+)\)$/i);
+      if (!tm) return { ok: false, msg: "Check your CREATE TABLE syntax and parentheses." };
+      if (tm[1] && unquoteIdent(tm[1]) !== "SchoolPortal") return { ok: false, msg: "Database prefix is case-sensitive: expected 'SchoolPortal'." };
+      var tbl = unquoteIdent(tm[2]);
+      if (tbl !== "Students") return { ok: false, msg: "Table name is case-sensitive: expected 'Students', but got '" + tbl + "'." };
+      
+      // Column case checks
+      if (lower.indexOf("student_id") !== -1 && s.indexOf("student_id") === -1)
+        return { ok: false, msg: "Column name is case-sensitive: please use lowercase 'student_id'." };
+      if (!/student_id\s+(int|integer)/i.test(lower) || lower.indexOf("primary") === -1 || lower.indexOf("key") === -1)
+        return { ok: false, msg: "Column 'student_id' must be INT PRIMARY KEY." };
+
+      if (lower.indexOf("full_name") !== -1 && s.indexOf("full_name") === -1)
+        return { ok: false, msg: "Column name is case-sensitive: please use lowercase 'full_name'." };
+      if (!/full_name\s+(varchar|char)\s*\(\s*80\s*\)/i.test(lower) || lower.indexOf("not null") === -1)
+        return { ok: false, msg: "Column 'full_name' must be VARCHAR(80) NOT NULL." };
+
+      if (lower.indexOf("grade_level") !== -1 && s.indexOf("grade_level") === -1)
+        return { ok: false, msg: "Column name is case-sensitive: please use lowercase 'grade_level'." };
+      if (!/grade_level\s+(int|integer)/i.test(lower))
+        return { ok: false, msg: "Column 'grade_level' must be INT." };
+
+      if (lower.indexOf("email") !== -1 && s.indexOf("email") === -1)
+        return { ok: false, msg: "Column name is case-sensitive: please use lowercase 'email'." };
+      if (!/email\s+(varchar|char)\s*\(\s*100\s*\)/i.test(lower) || lower.indexOf("unique") === -1)
+        return { ok: false, msg: "Column 'email' must be VARCHAR(100) UNIQUE." };
+      return { ok: true };
+    }
+    if (taskId === "p1_d") {
+      var m = s.match(/^alter\s+table\s+(`?[\w$]+`?)\s+add(?:\s+column)?\s+(`?[\w$]+`?)\s+(\w+)$/i);
+      if (!m) return { ok: false, msg: "Syntax error. Expected: ALTER TABLE Students ADD Date_of_birth DATE;" };
+      var tbl = unquoteIdent(m[1]), col = unquoteIdent(m[2]);
+      if (tbl !== "Students") return { ok: false, msg: "Table name is case-sensitive: expected 'Students'." };
+      if (col !== "Date_of_birth") return { ok: false, msg: "Column name is case-sensitive: expected 'Date_of_birth', but got '" + col + "'." };
+      if (m[3].toUpperCase() !== "DATE") return { ok: false, msg: "Column data type must be DATE." };
+      return { ok: true };
+    }
+    if (taskId === "p1_e") {
+      var m = s.match(/^alter\s+table\s+(`?[\w$]+`?)\s+drop(?:\s+column)?\s+(`?[\w$]+`?)$/i);
+      if (!m) return { ok: false, msg: "Syntax error. Expected: ALTER TABLE Students DROP COLUMN grade_level;" };
+      var tbl = unquoteIdent(m[1]), col = unquoteIdent(m[2]);
+      if (tbl !== "Students") return { ok: false, msg: "Table name is case-sensitive: expected 'Students'." };
+      if (col !== "grade_level") return { ok: false, msg: "Column name is case-sensitive: expected 'grade_level'." };
+      return { ok: true };
+    }
+    if (taskId === "p1_f") {
+      var m = s.match(/^truncate(?:\s+table)?\s+(`?[\w$]+`?)$/i);
+      if (!m) return { ok: false, msg: "Expected: TRUNCATE TABLE Students;" };
+      var tbl = unquoteIdent(m[1]);
+      if (tbl !== "Students") return { ok: false, msg: "Table name is case-sensitive: expected 'Students'." };
+      return { ok: true };
+    }
+    if (taskId === "p1_g") {
+      var m = s.match(/^drop\s+table(?:\s+if\s+exists)?\s+(`?[\w$]+`?)$/i);
+      if (!m) return { ok: false, msg: "Expected: DROP TABLE Students;" };
+      var tbl = unquoteIdent(m[1]);
+      if (tbl !== "Students") return { ok: false, msg: "Table name is case-sensitive: expected 'Students'." };
+      return { ok: true };
+    }
+    if (taskId === "p1_h") {
+      var m = s.match(/^drop\s+(?:database|schema)(?:\s+if\s+exists)?\s+(`?[\w$]+`?)$/i);
+      if (!m) return { ok: false, msg: "Expected: DROP DATABASE SchoolPortal;" };
+      var db = unquoteIdent(m[1]);
+      if (db !== "SchoolPortal") return { ok: false, msg: "Database name is case-sensitive: expected 'SchoolPortal'." };
+      return { ok: true };
+    }
+
+    /* ---- PRACTICE 2: DDL ALTER, MODIFY & RENAME (LibraryDB) ---- */
+    if (taskId === "p2_a") {
+      var m = s.match(/^create\s+(?:database|schema)(?:\s+if\s+not\s+exists)?\s+(`?[\w$]+`?)$/i);
+      if (!m) return { ok: false, msg: "Expected: CREATE DATABASE LibraryDB;" };
+      var db = unquoteIdent(m[1]);
+      if (db !== "LibraryDB") return { ok: false, msg: "Database name is case-sensitive: expected 'LibraryDB'." };
+      return { ok: true };
+    }
+    if (taskId === "p2_b") {
+      var m = s.match(/^use\s+(`?[\w$]+`?)$/i);
+      if (!m) return { ok: false, msg: "Expected: USE LibraryDB;" };
+      var db = unquoteIdent(m[1]);
+      if (db !== "LibraryDB") return { ok: false, msg: "Database name is case-sensitive: expected 'LibraryDB'." };
+      return { ok: true };
+    }
+    if (taskId === "p2_c") {
+      var tm = s.match(/^create\s+table(?:\s+if\s+not\s+exists)?\s+(?:(`?[\w$]+`?)\.)?(`?[\w$]+`?)\s*\((.+)\)$/i);
+      if (!tm) return { ok: false, msg: "Check CREATE TABLE Books (...) syntax." };
+      var tbl = unquoteIdent(tm[2]);
+      if (tbl !== "Books") return { ok: false, msg: "Table name is case-sensitive: expected 'Books'." };
+      if (!/book_id\s+(int|integer)/i.test(lower) || lower.indexOf("primary") === -1 || lower.indexOf("key") === -1)
+        return { ok: false, msg: "Column 'book_id' must be INT PRIMARY KEY." };
+      if (!/title\s+(varchar|char)\s*\(\s*120\s*\)/i.test(lower) || lower.indexOf("not null") === -1)
+        return { ok: false, msg: "Column 'title' must be VARCHAR(120) NOT NULL." };
+      if (!/price\s+(int|integer)/i.test(lower))
+        return { ok: false, msg: "Column 'price' must be INT." };
+      return { ok: true };
+    }
+    if (taskId === "p2_d") {
+      var m = s.match(/^alter\s+table\s+(`?[\w$]+`?)\s+add(?:\s+column)?\s+(`?[\w$]+`?)\s+varchar\s*\(\s*80\s*\)$/i);
+      if (!m) return { ok: false, msg: "Expected: ALTER TABLE Books ADD author VARCHAR(80);" };
+      var tbl = unquoteIdent(m[1]), col = unquoteIdent(m[2]);
+      if (tbl !== "Books") return { ok: false, msg: "Table name is case-sensitive: expected 'Books'." };
+      if (col.toLowerCase() !== "author") return { ok: false, msg: "Column name must be 'author'." };
+      return { ok: true };
+    }
+    if (taskId === "p2_e") {
+      var m = s.match(/^alter\s+table\s+(`?[\w$]+`?)\s+modify(?:\s+column)?\s+(`?[\w$]+`?)\s+decimal\s*\(\s*8\s*,\s*2\s*\)$/i);
+      if (!m) return { ok: false, msg: "Expected: ALTER TABLE Books MODIFY price DECIMAL(8,2);" };
+      var tbl = unquoteIdent(m[1]), col = unquoteIdent(m[2]);
+      if (tbl !== "Books") return { ok: false, msg: "Table name is case-sensitive: expected 'Books'." };
+      if (col.toLowerCase() !== "price") return { ok: false, msg: "Column name must be 'price'." };
+      return { ok: true };
+    }
+    if (taskId === "p2_f") {
+      var m = s.match(/^alter\s+table\s+(`?[\w$]+`?)\s+rename\s+column\s+(`?[\w$]+`?)\s+to\s+(`?[\w$]+`?)$/i);
+      if (!m) return { ok: false, msg: "Expected: ALTER TABLE Books RENAME COLUMN title TO book_title;" };
+      var tbl = unquoteIdent(m[1]), c1 = unquoteIdent(m[2]), c2 = unquoteIdent(m[3]);
+      if (tbl !== "Books") return { ok: false, msg: "Table name is case-sensitive: expected 'Books'." };
+      if (c1.toLowerCase() !== "title" || c2.toLowerCase() !== "book_title")
+        return { ok: false, msg: "Expected renaming from 'title' to 'book_title'." };
+      return { ok: true };
+    }
+    if (taskId === "p2_g") {
+      var m = s.match(/^alter\s+table\s+(`?[\w$]+`?)\s+rename\s+to\s+(`?[\w$]+`?)$/i);
+      if (!m) return { ok: false, msg: "Expected: ALTER TABLE Books RENAME TO LibraryBooks;" };
+      var t1 = unquoteIdent(m[1]), t2 = unquoteIdent(m[2]);
+      if (t1 !== "Books") return { ok: false, msg: "Original table name is case-sensitive: expected 'Books'." };
+      if (t2 !== "LibraryBooks") return { ok: false, msg: "New table name is case-sensitive: expected 'LibraryBooks'." };
+      return { ok: true };
+    }
+
+    /* ---- PRACTICE 3: INSERT & BASIC SELECT ---- */
+    if (taskId === "p3_a") {
+      var m = s.match(/^insert\s+into\s+(`?[\w$]+`?)(?:\s*\(\s*std_id\s*,\s*name\s*,\s*address\s*,\s*class\s*\))?\s+values\s*\(\s*104\s*,\s*'diya'\s*,\s*'bharatpur'\s*,\s*10\s*\)$/i);
+      if (!m) return { ok: false, msg: "Expected: INSERT INTO Students (Std_Id, Name, Address, Class) VALUES (104, 'Diya', 'Bharatpur', 10);" };
+      if (unquoteIdent(m[1]) !== "Students") return { ok: false, msg: "Table name is case-sensitive: expected 'Students'." };
+      return { ok: true };
+    }
+    if (taskId === "p3_b") {
+      var m = s.match(/^insert\s+into\s+(`?[\w$]+`?)(?:\s*\(\s*std_id\s*,\s*name\s*,\s*address\s*,\s*class\s*\))?\s+values\s*\(\s*105\s*,\s*'eshan'\s*,\s*'butwal'\s*,\s*8\s*\)$/i);
+      if (!m) return { ok: false, msg: "Expected: INSERT INTO Students (Std_Id, Name, Address, Class) VALUES (105, 'Eshan', 'Butwal', 8);" };
+      if (unquoteIdent(m[1]) !== "Students") return { ok: false, msg: "Table name is case-sensitive: expected 'Students'." };
+      return { ok: true };
+    }
+    if (taskId === "p3_c") {
+      var m = s.match(/^select\s+\*\s+from\s+(`?[\w$]+`?)$/i);
+      if (!m) return { ok: false, msg: "Expected: SELECT * FROM Students;" };
+      if (unquoteIdent(m[1]) !== "Students") return { ok: false, msg: "Table name is case-sensitive: expected 'Students'." };
+      return { ok: true };
+    }
+    if (taskId === "p3_d") {
+      var m = s.match(/^select\s+name\s*,\s*address\s+from\s+(`?[\w$]+`?)$/i);
+      if (!m) return { ok: false, msg: "Expected: SELECT Name, Address FROM Students;" };
+      if (unquoteIdent(m[1]) !== "Students") return { ok: false, msg: "Table name is case-sensitive: expected 'Students'." };
+      return { ok: true };
+    }
+    if (taskId === "p3_e") {
+      var m = s.match(/^select\s+std_id\s*,\s*name\s*,\s*class\s+from\s+(`?[\w$]+`?)$/i);
+      if (!m) return { ok: false, msg: "Expected: SELECT Std_Id, Name, Class FROM Students;" };
+      if (unquoteIdent(m[1]) !== "Students") return { ok: false, msg: "Table name is case-sensitive: expected 'Students'." };
+      return { ok: true };
+    }
+
+    /* ---- PRACTICE 4: WHERE & COMPARISON OPERATORS ---- */
+    if (taskId === "p4_a") {
+      var m = s.match(/^select\s+\*\s+from\s+(`?[\w$]+`?)\s+where\s+post\s*=\s*'dba'$/i);
+      if (!m) return { ok: false, msg: "Expected: SELECT * FROM Employee WHERE Post = 'DBA';" };
+      if (unquoteIdent(m[1]) !== "Employee") return { ok: false, msg: "Table name is case-sensitive: expected 'Employee'." };
+      return { ok: true };
+    }
+    if (taskId === "p4_b") {
+      var m = s.match(/^select\s+\*\s+from\s+(`?[\w$]+`?)\s+where\s+salary\s*>\s*60000$/i);
+      if (!m) return { ok: false, msg: "Expected: SELECT * FROM Employee WHERE Salary > 60000;" };
+      if (unquoteIdent(m[1]) !== "Employee") return { ok: false, msg: "Table name is case-sensitive: expected 'Employee'." };
+      return { ok: true };
+    }
+    if (taskId === "p4_c") {
+      var m = s.match(/^select\s+emp_id\s*,\s*name\s*,\s*age\s+from\s+(`?[\w$]+`?)\s+where\s+age\s*<=\s*40$/i);
+      if (!m) return { ok: false, msg: "Expected: SELECT Emp_Id, Name, Age FROM Employee WHERE Age <= 40;" };
+      if (unquoteIdent(m[1]) !== "Employee") return { ok: false, msg: "Table name is case-sensitive: expected 'Employee'." };
+      return { ok: true };
+    }
+    if (taskId === "p4_d") {
+      var m = s.match(/^select\s+\*\s+from\s+(`?[\w$]+`?)\s+where\s+address\s*(?:!=|<>)\s*'kathmandu'$/i);
+      if (!m) return { ok: false, msg: "Expected: SELECT * FROM Employee WHERE Address != 'Kathmandu'; (or <>)" };
+      if (unquoteIdent(m[1]) !== "Employee") return { ok: false, msg: "Table name is case-sensitive: expected 'Employee'." };
+      return { ok: true };
+    }
+    if (taskId === "p4_e") {
+      var m = s.match(/^select\s+name\s*,\s*salary\s+from\s+(`?[\w$]+`?)\s+where\s+address\s*=\s*'pokhara'$/i);
+      if (!m) return { ok: false, msg: "Expected: SELECT Name, Salary FROM Employee WHERE Address = 'Pokhara';" };
+      if (unquoteIdent(m[1]) !== "Employee") return { ok: false, msg: "Table name is case-sensitive: expected 'Employee'." };
+      return { ok: true };
+    }
+
+    /* ---- PRACTICE 5: LIKE & WILDCARDS ---- */
+    if (taskId === "p5_a") {
+      var m = s.match(/^select\s+\*\s+from\s+(`?[\w$]+`?)\s+where\s+name\s+like\s+'s%'$/i);
+      if (!m) return { ok: false, msg: "Expected: SELECT * FROM Students WHERE Name LIKE 'S%';" };
+      if (unquoteIdent(m[1]) !== "Students") return { ok: false, msg: "Table name is case-sensitive: expected 'Students'." };
+      return { ok: true };
+    }
+    if (taskId === "p5_b") {
+      var m = s.match(/^select\s+\*\s+from\s+(`?[\w$]+`?)\s+where\s+name\s+like\s+'%a'$/i);
+      if (!m) return { ok: false, msg: "Expected: SELECT * FROM Students WHERE Name LIKE '%a';" };
+      if (unquoteIdent(m[1]) !== "Students") return { ok: false, msg: "Table name is case-sensitive: expected 'Students'." };
+      return { ok: true };
+    }
+    if (taskId === "p5_c") {
+      var m = s.match(/^select\s+\*\s+from\s+(`?[\w$]+`?)\s+where\s+address\s+like\s+'_a%'$/i);
+      if (!m) return { ok: false, msg: "Expected: SELECT * FROM Students WHERE Address LIKE '_a%';" };
+      if (unquoteIdent(m[1]) !== "Students") return { ok: false, msg: "Table name is case-sensitive: expected 'Students'." };
+      return { ok: true };
+    }
+    if (taskId === "p5_d") {
+      var m = s.match(/^select\s+\*\s+from\s+(`?[\w$]+`?)\s+where\s+name\s+like\s+'%am%'$/i);
+      if (!m) return { ok: false, msg: "Expected: SELECT * FROM Students WHERE Name LIKE '%am%';" };
+      if (unquoteIdent(m[1]) !== "Students") return { ok: false, msg: "Table name is case-sensitive: expected 'Students'." };
+      return { ok: true };
+    }
+    if (taskId === "p5_e") {
+      var m = s.match(/^select\s+\*\s+from\s+(`?[\w$]+`?)\s+where\s+name\s+like\s+'____'$/i);
+      if (!m) return { ok: false, msg: "Expected: SELECT * FROM Students WHERE Name LIKE '____';" };
+      if (unquoteIdent(m[1]) !== "Students") return { ok: false, msg: "Table name is case-sensitive: expected 'Students'." };
+      return { ok: true };
+    }
+
+    /* ---- PRACTICE 6: ORDER BY & LOGICAL OPERATORS ---- */
+    if (taskId === "p6_a") {
+      var m = s.match(/^select\s+\*\s+from\s+(`?[\w$]+`?)\s+order\s+by\s+name(?:\s+asc)?$/i);
+      if (!m) return { ok: false, msg: "Expected: SELECT * FROM Employee ORDER BY Name ASC;" };
+      if (unquoteIdent(m[1]) !== "Employee") return { ok: false, msg: "Table name is case-sensitive: expected 'Employee'." };
+      return { ok: true };
+    }
+    if (taskId === "p6_b") {
+      var m = s.match(/^select\s+\*\s+from\s+(`?[\w$]+`?)\s+order\s+by\s+salary\s+desc$/i);
+      if (!m) return { ok: false, msg: "Expected: SELECT * FROM Employee ORDER BY Salary DESC;" };
+      if (unquoteIdent(m[1]) !== "Employee") return { ok: false, msg: "Table name is case-sensitive: expected 'Employee'." };
+      return { ok: true };
+    }
+    if (taskId === "p6_c") {
+      var m = s.match(/^select\s+\*\s+from\s+(`?[\w$]+`?)\s+where\s+post\s*=\s*'manager'\s+and\s+address\s*=\s*'kathmandu'$/i);
+      if (!m) return { ok: false, msg: "Expected: SELECT * FROM Employee WHERE Post = 'Manager' AND Address = 'Kathmandu';" };
+      if (unquoteIdent(m[1]) !== "Employee") return { ok: false, msg: "Table name is case-sensitive: expected 'Employee'." };
+      return { ok: true };
+    }
+    if (taskId === "p6_d") {
+      var m = s.match(/^select\s+\*\s+from\s+(`?[\w$]+`?)\s+where\s+address\s*=\s*'dharan'\s+or\s+address\s*=\s*'surkhet'$/i);
+      if (!m) return { ok: false, msg: "Expected: SELECT * FROM Employee WHERE Address = 'Dharan' OR Address = 'Surkhet';" };
+      if (unquoteIdent(m[1]) !== "Employee") return { ok: false, msg: "Table name is case-sensitive: expected 'Employee'." };
+      return { ok: true };
+    }
+    if (taskId === "p6_e") {
+      var m = s.match(/^select\s+\*\s+from\s+(`?[\w$]+`?)\s+where\s+not\s+address\s*=\s*'pokhara'$/i);
+      if (!m) return { ok: false, msg: "Expected: SELECT * FROM Employee WHERE NOT Address = 'Pokhara';" };
+      if (unquoteIdent(m[1]) !== "Employee") return { ok: false, msg: "Table name is case-sensitive: expected 'Employee'." };
+      return { ok: true };
+    }
+
+    /* ---- PRACTICE 7: SPECIAL OPERATORS (BETWEEN, IN, IS NULL) ---- */
+    if (taskId === "p7_a") {
+      var m = s.match(/^select\s+\*\s+from\s+(`?[\w$]+`?)\s+where\s+salary\s+between\s+50000\s+and\s+75000$/i);
+      if (!m) return { ok: false, msg: "Expected: SELECT * FROM Employee WHERE Salary BETWEEN 50000 AND 75000;" };
+      if (unquoteIdent(m[1]) !== "Employee") return { ok: false, msg: "Table name is case-sensitive: expected 'Employee'." };
+      return { ok: true };
+    }
+    if (taskId === "p7_b") {
+      var m = s.match(/^select\s+emp_id\s*,\s*name\s*,\s*age\s+from\s+(`?[\w$]+`?)\s+where\s+age\s+between\s+30\s+and\s+45$/i);
+      if (!m) return { ok: false, msg: "Expected: SELECT Emp_Id, Name, Age FROM Employee WHERE Age BETWEEN 30 AND 45;" };
+      if (unquoteIdent(m[1]) !== "Employee") return { ok: false, msg: "Table name is case-sensitive: expected 'Employee'." };
+      return { ok: true };
+    }
+    if (taskId === "p7_c") {
+      var m = s.match(/^select\s+\*\s+from\s+(`?[\w$]+`?)\s+where\s+post\s+in\s*\(\s*'manager'\s*,\s*'dba'\s*\)$/i);
+      if (!m) return { ok: false, msg: "Expected: SELECT * FROM Employee WHERE Post IN ('Manager', 'DBA');" };
+      if (unquoteIdent(m[1]) !== "Employee") return { ok: false, msg: "Table name is case-sensitive: expected 'Employee'." };
+      return { ok: true };
+    }
+    if (taskId === "p7_d") {
+      var m = s.match(/^select\s+\*\s+from\s+(`?[\w$]+`?)\s+where\s+address\s+in\s*\(\s*'kathmandu'\s*,\s*'pokhara'\s*,\s*'lalitpur'\s*\)$/i);
+      if (!m) return { ok: false, msg: "Expected: SELECT * FROM Employee WHERE Address IN ('Kathmandu', 'Pokhara', 'Lalitpur');" };
+      if (unquoteIdent(m[1]) !== "Employee") return { ok: false, msg: "Table name is case-sensitive: expected 'Employee'." };
+      return { ok: true };
+    }
+    if (taskId === "p7_e") {
+      var m = s.match(/^select\s+\*\s+from\s+(`?[\w$]+`?)\s+where\s+address\s+is\s+null$/i);
+      if (!m) return { ok: false, msg: "Expected: SELECT * FROM Employee WHERE Address IS NULL;" };
+      if (unquoteIdent(m[1]) !== "Employee") return { ok: false, msg: "Table name is case-sensitive: expected 'Employee'." };
+      return { ok: true };
+    }
+
+    /* ---- PRACTICE 8: UPDATE & DELETE ---- */
+    if (taskId === "p8_a") {
+      var m = s.match(/^update\s+(`?[\w$]+`?)\s+set\s+address\s*=\s*'lalitpur'\s+where\s+emp_id\s*=\s*326$/i);
+      if (!m) return { ok: false, msg: "Expected: UPDATE Employee SET Address = 'Lalitpur' WHERE Emp_Id = 326;" };
+      if (unquoteIdent(m[1]) !== "Employee") return { ok: false, msg: "Table name is case-sensitive: expected 'Employee'." };
+      return { ok: true };
+    }
+    if (taskId === "p8_b") {
+      var m = s.match(/^update\s+(`?[\w$]+`?)\s+set\s+salary\s*=\s*salary\s*\+\s*5000\s+where\s+post\s*=\s*'officer'$/i);
+      if (!m) return { ok: false, msg: "Expected: UPDATE Employee SET Salary = Salary + 5000 WHERE Post = 'Officer';" };
+      if (unquoteIdent(m[1]) !== "Employee") return { ok: false, msg: "Table name is case-sensitive: expected 'Employee'." };
+      return { ok: true };
+    }
+    if (taskId === "p8_c") {
+      var m = s.match(/^update\s+(`?[\w$]+`?)\s+set/i);
+      if (!m) return { ok: false, msg: "Expected: UPDATE Employee SET Salary = Salary + 0.1 * Salary WHERE Post = 'DBA';" };
+      if (unquoteIdent(m[1]) !== "Employee") return { ok: false, msg: "Table name is case-sensitive: expected 'Employee'." };
+      var okPct = compact === "updateemployeesetsalary=salary+0.1*salarywherepost='dba'" ||
+                  compact === "updateemployeesetsalary=salary+salary*0.1wherepost='dba'" ||
+                  compact === "updateemployeesetsalary=salary*1.1wherepost='dba'" ||
+                  compact === "updateemployeesetsalary=salary+salary*10/100wherepost='dba'" ||
+                  compact === "updateemployeesetsalary=salary+(salary*10/100)wherepost='dba'";
+      if (!okPct)
+        return { ok: false, msg: "Expected: UPDATE Employee SET Salary = Salary + 0.1 * Salary WHERE Post = 'DBA';" };
+      return { ok: true };
+    }
+    if (taskId === "p8_d") {
+      var m = s.match(/^delete\s+from\s+(`?[\w$]+`?)\s+where\s+emp_id\s*=\s*590$/i);
+      if (!m) return { ok: false, msg: "Expected: DELETE FROM Employee WHERE Emp_Id = 590;" };
+      if (unquoteIdent(m[1]) !== "Employee") return { ok: false, msg: "Table name is case-sensitive: expected 'Employee'." };
+      return { ok: true };
+    }
+    if (taskId === "p8_e") {
+      var m = s.match(/^delete\s+from\s+(`?[\w$]+`?)\s+where\s+age\s*>\s*58$/i);
+      if (!m) return { ok: false, msg: "Expected: DELETE FROM Employee WHERE Age > 58;" };
+      if (unquoteIdent(m[1]) !== "Employee") return { ok: false, msg: "Table name is case-sensitive: expected 'Employee'." };
+      return { ok: true };
+    }
+
+    /* ---- PRACTICE 9: MIXED EXAM CHALLENGE ---- */
+    if (taskId === "p9_a") {
+      var tm = s.match(/^create\s+table(?:\s+if\s+not\s+exists)?\s+(?:(`?[\w$]+`?)\.)?(`?[\w$]+`?)\s*\((.+)\)$/i);
+      if (!tm) return { ok: false, msg: "Check CREATE TABLE Teachers (...) syntax." };
+      var tbl = unquoteIdent(tm[2]);
+      if (tbl !== "Teachers") return { ok: false, msg: "Table name is case-sensitive: expected 'Teachers'." };
+      if (!/teacher_id\s+(int|integer)/i.test(lower) || lower.indexOf("primary") === -1 || lower.indexOf("key") === -1)
+        return { ok: false, msg: "Column 'teacher_id' must be INT PRIMARY KEY." };
+      if (!/teacher_name\s+(varchar|char)\s*\(\s*60\s*\)/i.test(lower) || lower.indexOf("not null") === -1)
+        return { ok: false, msg: "Column 'teacher_name' must be VARCHAR(60) NOT NULL." };
+      if (!/subject\s+(varchar|char)\s*\(\s*40\s*\)\s+default\s+'computer'/i.test(lower))
+        return { ok: false, msg: "Column 'subject' must be VARCHAR(40) DEFAULT 'Computer'." };
+      if (!/salary\s+(int|integer)/i.test(lower) || !/check\s*\(\s*salary\s*>\s*0\s*\)/i.test(lower))
+        return { ok: false, msg: "Column 'salary' must be INT with CHECK (salary > 0)." };
+      return { ok: true };
+    }
+    if (taskId === "p9_b") {
+      var m = s.match(/^insert\s+into\s+(`?[\w$]+`?)(?:\s*\(\s*teacher_id\s*,\s*teacher_name\s*,\s*subject\s*,\s*salary\s*\))?\s+values\s*\(\s*1\s*,\s*'suman'\s*,\s*'science'\s*,\s*45000\s*\)$/i);
+      if (!m) return { ok: false, msg: "Expected: INSERT INTO Teachers (teacher_id, teacher_name, subject, salary) VALUES (1, 'Suman', 'Science', 45000);" };
+      if (unquoteIdent(m[1]) !== "Teachers") return { ok: false, msg: "Table name is case-sensitive: expected 'Teachers'." };
+      return { ok: true };
+    }
+    if (taskId === "p9_c") {
+      var m = s.match(/^select\s+teacher_id\s*,\s*teacher_name\s*,\s*salary\s+from\s+(`?[\w$]+`?)\s+where\s+subject\s*=\s*'computer'\s+and\s+salary\s*>=\s*40000$/i);
+      if (!m) return { ok: false, msg: "Expected: SELECT teacher_id, teacher_name, salary FROM Teachers WHERE subject = 'Computer' AND salary >= 40000;" };
+      if (unquoteIdent(m[1]) !== "Teachers") return { ok: false, msg: "Table name is case-sensitive: expected 'Teachers'." };
+      return { ok: true };
+    }
+    if (taskId === "p9_d") {
+      var m = s.match(/^alter\s+table\s+(`?[\w$]+`?)\s+add(?:\s+column)?\s+(`?[\w$]+`?)\s+varchar\s*\(\s*15\s*\)$/i);
+      if (!m) return { ok: false, msg: "Expected: ALTER TABLE Teachers ADD phone VARCHAR(15);" };
+      var tbl = unquoteIdent(m[1]), col = unquoteIdent(m[2]);
+      if (tbl !== "Teachers") return { ok: false, msg: "Table name is case-sensitive: expected 'Teachers'." };
+      if (col.toLowerCase() !== "phone") return { ok: false, msg: "Column name must be 'phone'." };
+      return { ok: true };
+    }
+    if (taskId === "p9_e") {
+      var m = s.match(/^update\s+(`?[\w$]+`?)\s+set\s+salary\s*=\s*50000\s+where\s+teacher_id\s*=\s*1$/i);
+      if (!m) return { ok: false, msg: "Expected: UPDATE Teachers SET salary = 50000 WHERE teacher_id = 1;" };
+      if (unquoteIdent(m[1]) !== "Teachers") return { ok: false, msg: "Table name is case-sensitive: expected 'Teachers'." };
+      return { ok: true };
+    }
+    if (taskId === "p9_f") {
+      var m = s.match(/^delete\s+from\s+(`?[\w$]+`?)\s+where\s+salary\s*<\s*30000$/i);
+      if (!m) return { ok: false, msg: "Expected: DELETE FROM Teachers WHERE salary < 30000;" };
+      if (unquoteIdent(m[1]) !== "Teachers") return { ok: false, msg: "Table name is case-sensitive: expected 'Teachers'." };
+      return { ok: true };
+    }
+
+    return { ok: false, msg: "Unknown task." };
+  }
+
+  /* ── Practice Set Tab Switching (Practice 1 .. Practice 9) ─── */
+  document.querySelectorAll(".ddl-tab").forEach(function(tab){
+    tab.addEventListener("click", function(){
+      var pset = tab.dataset.pset;
+      document.querySelectorAll(".ddl-tab").forEach(function(t){
+        t.classList.toggle("active", t === tab);
+      });
+      document.querySelectorAll(".ddl-panel").forEach(function(p){
+        p.classList.toggle("active", p.dataset.panel === pset);
+      });
+      main.scrollTop = 0;
+    });
+  });
+
+  /* ── Q&A Check for all Practice SQL boxes ─── */
+  window.ddlCheck = function(task) {
+    var input = document.getElementById("ddl_" + task);
+    var fb    = document.getElementById("ddl_fb_" + task);
+    if (!input || !fb) return;
+    var sql = (input.value || "").trim();
+    var res = validateSqlTask(task, sql);
+    fb.className = "ddl-feedback " + (res.ok ? "ok" : "err");
+    fb.textContent = res.ok ? "Yes. Correct." : res.msg;
+  };
+
+
+  show(fromHash(), true);
+})();
+</script>
+</body>
+</html>
