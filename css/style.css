@@ -484,9 +484,121 @@ img { max-width: 100%; display: block; }
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
-  overflow: hidden;
+  overflow: visible;
   color: #ffffff;
   padding: 100px 0 120px;
+}
+
+/* ---------- CS Study Floating Card ---------- */
+.cs-float-card {
+  position: absolute;
+  bottom: 32px;
+  right: 32px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 16px;
+  padding: 14px 18px 14px 14px;
+  color: #ffffff;
+  text-decoration: none;
+  max-width: 280px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.08) inset;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  z-index: 10;
+  animation: cs-float-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.cs-float-card:hover {
+  transform: translateY(-3px) scale(1.02);
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.42), 0 0 0 1px rgba(255,255,255,0.14) inset;
+}
+.cs-float-card.cs-float-hidden {
+  display: none;
+}
+@keyframes cs-float-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0)   scale(1); }
+}
+.cs-float-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.5);
+}
+.cs-float-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.cs-float-eyebrow {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+.cs-float-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cs-float-sub {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.55);
+  white-space: nowrap;
+}
+.cs-float-arrow {
+  flex-shrink: 0;
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.55);
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+.cs-float-card:hover .cs-float-arrow {
+  transform: translateX(3px);
+  color: #ffffff;
+}
+.cs-float-close {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(30, 30, 50, 0.85);
+  color: rgba(255,255,255,0.75);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition: background 0.15s, color 0.15s;
+  z-index: 11;
+}
+.cs-float-close:hover {
+  background: rgba(239, 68, 68, 0.9);
+  color: #ffffff;
+}
+@media (max-width: 680px) {
+  .cs-float-card {
+    bottom: 16px;
+    right: 16px;
+    left: 16px;
+    max-width: none;
+  }
 }
 
 .hero-bg {
@@ -771,6 +883,11 @@ img { max-width: 100%; display: block; }
   background: linear-gradient(135deg, #818cf8 0%, #4f46e5 100%);
   color: #ffffff;
   box-shadow: 0 8px 18px -4px rgba(79, 70, 229, 0.42);
+}
+.hub-icon[data-icon="computer"] {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 18px -4px rgba(2, 132, 199, 0.42);
 }
 
 .hub-icon svg {
