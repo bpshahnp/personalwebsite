@@ -176,6 +176,26 @@ service cloud.firestore {
       allow read, write: if isAdmin();
     }
 
+    // ---- Slide Comments --------------------------------------------------
+    // Students can post comments on Computer Science slides.
+    // - Anyone (signed in or guest) can READ comments.
+    // - Anyone can CREATE a comment (guests post anonymously; signed-in users
+    //   attach their uid so they can delete their own comment later).
+    // - Only the comment owner OR an admin can DELETE a comment.
+    // - Updates are not allowed (no editing after posting).
+    match /slideComments/{pageKey}/comments/{commentId} {
+      allow read: if true;
+      allow create: if request.resource.data.text is string
+                    && request.resource.data.text.size() > 0
+                    && request.resource.data.text.size() <= 1000
+                    && request.resource.data.name is string
+                    && request.resource.data.name.size() <= 60;
+      allow delete: if isAdmin() ||
+                    (request.auth != null
+                     && resource.data.uid == request.auth.uid);
+      allow update: if false;
+    }
+
     // ---- Everything else: locked by default ------------------------------
 
     // Deny-by-default so a future collection isn't accidentally left open.
