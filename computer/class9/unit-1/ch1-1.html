@@ -33,6 +33,7 @@ body{
 }
 header,footer{font-size:clamp(13px,.7vw + 6px,19px)}
 html.fs header, html.fs footer{display:none}
+html.fs body{grid-template-rows:1fr}
 @supports (height:100dvh){html,body{height:100dvh}}
 main{touch-action:pan-y}
 .wrap{padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -1039,6 +1040,58 @@ kbd{background:var(--panel-2); border:1px solid var(--line); border-radius:.3em;
 
   slides.forEach(function(s){ if (s.dataset.q) buildMcq(s, s.dataset.q); });
 
+  function reserveAnswer(s){
+    if (!s.dataset.q || s._done) return function(){};
+    var ex = s.querySelector(".explain"), rs = s.querySelector(".reset");
+    var h0 = ex.hidden, r0 = rs.hidden, html0 = ex.innerHTML;
+    ex.innerHTML = "<b>Not quite. The answer is A.</b><span></span>";
+    ex.lastChild.textContent = MCQ[s.dataset.q].e;
+    ex.hidden = false; rs.hidden = false;
+    return function(){ ex.hidden = h0; rs.hidden = r0; ex.innerHTML = html0; };
+  }
+
+  function fitSlide(){
+    var s = slides[cur];
+    if (!s) return;
+    if (window.innerWidth <= 768) {
+      s.style.fontSize = "";
+      return;
+    }
+    var base = parseFloat(getComputedStyle(document.body).fontSize) || 20;
+    var lo = Math.max(11, base * 0.45), hi = base * 1.85;
+    var restore = reserveAnswer(s);
+    function fits(px){
+      s.style.fontSize = px + "px";
+      if (s.offsetHeight > main.clientHeight + 1) return false;
+      if (s.scrollWidth > s.clientWidth + 1) return false;
+      var sc = s.querySelectorAll(".scroll, .code");
+      for (var k = 0; k < sc.length; k++) if (sc[k].scrollWidth > sc[k].clientWidth + 1) return false;
+      return true;
+    }
+    var best;
+    if (fits(hi)) best = hi;
+    else if (!fits(lo)) best = lo;
+    else {
+      for (var n = 0; n < 12; n++) {
+        var mid = (lo + hi) / 2;
+        if (fits(mid)) lo = mid; else hi = mid;
+      }
+      best = lo;
+    }
+    s.style.fontSize = best + "px";
+    restore();
+  }
+
+  var fitTimer = null;
+  function refit(){ cancelAnimationFrame(fitTimer); fitTimer = requestAnimationFrame(fitSlide); }
+  window.addEventListener("resize", refit);
+  document.addEventListener("fullscreenchange", function(){
+    document.documentElement.classList.toggle("fs", !!document.fullscreenElement);
+    setTimeout(refit, 120);
+    setTimeout(refit, 500);
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
+
   function show(idx, skipPush){
     if (idx < 0) idx = 0;
     if (idx >= slides.length) idx = slides.length - 1;
@@ -1047,6 +1100,7 @@ kbd{background:var(--panel-2); border:1px solid var(--line); border-radius:.3em;
     var s = slides[cur];
     s.classList.add("active");
     main.scrollTop = 0;
+    fitSlide();
 
     var l = s.dataset.lesson || "0";
     document.body.setAttribute("data-lesson", l);
