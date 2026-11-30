@@ -235,7 +235,23 @@ tr.hirow td { background: var(--pink-soft); color: var(--pink); font-weight: 700
 .ddl-sheet-slide.active { display: block !important; overflow-y: auto !important; }
 .ddl-sheet { max-width: 76em; margin: 0 auto; padding-bottom: 2em; }
 .ddl-sheet-title { font-size: 2.2em; font-weight: 800; font-family: var(--f-display); margin: .2em 0 .4em; }
-.ddl-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; gap: .4em; margin-bottom: 1em; padding-bottom: 4px; scrollbar-width: thin; }
+.ddl-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(243, 246, 251, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: .6em 0 .4em;
+  margin-bottom: 1em;
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  gap: .4em;
+  scrollbar-width: thin;
+  border-bottom: 1px solid rgba(205, 215, 234, 0.7);
+}
 .ddl-tab { flex-shrink: 0; white-space: nowrap; background: #fff; color: var(--fg); border: 1.5px solid #222; border-radius: .55em; padding: .38em .9em; font: 600 .95em/1.2 var(--f-body); cursor: pointer; transition: background .15s, color .15s; }
 .ddl-tab:hover:not(.active) { background: var(--panel-2); }
 .ddl-tab.active { background: #8bd968; color: #0f1a35; font-weight: 700; border-color: #1f3a15; }
