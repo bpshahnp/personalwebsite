@@ -12,9 +12,13 @@
   'use strict';
 
   /* ── 1. Derive a stable page key from the URL path ─────────────── */
-  var pageKey = location.pathname
-    .replace(/^\//, '')
-    .replace(/\.html$/, '')
+  var rawPath = location.pathname || '';
+  // Strip GitHub repository prefix if loaded from username.github.io/personalwebsite/
+  var cleanPath = rawPath.replace(/^\/personalwebsite\b/i, '');
+  var pageKey = cleanPath
+    .replace(/^\/+/, '')
+    .replace(/\/+$/, '')
+    .replace(/\.html$/i, '')
     .replace(/[^a-zA-Z0-9_-]/g, '_');
 
   /* ── 2. Inject CSS ──────────────────────────────────────────────── */
