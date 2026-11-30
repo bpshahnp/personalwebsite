@@ -15,7 +15,7 @@
   var pageKey = location.pathname
     .replace(/^\//, '')
     .replace(/\.html$/, '')
-    .replace(/[^a-zA-Z0-9_/-]/g, '_');
+    .replace(/[^a-zA-Z0-9_-]/g, '_');
 
   /* ── 2. Inject CSS ──────────────────────────────────────────────── */
   var style = document.createElement('style');
@@ -236,7 +236,7 @@
         });
       });
     }, function(err) {
-      list.innerHTML = '<p class="cmt-empty">Could not load comments.</p>';
+      list.innerHTML = '<p class="cmt-empty" style="color:#b3261e">Could not load comments: ' + escHtml(err.message || err.code || err) + '</p>';
       console.warn('slideComments error:', err);
     });
 
