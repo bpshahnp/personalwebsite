@@ -3134,6 +3134,8 @@ WHERE Age &lt; 40;</pre></div>
 
   /* keyboard */
   document.addEventListener("keydown", function(e){
+    var el = document.activeElement;
+    if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable || el.closest("#cmtDrawer"))) return;
     var tag = document.activeElement && document.activeElement.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA") {
       return;

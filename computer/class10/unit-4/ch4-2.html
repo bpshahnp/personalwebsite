@@ -1545,6 +1545,8 @@ print(t)</pre>
   /* Keyboard */
   document.addEventListener("keydown", function(e){
     if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var el = document.activeElement;
+    if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable || el.closest("#cmtDrawer"))) return;
     var k = e.key;
     if (k === "Escape") { if (!toc.hidden) toc.hidden = true; else if (inFs() && !document.fullscreenElement) exitFs(); return; }
     if (!toc.hidden) return;
