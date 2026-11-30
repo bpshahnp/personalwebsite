@@ -20,17 +20,21 @@
   /* ── 2. Inject CSS ──────────────────────────────────────────────── */
   var style = document.createElement('style');
   style.textContent = [
-    '/* ===== Clean Floating Comment Button & Side Drawer ===== */',
-    '#cmtToggle{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px)+12px);right:max(14px,env(safe-area-inset-right,0px));z-index:200;',
-    '  display:inline-flex;align-items:center;gap:.4em;',
-    '  background:rgba(26,79,176,0.85);color:#fff;border:1.5px solid rgba(255,255,255,0.5);border-radius:99px;',
-    '  padding:.35em .85em .35em .7em;font:700 .78em/1 var(--f-body,system-ui,sans-serif);cursor:pointer;',
-    '  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);',
-    '  box-shadow:0 4px 14px rgba(15,27,58,0.2);transition:all .15s ease;}',
-    '#cmtToggle:hover{background:rgba(26,79,176,1);transform:translateY(-1px);box-shadow:0 6px 18px rgba(15,27,58,0.28);}',
-    '#cmtToggle svg{width:1.15em;height:1.15em;flex:none;stroke-width:2.2;}',
-    '#cmtBadge{background:#fff;color:#1a4fb0;border-radius:99px;padding:.05em .4em;font-size:.8em;font-weight:800;min-width:1.2em;text-align:center;display:none;box-shadow:0 1px 3px rgba(0,0,0,0.15);}',
-    '#cmtBadge.show{display:inline-block;}',
+    '/* ===== Vertical Tab Floating on Right Edge ===== */',
+    '#cmtToggle{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:200;',
+    '  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45em;',
+    '  background:rgba(26,79,176,0.85);color:#fff;',
+    '  border:1.5px solid rgba(255,255,255,0.45);border-right:0;',
+    '  border-radius:12px 0 0 12px;',
+    '  padding:.8em .45em .7em .5em;cursor:pointer;',
+    '  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);',
+    '  box-shadow:-4px 6px 18px rgba(15,27,58,0.22);',
+    '  transition:background .2s, transform .2s, box-shadow .2s;}',
+    '#cmtToggle:hover{background:rgba(26,79,176,1);transform:translateY(-50%) translateX(-2px);box-shadow:-6px 8px 24px rgba(15,27,58,0.3);}',
+    '#cmtToggle svg{width:1.25em;height:1.25em;flex:none;stroke-width:2.2;}',
+    '#cmtToggle .cmt-label{writing-mode:vertical-rl;transform:rotate(180deg);font:700 .86em/1 var(--f-body,system-ui,sans-serif);letter-spacing:.03em;}',
+    '#cmtBadge{background:#fff;color:#1a4fb0;border-radius:50%;width:1.35em;height:1.35em;display:none;place-items:center;font-size:.78em;font-weight:800;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,0.18);}',
+    '#cmtBadge.show{display:grid;}',
 
     '/* Comment Sidebar on Desktop (Slides onto the right without covering slide center) */',
     '#cmtDrawer{position:fixed;top:0;right:0;bottom:0;width:100%;max-width:380px;z-index:400;',
@@ -77,12 +81,13 @@
 
   /* ── 3. Inject HTML ─────────────────────────────────────────────── */
   var html = [
-    '<!-- Comment toggle button -->',
-    '<button id="cmtToggle" aria-label="Open comments" aria-expanded="false">',
+    '<!-- Vertical comment edge tab -->',
+    '<button id="cmtToggle" aria-label="Open comments" aria-expanded="false" title="Open comments">',
+    '  <span id="cmtBadge"></span>',
+    '  <span class="cmt-label">Comments</span>',
     '  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">',
     '    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
     '  </svg>',
-    '  Comments <span id="cmtBadge"></span>',
     '</button>',
 
     '<!-- Mobile backdrop scrim -->',
