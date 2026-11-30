@@ -1,0 +1,1225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lesson 1.1: Introduction to Computer Systems · Grade 9 Computer Science</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: One lesson slide at a time on a full-height stage */
+:root{
+  --bg:#f3f6fb; --panel:#ffffff; --panel-2:#e8eef8; --fg:#0f1a35; --muted:#475674; --line:#c9d4e6;
+  --blue:#1a4fb0; --blue-soft:#e1eafb;
+  --green:#0a7556; --green-soft:#dcf2e9;
+  --amber:#a64f08; --amber-soft:#fdebd5;
+  --teal:#0a6f86; --teal-soft:#d8f0f5;
+  --violet:#6a3cc0; --violet-soft:#ebe3fb;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --pink:#b0125f; --pink-soft:#fbe3ee;
+  --ok:#0d7a3b; --ok-soft:#dcf3e4; --bad:#b3261e; --bad-soft:#fbe4e2;
+  --on-accent:#ffffff; --scrim:rgba(15,26,53,.55);
+  --f-display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --base:clamp(17px, 0.95vw + 10px, 32px);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font:400 var(--base)/1.45 var(--f-body);
+  display:grid; grid-template-rows:auto 1fr auto; overflow:hidden;
+}
+header,footer{font-size:clamp(13px,.7vw + 6px,19px)}
+html.fs header, html.fs footer{display:none}
+@supports (height:100dvh){html,body{height:100dvh}}
+main{touch-action:pan-y}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit; color:inherit; cursor:pointer}
+:focus-visible{outline:3px solid var(--pink); outline-offset:3px}
+
+/* header */
+header{background:var(--panel); border-bottom:1px solid var(--line)}
+.top{display:flex; align-items:center; gap:.6em 1em; flex-wrap:wrap; padding-block:.55em}
+.brand{font:800 .8em/1 var(--f-display); letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+.sel{display:flex; flex-wrap:wrap; gap:.4em; min-width:0}
+.sel button{--c:var(--muted); --cs:var(--panel-2); background:var(--cs); color:var(--c); border:2px solid var(--c); border-radius:.55em; padding:.3em .8em; font:700 .78em/1.2 var(--f-body)}
+.sel button[data-l="1"]{--c:var(--blue); --cs:var(--blue-soft)}
+.sel button[data-l="2"]{--c:var(--green); --cs:var(--green-soft)}
+.sel button[data-l="3"]{--c:var(--amber); --cs:var(--amber-soft)}
+.sel button[data-l="4"]{--c:var(--teal); --cs:var(--teal-soft)}
+.sel button[data-l="5"]{--c:var(--violet); --cs:var(--violet-soft)}
+.sel button.on{background:var(--c); color:var(--on-accent)}
+.sel button:hover:not(.on){background:var(--panel)}
+
+body[data-lesson="1"]{--accent:var(--blue); --accent-soft:var(--blue-soft)}
+body[data-lesson="2"]{--accent:var(--green); --accent-soft:var(--green-soft)}
+body[data-lesson="3"]{--accent:var(--amber); --accent-soft:var(--amber-soft)}
+body[data-lesson="4"]{--accent:var(--teal); --accent-soft:var(--teal-soft)}
+body[data-lesson="5"]{--accent:var(--violet); --accent-soft:var(--violet-soft)}
+
+.tools{margin-left:auto; display:flex; align-items:center; gap:.5em}
+.count{font:700 .8em var(--f-body); color:var(--muted); font-variant-numeric:tabular-nums; min-width:4.2em; text-align:right}
+.ghost{background:transparent; border:1.5px solid var(--line); border-radius:.5em; padding:.3em .75em; font-size:.75em; font-weight:600}
+.ghost:hover{border-color:var(--accent,var(--blue))}
+a.ghost{color:inherit; text-decoration:none; display:inline-flex; align-items:center}
+.bar{height:6px; background:var(--panel-2)}
+.bar i{display:block; height:100%; width:0; background:var(--accent,var(--blue)); transition:width .3s ease}
+
+/* stage */
+main{display:flex; flex-direction:column; overflow-y:auto; min-height:0}
+.slide{display:none; --accent:var(--blue); --accent-soft:var(--blue-soft)}
+.slide[data-lesson="1"]{--accent:var(--blue); --accent-soft:var(--blue-soft)}
+.slide[data-lesson="2"]{--accent:var(--green); --accent-soft:var(--green-soft)}
+.slide[data-lesson="3"]{--accent:var(--amber); --accent-soft:var(--amber-soft)}
+.slide[data-lesson="4"]{--accent:var(--teal); --accent-soft:var(--teal-soft)}
+.slide[data-lesson="5"]{--accent:var(--violet); --accent-soft:var(--violet-soft)}
+
+.slide.active{display:flex; flex-direction:column; gap:.8em; margin:auto; width:100%; max-width:76em; padding-block:1.1em; animation:rise .35s ease both}
+@keyframes rise{from{opacity:0; transform:translateY(.4em)} to{opacity:1; transform:none}}
+@media (prefers-reduced-motion: reduce){.slide.active{animation:none} .bar i{transition:none}}
+
+.eyebrow{font:700 .85em/1 var(--f-body); letter-spacing:.12em; text-transform:uppercase; color:var(--accent)}
+h1,h2,h3{font-family:var(--f-display); margin:0; text-wrap:balance; line-height:1.1}
+h1{font-size:2.8em; font-weight:800}
+h2{font-size:2.05em; font-weight:800}
+h3{font-size:1.18em; font-weight:800; color:var(--accent)}
+
+.lead{font-size:1.15em; color:var(--muted); max-width:44em}
+.def{border-left:4px solid var(--pink); background:var(--pink-soft); padding:.7em 1em; border-radius:0 .6em .6em 0; margin:0; font-weight:600}
+.def small{display:block; font:800 .75em/1 var(--f-body); letter-spacing:.1em; text-transform:uppercase; color:var(--pink); margin-bottom:.35em}
+.note{background:var(--accent-soft); border-left:4px solid var(--accent); padding:.65em .95em; border-radius:0 .5em .5em 0; margin:0}
+
+.grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,20em),1fr)); gap:.75em}
+.grid3{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr)); gap:.7em}
+.grid4{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10.5em),1fr)); gap:.65em}
+
+.box{background:var(--panel); border:1px solid var(--line); border-radius:.6em; padding:.8em 1em}
+.box.hi{border-color:var(--accent); background:var(--accent-soft)}
+
+.chips{display:flex; flex-wrap:wrap; gap:.4em}
+.tag{background:var(--accent-soft); color:var(--accent); border-radius:.4em; padding:.2em .65em; font-weight:700; font-size:.9em}
+
+.scroll{overflow-x:auto}
+table{border-collapse:collapse; width:100%; background:var(--panel); border-radius:.5em; overflow:hidden}
+th,td{border:1px solid var(--line); padding:.42em .75em; text-align:left; vertical-align:top; font-size:.92em}
+th{background:var(--panel-2); font-weight:700; color:var(--fg)}
+tr.hirow td{background:var(--accent-soft); font-weight:700}
+
+.lessons{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15.5em),1fr)); gap:.85em; margin-top:.4em}
+.card{display:flex; flex-direction:column; gap:.4em; padding:.95em 1.1em; border-radius:.7em; border:2px solid var(--line); background:var(--panel); text-align:left; transition:all .15s}
+.card:hover{border-color:var(--accent); transform:translateY(-2px); box-shadow:0 8px 18px rgba(15,27,58,.08)}
+.card.a{border-color:var(--blue)}
+.card.b{border-color:var(--green)}
+.card.c{border-color:var(--amber)}
+.card.d{border-color:var(--teal)}
+.card.e{border-color:var(--violet)}
+
+/* MCQ */
+.slide.mcq{gap:.9em}
+.q-tag{font:800 .78em/1 var(--f-body); letter-spacing:.12em; text-transform:uppercase; color:var(--accent)}
+.q-text{font:800 1.55em/1.2 var(--f-display); margin:0}
+.opts{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr)); gap:.6em}
+.opt{display:flex; align-items:center; gap:.7em; background:var(--panel); border:2px solid var(--line); border-radius:.6em; padding:.7em .95em; text-align:left; font-weight:600; font-size:1em; transition:all .15s}
+.opt:hover:not(:disabled){border-color:var(--accent); background:var(--panel-2); transform:translateY(-1px)}
+.opt .k{display:grid; place-items:center; width:1.7em; height:1.7em; border-radius:.35em; background:var(--panel-2); font:800 .9em/1 var(--f-display); color:var(--muted)}
+.opt.correct{background:var(--ok-soft); border-color:var(--ok); color:var(--ok)}
+.opt.correct .k{background:var(--ok); color:#fff}
+.opt.wrong{background:var(--bad-soft); border-color:var(--bad); color:var(--bad)}
+.opt.wrong .k{background:var(--bad); color:#fff}
+.opt.dim{opacity:.45}
+.explain{padding:.75em 1em; border-radius:.5em; font-size:.94em; display:flex; flex-direction:column; gap:.3em}
+.explain.good{background:var(--ok-soft); border-left:4px solid var(--ok); color:var(--ok)}
+.explain.bad{background:var(--bad-soft); border-left:4px solid var(--bad); color:var(--bad)}
+.explain b{font-size:1.05em}
+
+/* Diagram components */
+.diagram-flow{display:flex; align-items:center; justify-content:center; gap:.6em; flex-wrap:wrap; padding:1em 0}
+.flow-step{background:var(--panel); border:2px solid var(--accent); border-radius:.6em; padding:.7em 1.1em; text-align:center; font-weight:700; box-shadow:0 3px 8px rgba(15,27,58,.05)}
+.flow-arrow{font-size:1.6em; color:var(--accent); font-weight:800}
+
+/* TOC */
+.toc{position:fixed; inset:0; z-index:20; background:var(--scrim); padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px)); overflow-y:auto}
+.toc-panel{max-width:44em; margin:0 auto; background:var(--panel); border:1px solid var(--line); border-radius:.8em; padding:1.2em 1.4em; display:grid; gap:.3em; font-size:.88em}
+.toc-panel h3{margin-top:.7em; font-size:1em}
+.toc-item{display:flex; gap:.7em; align-items:baseline; background:none; border:0; text-align:left; padding:.28em .45em; border-radius:.35em; width:100%}
+.toc-item:hover{background:var(--panel-2)}
+.toc-item.now{background:var(--panel-2); font-weight:700}
+.toc-item .n{flex:none; width:2em; color:var(--muted); font-variant-numeric:tabular-nums}
+.toc-item.q{color:var(--pink)}
+
+footer{background:var(--panel); border-top:1px solid var(--line)}
+.nav{display:flex; align-items:center; justify-content:space-between; gap:.6em; padding-block:.55em}
+.keys{font-size:.78em; color:var(--muted); display:flex; gap:.9em; flex-wrap:wrap}
+kbd{background:var(--panel-2); border:1px solid var(--line); border-radius:.3em; padding:.1em .45em; font-family:var(--f-mono); font-size:.9em}
+
+@media (max-width:640px){
+  body{font-size:15px}
+  .keys{display:none}
+  .q-text{font-size:1.3em}
+  .sel button{padding:.25em .6em}
+}
+</style>
+</head>
+<body data-lesson="0">
+<header>
+  <div class="top wrap">
+    <a class="ghost" href="index.html">← Unit 1 Hub</a>
+    <span class="brand">Unit 1 · Lesson 1.1 · Grade 9</span>
+    <nav class="sel" aria-label="Lessons">
+      <button class="on" type="button" data-l="0">Overview</button>
+      <button type="button" data-l="1">1.1.1 Concepts</button>
+      <button type="button" data-l="2">1.1.1 Characteristics</button>
+      <button type="button" data-l="3">1.1.2 Applications</button>
+      <button type="button" data-l="4">1.1.3 IPOS &amp; Block Diagram</button>
+      <button type="button" data-l="5">Review Quiz</button>
+    </nav>
+    <div class="tools">
+      <span class="count" id="count">1 / --</span>
+      <button class="ghost" id="tocBtn" type="button" aria-haspopup="dialog">Contents</button>
+      <button class="ghost" id="fsBtn" type="button">Full screen</button>
+    </div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<main class="wrap" id="main">
+
+<!-- ==================== 0. OVERVIEW ==================== -->
+<section class="slide active" data-lesson="0" data-title="Overview">
+  <span class="eyebrow">Lesson 1.1 · Rising School Level Computer Science Grade 9</span>
+  <h1>Introduction to Computer Systems</h1>
+  <p class="lead">Explore the definition, core characteristics, modern applications, and the foundational IPOS architecture of computer systems based on the CDC Nepal curriculum.</p>
+  <div class="lessons">
+    <button class="card a" type="button" data-go="1">
+      <span class="eyebrow" style="color:var(--blue)">Part 1 · Concepts</span>
+      <h3 style="color:var(--blue)">Definition &amp; Components</h3>
+      <p style="color:var(--fg);font-size:.92em">Latin origin <i>Computare</i>, system concept, and the 4 key elements (Hardware, Software, Data, User).</p>
+    </button>
+    <button class="card b" type="button" data-go="5">
+      <span class="eyebrow" style="color:var(--green)">Part 2 · Features</span>
+      <h3 style="color:var(--green)">7 Core Characteristics</h3>
+      <p style="color:var(--fg);font-size:.92em">Speed (GHz, ms/ns/ps), Accuracy &amp; GIGO, Diligence, Versatility, Storage units, Automation, and Reliability.</p>
+    </button>
+    <button class="card c" type="button" data-go="19">
+      <span class="eyebrow" style="color:var(--amber)">Part 3 · Real World</span>
+      <h3 style="color:var(--amber)">Application Areas</h3>
+      <p style="color:var(--fg);font-size:.92em">Education (CAL/CBT), Healthcare (CAS, CT, MRI), Smart Agriculture, E-Governance, and Science.</p>
+    </button>
+    <button class="card d" type="button" data-go="26">
+      <span class="eyebrow" style="color:var(--teal)">Part 4 · Architecture</span>
+      <h3 style="color:var(--teal)">IPOS Cycle &amp; CPU Diagram</h3>
+      <p style="color:var(--fg);font-size:.92em">Input, Processing (ALU, CU, Registers), Output (Softcopy vs Hardcopy), and Primary vs Secondary Storage.</p>
+    </button>
+    <button class="card e" type="button" data-go="34">
+      <span class="eyebrow" style="color:var(--violet)">Part 5 · Assessment</span>
+      <h3 style="color:var(--violet)">CDC Textbook Exercises</h3>
+      <p style="color:var(--fg);font-size:.92em">Comprehensive review quiz containing all 22 official CDC textbook multiple-choice questions.</p>
+    </button>
+  </div>
+</section>
+
+<!-- ==================== 1. DEFINITION & COMPONENTS ==================== -->
+<section class="slide" data-lesson="1" data-title="Origin of the word Computer">
+  <span class="eyebrow">1.1.1 · Definition &amp; Concepts</span>
+  <h2>Origin of the Word "Computer"</h2>
+  <p class="def"><small>Etymology</small>The word <b>computer</b> is derived from the Latin word <b>"Computare"</b>, which means <b>to calculate</b> or <b>to compute</b>.</p>
+  <div class="grid2">
+    <div class="box">
+      <h3>Historical Context</h3>
+      <p>Originally, a "computer" was a human who performed calculations. Today, it refers to an ultra-fast electronic machine capable of performing millions and billions of complex computations in a fraction of a second.</p>
+    </div>
+    <div class="box hi">
+      <h3>Core Purpose</h3>
+      <p>Computers do not just calculate numbers; they manipulate symbols, images, text, sound, video, and control automated robotic machines across the globe.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c1"></section>
+
+<section class="slide" data-lesson="1" data-title="Formal Definition">
+  <span class="eyebrow">1.1.1 · Definition &amp; Concepts</span>
+  <h2>What is a Computer?</h2>
+  <p class="def"><small>Textbook Definition</small>A <b>computer</b> is an electronic machine that accepts data and instructions from the user, processes the data according to the given set of instructions, stores and gives the information (result) as output.</p>
+  <div class="grid3">
+    <div class="box">
+      <h3>1. Electronic Machine</h3>
+      <p>Operates on electrical circuits and binary signals (0s and 1s) without mechanical friction, achieving incredible speed.</p>
+    </div>
+    <div class="box">
+      <h3>2. Programmable</h3>
+      <p>Follows a user-supplied program (ordered list of instructions) to accomplish any task it is configured to execute.</p>
+    </div>
+    <div class="box">
+      <h3>3. Data $	o$ Information</h3>
+      <p>Transforms unorganized raw facts (data) into meaningful, structured, and actionable results (information).</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-lesson="1" data-title="Why called a System">
+  <span class="eyebrow">1.1.1 · Definition &amp; Concepts</span>
+  <h2>Why is it Called a "Computer System"?</h2>
+  <p class="note">A <b>system</b> is defined as a collection of integrated components working together to achieve a common goal.</p>
+  <div class="grid2">
+    <div class="box">
+      <h3>Integrated Collaboration</h3>
+      <p>A computer cannot perform useful work with hardware alone. It requires software to provide logic, data to process, and a user to give commands. Since these four elements work as a synchronized unit, it is termed a <b>Computer System</b>.</p>
+    </div>
+    <div class="box">
+      <h3>Four Key Elements of a Computer System:</h3>
+      <ul style="margin:0;padding-left:1.2em;line-height:1.6">
+        <li><b>Hardware:</b> The physical, touchable machinery (Keyboard, CPU, RAM, Monitor).</li>
+        <li><b>Software:</b> The set of programs &amp; instructions (Windows, Linux, Python, Word).</li>
+        <li><b>Data:</b> Raw, unorganized facts, figures, text, numbers, and images.</li>
+        <li><b>User (Liveware):</b> The person who operates, provides input, and utilizes output.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c2"></section>
+<section class="slide mcq" data-lesson="1" data-q="c3"></section>
+
+<!-- ==================== 2. CHARACTERISTICS OF COMPUTER ==================== -->
+<section class="slide" data-lesson="2" data-title="Characteristics Overview">
+  <span class="eyebrow">1.1.1 · Features &amp; Characteristics</span>
+  <h2>7 Core Characteristics of Computers</h2>
+  <p class="lead">Computers have transformed human civilization because of 7 remarkable features that surpass human capabilities:</p>
+  <div class="grid4">
+    <div class="box"><h3>1. High Speed</h3><p>Executes billions of instructions per second (GHz/IPS).</p></div>
+    <div class="box"><h3>2. Accuracy</h3><p>Flawless precision guided by the GIGO principle.</p></div>
+    <div class="box"><h3>3. Diligence</h3><p>Tireless performance without fatigue or boredom.</p></div>
+    <div class="box"><h3>4. Versatility</h3><p>Multi-talented adaptability across varied domains.</p></div>
+    <div class="box"><h3>5. Storage</h3><p>Stores immense volumes of data permanently or in RAM.</p></div>
+    <div class="box"><h3>6. Automation</h3><p>Self-directed program execution without manual aid.</p></div>
+    <div class="box"><h3>7. Reliability</h3><p>Dependable, repeatable consistency in critical systems.</p></div>
+    <div class="box hi"><h3>No Feeling / IQ</h3><p>Dependent on human programming; cannot think independently.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-lesson="2" data-title="Characteristic 1: Speed">
+  <span class="eyebrow">1.1.1 · Characteristics</span>
+  <h2>1. High Speed</h2>
+  <p class="def"><small>Processing Speed</small>Computers complete complex calculations in a tiny fraction of a second that would take humans days, months, or years to finish.</p>
+  <div class="grid2">
+    <div class="box">
+      <h3>Clock Speed: Hertz (Hz)</h3>
+      <p>CPU processing speed depends directly on its internal clock frequency, measured in <b>Hertz (Hz)</b>, <b>Megahertz (MHz)</b>, or <b>Gigahertz (GHz)</b> (1 GHz = 1 billion cycles per second).</p>
+      <p>Large servers and supercomputers measure speed in <b>MIPS</b> (Million Instructions Per Second) or <b>FLOPS</b> (Floating-point Operations Per Second).</p>
+    </div>
+    <div class="box">
+      <h3>Time Fractions of a Second:</h3>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Unit</th><th>Symbol</th><th>Multiple</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><b>Millisecond</b></td><td>ms</td><td>10⁻³ s</td><td>1 thousandth of a second</td></tr>
+            <tr><td><b>Microsecond</b></td><td>μs</td><td>10⁻⁶ s</td><td>1 millionth of a second</td></tr>
+            <tr><td><b>Nanosecond</b></td><td>ns</td><td>10⁻⁹ s</td><td>1 billionth of a second</td></tr>
+            <tr class="hirow"><td><b>Picosecond</b></td><td>ps</td><td>10⁻¹² s</td><td>1 trillionth of a second</td></tr>
+            <tr><td><b>Femtosecond</b></td><td>fs</td><td>10⁻¹⁵ s</td><td>1 quadrillionth of a second</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="2" data-q="c4"></section>
+<section class="slide mcq" data-lesson="2" data-q="c5"></section>
+
+<section class="slide" data-lesson="2" data-title="Characteristic 2: Accuracy & GIGO">
+  <span class="eyebrow">1.1.1 · Characteristics</span>
+  <h2>2. Accuracy &amp; the GIGO Principle</h2>
+  <p class="def"><small>Precision</small>Computers perform calculations with virtually 100% precision. Unlike humans, a computer never makes calculation mistakes due to distraction or exhaustion.</p>
+  <div class="grid2">
+    <div class="box hi">
+      <h3 style="color:var(--pink)">The GIGO Concept (Garbage In, Garbage Out)</h3>
+      <p>A computer strictly obeys instructions. If wrong data or incorrect formulas are entered by a human user, the resulting output will inevitably be wrong.</p>
+      <p><b>Example:</b> If a teacher mistakenly inputs 900 instead of 90 for a student's marks, the computer will accurately calculate a faulty total and rank. The error lies with human input, not computer calculation.</p>
+    </div>
+    <div class="box">
+      <h3>Hardware &amp; Circuit Integrity</h3>
+      <p>Inside the CPU and memory, built-in parity checks and error-correcting code (ECC) ensure that electronic bit-flips are detected and corrected automatically.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="2" data-q="c6"></section>
+
+<section class="slide" data-lesson="2" data-title="Characteristic 3: Diligence">
+  <span class="eyebrow">1.1.1 · Characteristics</span>
+  <h2>3. Diligence (Tireless Operation)</h2>
+  <p class="def"><small>Textbook Definition</small><b>Diligence</b> is the ability of a computer to work continuously for long periods without getting tired, losing focus, or feeling bored.</p>
+  <div class="grid2">
+    <div class="box">
+      <h3>Human Limitation vs. Computer Strength</h3>
+      <p>Humans performing repetitive work (like checking 10,000 exam sheets or sorting rows in a spreadsheet) suffer from fatigue, boredom, and reduced speed over time.</p>
+      <p>A computer performs the 10,000,000th operation with the exact same speed, precision, and focus as the 1st operation.</p>
+    </div>
+    <div class="box">
+      <h3>Real-World Continuous Systems</h3>
+      <ul style="margin:0;padding-left:1.2em;line-height:1.6">
+        <li>Hospital ICU patient monitors running 24/7/365.</li>
+        <li>Banking servers processing global ATM transactions.</li>
+        <li>Air traffic radar and communication control towers.</li>
+        <li>Telecommunication network routing switches.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="2" data-q="c7"></section>
+
+<section class="slide" data-lesson="2" data-title="Characteristic 4: Versatility">
+  <span class="eyebrow">1.1.1 · Characteristics</span>
+  <h2>4. Versatility (Multi-purpose)</h2>
+  <p class="def"><small>Adaptability</small><b>Versatility</b> is the ability of a computer to perform a wide variety of tasks across completely different fields.</p>
+  <div class="grid3">
+    <div class="box">
+      <h3>In an Office or School</h3>
+      <p>The same computer can draft documents, compute student report cards in Excel, edit video lectures, and play soothing music simultaneously.</p>
+    </div>
+    <div class="box">
+      <h3>In a Hospital</h3>
+      <p>It processes MRI scans, maintains patient health histories, monitors heart rates, and controls robotic surgery arms.</p>
+    </div>
+    <div class="box">
+      <h3>In Modern Vehicles</h3>
+      <p>Embedded computer microcontrollers manage engine fuel injection, anti-lock brakes (ABS), GPS route navigation, and self-parking.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="2" data-q="c8"></section>
+
+<section class="slide" data-lesson="2" data-title="Characteristic 5: Storage Capacity">
+  <span class="eyebrow">1.1.1 · Characteristics</span>
+  <h2>5. Storage Capacity &amp; Memory Units</h2>
+  <p class="def"><small>Data Retention</small>Computers can store enormous amounts of data in tiny physical spaces, allowing instant search, retrieval, and permanent archival.</p>
+  <div class="grid2">
+    <div class="box">
+      <h3>Primary vs. Secondary Storage</h3>
+      <p><b>Primary Storage (RAM/Cache):</b> Temporary, ultra-fast memory holding data currently in use by the CPU.</p>
+      <p><b>Secondary Storage (SSD/HDD):</b> Permanent non-volatile storage holding files, videos, databases, and OS software even when powered off.</p>
+    </div>
+    <div class="box">
+      <h3>Standard Storage Units:</h3>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Unit</th><th>Symbol</th><th>Equivalent Value</th></tr></thead>
+          <tbody>
+            <tr><td><b>Bit</b></td><td>b</td><td>Single binary digit: 0 or 1 (Smallest unit)</td></tr>
+            <tr><td><b>Nibble</b></td><td>—</td><td>4 bits</td></tr>
+            <tr><td><b>Byte</b></td><td>B</td><td>8 bits (Holds 1 alphanumeric character)</td></tr>
+            <tr class="hirow"><td><b>Kilobyte</b></td><td>KB</td><td>1,024 Bytes (2¹⁰ B)</td></tr>
+            <tr><td><b>Megabyte</b></td><td>MB</td><td>1,024 KB (2²⁰ B)</td></tr>
+            <tr><td><b>Gigabyte</b></td><td>GB</td><td>1,024 MB (2³⁰ B)</td></tr>
+            <tr><td><b>Terabyte</b></td><td>TB</td><td>1,024 GB (2⁴⁰ B)</td></tr>
+            <tr><td><b>Petabyte</b></td><td>PB</td><td>1,024 TB (2⁵⁰ B)</td></tr>
+            <tr><td><b>Exabyte</b></td><td>EB</td><td>1,024 PB (2⁶⁰ B)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="2" data-q="c9"></section>
+<section class="slide mcq" data-lesson="2" data-q="c10"></section>
+<section class="slide mcq" data-lesson="2" data-q="c11"></section>
+
+<section class="slide" data-lesson="2" data-title="Characteristics 6 & 7: Automation & Reliability">
+  <span class="eyebrow">1.1.1 · Characteristics</span>
+  <h2>6. Automation &amp; 7. Reliability</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>6. Automation</h3>
+      <p class="def"><small>Definition</small>Once loaded with a program, a computer executes tasks independently without requiring step-by-step human intervention.</p>
+      <p>The CPU carries out a continuous cycle: <b>Fetch $	o$ Decode $	o$ Execute</b>. Examples include automatic backups, self-checkout kiosks, washing machine controllers, and scheduled system updates.</p>
+    </div>
+    <div class="box">
+      <h3>7. Reliability</h3>
+      <p class="def"><small>Definition</small>Reliability is the trustworthiness and error-free consistency of computer hardware and software over extended periods.</p>
+      <p>Modern computers are engineered with low failure rates, enabling critical operations like international bank transactions and air traffic control to proceed safely without human panic.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="2" data-q="c12"></section>
+<section class="slide mcq" data-lesson="2" data-q="c13"></section>
+
+<!-- ==================== 3. APPLICATION AREAS ==================== -->
+<section class="slide" data-lesson="3" data-title="Applications Overview">
+  <span class="eyebrow">1.1.2 · Application Areas</span>
+  <h2>Application Areas of Computer Systems</h2>
+  <p class="lead">Computers have penetrated every aspect of modern human life. Key application areas outlined in the CDC Grade 9 syllabus include:</p>
+  <div class="grid4">
+    <div class="box"><h3>1. Education</h3><p>CAL, CBT, WBT, virtual labs, and digital libraries.</p></div>
+    <div class="box"><h3>2. Healthcare</h3><p>CT scan, MRI, telemedicine, and robotic surgery (CAS).</p></div>
+    <div class="box"><h3>3. Business</h3><p>E-commerce, accounting, banking ATMs, and supply chain.</p></div>
+    <div class="box"><h3>4. Entertainment</h3><p>3D animation, gaming, music production, and streaming.</p></div>
+    <div class="box"><h3>5. Agriculture</h3><p>Soil sensors, drone crop scouting, and smart irrigation.</p></div>
+    <div class="box"><h3>6. Science</h3><p>Space research, molecular modeling, and simulations.</p></div>
+    <div class="box"><h3>7. Government</h3><p>E-governance, Nagarik app, tax portals, and census.</p></div>
+    <div class="box"><h3>8. Communication</h3><p>Instant messaging, email, and video conferences.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-lesson="3" data-title="Education & Healthcare">
+  <span class="eyebrow">1.1.2 · Applications</span>
+  <h2>Computers in Education &amp; Healthcare</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Education: CAL, CBT &amp; WBT</h3>
+      <ul style="margin:0;padding-left:1.2em;line-height:1.6">
+        <li><b>CAL (Computer Assisted Learning):</b> Interactive software that teaches students step-by-step with instant feedback.</li>
+        <li><b>CBT (Computer Based Training):</b> Offline courseware modules used by students and professionals.</li>
+        <li><b>WBT (Web Based Training):</b> Online learning platforms (like Coursera, Khan Academy, and School Portals).</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Healthcare: Advanced Diagnostics</h3>
+      <ul style="margin:0;padding-left:1.2em;line-height:1.6">
+        <li><b>Medical Imaging:</b> CT Scan (Computed Tomography) and MRI (Magnetic Resonance Imaging) generate cross-sectional 3D body scans.</li>
+        <li><b>CAS (Computer Aided Surgery):</b> Robotic arms and 3D imaging assist surgeons during delicate micro-operations.</li>
+        <li><b>Telemedicine:</b> Doctors examine and prescribe medicines to patients in remote rural areas over high-speed networks.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="3" data-q="c14"></section>
+<section class="slide mcq" data-lesson="3" data-q="c15"></section>
+
+<section class="slide" data-lesson="3" data-title="Agriculture & Government">
+  <span class="eyebrow">1.1.2 · Applications</span>
+  <h2>Smart Agriculture &amp; E-Governance</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Smart Agriculture &amp; Precision Farming</h3>
+      <p>Computers help Nepalese farmers modernize agricultural practices:</p>
+      <ul style="margin:0;padding-left:1.2em;line-height:1.6">
+        <li><b>IoT Soil Sensors:</b> Measure soil moisture, nitrogen, and pH in real-time to automate drip irrigation.</li>
+        <li><b>Agricultural Drones:</b> Scan crop fields from the air to detect pest infections and apply localized fertilizer.</li>
+        <li><b>Weather Forecasting:</b> Satellite models predict monsoons and frost, protecting crops before storms hit.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>E-Governance &amp; Public Services</h3>
+      <p>Streamlines public administration and reduces citizen queues:</p>
+      <ul style="margin:0;padding-left:1.2em;line-height:1.6">
+        <li><b>Nagarik App (Nepal):</b> Unifies citizenship, passport, PAN card, social security, and voter ID records into a single smartphone app.</li>
+        <li><b>Digital Tax &amp; Customs:</b> Online payment of vehicle taxes, inland revenue, and land registration.</li>
+        <li><b>Traffic Control:</b> Smart CCTV cameras and AI traffic lights manage vehicle flow in metropolitan cities.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="3" data-q="c16"></section>
+<section class="slide mcq" data-lesson="3" data-q="c17"></section>
+
+<!-- ==================== 4. FUNCTIONS & IPOS CYCLE ==================== -->
+<section class="slide" data-lesson="4" data-title="The IPOS Cycle">
+  <span class="eyebrow">1.1.3 · Architecture &amp; Functions</span>
+  <h2>The IPOS Cycle Framework</h2>
+  <p class="def"><small>Information Processing Cycle</small>The <b>IPOS cycle</b> (<b>I</b>nput, <b>P</b>rocess, <b>O</b>utput, <b>S</b>torage) represents the fundamental workflow of data through any computer system.</p>
+  
+  <div class="diagram-flow">
+    <div class="flow-step" style="border-color:var(--blue)">
+      <span class="eyebrow" style="color:var(--blue)">Step 1</span>
+      <div><b>INPUT</b></div>
+      <small style="color:var(--muted)">Keyboard, Mouse, Mic</small>
+    </div>
+    <div class="flow-arrow">➔</div>
+    <div class="flow-step" style="border-color:var(--green)">
+      <span class="eyebrow" style="color:var(--green)">Step 2</span>
+      <div><b>PROCESS</b></div>
+      <small style="color:var(--muted)">CPU (ALU, CU, Reg)</small>
+    </div>
+    <div class="flow-arrow">➔</div>
+    <div class="flow-step" style="border-color:var(--amber)">
+      <span class="eyebrow" style="color:var(--amber)">Step 3</span>
+      <div><b>OUTPUT</b></div>
+      <small style="color:var(--muted)">Monitor, Printer, Audio</small>
+    </div>
+  </div>
+  <div style="text-align:center">
+    <div class="flow-arrow" style="line-height:1">⇅</div>
+    <div class="flow-step" style="display:inline-block; border-color:var(--teal)">
+      <span class="eyebrow" style="color:var(--teal)">Step 4</span>
+      <div><b>STORAGE</b> (Primary: RAM / Secondary: SSD)</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="4" data-q="c18"></section>
+
+<section class="slide" data-lesson="4" data-title="Block Diagram of Computer System">
+  <span class="eyebrow">1.1.3 · Architecture</span>
+  <h2>Block Diagram of a Computer System</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Core Hardware Units</h3>
+      <ol style="margin:0;padding-left:1.2em;line-height:1.6">
+        <li><b>Input Unit:</b> Receives external signals and converts human data into machine-readable binary code.</li>
+        <li><b>Central Processing Unit (CPU):</b> The "brain" that controls operations and performs calculations.</li>
+        <li><b>Memory Unit:</b> Stores instructions and data temporarily (RAM) or permanently (Secondary Storage).</li>
+        <li><b>Output Unit:</b> Converts binary results back into human-understandable visual, printed, or audio forms.</li>
+      </ol>
+    </div>
+    <div class="box hi">
+      <h3>Internal CPU Architecture</h3>
+      <ul style="margin:0;padding-left:1.2em;line-height:1.6">
+        <li><b>Control Unit (CU):</b> The supervisor / traffic cop. Manages and coordinates data movement between CPU, memory, and I/O devices.</li>
+        <li><b>Arithmetic Logic Unit (ALU):</b> Performs mathematical calculations (+, -, *, /) and logical comparisons (&gt;, &lt;, =, AND, OR, NOT).</li>
+        <li><b>Registers:</b> High-speed internal memory cells that hold immediate operands and instruction addresses for instantaneous access.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="4" data-q="c19"></section>
+<section class="slide mcq" data-lesson="4" data-q="c20"></section>
+<section class="slide mcq" data-lesson="4" data-q="c21"></section>
+
+<section class="slide" data-lesson="4" data-title="Output: Softcopy vs Hardcopy">
+  <span class="eyebrow">1.1.3 · Output Unit</span>
+  <h2>Softcopy vs. Hardcopy Output</h2>
+  <p class="lead">The output unit delivers processed information in two distinct forms:</p>
+  <div class="grid2">
+    <div class="box">
+      <h3 style="color:var(--blue)">Softcopy Output (Digital &amp; Intangible)</h3>
+      <p class="def"><small>Definition</small>Output displayed in electronic/digital form on a screen or heard via speakers. It cannot be physically touched.</p>
+      <ul style="margin:0;padding-left:1.2em;line-height:1.5">
+        <li><b>Devices:</b> Monitors (LCD, LED, OLED), multimedia projectors, speakers, headphones.</li>
+        <li><b>Nature:</b> Temporary, easy to edit, requires electricity to view, zero paper waste.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3 style="color:var(--green)">Hardcopy Output (Physical &amp; Tangible)</h3>
+      <p class="def"><small>Definition</small>Output produced on a physical medium like paper or plastic. It can be physically touched and stored in files.</p>
+      <ul style="margin:0;padding-left:1.2em;line-height:1.5">
+        <li><b>Devices:</b> Printers (Laser, Inkjet, Dot Matrix) and Plotters (for large architectural blueprints).</li>
+        <li><b>Nature:</b> Permanent, readable without electricity, cannot be edited once printed.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="4" data-q="c22"></section>
+
+<section class="slide" data-lesson="4" data-title="Storage: Primary vs Secondary">
+  <span class="eyebrow">1.1.3 · Storage Unit</span>
+  <h2>Primary vs. Secondary Storage</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3 style="color:var(--blue)">Primary Storage (Main Memory)</h3>
+      <p>Directly connected to and accessible by the CPU via the system bus.</p>
+      <ul style="margin:0;padding-left:1.2em;line-height:1.6">
+        <li><b>RAM (Random Access Memory):</b> Volatile (erases when power is lost), read/write, holds currently running programs.</li>
+        <li><b>ROM (Read Only Memory):</b> Non-volatile, permanent, stores bootstrap startup firmware (BIOS/UEFI).</li>
+        <li><b>Cache Memory:</b> Extremely high-speed SRAM located between CPU and RAM to store frequently accessed data.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3 style="color:var(--amber)">Secondary Storage (Auxiliary Memory)</h3>
+      <p>Provides permanent, non-volatile mass storage for programs, games, and user documents.</p>
+      <ul style="margin:0;padding-left:1.2em;line-height:1.6">
+        <li><b>Solid State Drive (SSD):</b> Modern flash memory without moving parts; extremely fast read/write speeds.</li>
+        <li><b>Hard Disk Drive (HDD):</b> Magnetic platters with read/write heads; high capacity at low cost.</li>
+        <li><b>Portable Media:</b> USB flash drives (Pen drives), SD memory cards, and Optical discs (CD, DVD, Blu-ray).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="4" data-q="c23"></section>
+<section class="slide mcq" data-lesson="4" data-q="c24"></section>
+
+<!-- ==================== 5. TEXTBOOK REVIEW & MODEL ANSWERS ==================== -->
+<section class="slide" data-lesson="5" data-title="Textbook Short Answer Review">
+  <span class="eyebrow">CDC Curriculum Review · Grade 9</span>
+  <h2>Official Textbook Questions &amp; Answers</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Key Definitions to Memorize</h3>
+      <p><b>Q: What is a computer?</b><br>
+      An electronic machine that accepts data/instructions, processes them, stores them, and produces meaningful output.</p>
+      <p><b>Q: Why is it called an Information Processing Machine?</b><br>
+      Because it converts meaningless raw facts (data) into structured, decision-ready information through the IPOS cycle.</p>
+      <p><b>Q: Explain the phrase 'Garbage In, Garbage Out' (GIGO):</b><br>
+      The accuracy of computer output is strictly bound to the accuracy of input. If erroneous data is entered, the output will also be incorrect.</p>
+    </div>
+    <div class="box">
+      <h3>Differences to Master</h3>
+      <p><b>Softcopy vs. Hardcopy Output:</b><br>
+      Softcopy is electronic, screen-based, and intangible; Hardcopy is printed on physical paper and tangible.</p>
+      <p><b>Primary Memory vs. Secondary Memory:</b><br>
+      Primary (RAM) is volatile, small-capacity, and directly accessed by CPU; Secondary (SSD/HDD) is non-volatile, large-capacity, and permanent.</p>
+      <p><b>ALU vs. CU:</b><br>
+      ALU performs arithmetic and logic; CU controls and coordinates data flow like a traffic manager.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-lesson="5" data-title="Lesson 1.1 Complete">
+  <span class="eyebrow" style="color:var(--ok)">Lesson 1.1 Complete · CDC Grade 9</span>
+  <h1>Congratulations!</h1>
+  <p class="lead">You have completed all sections of <b>Lesson 1.1: Introduction to Computer Systems</b>, including all concept checkpoints and textbook multiple-choice questions.</p>
+  <div class="grid3">
+    <div class="box hi" style="border-color:var(--ok)">
+      <h3 style="color:var(--ok)">Concept Mastery</h3>
+      <p>You learned computer etymology, the 4 components of a system, 7 core characteristics, and modern real-world applications.</p>
+    </div>
+    <div class="box hi" style="border-color:var(--blue)">
+      <h3 style="color:var(--blue)">Architecture Mastery</h3>
+      <p>You mastered the IPOS cycle, CPU internal units (ALU, CU, Registers), output forms, and memory hierarchy.</p>
+    </div>
+    <div class="box hi" style="border-color:var(--violet)">
+      <h3 style="color:var(--violet)">Next Lesson</h3>
+      <p>Continue to <b>Lesson 1.2: Input Devices</b> to explore keyboard mechanisms, optical scanners, and biometric sensors!</p>
+    </div>
+  </div>
+  <div style="margin-top:.6em">
+    <a class="ghost" href="index.html" style="font-size:1.05em;padding:.6em 1.2em;font-weight:700">← Return to Unit 1 Hub</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="nav wrap">
+    <div class="keys">
+      <span><kbd>←</kbd> <kbd>→</kbd> Navigate slides</span>
+      <span><kbd>1</kbd>–<kbd>4</kbd> / <kbd>A</kbd>–<kbd>D</kbd> Answer MCQ</span>
+      <span><kbd>T</kbd> Table of contents</span>
+      <span><kbd>F</kbd> Fullscreen</span>
+    </div>
+    <div style="display:flex;gap:.5em">
+      <button class="ghost" id="prevBtn" type="button">Previous</button>
+      <button class="ghost" id="nextBtn" type="button" style="border-color:var(--accent,var(--blue));font-weight:700">Next</button>
+    </div>
+  </div>
+</footer>
+
+<!-- Table of Contents Modal -->
+<div class="toc" id="toc" hidden>
+  <div class="toc-panel" id="tocPanel"></div>
+</div>
+
+<script>
+(function(){
+  var LESSONS = {"0": "Overview & Objectives", "1": "1.1.1 Computer Concepts & Definition", "2": "1.1.1 Characteristics of Computer", "3": "1.1.2 Modern Application Areas", "4": "1.1.3 IPOS Cycle & Block Diagram", "5": "Review Exercises & Textbook Quiz"};
+  var MCQ = {
+  "c1": {
+    "q": "The word \"computer\" is derived from which Latin word?",
+    "o": [
+      "Compositum",
+      "Computare",
+      "Communis",
+      "Computator"
+    ],
+    "a": 1,
+    "e": "The word computer comes from the Latin word 'Computare', which means to calculate."
+  },
+  "c2": {
+    "q": "Why is a computer referred to as a 'system'?",
+    "o": [
+      "Because it only runs on electricity",
+      "Because it is expensive and complex",
+      "Because it is an integrated group of components working toward a common goal",
+      "Because it uses a keyboard and mouse"
+    ],
+    "a": 2,
+    "e": "A computer is a system because it is a combination of integrated hardware, software, data, and users working together to achieve a specific objective."
+  },
+  "c3": {
+    "q": "Which of the following is NOT one of the four key elements of a computer system?",
+    "o": [
+      "Hardware",
+      "Software",
+      "Internet router",
+      "User"
+    ],
+    "a": 2,
+    "e": "The four fundamental elements are Hardware (physical parts), Software (programs), Data (raw facts), and User (the operator)."
+  },
+  "c4": {
+    "q": "What is the processing speed of a modern computer CPU primarily measured in?",
+    "o": [
+      "Kilograms",
+      "Hertz (MHz / GHz)",
+      "Liters",
+      "Meters per second"
+    ],
+    "a": 1,
+    "e": "Computer processing speed is measured in Hertz (Hz), with modern processors operating in Gigahertz (GHz) and Instructions Per Second (IPS)."
+  },
+  "c5": {
+    "q": "Which of the following execution time units is the smallest?",
+    "o": [
+      "Millisecond (10\u207b\u00b3 s)",
+      "Microsecond (10\u207b\u2076 s)",
+      "Nanosecond (10\u207b\u2079 s)",
+      "Picosecond (10\u207b\u00b9\u00b2 s)"
+    ],
+    "a": 3,
+    "e": "Among these, a picosecond (10\u207b\u00b9\u00b2 second) is the smallest: 1 ps = one trillionth of a second."
+  },
+  "c6": {
+    "q": "What does the computer principle 'GIGO' stand for?",
+    "o": [
+      "Great Input, Great Output",
+      "Garbage In, Garbage Out",
+      "Global Input, Global Output",
+      "General Information, General Output"
+    ],
+    "a": 1,
+    "e": "GIGO stands for 'Garbage In, Garbage Out'. If incorrect data or instructions are entered, the output will also be incorrect."
+  },
+  "c7": {
+    "q": "Which characteristic allows a computer to work for days without fatigue, boredom, or loss of concentration?",
+    "o": [
+      "Speed",
+      "Accuracy",
+      "Diligence",
+      "Versatility"
+    ],
+    "a": 2,
+    "e": "Diligence means the ability to perform repetitive tasks continuously without getting tired, distracted, or losing accuracy."
+  },
+  "c8": {
+    "q": "What does 'versatility' mean in the context of computers?",
+    "o": [
+      "The ability to execute calculations fast",
+      "The ability to perform a wide range of different tasks",
+      "The ability to work without electricity",
+      "The ability to repair damaged hardware"
+    ],
+    "a": 1,
+    "e": "Versatility refers to a computer's capability to carry out varied jobs in education, business, healthcare, research, and entertainment."
+  },
+  "c9": {
+    "q": "What is the smallest unit of digital data storage in a computer?",
+    "o": [
+      "Nibble",
+      "Byte",
+      "Bit",
+      "Kilobyte"
+    ],
+    "a": 2,
+    "e": "A Bit (binary digit: 0 or 1) is the fundamental and smallest unit of computer data storage."
+  },
+  "c10": {
+    "q": "How many bytes are equivalent to exactly one Kilobyte (KB)?",
+    "o": [
+      "100 Bytes",
+      "512 Bytes",
+      "1,000 Bytes",
+      "1,024 Bytes"
+    ],
+    "a": 3,
+    "e": "In binary computer storage, 1 Kilobyte (KB) equals 1,024 Bytes (2\u00b9\u2070 bytes)."
+  },
+  "c11": {
+    "q": "How many bits are grouped together to form one 'Nibble'?",
+    "o": [
+      "2 bits",
+      "4 bits",
+      "8 bits",
+      "16 bits"
+    ],
+    "a": 1,
+    "e": "A nibble is a group of 4 bits (half of a byte)."
+  },
+  "c12": {
+    "q": "A computer's ability to carry out a sequence of instructions automatically without human intervention is called:",
+    "o": [
+      "Automation",
+      "Manual control",
+      "Diligence",
+      "GIGO"
+    ],
+    "a": 0,
+    "e": "Automation means a computer can fetch, decode, and execute instructions on its own once the program is started."
+  },
+  "c13": {
+    "q": "Which characteristic ensures computers produce consistent, dependable results in safety-critical systems like air traffic control?",
+    "o": [
+      "Automation",
+      "Reliability",
+      "Storage capacity",
+      "Monotony"
+    ],
+    "a": 1,
+    "e": "Reliability is the trustworthiness and consistency of a computer in performing tasks correctly over extended periods."
+  },
+  "c14": {
+    "q": "What does CBT stand for in computer-assisted educational training?",
+    "o": [
+      "Central Binary Technology",
+      "Computer Based Training",
+      "Certified Business Technique",
+      "Communication Broadcast Transmission"
+    ],
+    "a": 1,
+    "e": "CBT stands for Computer Based Training, where students learn using specialized educational software programs."
+  },
+  "c15": {
+    "q": "In which medical application are computers used to assist doctors during surgical operations?",
+    "o": [
+      "Computer Aided Surgery (CAS)",
+      "E-commerce",
+      "ATM transactions",
+      "Graphic rendering"
+    ],
+    "a": 0,
+    "e": "CAS (Computer Aided Surgery) uses 3D computer models and robotic precision to guide and assist surgical procedures."
+  },
+  "c16": {
+    "q": "What is the primary role of computers in modern smart agriculture?",
+    "o": [
+      "Replacing soil entirely",
+      "Monitoring soil sensors, weather predictions, and crop health via drones",
+      "Watering crops without any water source",
+      "Transporting grain manually"
+    ],
+    "a": 1,
+    "e": "Computers in agriculture process data from soil moisture sensors, weather stations, and drone imaging to optimize irrigation and crop yield."
+  },
+  "c17": {
+    "q": "Which Nepalese government mobile initiative is an example of digital public service (e-governance)?",
+    "o": [
+      "Instagram",
+      "Nagarik App",
+      "Photoshop",
+      "Steam"
+    ],
+    "a": 1,
+    "e": "Nagarik App is an official e-governance platform provided by the Government of Nepal for accessing public records and services."
+  },
+  "c18": {
+    "q": "What does the IPOS cycle stand for in computer systems?",
+    "o": [
+      "Internet, Program, Output, Security",
+      "Input, Process, Output, Storage",
+      "Information, Processing, Operating, System",
+      "Internal, Peripheral, Optical, Software"
+    ],
+    "a": 1,
+    "e": "IPOS stands for Input, Process, Output, and Storage \u2014 the 4 fundamental stages of information processing."
+  },
+  "c19": {
+    "q": "Which unit is known as the 'brain' of the computer system?",
+    "o": [
+      "Input unit",
+      "Central Processing Unit (CPU)",
+      "Secondary storage",
+      "Monitor"
+    ],
+    "a": 1,
+    "e": "The Central Processing Unit (CPU) is known as the brain of the computer because it executes instructions and coordinates all components."
+  },
+  "c20": {
+    "q": "Which CPU component performs mathematical calculations (+, -, *, /) and logical comparisons?",
+    "o": [
+      "Control Unit (CU)",
+      "Arithmetic Logic Unit (ALU)",
+      "Hard Disk",
+      "Power supply"
+    ],
+    "a": 1,
+    "e": "The Arithmetic Logic Unit (ALU) performs arithmetic operations and logical decisions (AND, OR, NOT, comparisons)."
+  },
+  "c21": {
+    "q": "What are 'Registers' inside the CPU?",
+    "o": [
+      "Paper log books",
+      "Super-fast temporary high-speed memory locations inside the CPU",
+      "External storage drives",
+      "Printer ink slots"
+    ],
+    "a": 1,
+    "e": "Registers are tiny, ultra-high-speed memory cells located directly inside the CPU to hold immediate operands and instruction addresses."
+  },
+  "c22": {
+    "q": "What is an example of 'softcopy' output?",
+    "o": [
+      "A printed exam report card",
+      "A paper photograph",
+      "Text and graphics displayed on a monitor screen",
+      "A blueprint plotted on paper"
+    ],
+    "a": 2,
+    "e": "Softcopy output is digital, electronic, and intangible (such as screen displays, audio output, or projector projections)."
+  },
+  "c23": {
+    "q": "Which of the following is categorized as secondary storage?",
+    "o": [
+      "RAM",
+      "ROM",
+      "CPU Registers",
+      "Hard Disk Drive (HDD) / Solid State Drive (SSD)"
+    ],
+    "a": 3,
+    "e": "Hard Disk Drives and Solid State Drives provide permanent, non-volatile secondary storage for files and OS."
+  },
+  "c24": {
+    "q": "What is the primary difference between RAM and ROM?",
+    "o": [
+      "RAM is non-volatile; ROM is volatile",
+      "RAM is temporary and volatile; ROM is permanent and non-volatile",
+      "RAM cannot be rewritten; ROM is read/write",
+      "RAM is secondary storage; ROM is external"
+    ],
+    "a": 1,
+    "e": "RAM loses its contents when power is turned off (volatile); ROM permanently retains its startup instructions (non-volatile)."
+  }
+};
+  var LETTERS = ["A","B","C","D"];
+
+  var main = document.getElementById("main");
+  var slides = Array.prototype.slice.call(main.querySelectorAll(".slide"));
+  var cur = 0;
+
+  function buildMcq(s, key){
+    var d = MCQ[key];
+    if (!d) return;
+    s.dataset.title = "Checkpoint: " + d.q.substring(0, 40) + "...";
+    s.setAttribute("data-title", "Quiz: " + d.q);
+    var html = '<span class="q-tag">Checkpoint Question</span><h2 class="q-text"></h2><div class="opts"></div><div class="explain" hidden></div><button class="ghost reset" type="button" hidden style="margin-top:.4em">Reset question</button>';
+    s.innerHTML = html;
+    s.querySelector(".q-text").textContent = d.q;
+    var box = s.querySelector(".opts");
+    d.o.forEach(function(t, i){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "opt"; b.dataset.i = i;
+      var k = document.createElement("span"); k.className = "k"; k.textContent = LETTERS[i];
+      var tx = document.createElement("span"); tx.textContent = t;
+      b.appendChild(k); b.appendChild(tx);
+      b.addEventListener("click", function(){ answer(s, key, i); });
+      box.appendChild(b);
+    });
+    s.querySelector(".reset").addEventListener("click", function(){ reset(s); });
+  }
+
+  function answer(s, key, i){
+    if (s._done) return;
+    s._done = true;
+    var d = MCQ[key];
+    var opts = s.querySelectorAll(".opt");
+    opts.forEach(function(b, j){
+      b.disabled = true;
+      if (j === d.a) b.classList.add("correct");
+      else if (j === i) b.classList.add("wrong");
+      else b.classList.add("dim");
+    });
+    var ex = s.querySelector(".explain");
+    var good = (i === d.a);
+    ex.className = "explain " + (good ? "good" : "bad");
+    ex.innerHTML = "";
+    var h = document.createElement("b"); h.textContent = good ? "✓ Correct!" : "✗ Not quite. The correct answer is " + LETTERS[d.a] + ".";
+    var p = document.createElement("span"); p.textContent = d.e;
+    ex.appendChild(h); ex.appendChild(p);
+    ex.hidden = false;
+    s.querySelector(".reset").hidden = false;
+  }
+
+  function reset(s){
+    s._done = false;
+    s.querySelectorAll(".opt").forEach(function(b){ b.disabled = false; b.className = "opt"; });
+    s.querySelector(".explain").hidden = true;
+    s.querySelector(".reset").hidden = true;
+  }
+
+  slides.forEach(function(s){ if (s.dataset.q) buildMcq(s, s.dataset.q); });
+
+  function show(idx, skipPush){
+    if (idx < 0) idx = 0;
+    if (idx >= slides.length) idx = slides.length - 1;
+    slides[cur].classList.remove("active");
+    cur = idx;
+    var s = slides[cur];
+    s.classList.add("active");
+    main.scrollTop = 0;
+
+    var l = s.dataset.lesson || "0";
+    document.body.setAttribute("data-lesson", l);
+    document.querySelectorAll(".sel button").forEach(function(b){
+      b.classList.toggle("on", b.dataset.l === l);
+    });
+
+    document.getElementById("count").textContent = (cur + 1) + " / " + slides.length;
+    document.getElementById("bar").style.width = (((cur + 1) / slides.length) * 100) + "%";
+
+    document.getElementById("prevBtn").disabled = (cur === 0);
+    document.getElementById("nextBtn").disabled = (cur === slides.length - 1);
+
+    if (!skipPush) {
+      try { history.replaceState(null, "", "#" + (cur + 1)); } catch(e){}
+    }
+  }
+
+  function fromHash(){
+    var m = location.hash.match(/^#(\d+)$/);
+    if (m) {
+      var n = parseInt(m[1], 10) - 1;
+      if (n >= 0 && n < slides.length) return n;
+    }
+    return 0;
+  }
+
+  document.getElementById("prevBtn").addEventListener("click", function(){ show(cur - 1); });
+  document.getElementById("nextBtn").addEventListener("click", function(){ show(cur + 1); });
+
+  document.querySelectorAll(".sel button").forEach(function(b){
+    b.addEventListener("click", function(){
+      var targetL = b.dataset.l;
+      for (var i = 0; i < slides.length; i++) {
+        if ((slides[i].dataset.lesson || "0") === targetL) {
+          show(i);
+          return;
+        }
+      }
+    });
+  });
+
+  document.querySelectorAll("button[data-go]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var targetIdx = parseInt(b.dataset.go, 10);
+      if (!isNaN(targetIdx) && targetIdx >= 0 && targetIdx < slides.length) {
+        show(targetIdx);
+      }
+    });
+  });
+
+  /* Table of Contents */
+  var toc = document.getElementById("toc");
+  var panel = document.getElementById("tocPanel");
+  function buildToc(){
+    panel.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:.5em"><b>Contents</b><button class="ghost" id="tocClose" type="button">Close (Esc)</button></div>';
+    var last = null;
+    slides.forEach(function(s, i){
+      var l = s.dataset.lesson || "0";
+      if (l !== last) {
+        var h = document.createElement("h3");
+        h.textContent = LESSONS[l] || ("Lesson " + l);
+        panel.appendChild(h);
+        last = l;
+      }
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "toc-item" + (s.dataset.q ? " q" : "");
+      var n = document.createElement("span"); n.className = "n"; n.textContent = i + 1;
+      var t = document.createElement("span"); t.textContent = s.dataset.title || (s.dataset.q ? ("Quiz: " + (MCQ[s.dataset.q] ? MCQ[s.dataset.q].q.substring(0, 30) : "Question")) : ("Slide " + (i + 1)));
+      b.appendChild(n); b.appendChild(t);
+      b.addEventListener("click", function(){
+        toc.hidden = true;
+        show(i);
+      });
+      panel.appendChild(b);
+    });
+    document.getElementById("tocClose").addEventListener("click", function(){ toc.hidden = true; });
+  }
+
+  document.getElementById("tocBtn").addEventListener("click", function(){
+    if (!panel.children.length) buildToc();
+    toc.hidden = false;
+  });
+  toc.addEventListener("click", function(e){
+    if (e.target === toc) toc.hidden = true;
+  });
+
+  /* Full screen */
+  var fsBtn = document.getElementById("fsBtn");
+  fsBtn.addEventListener("click", function(){
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(function(){});
+    } else {
+      document.exitFullscreen().catch(function(){});
+    }
+  });
+
+  /* Keyboard Navigation */
+  document.addEventListener("keydown", function(e){
+    if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.isContentEditable) return;
+    if (document.getElementById("cmtDrawer") && document.getElementById("cmtDrawer").contains(e.target)) return;
+
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") {
+      e.preventDefault();
+      show(cur + 1);
+    } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+      e.preventDefault();
+      show(cur - 1);
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      show(0);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      show(slides.length - 1);
+    } else if (e.key === "t" || e.key === "T") {
+      if (toc.hidden) {
+        if (!panel.children.length) buildToc();
+        toc.hidden = false;
+      } else {
+        toc.hidden = true;
+      }
+    } else if (e.key === "Escape") {
+      toc.hidden = true;
+    } else if (e.key === "f" || e.key === "F") {
+      fsBtn.click();
+    } else {
+      var s = slides[cur];
+      if (s && s.dataset.q) {
+        var idx = -1;
+        if (e.key === "1" || e.key === "a" || e.key === "A") idx = 0;
+        else if (e.key === "2" || e.key === "b" || e.key === "B") idx = 1;
+        else if (e.key === "3" || e.key === "c" || e.key === "C") idx = 2;
+        else if (e.key === "4" || e.key === "d" || e.key === "D") idx = 3;
+        if (idx > -1) {
+          var b = s.querySelectorAll(".opt")[idx];
+          if (b && !b.disabled) b.click();
+        }
+      }
+    }
+  });
+
+  /* Touch Swiping */
+  var startX = 0, startY = 0;
+  main.addEventListener("touchstart", function(e){
+    if (!e.touches || !e.touches[0]) return;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+  }, {passive: true});
+
+  main.addEventListener("touchend", function(e){
+    if (!e.changedTouches || !e.changedTouches[0]) return;
+    var dx = e.changedTouches[0].clientX - startX;
+    var dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      if (dx < 0) show(cur + 1);
+      else show(cur - 1);
+    }
+  }, {passive: true});
+
+  window.addEventListener("popstate", function(){
+    show(fromHash(), true);
+  });
+
+  show(fromHash(), true);
+})();
+</script>
+
+<!-- Firebase compat SDK + Comments widget -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="../../../js/firebase-config.js"></script>
+<script src="../../../js/comments.js?v=20261130_05"></script>
+</body>
+</html>
