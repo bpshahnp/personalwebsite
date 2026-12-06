@@ -171,7 +171,11 @@
   .hidden { display: none !important; }
   .paper-grid {
     display: grid;
+<<<<<<< HEAD
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+=======
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+>>>>>>> 5488b51dda53e4d3fad63586fe5e86d26067cb95
     gap: 14px;
   }
   .paper-card {
@@ -364,6 +368,7 @@
     border: none;
     background: #1e293b;
   }
+<<<<<<< HEAD
   .filters-materials { grid-template-columns: 1fr 260px 220px; }
   .filters-topics { grid-template-columns: 280px 1fr; }
   .filters-mock { grid-template-columns: 1fr auto; }
@@ -554,6 +559,14 @@
     .mobile-nav-btn.active { color: var(--accent); background: rgba(56, 189, 248, 0.12); }
 
     .back-to-top { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); right: 12px; }
+=======
+  @media (max-width: 900px) {
+    .reader-shell { grid-template-columns: 1fr; height: 82vh; }
+    .reader-sidebar { max-height: 220px; border-right: none; border-bottom: 1px solid var(--border); }
+  }
+  @media (max-width: 640px) {
+    .topic-bar-row { grid-template-columns: 1fr; gap: 4px; }
+>>>>>>> 5488b51dda53e4d3fad63586fe5e86d26067cb95
   }
 </style>
 </head>
@@ -585,6 +598,7 @@
 
   <!-- TAB 1: QUESTION BANK -->
   <section id="tab-bank">
+<<<<<<< HEAD
     <div class="mobile-filter-bar">
       <div class="mobile-search-wrap">
         <input id="fSearchMobile" type="text" placeholder="Search questions (नेपाली / English)..." oninput="syncBankSearch(this.value)" />
@@ -597,6 +611,12 @@
       <div class="filters-bank-search-desktop">
         <label class="filter-label">Search (Nepali or English)</label>
         <input id="fSearch" type="text" placeholder="e.g. federalism, अभिलेख, TSA, VAT..." oninput="syncBankSearch(this.value)" />
+=======
+    <div class="filters">
+      <div>
+        <label class="filter-label">Search (Nepali or English)</label>
+        <input id="fSearch" type="text" placeholder="e.g. federalism, अभिलेख, TSA, VAT..." oninput="renderBank()" />
+>>>>>>> 5488b51dda53e4d3fad63586fe5e86d26067cb95
       </div>
       <div>
         <label class="filter-label">Paper</label>
@@ -638,7 +658,11 @@
 
   <!-- TAB 2: STUDY MATERIALS -->
   <section id="tab-materials" class="hidden">
+<<<<<<< HEAD
     <div class="filters filters-materials">
+=======
+    <div class="filters" style="grid-template-columns: 1fr 260px 220px;">
+>>>>>>> 5488b51dda53e4d3fad63586fe5e86d26067cb95
       <div>
         <label class="filter-label">Search Study Materials (English or Nepali)</label>
         <input id="mSearch" type="text" placeholder="e.g. Constitution, 16th plan, जनगणना, Geography..." oninput="renderMaterials()" />
@@ -683,7 +707,10 @@
   <!-- TAB 4: EMBEDDED PDF READER CONTAINER -->
   <section id="tab-reader" class="hidden">
     <div class="reader-shell" id="readerShell">
+<<<<<<< HEAD
       <div class="reader-backdrop" onclick="toggleReaderSidebar(false)"></div>
+=======
+>>>>>>> 5488b51dda53e4d3fad63586fe5e86d26067cb95
       <aside class="reader-sidebar">
         <div class="reader-side-head">
           <input id="rSearch" type="text" placeholder="Filter all 35 PDFs..." oninput="renderReaderSidebar()" />
@@ -713,10 +740,13 @@
             <a class="btn-sm" id="rNewTabLink" href="#" target="_blank" title="Open raw PDF in new browser tab">New Tab &#8599;</a>
           </div>
         </div>
+<<<<<<< HEAD
         <div class="mobile-pdf-banner">
           <span>Mobile browser? Open natively for smooth zoom &amp; scroll.</span>
           <a class="btn-sm" id="rMobileOpenLink" href="#" target="_blank" style="padding:5px 10px;min-height:auto;background:var(--accent);color:#0f172a;border-color:var(--accent);font-weight:700;">Open PDF &#8599;</a>
         </div>
+=======
+>>>>>>> 5488b51dda53e4d3fad63586fe5e86d26067cb95
         <iframe id="pdfFrame" class="reader-frame" title="PDF Reader Container"></iframe>
       </div>
     </div>
@@ -724,7 +754,11 @@
 
   <!-- TAB 3: HIGH-YIELD TOPICS -->
   <section id="tab-topics" class="hidden">
+<<<<<<< HEAD
     <div class="filters filters-topics">
+=======
+    <div class="filters" style="grid-template-columns: 280px 1fr;">
+>>>>>>> 5488b51dda53e4d3fad63586fe5e86d26067cb95
       <div>
         <label class="filter-label">Filter Topic Breakdown by Track</label>
         <select id="tGroup" onchange="renderTopics()">
@@ -758,7 +792,11 @@
         <button class="btn-sm" onclick="resetTimer()">Reset</button>
       </div>
     </div>
+<<<<<<< HEAD
     <div class="filters filters-mock">
+=======
+    <div class="filters" style="grid-template-columns: 1fr auto;">
+>>>>>>> 5488b51dda53e4d3fad63586fe5e86d26067cb95
       <div>
         <label class="filter-label">Select Exam Paper for Mock Practice</label>
         <select id="mPaper" onchange="renderMock()"></select>
@@ -771,6 +809,7 @@
   </section>
 </main>
 
+<<<<<<< HEAD
 <!-- MOBILE BOTTOM NAVIGATION -->
 <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
   <button class="mobile-nav-btn active" data-tab="bank" onclick="switchTab('bank')">
@@ -801,6 +840,8 @@
 
 <button class="back-to-top" id="backToTop" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">&#8593;</button>
 
+=======
+>>>>>>> 5488b51dda53e4d3fad63586fe5e86d26067cb95
 <!-- SCAN MODAL -->
 <div id="scanModal" class="modal-backdrop hidden" onclick="closeModal(event)">
   <div class="modal-card" onclick="event.stopPropagation()">
@@ -830,7 +871,7 @@ const STUDY_MATERIALS = [
   { id: "MAT_CON_01", cat: "Constitution & Governance", order: "01", title: "Constitution of Nepal Notes", ne: "नेपालको संविधान र संवैधानिक विकास", pages: 29, size: "8.60 MB", papers: ["Paper I (GK)", "Paper II (Sec B)", "Paper III"], path: "Study_Materials/02_Constitution_and_Governance/Constitution_of_Nepal_Notes.pdf", desc: "Constitutional evolution of Nepal (2004 BS to 2072 BS), fundamental rights, federalism, and state structure." },
   { id: "MAT_DAT_01", cat: "Plans, Economy & Census Data", order: "01", title: "16th Periodic Plan (2081/82–2085/86) Targets", ne: "१६ औँ योजनाको लक्ष्य र सूचकहरू", pages: 15, size: "0.98 MB", papers: ["Paper I (GK)", "Paper II (Sec A)"], path: "Study_Materials/03_Plans_Economy_and_Census_Data/16th_Periodic_Plan_2081-86_Targets.pdf", desc: "Macroeconomic, social, agricultural, and sector-wise targets & indicators for Nepal's 16th Plan." },
   { id: "MAT_DAT_02", cat: "Plans, Economy & Census Data", order: "02", title: "Economic Survey 2080/81 Summary", ne: "आर्थिक सर्वेक्षण २०८०/८१", pages: 13, size: "3.23 MB", papers: ["Paper I (GK)", "Paper II (Sec A)", "Paper III (Revenue)"], path: "Study_Materials/03_Plans_Economy_and_Census_Data/Economic_Survey_2080-81_Summary.pdf", desc: "GDP growth estimates, sector contributions (agriculture, industry, services), and fiscal highlights." },
-  { id: "MAT_DAT_03", cat: "Plans, Economy & Census Data", order: "03", title: "National Census 2078 Preliminary Report", ne: "राष्ट्रिय जनगणना २०७८ प्रारम्भिक नतिजा", pages: 96, size: "37.05 MB", papers: ["Paper I (GK)", "Paper II (Sec A)"], path: "Study_Materials/03_Plans_Economy_and_Census_Data/National_Census_2078_Preliminary_Report.pdf", desc: "Official CBS Nepal 2078 Census preliminary demographic tables, growth rates, and provincial breakdowns." }
+  { id: "MAT_DAT_03", cat: "Plans, Economy & Census Data", order: "03", title: "National Census 2078 Preliminary Report", ne: "राष्ट्रिय जनगणना २०७८ प्रारम्भिक नतिजा", pages: 96, size: "13.09 MB", papers: ["Paper I (GK)", "Paper II (Sec A)"], path: "Study_Materials/02_Constitution_and_Governance/National_Census_2078_Preliminary_Report.pdf", desc: "Official CBS Nepal 2078 Census preliminary demographic tables, growth rates, and provincial breakdowns." }
 ];
 const ALL_QS = DATA.papers.flatMap(p => p.questions.map(q => ({...q, pdf_rel_path: p.pdf_rel_path})));
 const STORAGE_KEY = "nasu_study_hub_v1";
@@ -869,10 +910,13 @@ function switchTab(name) {
   document.querySelectorAll(".tab-btn").forEach((b, i) => {
     b.classList.toggle("active", names[i] === name);
   });
+<<<<<<< HEAD
   document.querySelectorAll(".mobile-nav-btn").forEach(b => {
     b.classList.toggle("active", b.dataset.tab === name);
   });
   window.scrollTo({ top: 0, behavior: "instant" });
+=======
+>>>>>>> 5488b51dda53e4d3fad63586fe5e86d26067cb95
   const stats = document.querySelector(".stats-grid");
   if (stats) stats.classList.toggle("hidden", name === "reader");
   if (name === "reader" && !activePdfPath) {
@@ -966,6 +1010,7 @@ function escHtml(s) {
 }
 function escAttr(s) { return escHtml(s).replace(/'/g, "&#39;"); }
 
+<<<<<<< HEAD
 function syncBankSearch(val) {
   const d = document.getElementById("fSearch");
   const m = document.getElementById("fSearchMobile");
@@ -993,6 +1038,9 @@ function updateBankFilterBadge() {
 
 function renderBank() {
   updateBankFilterBadge();
+=======
+function renderBank() {
+>>>>>>> 5488b51dda53e4d3fad63586fe5e86d26067cb95
   const qStr = document.getElementById("fSearch").value.trim().toLowerCase();
   const fP = document.getElementById("fPaper").value;
   const fG = document.getElementById("fGroup").value;
@@ -1041,8 +1089,11 @@ function filterByPaper(paper, groupSlug, date) {
   document.getElementById("fPaper").value = paper;
   document.getElementById("fGroup").value = groupSlug;
   document.getElementById("fSearch").value = date;
+<<<<<<< HEAD
   const fm = document.getElementById("fSearchMobile");
   if (fm) fm.value = date;
+=======
+>>>>>>> 5488b51dda53e4d3fad63586fe5e86d26067cb95
   document.getElementById("fTopic").value = "";
   document.getElementById("fMarks").value = "";
   switchTab("bank");
@@ -1074,8 +1125,11 @@ function jumpTopic(topic, grp) {
   document.getElementById("fGroup").value = grp || "";
   document.getElementById("fTopic").value = topic;
   document.getElementById("fSearch").value = "";
+<<<<<<< HEAD
   const fm = document.getElementById("fSearchMobile");
   if (fm) fm.value = "";
+=======
+>>>>>>> 5488b51dda53e4d3fad63586fe5e86d26067cb95
   document.getElementById("fMarks").value = "";
   switchTab("bank");
   renderBank();
@@ -1200,6 +1254,7 @@ function goBackFromReader() {
   switchTab(previousTab && previousTab !== "reader" ? previousTab : "materials");
 }
 
+<<<<<<< HEAD
 function toggleReaderSidebar(force) {
   const shell = document.getElementById("readerShell");
   if (window.innerWidth <= 900) {
@@ -1208,6 +1263,10 @@ function toggleReaderSidebar(force) {
   } else {
     shell.classList.toggle("sidebar-collapsed");
   }
+=======
+function toggleReaderSidebar() {
+  document.getElementById("readerShell").classList.toggle("sidebar-collapsed");
+>>>>>>> 5488b51dda53e4d3fad63586fe5e86d26067cb95
 }
 
 function loadPdfInContainer(path, page = 1) {
@@ -1223,11 +1282,14 @@ function loadPdfInContainer(path, page = 1) {
   document.getElementById("rMeta").textContent = metaParts.join(" • ");
   document.getElementById("rPageInput").value = page;
   document.getElementById("rNewTabLink").href = item.path;
+<<<<<<< HEAD
   const mobLink = document.getElementById("rMobileOpenLink");
   if (mobLink) mobLink.href = item.path;
   if (window.innerWidth <= 900) {
     document.getElementById("readerShell").classList.remove("mobile-sidebar-open");
   }
+=======
+>>>>>>> 5488b51dda53e4d3fad63586fe5e86d26067cb95
 
   const isMat = STUDY_MATERIALS.some(m => m.id === item.id);
   const matBtns = document.getElementById("rMatBtns");
@@ -1304,11 +1366,14 @@ renderPapers();
 renderReaderSidebar();
 renderTopics();
 renderMock();
+<<<<<<< HEAD
 
 window.addEventListener("scroll", () => {
   const btn = document.getElementById("backToTop");
   if (btn) btn.classList.toggle("show", window.scrollY > 420 && currentTab !== "reader");
 }, { passive: true });
+=======
+>>>>>>> 5488b51dda53e4d3fad63586fe5e86d26067cb95
 </script>
 </body>
 </html>
