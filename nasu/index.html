@@ -927,7 +927,7 @@ function switchTab(name) {
   const stats = document.querySelector(".stats-grid");
   if (stats) stats.classList.toggle("hidden", name === "reader");
   if (name === "reader" && !activePdfPath) {
-    const savedPath = localStorage.getItem("nasu_last_pdf") || PDF_CATALOG[0].path;
+    const savedPath = localStorage.getItem("nasu_last_pdf") || "Study_Materials/01_Paper_I_GK_Notes/10_International_Affairs_and_Institutions_GK_Notes.pdf";
     loadPdfInContainer(savedPath, 1);
   }
 }
@@ -1326,7 +1326,11 @@ async function loadPdfInContainer(path, page = 1) {
     await renderPdfPage(pdfPageNum);
   } catch (err) {
     console.error("PDF load error:", err);
-    statusEl.innerHTML = `Could not render inline (${escHtml(err.message || "Error")}). <a href="${escAttr(item.path)}" target="_blank" style="color:var(--accent);font-weight:700;">Open / Download PDF directly &#8599;</a>`;
+    const msg = (err && err.message) || "Error";
+    const friendly = /Invalid PDF structure/i.test(msg)
+      ? "This PDF file on the server is corrupted / empty (0x00 bytes) and needs to be re-uploaded."
+      : `Could not render inline (${escHtml(msg)}).`;
+    statusEl.innerHTML = `${friendly} <a href="${escAttr(item.path)}" target="_blank" style="color:var(--accent);font-weight:700;">Open / Download PDF directly &#8599;</a>`;
     statusEl.classList.remove("hidden");
     canvasEl.classList.add("hidden");
   }
