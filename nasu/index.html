@@ -726,6 +726,13 @@
   <!-- TAB 3: PAPERS & PDFs -->
   <section id="tab-papers" class="hidden">
     <div class="stat-card" style="margin-bottom:16px">
+      <strong>Paper I (GK &amp; IQ) Past Question Papers:</strong>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+        <button class="btn-sm" style="border-color:var(--green);color:var(--green);font-weight:700" onclick="openPdfReader('PDFs/Paper_I_GK_IQ/Paper_I_2082-01-20_With_Answers.pdf')">Paper I — 2082/01/20 (With Answers, 12p)</button>
+        <button class="btn-sm" style="border-color:var(--green);color:var(--green);font-weight:700" onclick="openPdfReader('PDFs/Paper_I_GK_IQ/Paper_I_2080-11-26_Questions.pdf')">Paper I — 2080/11/26 (With Solutions, 8p)</button>
+      </div>
+    </div>
+    <div class="stat-card" style="margin-bottom:16px">
       <strong>Compiled Track PDFs (Print-Ready):</strong>
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
         <button class="btn-sm" style="border-color:var(--accent);color:var(--accent);font-weight:700" onclick="openPdfReader('Study_Materials/NASU_Paper_I_Syllabus_Revised.pdf')">Official Paper I Syllabus (Revised)</button>
@@ -1239,6 +1246,11 @@ function renderMaterials() {
   }).join("") : '<div class="stat-card">No matching study materials found.</div>';
 }
 
+const PAPER_I_PDFS = [
+  { id: "P1_2082_01_20", cat: "Paper I (GK & IQ) Questions", title: "NASU First Paper — 2082/01/20 (With Answers)", ne: "प्रथम पत्र (२०८२/०१/२०) उत्तर सहित", pages: 12, size: "1.15 MB", path: "PDFs/Paper_I_GK_IQ/Paper_I_2082-01-20_With_Answers.pdf" },
+  { id: "P1_2080_11_26", cat: "Paper I (GK & IQ) Questions", title: "NASU First Paper — 2080/11/26 (With Solutions)", ne: "प्रथम पत्र (२०८०/११/२६) समाधान सहित", pages: 8, size: "2.45 MB", path: "PDFs/Paper_I_GK_IQ/Paper_I_2080-11-26_Questions.pdf" }
+];
+
 const COMPILED_PDFS = [
   { id: "CMP_P2", cat: "Compiled Past Papers", title: "All Paper II (Common) Compiled", ne: "सबै द्वितीय पत्र (साझा)", pages: null, size: "8.54 MB", path: "PDFs/ALL_Paper_II_Common_Compiled.pdf" },
   { id: "CMP_GA", cat: "Compiled Past Papers", title: "All General Admin (Paper III)", ne: "सामान्य प्रशासन (तृतीय पत्र)", pages: null, size: "6.16 MB", path: "PDFs/ALL_Paper_III_General_Admin_Compiled.pdf" },
@@ -1257,7 +1269,7 @@ const PAPER_PDFS = DATA.papers.map(p => ({
   path: p.pdf_rel_path
 }));
 
-const PDF_CATALOG = [...STUDY_MATERIALS, ...COMPILED_PDFS, ...PAPER_PDFS];
+const PDF_CATALOG = [...STUDY_MATERIALS, ...PAPER_I_PDFS, ...COMPILED_PDFS, ...PAPER_PDFS];
 let activePdfPath = "";
 
 function openPdfReader(path, page = 1) {
