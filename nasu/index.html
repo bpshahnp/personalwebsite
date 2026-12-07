@@ -746,6 +746,7 @@
               <button class="btn-sm" id="rBtnRevised" onclick="toggleActiveMatStatus('revised')">Reading</button>
               <button class="btn-sm" id="rBtnMastered" onclick="toggleActiveMatStatus('mastered')">Mastered</button>
             </span>
+            <a class="btn-sm" id="rOpenRawLink" href="#" target="_blank" title="Open PDF in browser">Open &#8599;</a>
             <a class="btn-sm" id="rNewTabLink" href="#" download title="Download PDF">Download &#8595;</a>
           </div>
         </div>
@@ -1281,6 +1282,8 @@ async function loadPdfInContainer(path, page = 1) {
   if (item.size) metaParts.push(item.size);
   document.getElementById("rMeta").textContent = metaParts.join(" • ");
   document.getElementById("rNewTabLink").href = item.path;
+  const openRaw = document.getElementById("rOpenRawLink");
+  if (openRaw) openRaw.href = item.path;
   if (window.innerWidth <= 900) {
     document.getElementById("readerShell").classList.remove("mobile-sidebar-open");
   }
@@ -1304,7 +1307,19 @@ async function loadPdfInContainer(path, page = 1) {
   }
 
   try {
-    pdfDoc = await pdfjsLib.getDocument(item.path).promise;
+    const absUrl = new URL(item.path, window.location.href).href;
+    const loadingTask = pdfjsLib.getDocument({
+      url: absUrl,
+      cMapUrl: "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/cmaps/",
+      cMapPacked: true
+    });
+    loadingTask.onProgress = function(p) {
+      if (p && p.total > 0) {
+        const pct = Math.min(100, Math.round((p.loaded / p.total) * 100));
+        statusEl.textContent = `Loading PDF… ${pct}%`;
+      }
+    };
+    pdfDoc = await loadingTask.promise;
     pdfPageNum = Math.min(Math.max(1, Number(page) || 1), pdfDoc.numPages);
     pdfZoom = 1.0;
     document.getElementById("rTotalPages").textContent = `/ ${pdfDoc.numPages}`;
