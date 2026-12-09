@@ -1,0 +1,1682 @@
+[
+  {
+    "matId": "MAT_GK_01",
+    "q": "Which planet in our solar system is known as the 'Morning Star' and 'Evening Star'?",
+    "o": [
+      "Mercury",
+      "Venus",
+      "Mars",
+      "Jupiter"
+    ],
+    "a": 1,
+    "e": "Venus is the brightest planet visible from Earth and is called both the Morning Star and Evening Star."
+  },
+  {
+    "matId": "MAT_GK_01",
+    "q": "Which planet has the highest number of known natural satellites (moons) in the solar system?",
+    "o": [
+      "Jupiter",
+      "Saturn",
+      "Uranus",
+      "Neptune"
+    ],
+    "a": 1,
+    "e": "Saturn currently holds the record for the most confirmed moons in the solar system (over 140)."
+  },
+  {
+    "matId": "MAT_GK_01",
+    "q": "What is the approximate time taken by sunlight to reach the Earth?",
+    "o": [
+      "4 minutes 20 seconds",
+      "8 minutes 20 seconds",
+      "12 minutes 10 seconds",
+      "1 minute 30 seconds"
+    ],
+    "a": 1,
+    "e": "Light from the Sun takes about 8 minutes and 20 seconds (500 seconds) to travel 1 AU to Earth."
+  },
+  {
+    "matId": "MAT_GK_01",
+    "q": "Which is the largest planet in our solar system?",
+    "o": [
+      "Saturn",
+      "Neptune",
+      "Jupiter",
+      "Uranus"
+    ],
+    "a": 2,
+    "e": "Jupiter is the largest planet in the solar system by both mass and volume."
+  },
+  {
+    "matId": "MAT_GK_01",
+    "q": "What is the name of the galaxy that contains our Solar System?",
+    "o": [
+      "Andromeda",
+      "Milky Way",
+      "Triangulum",
+      "Sombrero"
+    ],
+    "a": 1,
+    "e": "Our Solar System is located in the Orion Arm of the Milky Way galaxy."
+  },
+  {
+    "matId": "MAT_GK_01",
+    "q": "Which planet is known as the 'Red Planet' due to iron oxide on its surface?",
+    "o": [
+      "Venus",
+      "Mars",
+      "Mercury",
+      "Saturn"
+    ],
+    "a": 1,
+    "e": "Mars appears reddish because of iron oxide (rust) covering its surface."
+  },
+  {
+    "matId": "MAT_GK_01",
+    "q": "Who first proposed the Heliocentric model placing the Sun at the center of the solar system?",
+    "o": [
+      "Galileo Galilei",
+      "Nicolaus Copernicus",
+      "Johannes Kepler",
+      "Isaac Newton"
+    ],
+    "a": 1,
+    "e": "Nicolaus Copernicus published the heliocentric model in 1543."
+  },
+  {
+    "matId": "MAT_GK_01",
+    "q": "What is one Light Year a unit of?",
+    "o": [
+      "Time",
+      "Speed",
+      "Distance",
+      "Brightness"
+    ],
+    "a": 2,
+    "e": "A light year is the distance light travels in one Julian year (~9.46 trillion km)."
+  },
+  {
+    "matId": "MAT_GK_01",
+    "q": "Between which two planets does the main Asteroid Belt lie?",
+    "o": [
+      "Earth and Mars",
+      "Mars and Jupiter",
+      "Jupiter and Saturn",
+      "Venus and Earth"
+    ],
+    "a": 1,
+    "e": "The Asteroid Belt is located between the orbits of Mars and Jupiter."
+  },
+  {
+    "matId": "MAT_GK_01",
+    "q": "Which is the nearest star to Earth after the Sun?",
+    "o": [
+      "Sirius",
+      "Alpha Centauri A",
+      "Proxima Centauri",
+      "Betelgeuse"
+    ],
+    "a": 2,
+    "e": "Proxima Centauri is ~4.24 light years away, making it the closest star to our Sun."
+  },
+  {
+    "matId": "MAT_GK_02",
+    "q": "Which is the largest and deepest ocean on Earth?",
+    "o": [
+      "Atlantic Ocean",
+      "Indian Ocean",
+      "Pacific Ocean",
+      "Arctic Ocean"
+    ],
+    "a": 2,
+    "e": "The Pacific Ocean covers about one-third of Earth's surface and contains the Mariana Trench."
+  },
+  {
+    "matId": "MAT_GK_02",
+    "q": "Which is the longest river in the world?",
+    "o": [
+      "Amazon River",
+      "Nile River",
+      "Yangtze River",
+      "Mississippi River"
+    ],
+    "a": 1,
+    "e": "The Nile River (~6,650 km) in Africa is traditionally recognized as the longest river in the world."
+  },
+  {
+    "matId": "MAT_GK_02",
+    "q": "Which is the largest continent by both area and population?",
+    "o": [
+      "Africa",
+      "North America",
+      "Asia",
+      "Europe"
+    ],
+    "a": 2,
+    "e": "Asia is the largest continent, covering ~30% of Earth's land area and ~60% of world population."
+  },
+  {
+    "matId": "MAT_GK_02",
+    "q": "Where is the Sahara Desert located?",
+    "o": [
+      "Southern Africa",
+      "Northern Africa",
+      "Central Asia",
+      "Australia"
+    ],
+    "a": 1,
+    "e": "The Sahara is the largest hot desert in the world, spanning across Northern Africa."
+  },
+  {
+    "matId": "MAT_GK_02",
+    "q": "Which strait separates Asia from North America?",
+    "o": [
+      "Strait of Gibraltar",
+      "Bering Strait",
+      "Strait of Malacca",
+      "Palk Strait"
+    ],
+    "a": 1,
+    "e": "The Bering Strait separates Russia (Asia) from Alaska (North America)."
+  },
+  {
+    "matId": "MAT_GK_02",
+    "q": "Which country is known as the 'Land of the Rising Sun'?",
+    "o": [
+      "South Korea",
+      "Japan",
+      "Thailand",
+      "China"
+    ],
+    "a": 1,
+    "e": "Japan is called 'Nihon/Nippon', meaning origin of the sun or Land of the Rising Sun."
+  },
+  {
+    "matId": "MAT_GK_02",
+    "q": "Which is the largest freshwater lake in the world by surface area?",
+    "o": [
+      "Lake Victoria",
+      "Lake Superior",
+      "Lake Baikal",
+      "Lake Tanganyika"
+    ],
+    "a": 1,
+    "e": "Lake Superior (North America) has the largest surface area among freshwater lakes; Lake Baikal is the deepest."
+  },
+  {
+    "matId": "MAT_GK_02",
+    "q": "Which mountain range separates Europe from Asia?",
+    "o": [
+      "Alps",
+      "Ural Mountains",
+      "Caucasus",
+      "Carpathians"
+    ],
+    "a": 1,
+    "e": "The Ural Mountains form the traditional physiographic boundary between Europe and Asia."
+  },
+  {
+    "matId": "MAT_GK_02",
+    "q": "Which continent has no permanent human population and no sovereign countries?",
+    "o": [
+      "Australia",
+      "Antarctica",
+      "South America",
+      "Europe"
+    ],
+    "a": 1,
+    "e": "Antarctica is governed by the Antarctic Treaty System and has only rotating scientific researchers."
+  },
+  {
+    "matId": "MAT_GK_02",
+    "q": "What is the imaginary line at 0° longitude passing through Greenwich called?",
+    "o": [
+      "Equator",
+      "Tropic of Cancer",
+      "Prime Meridian",
+      "International Date Line"
+    ],
+    "a": 2,
+    "e": "The Prime Meridian (0° longitude) passes through Greenwich, London."
+  },
+  {
+    "matId": "MAT_GK_03",
+    "q": "What is the total area of Nepal?",
+    "o": [
+      "1,41,181 sq. km",
+      "1,47,181 sq. km",
+      "1,47,516 sq. km",
+      "1,48,210 sq. km"
+    ],
+    "a": 1,
+    "e": "Nepal's official area is 1,47,181 sq. km (with the updated political map including Limpiyadhura/Kalapani/Lipulekh: 1,47,516 sq. km is also cited in some references, while 1,47,181 sq. km remains standard in PSC keys — verify context)."
+  },
+  {
+    "matId": "MAT_GK_03",
+    "q": "How many districts are there in Nepal?",
+    "o": [
+      "75",
+      "76",
+      "77",
+      "78"
+    ],
+    "a": 2,
+    "e": "Nepal has 77 districts across 7 provinces (Nawalparasi and Rukum were split into East and West)."
+  },
+  {
+    "matId": "MAT_GK_03",
+    "q": "Which is the largest district of Nepal by area?",
+    "o": [
+      "Humla",
+      "Dolpa",
+      "Mustang",
+      "Taplejung"
+    ],
+    "a": 1,
+    "e": "Dolpa (7,889 sq. km) in Karnali Province is the largest district of Nepal; Bhaktapur is the smallest."
+  },
+  {
+    "matId": "MAT_GK_03",
+    "q": "Which is the longest river flowing inside Nepal?",
+    "o": [
+      "Saptakoshi",
+      "Karnali",
+      "Narayani",
+      "Mahakali"
+    ],
+    "a": 1,
+    "e": "The Karnali River (~507 km inside Nepal) is the longest river in Nepal."
+  },
+  {
+    "matId": "MAT_GK_03",
+    "q": "Which is the deepest lake in Nepal?",
+    "o": [
+      "Rara Lake",
+      "Phewa Lake",
+      "Shey Phoksundo Lake",
+      "Tilicho Lake"
+    ],
+    "a": 2,
+    "e": "Shey Phoksundo Lake (Dolpa) is the deepest lake in Nepal (~145 m), while Rara Lake (Mugu) is the largest."
+  },
+  {
+    "matId": "MAT_GK_03",
+    "q": "In which district is the lowest point of Nepal, Mukhiyapatti Musharniya (59 m), located?",
+    "o": [
+      "Jhapa",
+      "Dhanusha",
+      "Morang",
+      "Saptari"
+    ],
+    "a": 1,
+    "e": "Mukhiyapatti Musharniya in Dhanusha (59 m) is recognized as the lowest elevation point, alongside Kechana Kawal in Jhapa (60 m)."
+  },
+  {
+    "matId": "MAT_GK_03",
+    "q": "How many Metropolitan Cities (Mahanagarpalika) are there in Nepal?",
+    "o": [
+      "4",
+      "6",
+      "11",
+      "13"
+    ],
+    "a": 1,
+    "e": "Nepal has 6 Metropolitan Cities: Kathmandu, Pokhara, Lalitpur, Bharatpur, Birgunj, and Biratnagar."
+  },
+  {
+    "matId": "MAT_GK_03",
+    "q": "Which province of Nepal has the largest area?",
+    "o": [
+      "Koshi",
+      "Karnali",
+      "Sudurpashchim",
+      "Lumbini"
+    ],
+    "a": 1,
+    "e": "Karnali Province is the largest province by area, while Madhesh Province is the smallest."
+  },
+  {
+    "matId": "MAT_GK_03",
+    "q": "Nepal's Standard Time (NST) is ahead of Greenwich Mean Time (GMT) by how much?",
+    "o": [
+      "+5 hours 30 minutes",
+      "+5 hours 45 minutes",
+      "+6 hours 00 minutes",
+      "+5 hours 15 minutes"
+    ],
+    "a": 1,
+    "e": "Nepal Standard Time is UTC+5:45, based on the meridian of Gaurishankar Himal (86°15' E)."
+  },
+  {
+    "matId": "MAT_GK_03",
+    "q": "Which is the largest National Park in Nepal?",
+    "o": [
+      "Chitwan National Park",
+      "Sagarmatha National Park",
+      "Shey Phoksundo National Park",
+      "Bardiya National Park"
+    ],
+    "a": 2,
+    "e": "Shey Phoksundo National Park (3,555 sq. km) is Nepal's largest national park."
+  },
+  {
+    "matId": "MAT_GK_04",
+    "q": "In which year did the French Revolution begin?",
+    "o": [
+      "1776",
+      "1789",
+      "1815",
+      "1848"
+    ],
+    "a": 1,
+    "e": "The French Revolution began in 1789 with the storming of the Bastille on July 14."
+  },
+  {
+    "matId": "MAT_GK_04",
+    "q": "Who authored the famous book 'The Social Contract'?",
+    "o": [
+      "Voltaire",
+      "Montesquieu",
+      "Jean-Jacques Rousseau",
+      "John Locke"
+    ],
+    "a": 2,
+    "e": "Jean-Jacques Rousseau published 'The Social Contract' in 1762."
+  },
+  {
+    "matId": "MAT_GK_04",
+    "q": "In which country did the Industrial Revolution first begin in the 18th century?",
+    "o": [
+      "France",
+      "Germany",
+      "Great Britain (England)",
+      "United States"
+    ],
+    "a": 2,
+    "e": "The Industrial Revolution began in Great Britain around the 1760s."
+  },
+  {
+    "matId": "MAT_GK_04",
+    "q": "What was the immediate trigger event of World War I in 1914?",
+    "o": [
+      "Invasion of Poland",
+      "Assassination of Archduke Franz Ferdinand",
+      "Sinking of Lusitania",
+      "Treaty of Versailles"
+    ],
+    "a": 1,
+    "e": "Archduke Franz Ferdinand of Austria-Hungary was assassinated in Sarajevo on June 28, 1914."
+  },
+  {
+    "matId": "MAT_GK_04",
+    "q": "When did World War II officially end?",
+    "o": [
+      "1944",
+      "1945",
+      "1946",
+      "1947"
+    ],
+    "a": 1,
+    "e": "World War II ended in 1945 (VE Day on May 8 and VJ Day on September 2, 1945)."
+  },
+  {
+    "matId": "MAT_GK_04",
+    "q": "Who was the leader of the 1917 Bolshevik (Russian) Revolution?",
+    "o": [
+      "Joseph Stalin",
+      "Vladimir Lenin",
+      "Leon Trotsky",
+      "Mikhail Gorbachev"
+    ],
+    "a": 1,
+    "e": "Vladimir Lenin led the Bolshevik Party during the October Revolution of 1917."
+  },
+  {
+    "matId": "MAT_GK_04",
+    "q": "The Magna Carta (Great Charter) of 1215 was signed by which English King?",
+    "o": [
+      "King Henry VIII",
+      "King John",
+      "King Richard I",
+      "King Edward III"
+    ],
+    "a": 1,
+    "e": "King John of England sealed the Magna Carta at Runnymede in 1215."
+  },
+  {
+    "matId": "MAT_GK_04",
+    "q": "In which year was the American Declaration of Independence adopted?",
+    "o": [
+      "1774",
+      "1776",
+      "1783",
+      "1789"
+    ],
+    "a": 1,
+    "e": "The US Declaration of Independence was adopted on July 4, 1776."
+  },
+  {
+    "matId": "MAT_GK_04",
+    "q": "Which civilization developed along the Tigris and Euphrates rivers?",
+    "o": [
+      "Egyptian Civilization",
+      "Mesopotamian Civilization",
+      "Indus Valley Civilization",
+      "Chinese Civilization"
+    ],
+    "a": 1,
+    "e": "Mesopotamia ('land between rivers') flourished between the Tigris and Euphrates."
+  },
+  {
+    "matId": "MAT_GK_04",
+    "q": "In which year did the Berlin Wall fall, symbolizing the end of the Cold War?",
+    "o": [
+      "1987",
+      "1989",
+      "1991",
+      "1993"
+    ],
+    "a": 1,
+    "e": "The Berlin Wall fell on November 9, 1989."
+  },
+  {
+    "matId": "MAT_GK_05",
+    "q": "Which dynasty is considered the earliest known ruling dynasty of Nepal Valley?",
+    "o": [
+      "Kirat Dynasty",
+      "Gopal Dynasty",
+      "Licchavi Dynasty",
+      "Malla Dynasty"
+    ],
+    "a": 1,
+    "e": "According to chronicles, the Gopal Dynasty (cowherds) were the earliest rulers, followed by Mahispal and Kirat."
+  },
+  {
+    "matId": "MAT_GK_05",
+    "q": "Who was the first Kirat King of Nepal?",
+    "o": [
+      "Sthunko",
+      "Yalambar",
+      "Gasti",
+      "Patuka"
+    ],
+    "a": 1,
+    "e": "Yalambar was the founder and first king of the Kirat Dynasty."
+  },
+  {
+    "matId": "MAT_GK_05",
+    "q": "Which period is known as the 'Golden Age' of ancient Nepali history?",
+    "o": [
+      "Kirat Period",
+      "Licchavi Period",
+      "Shah Period",
+      "Rana Period"
+    ],
+    "a": 1,
+    "e": "The Licchavi Period (especially under Manadeva and Amshuvarma) is called the Golden Age of Nepal."
+  },
+  {
+    "matId": "MAT_GK_05",
+    "q": "Who built the famous Changunarayan inscription (the oldest dated stone inscription in Nepal)?",
+    "o": [
+      "Amshuvarma",
+      "King Manadeva",
+      "Jayasthiti Malla",
+      "Pratap Malla"
+    ],
+    "a": 1,
+    "e": "King Manadeva erected the Changunarayan pillar inscription in 464 AD (Shaka Samvat 386)."
+  },
+  {
+    "matId": "MAT_GK_05",
+    "q": "In which year BS did King Prithvi Narayan Shah conquer Kathmandu (Kantipur)?",
+    "o": [
+      "1801 BS",
+      "1825 BS",
+      "1826 BS",
+      "1831 BS"
+    ],
+    "a": 1,
+    "e": "Prithvi Narayan Shah conquered Kantipur on Ashwin 13, 1825 BS (Indra Jatra day)."
+  },
+  {
+    "matId": "MAT_GK_05",
+    "q": "The Treaty of Sugauli between Nepal and British East India Company was signed in which year?",
+    "o": [
+      "1814 AD",
+      "1815 / 1816 AD",
+      "1846 AD",
+      "1857 AD"
+    ],
+    "a": 1,
+    "e": "The Treaty of Sugauli was signed on Dec 2, 1815 and ratified on March 4, 1816 AD."
+  },
+  {
+    "matId": "MAT_GK_05",
+    "q": "Who became the Prime Minister of Nepal after the Kot Massacre (Kot Parva) of 1903 BS (1846 AD)?",
+    "o": [
+      "Bhimsen Thapa",
+      "Jung Bahadur Rana",
+      "Chandra Shumsher",
+      "Mathbar Singh Thapa"
+    ],
+    "a": 1,
+    "e": "Jung Bahadur Kunwar (Rana) seized power after the Kot Parva in Ashwin 1903 BS."
+  },
+  {
+    "matId": "MAT_GK_05",
+    "q": "Who abolished the Sati system in Nepal in 1977 BS (1920 AD)?",
+    "o": [
+      "Bir Shumsher",
+      "Dev Shumsher",
+      "Chandra Shumsher",
+      "Juddha Shumsher"
+    ],
+    "a": 2,
+    "e": "Chandra Shumsher abolished the Sati system in 1977 BS and slavery (Kariya Pratha) in 1981 BS."
+  },
+  {
+    "matId": "MAT_GK_05",
+    "q": "When was democracy (Prajatantra) first established in Nepal ending the 104-year Rana regime?",
+    "o": [
+      "Falgun 7, 2007 BS",
+      "Chaitra 26, 2046 BS",
+      "Baisakh 11, 2063 BS",
+      "Jestha 15, 2065 BS"
+    ],
+    "a": 0,
+    "e": "Democracy was declared on Falgun 7, 2007 BS (Feb 18, 1951)."
+  },
+  {
+    "matId": "MAT_GK_05",
+    "q": "On which date was Nepal officially declared a Federal Democratic Republic?",
+    "o": [
+      "Baisakh 11, 2063 BS",
+      "Jestha 15, 2065 BS",
+      "Ashwin 3, 2072 BS",
+      "Falgun 7, 2007 BS"
+    ],
+    "a": 1,
+    "e": "The first Constituent Assembly declared Nepal a Federal Democratic Republic on Jestha 15, 2065 BS."
+  },
+  {
+    "matId": "MAT_GK_06",
+    "q": "According to the 2078 BS Census, how many castes/ethnic groups are officially recorded in Nepal?",
+    "o": [
+      "125",
+      "134",
+      "142",
+      "150"
+    ],
+    "a": 2,
+    "e": "The National Census 2078 BS recorded 142 caste/ethnic groups in Nepal (up from 125 in 2068 BS)."
+  },
+  {
+    "matId": "MAT_GK_06",
+    "q": "How many mother tongues (languages) were recorded in Nepal in the 2078 BS Census?",
+    "o": [
+      "123",
+      "124",
+      "129",
+      "131"
+    ],
+    "a": 1,
+    "e": "The 2078 BS Census recorded 124 mother tongues spoken in Nepal."
+  },
+  {
+    "matId": "MAT_GK_06",
+    "q": "Which festival is celebrated as the New Year by the Tamang community?",
+    "o": [
+      "Tamu Lhosar",
+      "Sonam Lhosar",
+      "Gyalpo Lhosar",
+      "Maghe Sankranti"
+    ],
+    "a": 1,
+    "e": "Sonam Lhosar is celebrated by Tamangs, Tamu Lhosar by Gurungs, and Gyalpo Lhosar by Sherpas."
+  },
+  {
+    "matId": "MAT_GK_06",
+    "q": "Chandi Naach (Sakela) is the major cultural dance of which indigenous community?",
+    "o": [
+      "Limbu",
+      "Rai (Kirat)",
+      "Tharu",
+      "Magar"
+    ],
+    "a": 1,
+    "e": "Sakela (Chandi Naach) is celebrated during Ubhauli and Udhauli by the Rai/Kirat community."
+  },
+  {
+    "matId": "MAT_GK_06",
+    "q": "Which script is primarily used to write the Maithili language traditionally?",
+    "o": [
+      "Ranjana",
+      "Mithilakshar (Tirhuta)",
+      "Sirijonga",
+      "Prachalit"
+    ],
+    "a": 1,
+    "e": "Mithilakshar (Tirhuta) is the traditional script of Maithili; Sirijonga is used for Limbu."
+  },
+  {
+    "matId": "MAT_GK_06",
+    "q": "Where is the famous Janaki Mandir (Nau Lakha Mandir) located?",
+    "o": [
+      "Birgunj",
+      "Janakpurdham",
+      "Lumbini",
+      "Biratnagar"
+    ],
+    "a": 1,
+    "e": "Janaki Mandir is located in Janakpurdham, Dhanusha District (Madhesh Province)."
+  },
+  {
+    "matId": "MAT_GK_06",
+    "q": "In which year was Lumbini (birthplace of Lord Buddha) enlisted in the UNESCO World Heritage List?",
+    "o": [
+      "1979 AD",
+      "1984 AD",
+      "1997 AD",
+      "2001 AD"
+    ],
+    "a": 2,
+    "e": "Lumbini was listed as a UNESCO World Heritage Site in 1997 AD (Kathmandu Valley & Sagarmatha in 1979, Chitwan in 1984)."
+  },
+  {
+    "matId": "MAT_GK_06",
+    "q": "Which community celebrates the 'Gaura Parva' primarily in Sudurpashchim Province?",
+    "o": [
+      "Tharu",
+      "Khas/Pahadi community of Sudurpashchim",
+      "Newar",
+      "Sherpa"
+    ],
+    "a": 1,
+    "e": "Gaura Parva (featuring Deuda dance) is the major festival of Sudurpashchim Province."
+  },
+  {
+    "matId": "MAT_GK_06",
+    "q": "Rodhi Ghar is a traditional social-cultural institution of which community?",
+    "o": [
+      "Magar",
+      "Gurung",
+      "Thakali",
+      "Tamang"
+    ],
+    "a": 1,
+    "e": "Rodhi is the traditional evening gathering and cultural institution of the Gurung community."
+  },
+  {
+    "matId": "MAT_GK_06",
+    "q": "Which architectural style is Nyatapola Temple in Bhaktapur built in?",
+    "o": [
+      "Shikhara Style",
+      "Pagoda Style",
+      "Stupa Style",
+      "Mughal Style"
+    ],
+    "a": 1,
+    "e": "The 5-story Nyatapola Temple (built by Bhupatindra Malla in 1702 AD) is a masterpiece of Pagoda style."
+  },
+  {
+    "matId": "MAT_GK_07",
+    "q": "Which sector contributes the largest share to Nepal's Gross Domestic Product (GDP)?",
+    "o": [
+      "Agriculture",
+      "Industry",
+      "Service Sector",
+      "Mining"
+    ],
+    "a": 2,
+    "e": "The Service sector contributes over 60% of Nepal's GDP, followed by Agriculture (~24%) and Industry (~13%)."
+  },
+  {
+    "matId": "MAT_GK_07",
+    "q": "When was the First Five-Year Plan launched in Nepal?",
+    "o": [
+      "2007 BS",
+      "2013 BS",
+      "2018 BS",
+      "2022 BS"
+    ],
+    "a": 1,
+    "e": "Nepal's First Five-Year Plan began in 2013 BS (1956–1961 AD)."
+  },
+  {
+    "matId": "MAT_GK_07",
+    "q": "Which periodic plan is currently being implemented in Nepal (2081/82 – 2085/86)?",
+    "o": [
+      "14th Plan",
+      "15th Plan",
+      "16th Plan",
+      "17th Plan"
+    ],
+    "a": 2,
+    "e": "The 16th Periodic Plan (FY 2081/82 – 2085/86) is currently in effect."
+  },
+  {
+    "matId": "MAT_GK_07",
+    "q": "According to the Constitution of Nepal, on which date must the Federal Budget be presented to Parliament?",
+    "o": [
+      "Ashadh 1",
+      "Jestha 15",
+      "Shrawan 1",
+      "Baisakh 15"
+    ],
+    "a": 1,
+    "e": "Article 119(3) mandates presenting the annual federal budget on Jestha 15 every year."
+  },
+  {
+    "matId": "MAT_GK_07",
+    "q": "Which is the Central Bank of Nepal, established in 2013 BS?",
+    "o": [
+      "Nepal Bank Limited",
+      "Rastriya Banijya Bank",
+      "Nepal Rastra Bank",
+      "Agricultural Development Bank"
+    ],
+    "a": 2,
+    "e": "Nepal Rastra Bank (NRB) was established on Baisakh 14, 2013 BS as the central bank."
+  },
+  {
+    "matId": "MAT_GK_07",
+    "q": "Which is the first commercial bank established in Nepal (1994 BS)?",
+    "o": [
+      "Nepal Rastra Bank",
+      "Nepal Bank Limited",
+      "Rastriya Banijya Bank",
+      "Nabil Bank"
+    ],
+    "a": 1,
+    "e": "Nepal Bank Limited was established on Kartik 30, 1994 BS (1937 AD) as Nepal's first bank."
+  },
+  {
+    "matId": "MAT_GK_07",
+    "q": "What is the standard Value Added Tax (VAT) rate currently applied in Nepal?",
+    "o": [
+      "10%",
+      "13%",
+      "15%",
+      "18%"
+    ],
+    "a": 1,
+    "e": "Nepal applies a single standard VAT rate of 13% (introduced in 2054 BS / 1997 AD)."
+  },
+  {
+    "matId": "MAT_GK_07",
+    "q": "Which country is Nepal's largest trading partner (especially for imports)?",
+    "o": [
+      "China",
+      "India",
+      "United States",
+      "UAE"
+    ],
+    "a": 1,
+    "e": "India accounts for over 60% of Nepal's total foreign trade."
+  },
+  {
+    "matId": "MAT_GK_07",
+    "q": "What is the theoretical total hydropower potential of Nepal?",
+    "o": [
+      "42,000 MW",
+      "83,000 MW",
+      "1,00,000 MW",
+      "55,000 MW"
+    ],
+    "a": 1,
+    "e": "Nepal's theoretical hydropower potential is ~83,000 MW (~42,000 MW economically feasible)."
+  },
+  {
+    "matId": "MAT_GK_07",
+    "q": "Which fiscal year starts on Shrawan 1 and ends on Ashadh end in Nepal?",
+    "o": [
+      "Calendar Year",
+      "Fiscal Year (Arthik Barsha)",
+      "Academic Year",
+      "Tax Audit Year"
+    ],
+    "a": 1,
+    "e": "Nepal's Fiscal Year runs from Shrawan 1 to the end of Ashadh (mid-July to mid-July)."
+  },
+  {
+    "matId": "MAT_GK_08",
+    "q": "Which vitamin deficiency causes Scurvy (bleeding gums)?",
+    "o": [
+      "Vitamin A",
+      "Vitamin B1",
+      "Vitamin C",
+      "Vitamin D"
+    ],
+    "a": 2,
+    "e": "Vitamin C (Ascorbic acid) deficiency causes Scurvy; Vitamin A deficiency causes Night Blindness."
+  },
+  {
+    "matId": "MAT_GK_08",
+    "q": "Which blood group is known as the 'Universal Donor' (red blood cells)?",
+    "o": [
+      "AB+",
+      "O-",
+      "A+",
+      "B-"
+    ],
+    "a": 1,
+    "e": "O-negative (O-) RBCs have no A, B, or Rh antigens, making it the universal RBC donor; AB+ is universal recipient."
+  },
+  {
+    "matId": "MAT_GK_08",
+    "q": "What is the normal human body temperature in Celsius?",
+    "o": [
+      "35°C",
+      "37°C",
+      "39°C",
+      "40°C"
+    ],
+    "a": 1,
+    "e": "Normal human body temperature is ~37°C (98.6°F)."
+  },
+  {
+    "matId": "MAT_GK_08",
+    "q": "Which gas makes up the largest percentage (~78%) of Earth's atmosphere?",
+    "o": [
+      "Oxygen",
+      "Carbon Dioxide",
+      "Nitrogen",
+      "Argon"
+    ],
+    "a": 2,
+    "e": "Earth's atmosphere consists of ~78% Nitrogen, ~21% Oxygen, and ~1% Argon/CO2/others."
+  },
+  {
+    "matId": "MAT_GK_08",
+    "q": "Who invented the World Wide Web (WWW) in 1989?",
+    "o": [
+      "Bill Gates",
+      "Tim Berners-Lee",
+      "Vint Cerf",
+      "Alan Turing"
+    ],
+    "a": 1,
+    "e": "Sir Tim Berners-Lee invented the World Wide Web while working at CERN."
+  },
+  {
+    "matId": "MAT_GK_08",
+    "q": "Which disease is caused by the Plasmodium parasite transmitted by female Anopheles mosquitoes?",
+    "o": [
+      "Dengue",
+      "Malaria",
+      "Typhoid",
+      "Tuberculosis"
+    ],
+    "a": 1,
+    "e": "Malaria is caused by Plasmodium parasites carried by female Anopheles mosquitoes."
+  },
+  {
+    "matId": "MAT_GK_08",
+    "q": "What is the SI unit of electrical resistance?",
+    "o": [
+      "Volt",
+      "Ampere",
+      "Ohm",
+      "Watt"
+    ],
+    "a": 2,
+    "e": "Electrical resistance is measured in Ohms (Ω)."
+  },
+  {
+    "matId": "MAT_GK_08",
+    "q": "Which gland in the human body produces Insulin?",
+    "o": [
+      "Thyroid",
+      "Pituitary",
+      "Pancreas",
+      "Adrenal"
+    ],
+    "a": 2,
+    "e": "Beta cells in the Islets of Langerhans of the Pancreas produce Insulin."
+  },
+  {
+    "matId": "MAT_GK_08",
+    "q": "What does 'HTTP' stand for in web technology?",
+    "o": [
+      "HyperText Transfer Protocol",
+      "High Transmission Text Program",
+      "Hyperlink Tracking Terminal Process",
+      "Hybrid Text Transport Path"
+    ],
+    "a": 0,
+    "e": "HTTP stands for HyperText Transfer Protocol."
+  },
+  {
+    "matId": "MAT_GK_08",
+    "q": "Which planet/object was reclassified as a 'Dwarf Planet' by the IAU in 2006?",
+    "o": [
+      "Mercury",
+      "Pluto",
+      "Ceres-Moon",
+      "Neptune"
+    ],
+    "a": 1,
+    "e": "In August 2006, the International Astronomical Union reclassified Pluto as a dwarf planet."
+  },
+  {
+    "matId": "MAT_GK_09",
+    "q": "Who coined the term 'Ecosystem' in 1935?",
+    "o": [
+      "Ernst Haeckel",
+      "Arthur Tansley",
+      "Charles Darwin",
+      "Eugene Odum"
+    ],
+    "a": 1,
+    "e": "Sir Arthur Tansley coined the term 'Ecosystem' in 1935 (Ernst Haeckel coined 'Ecology')."
+  },
+  {
+    "matId": "MAT_GK_09",
+    "q": "Which layer of the atmosphere contains the Ozone Layer that protects Earth from UV rays?",
+    "o": [
+      "Troposphere",
+      "Stratosphere",
+      "Mesosphere",
+      "Thermosphere"
+    ],
+    "a": 1,
+    "e": "The Ozone Layer is concentrated in the Stratosphere (~15–35 km altitude)."
+  },
+  {
+    "matId": "MAT_GK_09",
+    "q": "When is World Environment Day celebrated every year?",
+    "o": [
+      "April 22",
+      "June 5",
+      "September 16",
+      "December 10"
+    ],
+    "a": 1,
+    "e": "World Environment Day is observed on June 5 (established by the UN in 1972/1973)."
+  },
+  {
+    "matId": "MAT_GK_09",
+    "q": "Which gas is the primary contributor to anthropogenic Global Warming (Greenhouse Effect)?",
+    "o": [
+      "Nitrogen",
+      "Carbon Dioxide (CO₂)",
+      "Oxygen",
+      "Hydrogen"
+    ],
+    "a": 1,
+    "e": "Carbon Dioxide (CO₂) is the primary human-emitted greenhouse gas driving global warming."
+  },
+  {
+    "matId": "MAT_GK_09",
+    "q": "How many Ramsar Wetland Sites are currently designated in Nepal?",
+    "o": [
+      "6",
+      "8",
+      "10",
+      "12"
+    ],
+    "a": 2,
+    "e": "Nepal has 10 Ramsar Sites (including Koshi Tappu, Ghodaghodi, Beeshazar, Gosainkunda, Pokhara Lake Cluster, etc.)."
+  },
+  {
+    "matId": "MAT_GK_09",
+    "q": "Which was the first National Park established in Nepal (1973 AD / 2030 BS)?",
+    "o": [
+      "Sagarmatha National Park",
+      "Chitwan National Park",
+      "Rara National Park",
+      "Langtang National Park"
+    ],
+    "a": 1,
+    "e": "Chitwan National Park was established in 1973 AD as Nepal's first national park."
+  },
+  {
+    "matId": "MAT_GK_09",
+    "q": "The Montreal Protocol (1987) is an international treaty aimed at protecting what?",
+    "o": [
+      "Tropical Forests",
+      "The Ozone Layer",
+      "Wetlands",
+      "Marine Whales"
+    ],
+    "a": 1,
+    "e": "The Montreal Protocol phases out ozone-depleting substances (like CFCs)."
+  },
+  {
+    "matId": "MAT_GK_09",
+    "q": "In a food chain, green plants that produce food via photosynthesis are called:",
+    "o": [
+      "Primary Consumers",
+      "Producers (Autotrophs)",
+      "Decomposers",
+      "Secondary Consumers"
+    ],
+    "a": 1,
+    "e": "Green plants are Producers (Autotrophs) forming the base of every ecosystem."
+  },
+  {
+    "matId": "MAT_GK_09",
+    "q": "Which is the only Hunting Reserve in Nepal?",
+    "o": [
+      "Shuklaphanta",
+      "Parsa",
+      "Dhorpatan Hunting Reserve",
+      "Koshi Tappu"
+    ],
+    "a": 2,
+    "e": "Dhorpatan Hunting Reserve (spanning Rukum East, Myagdi, and Baglung) is Nepal's only hunting reserve."
+  },
+  {
+    "matId": "MAT_GK_09",
+    "q": "How many Sustainable Development Goals (SDGs) were adopted by the UN for 2015–2030?",
+    "o": [
+      "8 Goals",
+      "12 Goals",
+      "17 Goals",
+      "21 Goals"
+    ],
+    "a": 2,
+    "e": "The 2030 Agenda features 17 Sustainable Development Goals (SDGs) and 169 targets."
+  },
+  {
+    "matId": "MAT_GK_10",
+    "q": "When was the United Nations (UN) officially established?",
+    "o": [
+      "October 24, 1945",
+      "June 26, 1945",
+      "December 10, 1948",
+      "January 1, 1946"
+    ],
+    "a": 0,
+    "e": "The UN Charter came into force on October 24, 1945 (celebrated as UN Day)."
+  },
+  {
+    "matId": "MAT_GK_10",
+    "q": "When did Nepal become a member of the United Nations?",
+    "o": [
+      "1950 AD",
+      "December 14, 1955",
+      "1960 AD",
+      "1972 AD"
+    ],
+    "a": 1,
+    "e": "Nepal joined the United Nations on December 14, 1955."
+  },
+  {
+    "matId": "MAT_GK_10",
+    "q": "Where is the Headquarters (Secretariat) of SAARC located?",
+    "o": [
+      "New Delhi, India",
+      "Dhaka, Bangladesh",
+      "Kathmandu, Nepal",
+      "Islamabad, Pakistan"
+    ],
+    "a": 2,
+    "e": "The SAARC Secretariat was established in Kathmandu on January 16, 1987."
+  },
+  {
+    "matId": "MAT_GK_10",
+    "q": "How many member countries are currently in SAARC?",
+    "o": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "a": 1,
+    "e": "SAARC has 8 members: Nepal, India, Bangladesh, Bhutan, Sri Lanka, Maldives, Pakistan, and Afghanistan (joined 2007)."
+  },
+  {
+    "matId": "MAT_GK_10",
+    "q": "Which of the following is NOT one of the 5 permanent members (P5) of the UN Security Council?",
+    "o": [
+      "France",
+      "United Kingdom",
+      "Germany",
+      "China"
+    ],
+    "a": 2,
+    "e": "The 5 permanent UNSC members with veto power are USA, UK, France, Russia, and China."
+  },
+  {
+    "matId": "MAT_GK_10",
+    "q": "Where is the International Court of Justice (ICJ) located?",
+    "o": [
+      "Geneva, Switzerland",
+      "New York, USA",
+      "The Hague, Netherlands",
+      "Vienna, Austria"
+    ],
+    "a": 2,
+    "e": "The ICJ sits at the Peace Palace in The Hague, Netherlands (the only main UN organ outside New York)."
+  },
+  {
+    "matId": "MAT_GK_10",
+    "q": "When did Nepal become a member of the World Trade Organization (WTO)?",
+    "o": [
+      "April 23, 2004",
+      "December 8, 1985",
+      "January 1, 1995",
+      "June 6, 1997"
+    ],
+    "a": 0,
+    "e": "Nepal became the 147th member of the WTO on April 23, 2004."
+  },
+  {
+    "matId": "MAT_GK_10",
+    "q": "Where is the Secretariat of BIMSTEC located?",
+    "o": [
+      "Kathmandu",
+      "Bangkok",
+      "Dhaka",
+      "Colombo"
+    ],
+    "a": 2,
+    "e": "The permanent Secretariat of BIMSTEC is in Dhaka, Bangladesh."
+  },
+  {
+    "matId": "MAT_GK_10",
+    "q": "Which country was the first to establish diplomatic relations with Nepal (in 1816 / 1934)?",
+    "o": [
+      "India",
+      "United Kingdom",
+      "United States",
+      "China"
+    ],
+    "a": 1,
+    "e": "The United Kingdom was the first country to establish formal diplomatic relations with Nepal (1934 AD / post-Sugauli)."
+  },
+  {
+    "matId": "MAT_GK_10",
+    "q": "How many official languages does the United Nations have?",
+    "o": [
+      "4",
+      "5",
+      "6",
+      "8"
+    ],
+    "a": 2,
+    "e": "The UN has 6 official languages: Arabic, Chinese, English, French, Russian, and Spanish."
+  },
+  {
+    "matId": "MAT_CON_01",
+    "q": "On which date was the current Constitution of Nepal promulgated?",
+    "o": [
+      "Baisakh 11, 2063 BS",
+      "Ashwin 3, 2072 BS",
+      "Magh 1, 2063 BS",
+      "Falgun 7, 2007 BS"
+    ],
+    "a": 1,
+    "e": "The Constitution of Nepal was promulgated on Ashwin 3, 2072 BS (September 20, 2015)."
+  },
+  {
+    "matId": "MAT_CON_01",
+    "q": "How many Parts, Articles, and Schedules are in the Constitution of Nepal (2072)?",
+    "o": [
+      "25 Parts, 167 Articles, 4 Schedules",
+      "35 Parts, 308 Articles, 9 Schedules",
+      "30 Parts, 290 Articles, 7 Schedules",
+      "35 Parts, 302 Articles, 9 Schedules"
+    ],
+    "a": 1,
+    "e": "The Constitution of Nepal (2072) contains 35 Parts, 308 Articles, and 9 Schedules."
+  },
+  {
+    "matId": "MAT_CON_01",
+    "q": "Which Part of the Constitution of Nepal deals with Fundamental Rights and Duties?",
+    "o": [
+      "Part 2",
+      "Part 3",
+      "Part 4",
+      "Part 5"
+    ],
+    "a": 1,
+    "e": "Part 3 (Articles 16–48) covers Fundamental Rights (31 rights) and Duties of Citizens (Article 48)."
+  },
+  {
+    "matId": "MAT_CON_01",
+    "q": "How many Fundamental Rights are guaranteed under Articles 16 to 46 of the Constitution of Nepal?",
+    "o": [
+      "25",
+      "31",
+      "33",
+      "28"
+    ],
+    "a": 1,
+    "e": "Articles 16 to 46 guarantee 31 Fundamental Rights."
+  },
+  {
+    "matId": "MAT_CON_01",
+    "q": "Which Schedule of the Constitution lists the exclusive powers of the Local Level?",
+    "o": [
+      "Schedule 5",
+      "Schedule 6",
+      "Schedule 8",
+      "Schedule 9"
+    ],
+    "a": 2,
+    "e": "Schedule 5 = Federal, Schedule 6 = Provincial, Schedule 7 = Fed+Prov Concurrent, Schedule 8 = Local, Schedule 9 = All-3 Concurrent."
+  },
+  {
+    "matId": "MAT_CON_01",
+    "q": "How many members are there in the House of Representatives (Pratinidhi Sabha)?",
+    "o": [
+      "165",
+      "275",
+      "59",
+      "334"
+    ],
+    "a": 1,
+    "e": "The House of Representatives has 275 members (165 FPTP + 110 Proportional Representation)."
+  },
+  {
+    "matId": "MAT_CON_01",
+    "q": "How many members are there in the National Assembly (Rastriya Sabha)?",
+    "o": [
+      "59",
+      "60",
+      "75",
+      "110"
+    ],
+    "a": 0,
+    "e": "The National Assembly has 59 members (8 from each of 7 provinces = 56, plus 3 nominated by the President)."
+  },
+  {
+    "matId": "MAT_CON_01",
+    "q": "Under which Article is the Public Service Commission (Lok Sewa Aayog) established?",
+    "o": [
+      "Article 238",
+      "Article 240",
+      "Article 242",
+      "Article 244"
+    ],
+    "a": 1,
+    "e": "Article 242 establishes the Public Service Commission (Article 238 = CIAA, Article 240 = Auditor General)."
+  },
+  {
+    "matId": "MAT_CON_01",
+    "q": "Which Article of the Constitution specifies the Duties of Citizens?",
+    "o": [
+      "Article 46",
+      "Article 47",
+      "Article 48",
+      "Article 49"
+    ],
+    "a": 2,
+    "e": "Article 48 lists the 4 fundamental duties of citizens."
+  },
+  {
+    "matId": "MAT_CON_01",
+    "q": "Which constitutional body audits the accounts of all federal, provincial, and local government offices?",
+    "o": [
+      "Ministry of Finance",
+      "Office of the Auditor General",
+      "CIAA",
+      "FCGO"
+    ],
+    "a": 1,
+    "e": "The Office of the Auditor General (Article 240/241) performs final audits of all public offices."
+  },
+  {
+    "matId": "MAT_CEN_01",
+    "q": "What is Nepal's total population according to the National Census 2078 BS final/official report?",
+    "o": [
+      "2,64,94,504",
+      "2,91,64,578",
+      "2,91,92,480",
+      "3,01,50,000"
+    ],
+    "a": 1,
+    "e": "The final report of National Census 2078 BS recorded 2,91,64,578 (preliminary was 2,91,92,480)."
+  },
+  {
+    "matId": "MAT_CEN_01",
+    "q": "What was the annual population growth rate of Nepal in the 2078 BS Census?",
+    "o": [
+      "1.35%",
+      "0.92%",
+      "1.12%",
+      "0.75%"
+    ],
+    "a": 1,
+    "e": "Nepal's annual population growth rate dropped to 0.92% per year in 2078 BS (down from 1.35% in 2068 BS)."
+  },
+  {
+    "matId": "MAT_CEN_01",
+    "q": "What is the overall literacy rate (age 5+) of Nepal in the 2078 BS Census?",
+    "o": [
+      "65.9%",
+      "76.2%",
+      "71.5%",
+      "81.0%"
+    ],
+    "a": 1,
+    "e": "The overall literacy rate reached 76.2% (Male: 83.6%, Female: 69.4%)."
+  },
+  {
+    "matId": "MAT_CEN_01",
+    "q": "Which province has the largest population in Nepal (2078 BS Census)?",
+    "o": [
+      "Madhesh Province",
+      "Bagmati Province",
+      "Lumbini Province",
+      "Koshi Province"
+    ],
+    "a": 1,
+    "e": "Bagmati Province has the highest population (~20.97%), followed closely by Madhesh Province (~20.97% / 2nd)."
+  },
+  {
+    "matId": "MAT_CEN_01",
+    "q": "Which district recorded the highest population density in the 2078 BS Census?",
+    "o": [
+      "Lalitpur",
+      "Kathmandu",
+      "Bhaktapur",
+      "Dhanusha"
+    ],
+    "a": 1,
+    "e": "Kathmandu has the highest population density (5,169 persons per sq. km); Manang has the lowest (3 persons/sq. km)."
+  },
+  {
+    "matId": "MAT_CEN_01",
+    "q": "What is the Sex Ratio (males per 100 females) in Nepal according to the 2078 BS Census?",
+    "o": [
+      "94.2",
+      "95.59",
+      "98.4",
+      "101.2"
+    ],
+    "a": 1,
+    "e": "The sex ratio in 2078 BS is 95.59 males per 100 females (48.87% male, 51.13% female)."
+  },
+  {
+    "matId": "MAT_CEN_01",
+    "q": "Which edition of Nepal's decennial census was the National Census 2078 BS?",
+    "o": [
+      "10th",
+      "11th",
+      "12th",
+      "13th"
+    ],
+    "a": 2,
+    "e": "The 2078 BS Census was Nepal's 12th national census (first held in 1968 BS / 1911 AD)."
+  },
+  {
+    "matId": "MAT_CEN_01",
+    "q": "What was the slogan of Nepal's National Census 2078 BS?",
+    "o": [
+      "Mero Janaganana, Mero Sahabhagita",
+      "Sabai ko Ganana, Sabai ko Bikas",
+      "Hamro Desh, Hamro Ganana",
+      "Janaganana 2078: Samriddha Nepal"
+    ],
+    "a": 0,
+    "e": "The official slogan was 'मेरो जनगणना, मेरो सहभागिता' (My Census, My Participation)."
+  },
+  {
+    "matId": "MAT_CEN_01",
+    "q": "What is the population density of Nepal as a whole in the 2078 BS Census?",
+    "o": [
+      "180 per sq. km",
+      "198 per sq. km",
+      "215 per sq. km",
+      "157 per sq. km"
+    ],
+    "a": 1,
+    "e": "Nepal's average population density is 198 persons per sq. km (up from 180 in 2068 BS)."
+  },
+  {
+    "matId": "MAT_CEN_01",
+    "q": "Which geographical belt holds the largest share (>53%) of Nepal's population in 2078 BS?",
+    "o": [
+      "Mountain (Himal)",
+      "Hill (Pahad)",
+      "Terai",
+      "Inner Terai only"
+    ],
+    "a": 2,
+    "e": "The Terai belt accounts for 53.61% of Nepal's total population."
+  },
+  {
+    "matId": "MAT_PLN_01",
+    "q": "What is the implementation period of Nepal's 16th Periodic Plan?",
+    "o": [
+      "2076/77 – 2080/81",
+      "2081/82 – 2085/86",
+      "2080/81 – 2084/85",
+      "2082/83 – 2086/87"
+    ],
+    "a": 1,
+    "e": "The 16th Five-Year Plan covers FY 2081/82 to 2085/86 BS."
+  },
+  {
+    "matId": "MAT_PLN_01",
+    "q": "What is the main Vision / Goal (Sankalpa) of the 16th Periodic Plan?",
+    "o": [
+      "Prosperous Nepal, Happy Nepali",
+      "Good Governance, Social Justice, and Prosperity",
+      "Poverty Reduction and Self-Reliance",
+      "Digital and Green Nepal"
+    ],
+    "a": 1,
+    "e": "The overarching vision of the 16th Plan is 'सुशासन, सामाजिक न्याय र समृद्धि' (Good Governance, Social Justice, and Prosperity)."
+  },
+  {
+    "matId": "MAT_PLN_01",
+    "q": "What is the targeted average annual economic growth rate during the 16th Plan?",
+    "o": [
+      "5.5%",
+      "7.3%",
+      "9.6%",
+      "6.0%"
+    ],
+    "a": 1,
+    "e": "The 16th Plan targets an average annual GDP growth rate of 7.3% (reaching 7.3% by 2085/86)."
+  },
+  {
+    "matId": "MAT_PLN_01",
+    "q": "What is the 16th Plan target for reducing absolute poverty by FY 2085/86?",
+    "o": [
+      "From 20.27% to 12%",
+      "From 20.27% to 15%",
+      "From 18.7% to 9.5%",
+      "From 20.27% to 5%"
+    ],
+    "a": 0,
+    "e": "The 16th Plan aims to reduce absolute poverty from 20.27% down to 12% by 2085/86."
+  },
+  {
+    "matId": "MAT_PLN_01",
+    "q": "What per capita income (GNI) does the 16th Plan target by FY 2085/86?",
+    "o": [
+      "USD 1,595",
+      "USD 2,351",
+      "USD 2,900",
+      "USD 4,000"
+    ],
+    "a": 1,
+    "e": "The 16th Plan targets increasing per capita income from USD 1,410 to USD 2,351."
+  },
+  {
+    "matId": "MAT_PLN_01",
+    "q": "What is the life expectancy at birth target set in the 16th Periodic Plan?",
+    "o": [
+      "71.3 years",
+      "73 years",
+      "75 years",
+      "78 years"
+    ],
+    "a": 1,
+    "e": "The 16th Plan targets increasing average life expectancy from 71.3 years to 73 years."
+  },
+  {
+    "matId": "MAT_PLN_01",
+    "q": "Which body prepares and approves Nepal's Periodic Plans?",
+    "o": [
+      "Nepal Rastra Bank",
+      "National Planning Commission (NPC)",
+      "Ministry of Finance",
+      "Public Service Commission"
+    ],
+    "a": 1,
+    "e": "The National Planning Commission (NPC), chaired by the Prime Minister, formulates periodic plans."
+  },
+  {
+    "matId": "MAT_PLN_01",
+    "q": "How many years does a standard Periodic Plan (like the 16th Plan) cover?",
+    "o": [
+      "3 years",
+      "4 years",
+      "5 years",
+      "7 years"
+    ],
+    "a": 2,
+    "e": "The 16th Plan is a 5-year periodic plan (2081/82 – 2085/86)."
+  },
+  {
+    "matId": "MAT_PLN_01",
+    "q": "Which milestone is Nepal scheduled to achieve in November 2026 during the 16th Plan period?",
+    "o": [
+      "High-Income Country status",
+      "Graduation from Least Developed Country (LDC) to Developing Country",
+      "Zero carbon emissions",
+      "100% electric transit"
+    ],
+    "a": 1,
+    "e": "Nepal is scheduled to graduate from LDC status to Developing Country status in November 2026."
+  },
+  {
+    "matId": "MAT_PLN_01",
+    "q": "What is the target for installed electricity generation capacity by the end of the 16th Plan?",
+    "o": [
+      "5,000 MW",
+      "11,769 MW",
+      "15,000 MW",
+      "25,000 MW"
+    ],
+    "a": 1,
+    "e": "The 16th Plan targets 11,769 MW of installed electricity capacity by FY 2085/86."
+  },
+  {
+    "matId": "MAT_ECO_01",
+    "q": "Who publishes and presents the Annual Economic Survey before the Federal Budget?",
+    "o": [
+      "Nepal Rastra Bank",
+      "Ministry of Finance",
+      "National Statistics Office",
+      "Auditor General"
+    ],
+    "a": 1,
+    "e": "The Ministry of Finance presents the Economic Survey in Parliament ahead of the annual budget."
+  },
+  {
+    "matId": "MAT_ECO_01",
+    "q": "What was the estimated GDP growth rate (at basic prices) in Economic Survey 2080/81?",
+    "o": [
+      "1.95%",
+      "3.54% (approx. 3.87% at market prices)",
+      "6.2%",
+      "7.5%"
+    ],
+    "a": 1,
+    "e": "Economic Survey 2080/81 estimated ~3.54% basic-price growth (3.87% at consumer prices), recovering from 1.95% in 2079/80."
+  },
+  {
+    "matId": "MAT_ECO_01",
+    "q": "Approximately how many people are covered by absolute poverty according to NLSS-IV cited in Economic Survey 2080/81?",
+    "o": [
+      "15.1%",
+      "20.27%",
+      "25.2%",
+      "11.5%"
+    ],
+    "a": 1,
+    "e": "The Nepal Living Standards Survey IV (2079/80) reported 20.27% of Nepal's population below the absolute poverty line."
+  },
+  {
+    "matId": "MAT_ECO_01",
+    "q": "Which province had the highest share in Nepal's total GDP in FY 2080/81?",
+    "o": [
+      "Koshi Province",
+      "Bagmati Province",
+      "Lumbini Province",
+      "Madhesh Province"
+    ],
+    "a": 1,
+    "e": "Bagmati Province contributes the largest share (~36.4%) of Nepal's national GDP."
+  },
+  {
+    "matId": "MAT_ECO_01",
+    "q": "Which province had the lowest share in Nepal's total GDP in FY 2080/81?",
+    "o": [
+      "Sudurpashchim",
+      "Karnali Province",
+      "Gandaki Province",
+      "Madhesh Province"
+    ],
+    "a": 1,
+    "e": "Karnali Province contributes the smallest share (~4.1%) of national GDP."
+  },
+  {
+    "matId": "MAT_ECO_01",
+    "q": "What is the single largest source of foreign currency inflow for Nepal's economy?",
+    "o": [
+      "Merchandise Exports",
+      "Remittances",
+      "Tourism",
+      "Foreign Direct Investment"
+    ],
+    "a": 1,
+    "e": "Worker remittances are Nepal's largest source of foreign exchange reserves (~22–25% of GDP)."
+  },
+  {
+    "matId": "MAT_ECO_01",
+    "q": "Which two countries are the largest sources of tourist arrivals in Nepal in 2080/81?",
+    "o": [
+      "China and UK",
+      "India and USA",
+      "USA and Thailand",
+      "Australia and Germany"
+    ],
+    "a": 1,
+    "e": "India (1st) and the USA (2nd), followed by China and UK, topped tourist arrivals in Nepal."
+  },
+  {
+    "matId": "MAT_ECO_01",
+    "q": "What is the main focus of monetary policy issued annually by Nepal Rastra Bank?",
+    "o": [
+      "Setting income tax rates",
+      "Price stability (inflation control), external sector stability, and financial stability",
+      "Running public enterprises",
+      "Building highways"
+    ],
+    "a": 1,
+    "e": "NRB's Monetary Policy manages inflation, foreign exchange reserves, interest rates, and banking stability."
+  },
+  {
+    "matId": "MAT_ECO_01",
+    "q": "Which tax contributes the largest share of Nepal's government tax revenue?",
+    "o": [
+      "Property Tax",
+      "Value Added Tax (VAT)",
+      "Excise Duty",
+      "Capital Gains Tax"
+    ],
+    "a": 1,
+    "e": "VAT (around 30%+ of tax revenue) is the single largest revenue source for the Government of Nepal."
+  },
+  {
+    "matId": "MAT_ECO_01",
+    "q": "According to Economic Survey 2080/81, what percentage of the population had access to electricity?",
+    "o": [
+      "~78%",
+      "~88%",
+      "~96.7%",
+      "100%"
+    ],
+    "a": 2,
+    "e": "Electricity access reached ~96.7% of Nepal's population by FY 2080/81."
+  }
+]
