@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 9 Model Examination 2082 - Opt II Computer Science (Sets A, B, C)</title>
+  <style>
+    :root {
+      --font-size: 9pt;
+      --line-height: 1.32;
+      --page-pad: 8mm;
+      --col-gap: 10mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #e5e7eb;
+      font-family: "Times New Roman", Times, serif;
+      color: #111;
+    }
+
+    /* Toolbar (hidden when printing) */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .toolbar label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .toolbar select {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 5px;
+      padding: 5px 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .toolbar input[type="range"] {
+      width: 85px;
+      cursor: pointer;
+    }
+
+    .toolbar .val {
+      min-width: 34px;
+      color: #93c5fd;
+      font-weight: 600;
+    }
+
+    .toolbar button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .toolbar button:hover {
+      background: #1d4ed8;
+    }
+
+    .toolbar button.secondary {
+      background: #475569;
+    }
+
+    .toolbar button.secondary:hover {
+      background: #334155;
+    }
+
+    .toolbar .spacer {
+      flex: 1;
+    }
+
+    /* A4 Landscape Sheet Preview */
+    .sheet-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .sheet {
+      width: 297mm;
+      height: 210mm;
+      background: #fff;
+      padding: var(--page-pad);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--col-gap);
+      position: relative;
+      overflow: hidden;
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+    }
+
+    .sheet.hidden {
+      display: none;
+    }
+
+    /* Center cut/fold line */
+    .sheet.show-divider::after {
+      content: "";
+      position: absolute;
+      top: 6mm;
+      bottom: 6mm;
+      left: 50%;
+      border-left: 1px dashed #9ca3af;
+      pointer-events: none;
+    }
+
+    .half {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    /* Exam Header */
+    .exam-title {
+      border: 1.5px solid #000;
+      text-align: center;
+      font-weight: bold;
+      font-size: 1.2em;
+      padding: 3px 6px;
+      margin-bottom: 4px;
+      letter-spacing: 0.3px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      margin-bottom: 2px;
+    }
+
+    .attempt-note {
+      text-align: center;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    /* Group Headings */
+    .group-title {
+      text-align: center;
+      font-weight: bold;
+      font-size: 1.08em;
+      margin-top: 4px;
+      margin-bottom: 1px;
+    }
+
+    .group-sub {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      margin-bottom: 3px;
+    }
+
+    /* Questions */
+    .q {
+      margin-bottom: 4px;
+      padding-left: 16px;
+      text-indent: -16px;
+    }
+
+    .opts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px 8px;
+      padding-left: 16px;
+      margin-top: 1px;
+      margin-bottom: 2px;
+    }
+
+    .sub-opts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px 8px;
+      padding-left: 16px;
+      margin-top: 2px;
+    }
+
+    pre.code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.92em;
+      line-height: 1.25;
+      margin: 2px 0 2px 22px;
+      padding: 3px 6px;
+      background: #f9fafb;
+      border-left: 2px solid #cbd5e1;
+      white-space: pre;
+    }
+
+    .scratch-list {
+      padding-left: 22px;
+      font-style: italic;
+      margin-top: 1px;
+    }
+
+    [contenteditable="true"] {
+      outline: 1px dashed #60a5fa;
+      background: #eff6ff;
+    }
+
+    /* Print Styles */
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      .sheet-wrapper {
+        padding: 0;
+        gap: 0;
+      }
+      .sheet {
+        box-shadow: none;
+        width: 297mm;
+        height: 210mm;
+        page-break-after: always;
+        break-after: page;
+      }
+      .sheet:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      pre.code {
+        background: transparent;
+      }
+      [contenteditable="true"] {
+        outline: none;
+        background: transparent;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <label>
+      View:
+      <select id="setSelect">
+        <option value="all" selected>All Sets (A, B, C)</option>
+        <option value="setA">Set A Only</option>
+        <option value="setB">Set B Only</option>
+        <option value="setC">Set C Only</option>
+      </select>
+    </label>
+
+    <label>
+      Font:
+      <input type="range" id="fontSize" min="7.5" max="11" step="0.25" value="9" />
+      <span class="val" id="fontSizeVal">9pt</span>
+    </label>
+
+    <label>
+      Spacing:
+      <input type="range" id="lineHeight" min="1.15" max="1.6" step="0.05" value="1.32" />
+      <span class="val" id="lineHeightVal">1.32</span>
+    </label>
+
+    <label>
+      Margin:
+      <input type="range" id="pageMargin" min="4" max="14" step="1" value="8" />
+      <span class="val" id="pageMarginVal">8mm</span>
+    </label>
+
+    <label>
+      <input type="checkbox" id="toggleDivider" checked />
+      Cut Line
+    </label>
+
+    <div class="spacer"></div>
+
+    <button class="secondary" id="editBtn">Enable Text Editing</button>
+    <button onclick="window.print()">Print / Save PDF (A4 Landscape)</button>
+  </div>
+
+  <div class="sheet-wrapper">
+
+    <!-- ==================== SET A ==================== -->
+    <div class="sheet show-divider" id="setA">
+      <div class="half">
+        <div class="exam-title">GRADE 9 MODEL EXAMINATION 2082 (SET A)</div>
+        <div class="meta-row">
+          <span>Time : 2 hours</span>
+          <span>Subject: Opt II Computer Science</span>
+          <span>F.M.: 50</span>
+        </div>
+        <div class="attempt-note">Attempt all the questions.</div>
+
+        <div class="group-title">Group 'A'</div>
+        <div class="group-sub">
+          <span>Choose the correct answer and write it in your answer sheet.</span>
+          <span>(10 &times; 1 = 10)</span>
+        </div>
+
+        <div class="q">1. Which component of the CPU is responsible for controlling and coordinating all the activities of a computer system?
+          <div class="opts"><span>(a) ALU</span><span>(b) Control Unit (CU)</span><span>(c) Register</span><span>(d) Cache Memory</span></div>
+        </div>
+        <div class="q">2. Which of the following is a volatile primary memory?
+          <div class="opts"><span>(a) ROM</span><span>(b) Hard Disk</span><span>(c) RAM</span><span>(d) SSD</span></div>
+        </div>
+        <div class="q">3. A shopkeeper wants to scan product barcodes quickly at the billing counter. Which input device should be used?
+          <div class="opts"><span>(a) Joystick</span><span>(b) Barcode Reader</span><span>(c) Plotter</span><span>(d) Speaker</span></div>
+        </div>
+        <div class="q">4. What is the base (radix) of the hexadecimal number system?
+          <div class="opts"><span>(a) 2</span><span>(b) 8</span><span>(c) 10</span><span>(d) 16</span></div>
+        </div>
+        <div class="q">5. Which of the following is a microcontroller-based pocket-sized computer with a 5&times;5 LED matrix?
+          <div class="opts"><span>(a) Micro:bit</span><span>(b) Motherboard</span><span>(c) Compiler</span><span>(d) Wireframe</span></div>
+        </div>
+        <div class="q">6. What is the main purpose of a wireframe in UI/UX design?
+          <div class="opts"><span>(a) To write database queries</span><span>(b) To create a basic visual blueprint</span><span>(c) To test network speed</span><span>(d) To compile Python code</span></div>
+        </div>
+        <div class="q">7. Which protocol ensures encrypted and secure communication between a web browser and a web server?
+          <div class="opts"><span>(a) HTTP</span><span>(b) FTP</span><span>(c) HTTPS</span><span>(d) SMTP</span></div>
+        </div>
+        <div class="q">8. Which software allows a technician to access and control another computer from a distant location over the internet?
+          <div class="opts"><span>(a) AnyDesk</span><span>(b) MS Word</span><span>(c) Scratch</span><span>(d) Python IDLE</span></div>
+        </div>
+        <div class="q">9. Which of the following is a valid variable name in Python?
+          <div class="opts"><span>(a) 2num</span><span>(b) total-marks</span><span>(c) student_name</span><span>(d) class</span></div>
+        </div>
+        <div class="q">10. What will be the output of <code>print(17 // 5)</code> in Python?
+          <div class="opts"><span>(a) 3.4</span><span>(b) 3</span><span>(c) 2</span><span>(d) 12</span></div>
+        </div>
+      </div>
+
+      <div class="half">
+        <div class="group-title" style="margin-top: 0;">Group 'B'</div>
+        <div class="group-sub">
+          <span>Write short answer to the following questions.</span>
+          <span>(10 &times; 2 = 20)</span>
+        </div>
+
+        <div class="q">11. Write any two differences between System Software and Application Software.</div>
+        <div class="q">12. You need to print a large architectural building map on big paper with high precision. Which output device should you use, and why?</div>
+        <div class="q">13. Convert the decimal number (75)<sub>10</sub> into the binary number system and (101101)<sub>2</sub> into the decimal number system.</div>
+        <div class="q">14. Perform the following binary operations:
+          <div class="sub-opts"><span>(a) (1011)<sub>2</sub> + (1101)<sub>2</sub></span><span>(b) (11010)<sub>2</sub> &minus; (1011)<sub>2</sub></span></div>
+        </div>
+        <div class="q">15. What is a search engine? Give any two examples of popular search engines.</div>
+        <div class="q">16. What is email? Mention any two advantages of using email.</div>
+        <div class="q">17. What is cybercrime? Give any two examples of cybercrime.</div>
+        <div class="q">18. Differentiate between a Compiler and an Interpreter (any two points).</div>
+        <div class="q">19. Study the following Python code and answer the questions below:
+          <pre class="code">age = 15
+if age &gt;= 18:
+    print("Eligible to vote")
+else:
+    print("Not eligible to vote")</pre>
+          <div style="padding-left: 16px; text-indent: 0;"><strong>Questions:</strong></div>
+          <div class="sub-opts"><span>(a) What will be the output of the code?</span><span>(b) Name the variable and its data type.</span></div>
+        </div>
+        <div class="q">20. Write a Python program to input the length and breadth of a rectangle and calculate its area and perimeter. (Area = length * breadth, Perimeter = 2 * (length + breadth))</div>
+
+        <div class="group-title">Group 'C'</div>
+        <div class="group-sub">
+          <span>Write long answer to the following questions.</span>
+          <span>(5 &times; 4 = 20)</span>
+        </div>
+
+        <div class="q">21. Draw a neat block diagram of a Computer System showing the Input Unit, CPU (ALU, CU, MU), and Output Unit. Briefly explain the functions of ALU and Control Unit.</div>
+        <div class="q">22. What is Block Programming? Arrange the following Scratch blocks in the correct order to make a Sprite say "Hello!" for 2 seconds and then move 50 steps when the green flag is clicked, and briefly explain the Events block category.
+          <div class="scratch-list">Scratch Blocks: 1. move (50) steps &nbsp;&nbsp; 2. when [green flag] clicked &nbsp;&nbsp; 3. say [Hello!] for (2) seconds</div>
+        </div>
+        <div class="q">23. What is UI/UX design? Draw a neat wireframe of a simple "Student Login Page" (including title, username field, password field, and login button) and explain any two elements used in your wireframe.</div>
+        <div class="q">24. What is Cyber Security? Explain any three preventive measures against cybercrime.</div>
+        <div class="q">25. Write a Python program that takes a number as input from the user and checks whether the number is positive, negative, or zero using an <code>if-elif-else</code> statement.</div>
+      </div>
+    </div>
+
+    <!-- ==================== SET B ==================== -->
+    <div class="sheet show-divider" id="setB">
+      <div class="half">
+        <div class="exam-title">GRADE 9 MODEL EXAMINATION 2082 (SET B)</div>
+        <div class="meta-row">
+          <span>Time : 2 hours</span>
+          <span>Subject: Opt II Computer Science</span>
+          <span>F.M.: 50</span>
+        </div>
+        <div class="attempt-note">Attempt all the questions.</div>
+
+        <div class="group-title">Group 'A'</div>
+        <div class="group-sub">
+          <span>Choose the correct answer and write it in your answer sheet.</span>
+          <span>(10 &times; 1 = 10)</span>
+        </div>
+
+        <div class="q">1. What does the term GIGO stand for in a computer system?
+          <div class="opts"><span>(a) Garbage In Garbage Out</span><span>(b) Good Input Good Output</span><span>(c) General Input General Output</span><span>(d) Global Information Output</span></div>
+        </div>
+        <div class="q">2. Which main circuit board connects the CPU, memory, and other hardware components together?
+          <div class="opts"><span>(a) Hard Disk</span><span>(b) Motherboard</span><span>(c) Monitor</span><span>(d) Scanner</span></div>
+        </div>
+        <div class="q">3. Which output device produces a soft copy output on a screen?
+          <div class="opts"><span>(a) Laser Printer</span><span>(b) Plotter</span><span>(c) Monitor</span><span>(d) Dot Matrix Printer</span></div>
+        </div>
+        <div class="q">4. Which digits are used in the octal number system?
+          <div class="opts"><span>(a) 0 and 1</span><span>(b) 0 to 7</span><span>(c) 0 to 9</span><span>(d) 0 to F</span></div>
+        </div>
+        <div class="q">5. Which open-source microcontroller board is widely used for building electronics and robotics projects?
+          <div class="opts"><span>(a) Arduino UNO</span><span>(b) MS Excel</span><span>(c) Router</span><span>(d) Cache</span></div>
+        </div>
+        <div class="q">6. Which term refers to the visual elements, buttons, and layout that a user interacts with on a website or app?
+          <div class="opts"><span>(a) Compiler</span><span>(b) User Interface (UI)</span><span>(c) Data Bus</span><span>(d) Antivirus</span></div>
+        </div>
+        <div class="q">7. What is the full form of URL?
+          <div class="opts"><span>(a) Uniform Resource Locator</span><span>(b) Universal Reference Link</span><span>(c) Unified Routing Language</span><span>(d) User Remote Login</span></div>
+        </div>
+        <div class="q">8. Which software helps protect a computer system from viruses, worms, and malware?
+          <div class="opts"><span>(a) Antivirus</span><span>(b) Spreadsheet</span><span>(c) Web Browser</span><span>(d) Debugger</span></div>
+        </div>
+        <div class="q">9. Which symbol in a flowchart is used to represent a decision (condition)?
+          <div class="opts"><span>(a) Oval</span><span>(b) Rectangle</span><span>(c) Diamond</span><span>(d) Parallelogram</span></div>
+        </div>
+        <div class="q">10. What will be the output of <code>print(10 % 3)</code> in Python?
+          <div class="opts"><span>(a) 3</span><span>(b) 3.33</span><span>(c) 1</span><span>(d) 0</span></div>
+        </div>
+      </div>
+
+      <div class="half">
+        <div class="group-title" style="margin-top: 0;">Group 'B'</div>
+        <div class="group-sub">
+          <span>Write short answer to the following questions.</span>
+          <span>(10 &times; 2 = 20)</span>
+        </div>
+
+        <div class="q">11. Write any two differences between RAM and ROM.</div>
+        <div class="q">12. A teacher wants to enter printed exam mark sheets into the computer as digital image/PDF files. Which input device should be used, and why?</div>
+        <div class="q">13. Convert the decimal number (58)<sub>10</sub> into the binary number system and (72)<sub>8</sub> into the decimal number system.</div>
+        <div class="q">14. Perform the following binary operations:
+          <div class="sub-opts"><span>(a) (1110)<sub>2</sub> + (1001)<sub>2</sub></span><span>(b) (10101)<sub>2</sub> &minus; (1100)<sub>2</sub></span></div>
+        </div>
+        <div class="q">15. What is remote login? Give any two examples of remote login software.</div>
+        <div class="q">16. Differentiate between HTTP and HTTPS (any two points).</div>
+        <div class="q">17. What is Cyber Security? Mention any two common types of cybercrime.</div>
+        <div class="q">18. Define Algorithm and Debugging.</div>
+        <div class="q">19. Study the following Python code and answer the questions below:
+          <pre class="code">marks = 42
+if marks &gt;= 40:
+    print("Pass")
+else:
+    print("Fail")</pre>
+          <div style="padding-left: 16px; text-indent: 0;"><strong>Questions:</strong></div>
+          <div class="sub-opts"><span>(a) What will be the output of the code?</span><span>(b) Name the relational operator used.</span></div>
+        </div>
+        <div class="q">20. Write a Python program to input a temperature in Celsius and convert it into Fahrenheit. (Formula: F = (C * 9 / 5) + 32)</div>
+
+        <div class="group-title">Group 'C'</div>
+        <div class="group-sub">
+          <span>Write long answer to the following questions.</span>
+          <span>(5 &times; 4 = 20)</span>
+        </div>
+
+        <div class="q">21. What are Input and Output devices? Explain any two input devices and two output devices with their uses.</div>
+        <div class="q">22. What is Scratch? Explain any three block categories (Motion, Events, Control) used in Scratch programming.</div>
+        <div class="q">23. What is a Flowchart? Write an algorithm and draw a neat flowchart to find the largest among two numbers.</div>
+        <div class="q">24. What is phishing? Explain any three ways to stay safe from cybercrimes.</div>
+        <div class="q">25. Write a Python program that inputs a student's percentage and displays the division using <code>if-elif-else</code>: &ge; 80: "Distinction", &ge; 60: "First Division", &ge; 40: "Pass", &lt; 40: "Fail".</div>
+      </div>
+    </div>
+
+    <!-- ==================== SET C ==================== -->
+    <div class="sheet show-divider" id="setC">
+      <div class="half">
+        <div class="exam-title">GRADE 9 MODEL EXAMINATION 2082 (SET C)</div>
+        <div class="meta-row">
+          <span>Time : 2 hours</span>
+          <span>Subject: Opt II Computer Science</span>
+          <span>F.M.: 50</span>
+        </div>
+        <div class="attempt-note">Attempt all the questions.</div>
+
+        <div class="group-title">Group 'A'</div>
+        <div class="group-sub">
+          <span>Choose the correct answer and write it in your answer sheet.</span>
+          <span>(10 &times; 1 = 10)</span>
+        </div>
+
+        <div class="q">1. Which unit of the CPU performs all mathematical calculations and logical comparisons?
+          <div class="opts"><span>(a) Control Unit</span><span>(b) ALU</span><span>(c) Memory Unit</span><span>(d) Output Unit</span></div>
+        </div>
+        <div class="q">2. Which of the following is an example of System Software?
+          <div class="opts"><span>(a) MS Word</span><span>(b) Windows 11</span><span>(c) Photoshop</span><span>(d) VLC Media Player</span></div>
+        </div>
+        <div class="q">3. Which memory is known as the fastest memory placed between the CPU and RAM?
+          <div class="opts"><span>(a) Hard Disk</span><span>(b) Pen Drive</span><span>(c) Cache Memory</span><span>(d) Optical Disc</span></div>
+        </div>
+        <div class="q">4. What is the decimal equivalent of the hexadecimal digit 'A'?
+          <div class="opts"><span>(a) 9</span><span>(b) 10</span><span>(c) 11</span><span>(d) 12</span></div>
+        </div>
+        <div class="q">5. In Scratch, which block category is used to repeat actions or make decisions?
+          <div class="opts"><span>(a) Motion</span><span>(b) Control</span><span>(c) Looks</span><span>(d) Sound</span></div>
+        </div>
+        <div class="q">6. What does Web Technology mainly deal with?
+          <div class="opts"><span>(a) Repairing hardware</span><span>(b) Creating and managing websites</span><span>(c) Formatting a hard disk</span><span>(d) Designing CPU registers</span></div>
+        </div>
+        <div class="q">7. Which of the following is a search engine?
+          <div class="opts"><span>(a) Google Chrome</span><span>(b) Bing</span><span>(c) Mozilla Firefox</span><span>(d) AnyDesk</span></div>
+        </div>
+        <div class="q">8. Stealing someone's password or personal data through fake emails or messages is called:
+          <div class="opts"><span>(a) Debugging</span><span>(b) Phishing</span><span>(c) Compiling</span><span>(d) Wireframing</span></div>
+        </div>
+        <div class="q">9. Which language translator translates the entire high-level program into machine code at once?
+          <div class="opts"><span>(a) Interpreter</span><span>(b) Compiler</span><span>(c) Assembler</span><span>(d) Linker</span></div>
+        </div>
+        <div class="q">10. Which function is used in Python to take input from the user?
+          <div class="opts"><span>(a) print()</span><span>(b) read()</span><span>(c) input()</span><span>(d) scan()</span></div>
+        </div>
+      </div>
+
+      <div class="half">
+        <div class="group-title" style="margin-top: 0;">Group 'B'</div>
+        <div class="group-sub">
+          <span>Write short answer to the following questions.</span>
+          <span>(10 &times; 2 = 20)</span>
+        </div>
+
+        <div class="q">11. What is a Motherboard? What is the function of a Data Bus?</div>
+        <div class="q">12. Differentiate between Impact Printers and Non-Impact Printers (any two points).</div>
+        <div class="q">13. Convert the decimal number (92)<sub>10</sub> into the binary number system and (1A)<sub>16</sub> into the decimal number system.</div>
+        <div class="q">14. Perform the following binary operations:
+          <div class="sub-opts"><span>(a) (10101)<sub>2</sub> + (1110)<sub>2</sub></span><span>(b) (11100)<sub>2</sub> &minus; (1001)<sub>2</sub></span></div>
+        </div>
+        <div class="q">15. Differentiate between a Web Browser and a Search Engine (any two points).</div>
+        <div class="q">16. What is CC and BCC in an email? State one difference between them.</div>
+        <div class="q">17. Mention any two advantages of using strong passwords and two-factor authentication (2FA).</div>
+        <div class="q">18. What is a High-Level Programming Language? Give any two examples.</div>
+        <div class="q">19. Study the following Python code and answer the questions below:
+          <pre class="code">num = 14
+if num % 2 == 0:
+    print("Even Number")
+else:
+    print("Odd Number")</pre>
+          <div style="padding-left: 16px; text-indent: 0;"><strong>Questions:</strong></div>
+          <div class="sub-opts"><span>(a) What will be the output of the code?</span><span>(b) What is the purpose of the % operator?</span></div>
+        </div>
+        <div class="q">20. Write a Python program to input three numbers and calculate their sum and average.</div>
+
+        <div class="group-title">Group 'C'</div>
+        <div class="group-sub">
+          <span>Write long answer to the following questions.</span>
+          <span>(5 &times; 4 = 20)</span>
+        </div>
+
+        <div class="q">21. What is Computer Memory? Differentiate between Primary Memory and Secondary Memory with two examples of each.</div>
+        <div class="q">22. What is Physical Computing? Differentiate between Micro:bit and Arduino UNO (any three points).</div>
+        <div class="q">23. What is a Wireframe? Draw a neat wireframe of a simple "School Home Page" (including header/logo, navigation menu, main banner, and footer) and explain any two components.</div>
+        <div class="q">24. Define Cybercrime. Explain any four preventive measures that students should follow to stay safe from cybercrime.</div>
+        <div class="q">25. Write a Python program that takes a user's age as input and displays the category using <code>if-elif-else</code>: &lt; 13: "Child", 13 to 19: "Teenager", &ge; 20: "Adult".</div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const sheets = document.querySelectorAll(".sheet");
+
+    const setSelect = document.getElementById("setSelect");
+    setSelect.addEventListener("change", () => {
+      const val = setSelect.value;
+      sheets.forEach(s => {
+        if (val === "all" || s.id === val) {
+          s.classList.remove("hidden");
+        } else {
+          s.classList.add("hidden");
+        }
+      });
+    });
+
+    const fontSize = document.getElementById("fontSize");
+    const fontSizeVal = document.getElementById("fontSizeVal");
+    fontSize.addEventListener("input", () => {
+      root.style.setProperty("--font-size", fontSize.value + "pt");
+      fontSizeVal.textContent = fontSize.value + "pt";
+    });
+
+    const lineHeight = document.getElementById("lineHeight");
+    const lineHeightVal = document.getElementById("lineHeightVal");
+    lineHeight.addEventListener("input", () => {
+      root.style.setProperty("--line-height", lineHeight.value);
+      lineHeightVal.textContent = lineHeight.value;
+    });
+
+    const pageMargin = document.getElementById("pageMargin");
+    const pageMarginVal = document.getElementById("pageMarginVal");
+    pageMargin.addEventListener("input", () => {
+      root.style.setProperty("--page-pad", pageMargin.value + "mm");
+      pageMarginVal.textContent = pageMargin.value + "mm";
+    });
+
+    const toggleDivider = document.getElementById("toggleDivider");
+    toggleDivider.addEventListener("change", () => {
+      sheets.forEach(s => s.classList.toggle("show-divider", toggleDivider.checked));
+    });
+
+    const editBtn = document.getElementById("editBtn");
+    let editing = false;
+    editBtn.addEventListener("click", () => {
+      editing = !editing;
+      document.querySelectorAll(".half").forEach(h => {
+        h.contentEditable = editing;
+      });
+      editBtn.textContent = editing ? "Lock Text Editing" : "Enable Text Editing";
+    });
+  </script>
+</body>
+</html>

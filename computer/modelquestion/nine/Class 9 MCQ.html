@@ -1,1 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 9 Computer Science - 20 MCQs (Shuffle &amp; Print)</title>
+  <style>
+    :root {
+      --font-size: 9pt;
+      --line-height: 1.32;
+      --page-pad: 10mm;
+      --col-gap: 16mm;
+    }
 
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #e5e7eb;
+      font-family: "Times New Roman", Times, serif;
+      color: #111;
+    }
+
+    /* Toolbar (hidden when printing) */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .toolbar label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .toolbar input[type="range"] {
+      width: 80px;
+      cursor: pointer;
+    }
+
+    .toolbar .val {
+      min-width: 34px;
+      color: #93c5fd;
+      font-weight: 600;
+    }
+
+    .toolbar button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 12.5px;
+    }
+
+    .toolbar button:hover {
+      background: #1d4ed8;
+    }
+
+    .toolbar button.shuffle {
+      background: #0d9488;
+    }
+
+    .toolbar button.shuffle:hover {
+      background: #0f766e;
+    }
+
+    .toolbar button.secondary {
+      background: #475569;
+    }
+
+    .toolbar button.secondary:hover {
+      background: #334155;
+    }
+
+    .toolbar .spacer {
+      flex: 1;
+    }
+
+    /* A4 Landscape Sheet Preview */
+    .sheet-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      padding: 20px;
+    }
+
+    .sheet {
+      width: 297mm;
+      height: 210mm;
+      background: #fff;
+      padding: var(--page-pad);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--col-gap);
+      position: relative;
+      overflow: hidden;
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+    }
+
+    .sheet.show-divider::after {
+      content: "";
+      position: absolute;
+      top: 6mm;
+      bottom: 6mm;
+      left: 50%;
+      border-left: 1px dashed #9ca3af;
+      pointer-events: none;
+    }
+
+    .half {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    /* Header */
+    .exam-title {
+      border: 1.5px solid #000;
+      text-align: center;
+      font-weight: bold;
+      font-size: 1.16em;
+      padding: 4px 8px;
+      margin-bottom: 5px;
+      letter-spacing: 0.3px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .student-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: bold;
+      margin-bottom: 4px;
+      padding: 2px 0;
+    }
+
+    .sub-note {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      border-bottom: 1px solid #000;
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+    }
+
+    /* Questions */
+    .q {
+      margin-bottom: 7px;
+      padding-left: 18px;
+      text-indent: -18px;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.92em;
+      background: #f3f4f6;
+      padding: 0 3px;
+      border-radius: 2px;
+    }
+
+    .opts {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, auto));
+      justify-content: space-between;
+      gap: 1px 8px;
+      padding-left: 18px;
+      margin-top: 2px;
+      text-indent: 0;
+    }
+
+    .opts.two-col {
+      grid-template-columns: 1fr 1fr;
+      justify-content: stretch;
+      gap: 1px 10px;
+    }
+
+    .opts:not(.two-col) .opt {
+      white-space: nowrap;
+    }
+
+    .opt.correct-highlight {
+      font-weight: bold;
+      color: #15803d;
+      text-decoration: underline;
+    }
+
+    /* Answer Key Box (optional) */
+    .answer-key-sheet {
+      width: 297mm;
+      background: #fff;
+      padding: 10mm;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      font-size: 10pt;
+      display: none;
+    }
+
+    .answer-key-sheet.visible {
+      display: block;
+    }
+
+    .answer-key-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px 12px;
+      margin-top: 8px;
+    }
+
+    .ak-item {
+      border: 1px solid #d1d5db;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    [contenteditable="true"] {
+      outline: 1px dashed #60a5fa;
+      background: #eff6ff;
+    }
+
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      .sheet-wrapper {
+        padding: 0;
+        gap: 0;
+      }
+      .sheet {
+        box-shadow: none;
+        width: 297mm;
+        height: 210mm;
+      }
+      .answer-key-sheet.visible {
+        box-shadow: none;
+        page-break-before: always;
+        break-before: page;
+      }
+      .opt.correct-highlight {
+        color: #000;
+      }
+      [contenteditable="true"] {
+        outline: none;
+        background: transparent;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <button class="shuffle" id="shuffleQBtn">Shuffle Questions</button>
+    <button class="shuffle" id="shuffleOBtn">Shuffle Options</button>
+    <button class="shuffle" id="shuffleBothBtn">Shuffle Both</button>
+    <button class="secondary" id="resetBtn">Reset</button>
+
+    <label>
+      Font:
+      <input type="range" id="fontSize" min="7.5" max="11.5" step="0.25" value="9" />
+      <span class="val" id="fontSizeVal">9pt</span>
+    </label>
+
+    <label>
+      Spacing:
+      <input type="range" id="lineHeight" min="1.15" max="1.65" step="0.05" value="1.32" />
+      <span class="val" id="lineHeightVal">1.32</span>
+    </label>
+
+    <label>
+      Margin:
+      <input type="range" id="pageMargin" min="6" max="15" step="1" value="10" />
+      <span class="val" id="pageMarginVal">10mm</span>
+    </label>
+
+    <label>
+      <input type="checkbox" id="toggleDivider" checked />
+      Cut Line
+    </label>
+
+    <label>
+      <input type="checkbox" id="toggleAnswers" />
+      Answer Key
+    </label>
+
+    <div class="spacer"></div>
+
+    <button class="secondary" id="editBtn">Edit Text</button>
+    <button onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <div class="sheet-wrapper">
+    <div class="sheet show-divider" id="sheet">
+      <!-- LEFT HALF: Q1 - Q10 -->
+      <div class="half" id="leftHalf">
+        <div class="exam-title">GRADE 9 COMPUTER SCIENCE &ndash; MCQ TEST</div>
+        <div class="meta-row">
+          <span>Time : 25 mins</span>
+          <span>Subject: Opt II Computer Science</span>
+          <span>F.M.: 20</span>
+        </div>
+        <div class="student-row">
+          <span>Name: _____________________________</span>
+          <span>Class/Sec: _______</span>
+          <span>Roll No.: _____</span>
+        </div>
+        <div class="sub-note">
+          <span>Choose the correct answer and write it in your answer sheet.</span>
+          <span>(20 &times; 1 = 20)</span>
+        </div>
+        <div id="col1"></div>
+      </div>
+
+      <!-- RIGHT HALF: Q11 - Q20 -->
+      <div class="half" id="rightHalf">
+        <div class="sub-note" style="margin-bottom: 6px;">
+          <span>Multiple Choice Questions (Continued)</span>
+          <span>Q.11 &ndash; Q.20</span>
+        </div>
+        <div id="col2"></div>
+      </div>
+    </div>
+
+    <div class="answer-key-sheet" id="answerKeySheet">
+      <div class="exam-title">ANSWER KEY &ndash; GRADE 9 COMPUTER SCIENCE MCQ TEST</div>
+      <div class="answer-key-grid" id="answerKeyGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    const ORIGINAL_MCQS = [
+      {
+        q: "If a user enters invalid data into a computer and receives an incorrect result despite accurate hardware and software, which principle does this demonstrate?",
+        opts: ["GIGO", "FIFO", "BIOS", "POST"],
+        ans: 0
+      },
+      {
+        q: "Which component temporarily holds the instruction currently being decoded and executed inside the CPU?",
+        opts: ["Register", "Hard Disk", "Optical Disc", "Modem"],
+        ans: 0
+      },
+      {
+        q: "Which system bus carries the memory location of data to be read from or written to?",
+        opts: ["Data Bus", "Address Bus", "Control Bus", "Power Bus"],
+        ans: 1
+      },
+      {
+        q: "Which sequence correctly arranges computer memory from <b>fastest to slowest</b> access speed?",
+        opts: ["RAM &rarr; Cache &rarr; SSD", "Cache &rarr; RAM &rarr; SSD", "SSD &rarr; RAM &rarr; Cache", "RAM &rarr; SSD &rarr; Cache"],
+        ans: 1
+      },
+      {
+        q: "Which type of ROM can be erased and reprogrammed electrically without removing it from the motherboard?",
+        opts: ["PROM", "EPROM", "EEPROM", "Mask ROM"],
+        ans: 2
+      },
+      {
+        q: "Which output device is most suitable for printing multi-part carbon-copy bank or billing receipts?",
+        opts: ["Laser Printer", "Inkjet Printer", "Dot Matrix Printer", "3D Printer"],
+        ans: 2
+      },
+      {
+        q: "Which software acts as an interface between computer hardware and application programs?",
+        opts: ["Utility Software", "Operating System", "Device Driver", "Spreadsheet"],
+        ans: 1
+      },
+      {
+        q: "What is the binary equivalent of the decimal number (37)<sub>10</sub>?",
+        opts: ["100101", "101001", "110101", "100110"],
+        ans: 0
+      },
+      {
+        q: "What is the result of the binary addition (1011)<sub>2</sub> + (1101)<sub>2</sub>?",
+        opts: ["10110", "11000", "11010", "10100"],
+        ans: 1
+      },
+      {
+        q: "What is the decimal value of the hexadecimal number (2F)<sub>16</sub>?",
+        opts: ["35", "45", "47", "49"],
+        ans: 2
+      },
+      {
+        q: "In Scratch, which block category contains <code>pick random (1) to (10)</code> and arithmetic comparison blocks?",
+        opts: ["Events", "Control", "Operators", "Variables"],
+        ans: 2
+      },
+      {
+        q: "Which component on an Arduino UNO board acts as the programmable &ldquo;brain&rdquo; that executes uploaded instructions?",
+        opts: ["Microcontroller", "LED Matrix", "USB Port", "Breadboard"],
+        ans: 0
+      },
+      {
+        q: "During UI/UX design, what is created <i>before</i> final visual styling to test layout structure and user flow?",
+        opts: ["Wireframe", "Compiler", "Database", "Protocol"],
+        ans: 0
+      },
+      {
+        q: "In the URL <code>https://www.school.edu.np/notice</code>, which part represents the protocol?",
+        opts: ["https", "www.school.edu.np", "/notice", ".edu.np"],
+        ans: 0
+      },
+      {
+        q: "When sending an email, which field hides the recipients' email addresses from one another?",
+        opts: ["To", "CC", "BCC", "Subject"],
+        ans: 2
+      },
+      {
+        q: "Which security mechanism verifies a user's identity using both a password and a one-time code sent to their phone?",
+        opts: ["Firewall", "Two-Factor Authentication", "Antivirus", "Encryption"],
+        ans: 1
+      },
+      {
+        q: "In a flowchart, which pair of symbols represents <b>Input/Output</b> and <b>Decision</b> respectively?",
+        opts: ["Oval &amp; Rectangle", "Parallelogram &amp; Diamond", "Rectangle &amp; Diamond", "Diamond &amp; Oval"],
+        ans: 1
+      },
+      {
+        q: "Which statement accurately describes a Compiler?",
+        opts: ["Translates line by line", "Translates the whole program at once", "Used only for HTML", "Requires no machine code"],
+        ans: 1
+      },
+      {
+        q: "What will be the output of <code>print(2 + 3 * 2 ** 2)</code> in Python?",
+        opts: ["20", "14", "100", "38"],
+        ans: 1
+      },
+      {
+        q: "What will be the output of <code>x = 10; y = 5; print(x &gt; 8 and y &lt; 3)</code> in Python?",
+        opts: ["True", "False", "10", "Error"],
+        ans: 1
+      }
+    ];
+
+    let mcqs = [];
+
+    function cloneMcqs() {
+      mcqs = ORIGINAL_MCQS.map(item => ({
+        q: item.q,
+        opts: [...item.opts],
+        ans: item.ans
+      }));
+    }
+
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+    }
+
+    function shuffleQuestions() {
+      shuffleArray(mcqs);
+      render();
+    }
+
+    function shuffleOptions() {
+      mcqs.forEach(item => {
+        const correctText = item.opts[item.ans];
+        shuffleArray(item.opts);
+        item.ans = item.opts.indexOf(correctText);
+      });
+      render();
+    }
+
+    function render() {
+      const col1 = document.getElementById("col1");
+      const col2 = document.getElementById("col2");
+      const akGrid = document.getElementById("answerKeyGrid");
+      const showAns = document.getElementById("toggleAnswers").checked;
+      const letters = ["a", "b", "c", "d"];
+
+      col1.innerHTML = "";
+      col2.innerHTML = "";
+      akGrid.innerHTML = "";
+
+      mcqs.forEach((item, idx) => {
+        const num = idx + 1;
+        const qDiv = document.createElement("div");
+        qDiv.className = "q";
+
+        const optsHtml = item.opts
+          .map((opt, oi) => {
+            const hl = showAns && oi === item.ans ? " correct-highlight" : "";
+            return `<span class="opt${hl}">(${letters[oi]}) ${opt}</span>`;
+          })
+          .join("");
+
+        qDiv.innerHTML = `${num}. ${item.q}<div class="opts">${optsHtml}</div>`;
+
+        if (idx < 10) {
+          col1.appendChild(qDiv);
+        } else {
+          col2.appendChild(qDiv);
+        }
+
+        const akItem = document.createElement("div");
+        akItem.className = "ak-item";
+        akItem.innerHTML = `<strong>Q.${num}:</strong> (${letters[item.ans]}) ${item.opts[item.ans]}`;
+        akGrid.appendChild(akItem);
+      });
+
+      document.getElementById("answerKeySheet").classList.toggle("visible", showAns);
+      autoLayoutOptions();
+    }
+
+    function autoLayoutOptions() {
+      document.querySelectorAll(".opts").forEach(optsEl => {
+        optsEl.classList.remove("two-col");
+        // If 1x4 (with nowrap) overflows the column width, switch to 2x2
+        if (optsEl.scrollWidth > optsEl.clientWidth + 1) {
+          optsEl.classList.add("two-col");
+        }
+      });
+    }
+
+    // Initialize
+    cloneMcqs();
+    render();
+
+    // Shuffle Buttons
+    document.getElementById("shuffleQBtn").addEventListener("click", shuffleQuestions);
+    document.getElementById("shuffleOBtn").addEventListener("click", shuffleOptions);
+    document.getElementById("shuffleBothBtn").addEventListener("click", () => {
+      shuffleArray(mcqs);
+      shuffleOptions();
+    });
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      cloneMcqs();
+      render();
+    });
+
+    // Layout Controls
+    const root = document.documentElement;
+    const sheet = document.getElementById("sheet");
+
+    const fontSize = document.getElementById("fontSize");
+    const fontSizeVal = document.getElementById("fontSizeVal");
+    fontSize.addEventListener("input", () => {
+      root.style.setProperty("--font-size", fontSize.value + "pt");
+      fontSizeVal.textContent = fontSize.value + "pt";
+      autoLayoutOptions();
+    });
+
+    const lineHeight = document.getElementById("lineHeight");
+    const lineHeightVal = document.getElementById("lineHeightVal");
+    lineHeight.addEventListener("input", () => {
+      root.style.setProperty("--line-height", lineHeight.value);
+      lineHeightVal.textContent = lineHeight.value;
+      autoLayoutOptions();
+    });
+
+    const pageMargin = document.getElementById("pageMargin");
+    const pageMarginVal = document.getElementById("pageMarginVal");
+    pageMargin.addEventListener("input", () => {
+      root.style.setProperty("--page-pad", pageMargin.value + "mm");
+      pageMarginVal.textContent = pageMargin.value + "mm";
+      autoLayoutOptions();
+    });
+
+    document.getElementById("toggleDivider").addEventListener("change", (e) => {
+      sheet.classList.toggle("show-divider", e.target.checked);
+    });
+
+    document.getElementById("toggleAnswers").addEventListener("change", render);
+
+    const editBtn = document.getElementById("editBtn");
+    let editing = false;
+    editBtn.addEventListener("click", () => {
+      editing = !editing;
+      document.getElementById("leftHalf").contentEditable = editing;
+      document.getElementById("rightHalf").contentEditable = editing;
+      editBtn.textContent = editing ? "Lock Text" : "Edit Text";
+    });
+  </script>
+</body>
+</html>
