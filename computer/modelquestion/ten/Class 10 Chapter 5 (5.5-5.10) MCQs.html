@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 10 - Chapter 5 (5.5 - 5.10): AI &amp; Contemporary Technology (45 MCQs)</title>
+  <style>
+    :root {
+      --font-size: 9pt;
+      --line-height: 1.32;
+      --page-pad: 10mm;
+      --col-gap: 16mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #e5e7eb;
+      font-family: "Times New Roman", Times, serif;
+      color: #111;
+    }
+
+    /* Toolbar (hidden when printing) */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .toolbar label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .toolbar input[type="range"] {
+      width: 80px;
+      cursor: pointer;
+    }
+
+    .toolbar .val {
+      min-width: 34px;
+      color: #93c5fd;
+      font-weight: 600;
+    }
+
+    .toolbar button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 12.5px;
+    }
+
+    .toolbar button:hover {
+      background: #1d4ed8;
+    }
+
+    .toolbar button.shuffle {
+      background: #0d9488;
+    }
+
+    .toolbar button.shuffle:hover {
+      background: #0f766e;
+    }
+
+    .toolbar button.secondary {
+      background: #475569;
+    }
+
+    .toolbar button.secondary:hover {
+      background: #334155;
+    }
+
+    .toolbar .spacer {
+      flex: 1;
+    }
+
+    /* A4 Landscape Sheet Preview */
+    .sheet-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      padding: 20px;
+    }
+
+    .sheet {
+      width: 297mm;
+      height: 210mm;
+      background: #fff;
+      padding: var(--page-pad);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--col-gap);
+      position: relative;
+      overflow: hidden;
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+    }
+
+    .sheet.show-divider::after {
+      content: "";
+      position: absolute;
+      top: 6mm;
+      bottom: 6mm;
+      left: 50%;
+      border-left: 1px dashed #9ca3af;
+      pointer-events: none;
+    }
+
+    .half {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    /* Header */
+    .exam-title {
+      border: 1.5px solid #000;
+      text-align: center;
+      font-weight: bold;
+      font-size: 1.12em;
+      padding: 4px 8px;
+      margin-bottom: 5px;
+      letter-spacing: 0.25px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .student-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: bold;
+      margin-bottom: 4px;
+      padding: 2px 0;
+    }
+
+    .sub-note {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      border-bottom: 1px solid #000;
+      padding-bottom: 4px;
+      margin-bottom: 7px;
+    }
+
+    /* Questions */
+    .q {
+      margin-bottom: 8px;
+      padding-left: 20px;
+      text-indent: -20px;
+    }
+
+    .opts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px 12px;
+      padding-left: 20px;
+      margin-top: 3px;
+      text-indent: 0;
+    }
+
+    .opts.four-col {
+      grid-template-columns: repeat(4, minmax(0, auto));
+      justify-content: space-between;
+    }
+
+    .opts.four-col .opt {
+      white-space: nowrap;
+    }
+
+    .opts.single-col {
+      grid-template-columns: 1fr;
+      gap: 1.5px 0;
+    }
+
+    .opt.correct-highlight {
+      font-weight: bold;
+      color: #15803d;
+      text-decoration: underline;
+    }
+
+    /* Answer Key Box */
+    .answer-key-sheet {
+      width: 297mm;
+      background: #fff;
+      padding: 10mm;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      font-size: 9.5pt;
+      display: none;
+    }
+
+    .answer-key-sheet.visible {
+      display: block;
+    }
+
+    .answer-key-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px 10px;
+      margin-top: 8px;
+    }
+
+    .ak-item {
+      border: 1px solid #d1d5db;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    [contenteditable="true"] {
+      outline: 1px dashed #60a5fa;
+      background: #eff6ff;
+    }
+
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      .sheet-wrapper {
+        padding: 0;
+        gap: 0;
+      }
+      .sheet {
+        box-shadow: none;
+        width: 297mm;
+        height: 210mm;
+        page-break-after: always;
+        break-after: page;
+      }
+      .sheet:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .answer-key-sheet.visible {
+        box-shadow: none;
+        page-break-before: always;
+        break-before: page;
+      }
+      .opt.correct-highlight {
+        color: #000;
+      }
+      [contenteditable="true"] {
+        outline: none;
+        background: transparent;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <button class="shuffle" id="shuffleQBtn">Shuffle Questions</button>
+    <button class="shuffle" id="shuffleOBtn">Shuffle Options</button>
+    <button class="shuffle" id="shuffleBothBtn">Shuffle Both</button>
+    <button class="secondary" id="resetBtn">Reset</button>
+
+    <label>
+      Font:
+      <input type="range" id="fontSize" min="7.5" max="11" step="0.25" value="9" />
+      <span class="val" id="fontSizeVal">9pt</span>
+    </label>
+
+    <label>
+      Spacing:
+      <input type="range" id="lineHeight" min="1.15" max="1.6" step="0.05" value="1.32" />
+      <span class="val" id="lineHeightVal">1.32</span>
+    </label>
+
+    <label>
+      Margin:
+      <input type="range" id="pageMargin" min="6" max="15" step="1" value="10" />
+      <span class="val" id="pageMarginVal">10mm</span>
+    </label>
+
+    <label>
+      <input type="checkbox" id="toggleDivider" checked />
+      Cut Line
+    </label>
+
+    <label>
+      <input type="checkbox" id="toggleAnswers" />
+      Answer Key
+    </label>
+
+    <div class="spacer"></div>
+
+    <button class="secondary" id="editBtn">Edit Text</button>
+    <button onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <div class="sheet-wrapper" id="sheetWrapper"></div>
+
+  <div class="sheet-wrapper" style="padding-top: 0;">
+    <div class="answer-key-sheet" id="answerKeySheet">
+      <div class="exam-title">ANSWER KEY &ndash; GRADE 10 CHAPTER 5 (5.5 &ndash; 5.10) 45 MCQs</div>
+      <div class="answer-key-grid" id="answerKeyGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    const ORIGINAL_MCQS = [
+      // 5.5 Application of Integrated AI Tools (Q1 - Q6)
+      {
+        q: "What are <b>Integrated AI tools</b>?",
+        opts: [
+          "Standalone hardware robots",
+          "AI features built directly into everyday software",
+          "Antivirus scanners only",
+          "Manual spreadsheet formulas"
+        ],
+        ans: 1
+      },
+      {
+        q: "In Google Docs, which AI feature suggests words or phrases while you type?",
+        opts: ["Smart Compose", "Voice Typing", "Mail Merge", "Track Changes"],
+        ans: 0
+      },
+      {
+        q: "Which AI feature in Google Docs converts spoken speech into written text?",
+        opts: ["Smart Summarization", "Voice Typing", "Smart Reply", "Grammar Check"],
+        ans: 1
+      },
+      {
+        q: "In Email platforms like Gmail and Outlook, which AI feature detects and blocks unwanted or dangerous emails?",
+        opts: ["Smart Reply", "Spam Filtering", "Email Prioritization", "Language Translation"],
+        ans: 1
+      },
+      {
+        q: "In Microsoft 365, which AI feature in PowerPoint automatically creates attractive slide layouts?",
+        opts: ["Ideas", "Editor", "Designer", "Solver"],
+        ans: 2
+      },
+      {
+        q: "Which AI assistant in Microsoft 365 helps generate text, summarize data, and create reports across Word, Excel, and PowerPoint?",
+        opts: ["Siri", "Copilot", "Alexa", "Bixby"],
+        ans: 1
+      },
+
+      // 5.6 Ethics in AI: Bias, Privacy, and Security (Q7 - Q13)
+      {
+        q: "What are the three main ethical concerns in AI?",
+        opts: [
+          "Speed, Cost, and Design",
+          "Bias, Privacy, and Security",
+          "Hardware, Software, and Network",
+          "Storage, Memory, and CPU"
+        ],
+        ans: 1
+      },
+      {
+        q: "An AI hiring system trained mostly on past male employee records unfairly rejects qualified female applicants. This is an example of:",
+        opts: ["AI Security", "Bias in AI", "Data Encryption", "Cloud Storage"],
+        ans: 1
+      },
+      {
+        q: "How can <b>bias</b> in AI systems be minimized?",
+        opts: [
+          "By using diverse, balanced, and carefully checked training data",
+          "By removing all passwords",
+          "By increasing screen brightness",
+          "By using only one user's data"
+        ],
+        ans: 0
+      },
+      {
+        q: "Which ethical issue occurs when a social media AI reads private messages without user permission to show targeted ads?",
+        opts: ["Hardware failure", "Privacy violation", "Bias in robotics", "Network topology"],
+        ans: 1
+      },
+      {
+        q: "Poor privacy protection in AI systems can lead to:",
+        opts: ["Identity theft", "Unauthorized spying", "Unfair treatment", "All of the above"],
+        ans: 3
+      },
+      {
+        q: "Which practice helps protect user <b>privacy</b> in AI systems?",
+        opts: [
+          "Getting user permission, encrypting data, and storing minimal data",
+          "Sharing user passwords publicly",
+          "Collecting unlimited personal messages",
+          "Disabling software updates"
+        ],
+        ans: 0
+      },
+      {
+        q: "When hackers place stickers on a STOP sign so a self-driving car's AI misreads it as a SPEED LIMIT sign, which AI concern is demonstrated?",
+        opts: ["Bias in AI", "Privacy in AI", "Security in AI", "E-Education"],
+        ans: 2
+      },
+
+      // 5.7 Internet of Things (IoT) and its Applications (Q14 - Q20)
+      {
+        q: "What does <b>IoT</b> stand for?",
+        opts: [
+          "Internet of Transactions",
+          "Internet of Things",
+          "Input of Technology",
+          "Information on Time"
+        ],
+        ans: 1
+      },
+      {
+        q: "Which component embedded in IoT devices collects data from the surrounding environment?",
+        opts: ["Projector", "Sensors", "Optical Disc", "Plotter"],
+        ans: 1
+      },
+      {
+        q: "Which of the following is an advantage of IoT?",
+        opts: [
+          "Minimizes human effort",
+          "Saves time",
+          "Efficient resource utilization",
+          "All of the above"
+        ],
+        ans: 3
+      },
+      {
+        q: "Which of the following is a major limitation of IoT devices?",
+        opts: [
+          "Security threats and low data privacy",
+          "Cannot connect to any network",
+          "Requires no electricity",
+          "Works only offline"
+        ],
+        ans: 0
+      },
+      {
+        q: "In <b>agriculture</b>, how is IoT commonly used?",
+        opts: [
+          "Automatic irrigation based on soil moisture sensors",
+          "Printing textbooks",
+          "Editing video clips",
+          "Managing bank ATMs"
+        ],
+        ans: 0
+      },
+      {
+        q: "A smartwatch alerting doctors when a patient's heartbeat is irregular is an application of IoT in:",
+        opts: ["Retail", "Healthcare", "Agriculture", "Gaming"],
+        ans: 1
+      },
+      {
+        q: "Smart shelves that notify a store manager when products are low in stock are an example of IoT in:",
+        opts: ["Retail", "Transportation", "Mining", "Aviation"],
+        ans: 0
+      },
+
+      // 5.8 Concept of Virtual and Extended Reality (XR) (Q21 - Q27)
+      {
+        q: "What does <b>XR</b> stand for?",
+        opts: ["Extreme Reality", "Extended Reality", "Extra Resolution", "External Router"],
+        ans: 1
+      },
+      {
+        q: "Which technology creates a completely digital 3D environment where users wear headsets and feel immersed in another world?",
+        opts: ["Virtual Reality (VR)", "Augmented Reality (AR)", "Cloud Computing", "E-Commerce"],
+        ans: 0
+      },
+      {
+        q: "Which technology adds digital elements onto the real world through a phone camera or smart glasses (e.g., Pok&eacute;mon GO)?",
+        opts: ["Virtual Reality (VR)", "Augmented Reality (AR)", "Database System", "Robotics"],
+        ans: 1
+      },
+      {
+        q: "Which technology combines real and digital objects so they can interact in real time (e.g., placing virtual furniture in your room)?",
+        opts: ["Mixed Reality (MR)", "Traditional Media", "Spreadsheet", "E-Governance"],
+        ans: 0
+      },
+      {
+        q: "Which three technologies are included under Extended Reality (XR)?",
+        opts: [
+          "VR, AR, and MR",
+          "LAN, MAN, and WAN",
+          "IaaS, PaaS, and SaaS",
+          "DDL, DML, and DCL"
+        ],
+        ans: 0
+      },
+      {
+        q: "Which of the following is a key advantage of Virtual Reality in education and healthcare?",
+        opts: [
+          "Virtual surgical training and 3D science labs",
+          "Increasing paper usage",
+          "Eliminating internet access",
+          "Reducing screen resolution"
+        ],
+        ans: 0
+      },
+      {
+        q: "Which of the following is a common limitation of Virtual Reality?",
+        opts: [
+          "Motion sickness, eye strain, and high cost",
+          "Lack of 3D visuals",
+          "Zero interactivity",
+          "Cannot be used for gaming"
+        ],
+        ans: 0
+      },
+
+      // 5.9 Concept of Cloud Computing and its Applications (Q28 - Q36)
+      {
+        q: "What is <b>Cloud Computing</b>?",
+        opts: [
+          "Storing data only on floppy disks",
+          "Using remote servers on the internet to store, manage, and process data",
+          "Predicting weather using satellites",
+          "Drawing diagrams offline"
+        ],
+        ans: 1
+      },
+      {
+        q: "Which of the following is <b>NOT</b> a cloud computing service or provider?",
+        opts: ["Amazon Web Services (AWS)", "Microsoft Azure", "Google Cloud Platform", "MS Paint"],
+        ans: 3
+      },
+      {
+        q: "Which deployment models are used in Cloud Computing?",
+        opts: [
+          "Public, Private, and Hybrid Cloud",
+          "Star, Ring, and Bus Cloud",
+          "Local, Global, and Rural Cloud",
+          "Static, Dynamic, and Fixed Cloud"
+        ],
+        ans: 0
+      },
+      {
+        q: "Which cloud service model provides processing, storage, and networking resources over the internet?",
+        opts: ["IaaS", "PaaS", "SaaS", "DaaS"],
+        ans: 0
+      },
+      {
+        q: "Gmail, Google Drive, and Microsoft 365 online are examples of which cloud service model?",
+        opts: ["IaaS", "PaaS", "SaaS", "LAN"],
+        ans: 2
+      },
+      {
+        q: "Which cloud service model provides programming tools and an environment for developers to build and test applications?",
+        opts: ["IaaS", "PaaS", "SaaS", "B2B"],
+        ans: 1
+      },
+      {
+        q: "What does &ldquo;Pay as much you use&rdquo; mean in Cloud Computing?",
+        opts: [
+          "Users must buy physical servers upfront",
+          "Users pay only according to the scale of cloud resources consumed",
+          "Cloud services are always free for businesses",
+          "Users pay a fixed annual hardware tax"
+        ],
+        ans: 1
+      },
+      {
+        q: "Which of the following is an example of cloud-based data storage and backup?",
+        opts: ["Google Drive &amp; Dropbox", "iCloud Backup", "OneDrive", "All of the above"],
+        ans: 3
+      },
+      {
+        q: "Multiple users editing the same Google Sheet simultaneously from different locations is an example of which cloud application?",
+        opts: ["Game Streaming", "Collaboration Tools", "Hardware Maintenance", "Local Backup"],
+        ans: 1
+      },
+
+      // 5.10 Concept of e-Commerce, e-Governance, and e-Education (Q37 - Q45)
+      {
+        q: "What does <b>e-Commerce</b> stand for?",
+        opts: ["Easy Commerce", "Electronic Commerce", "External Commerce", "Efficient Commerce"],
+        ans: 1
+      },
+      {
+        q: "Which type of e-Commerce involves businesses selling products directly to consumers (e.g., Amazon, Daraz)?",
+        opts: ["B2B", "B2C", "C2B", "C2C"],
+        ans: 1
+      },
+      {
+        q: "Which type of e-Commerce involves manufacturers or wholesalers selling goods to other businesses (e.g., Alibaba)?",
+        opts: ["B2B", "B2C", "C2C", "G2C"],
+        ans: 0
+      },
+      {
+        q: "Which type of e-Commerce allows customers to buy and sell directly with other customers via a platform (e.g., Hamrobazar, eBay)?",
+        opts: ["B2B", "B2C", "C2C", "G2G"],
+        ans: 2
+      },
+      {
+        q: "Which of the following is a popular online payment gateway used for e-Commerce in Nepal?",
+        opts: ["eSewa", "Khalti", "IME Pay", "All of the above"],
+        ans: 3
+      },
+      {
+        q: "What is the primary goal of <b>e-Governance</b>?",
+        opts: [
+          "To deliver transparent, speedy government services using ICT",
+          "To replace all schools with shops",
+          "To block citizens from accessing public information",
+          "To sell private electronics"
+        ],
+        ans: 0
+      },
+      {
+        q: "Which official mobile app of the Government of Nepal integrates citizen services like National ID, Driving License, and PAN in one platform?",
+        opts: ["Daraz App", "Nagarik App", "Foodmandu", "Hamrobazar"],
+        ans: 1
+      },
+      {
+        q: "Which e-Governance interaction model connects the Government directly with Citizens?",
+        opts: ["G2G", "G2B", "G2C", "G2E"],
+        ans: 2
+      },
+      {
+        q: "Which of the following is an example of an <b>e-Education</b> tool?",
+        opts: ["Google Classroom", "Moodle", "Microsoft Teams", "All of the above"],
+        ans: 3
+      }
+    ];
+
+    let mcqs = [];
+
+    function cloneMcqs() {
+      mcqs = ORIGINAL_MCQS.map(item => ({
+        q: item.q,
+        opts: [...item.opts],
+        ans: item.ans
+      }));
+    }
+
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+    }
+
+    function shuffleQuestions() {
+      shuffleArray(mcqs);
+      render();
+    }
+
+    function shuffleOptions() {
+      mcqs.forEach(item => {
+        const correctText = item.opts[item.ans];
+        shuffleArray(item.opts);
+        item.ans = item.opts.indexOf(correctText);
+      });
+      render();
+    }
+
+    function makeHeaderHtml() {
+      return `
+        <div class="exam-title">GRADE 10 &ndash; CHAPTER 5 (5.5&ndash;5.10): AI &amp; CONTEMPORARY TECH (MCQ)</div>
+        <div class="meta-row">
+          <span>Time : 45 mins</span>
+          <span>Subject: Computer Science</span>
+          <span>F.M.: 45</span>
+        </div>
+        <div class="student-row">
+          <span>Name: _____________________________</span>
+          <span>Class/Sec: _______</span>
+          <span>Roll No.: _____</span>
+        </div>
+        <div class="sub-note">
+          <span>Choose the correct answer and write it in your answer sheet.</span>
+          <span>(45 &times; 1 = 45)</span>
+        </div>
+      `;
+    }
+
+    function makeContHeaderHtml(startNum, endNum) {
+      return `
+        <div class="sub-note" style="margin-bottom: 7px;">
+          <span>Multiple Choice Questions (Continued)</span>
+          <span>Q.${startNum} &ndash; Q.${endNum}</span>
+        </div>
+      `;
+    }
+
+    function render() {
+      const wrapper = document.getElementById("sheetWrapper");
+      const akGrid = document.getElementById("answerKeyGrid");
+      const showAns = document.getElementById("toggleAnswers").checked;
+      const showDiv = document.getElementById("toggleDivider").checked;
+      const letters = ["a", "b", "c", "d"];
+
+      wrapper.innerHTML = "";
+      akGrid.innerHTML = "";
+
+      // Balanced distribution across 3 A4 landscape sheets (6 halves):
+      // Sheet 1: 0..7 (7 qs + header), 7..15 (8 qs)
+      // Sheet 2: 15..23 (8 qs), 23..31 (8 qs)
+      // Sheet 3: 31..39 (8 qs), 39..45 (6 qs)
+      const slices = [
+        [0, 7, true],
+        [7, 15, false],
+        [15, 23, false],
+        [23, 31, false],
+        [31, 39, false],
+        [39, 45, false]
+      ];
+
+      for (let s = 0; s < slices.length; s += 2) {
+        const sheet = document.createElement("div");
+        sheet.className = "sheet" + (showDiv ? " show-divider" : "");
+
+        for (let h = 0; h < 2; h++) {
+          const [start, end, isFirst] = slices[s + h];
+          const half = document.createElement("div");
+          half.className = "half editable-half";
+
+          if (isFirst) {
+            half.innerHTML = makeHeaderHtml();
+          } else if (start < end) {
+            half.innerHTML = makeContHeaderHtml(start + 1, end);
+          } else {
+            half.innerHTML = `
+              <div class="sub-note" style="margin-bottom: 7px;">
+                <span>Rough Work / Notes</span>
+                <span>End of Paper</span>
+              </div>
+            `;
+          }
+
+          for (let i = start; i < end; i++) {
+            const item = mcqs[i];
+            const num = i + 1;
+            const qDiv = document.createElement("div");
+            qDiv.className = "q";
+
+            const optsHtml = item.opts
+              .map((opt, oi) => {
+                const hl = showAns && oi === item.ans ? " correct-highlight" : "";
+                return `<span class="opt${hl}">(${letters[oi]}) ${opt}</span>`;
+              })
+              .join("");
+
+            qDiv.innerHTML = `${num}. ${item.q}<div class="opts">${optsHtml}</div>`;
+            half.appendChild(qDiv);
+          }
+
+          sheet.appendChild(half);
+        }
+
+        wrapper.appendChild(sheet);
+      }
+
+      mcqs.forEach((item, idx) => {
+        const num = idx + 1;
+        const akItem = document.createElement("div");
+        akItem.className = "ak-item";
+        akItem.innerHTML = `<strong>Q.${num}:</strong> (${letters[item.ans]}) ${item.opts[item.ans]}`;
+        akGrid.appendChild(akItem);
+      });
+
+      document.getElementById("answerKeySheet").classList.toggle("visible", showAns);
+      autoLayoutOptions();
+    }
+
+    function autoLayoutOptions() {
+      document.querySelectorAll(".opts").forEach(optsEl => {
+        optsEl.classList.remove("four-col", "single-col");
+        const optTexts = Array.from(optsEl.querySelectorAll(".opt")).map(el => el.textContent.trim());
+        const maxLen = Math.max(...optTexts.map(t => t.length));
+        if (maxLen <= 14) {
+          optsEl.classList.add("four-col");
+          if (optsEl.scrollWidth > optsEl.clientWidth + 1) {
+            optsEl.classList.remove("four-col");
+          }
+        } else if (maxLen > 38) {
+          optsEl.classList.add("single-col");
+        }
+      });
+    }
+
+    // Initialize
+    cloneMcqs();
+    render();
+
+    // Shuffle Buttons
+    document.getElementById("shuffleQBtn").addEventListener("click", shuffleQuestions);
+    document.getElementById("shuffleOBtn").addEventListener("click", shuffleOptions);
+    document.getElementById("shuffleBothBtn").addEventListener("click", () => {
+      shuffleArray(mcqs);
+      shuffleOptions();
+    });
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      cloneMcqs();
+      render();
+    });
+
+    // Layout Controls
+    const root = document.documentElement;
+
+    const fontSize = document.getElementById("fontSize");
+    const fontSizeVal = document.getElementById("fontSizeVal");
+    fontSize.addEventListener("input", () => {
+      root.style.setProperty("--font-size", fontSize.value + "pt");
+      fontSizeVal.textContent = fontSize.value + "pt";
+      autoLayoutOptions();
+    });
+
+    const lineHeight = document.getElementById("lineHeight");
+    const lineHeightVal = document.getElementById("lineHeightVal");
+    lineHeight.addEventListener("input", () => {
+      root.style.setProperty("--line-height", lineHeight.value);
+      lineHeightVal.textContent = lineHeight.value;
+      autoLayoutOptions();
+    });
+
+    const pageMargin = document.getElementById("pageMargin");
+    const pageMarginVal = document.getElementById("pageMarginVal");
+    pageMargin.addEventListener("input", () => {
+      root.style.setProperty("--page-pad", pageMargin.value + "mm");
+      pageMarginVal.textContent = pageMargin.value + "mm";
+      autoLayoutOptions();
+    });
+
+    document.getElementById("toggleDivider").addEventListener("change", (e) => {
+      document.querySelectorAll(".sheet").forEach(s => s.classList.toggle("show-divider", e.target.checked));
+    });
+
+    document.getElementById("toggleAnswers").addEventListener("change", render);
+
+    const editBtn = document.getElementById("editBtn");
+    let editing = false;
+    editBtn.addEventListener("click", () => {
+      editing = !editing;
+      document.querySelectorAll(".editable-half").forEach(el => {
+        el.contentEditable = editing;
+      });
+      editBtn.textContent = editing ? "Lock Text" : "Edit Text";
+    });
+  </script>
+</body>
+</html>
