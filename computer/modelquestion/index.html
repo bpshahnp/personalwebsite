@@ -1,1 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BPS Computer Science - Question Papers &amp; MCQs Index</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --g8: #0d9488;
+      --g9: #7c3aed;
+      --g10: #ea580c;
+    }
 
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 20px 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.2);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      color: #94a3b8;
+      font-size: 0.92rem;
+    }
+
+    .stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: #1e293b;
+      border: 1px solid #334155;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 22px 24px 40px;
+      flex: 1;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: #cbd5e1;
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .search-box {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      min-width: 240px;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .search-box:focus {
+      outline: 2px solid #93c5fd;
+      border-color: var(--primary);
+    }
+
+    .grade-section {
+      margin-bottom: 28px;
+    }
+
+    .grade-section.hidden {
+      display: none;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .grade-badge {
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-8 { background: var(--g8); }
+    .badge-9 { background: var(--g9); }
+    .badge-10 { background: var(--g10); }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .type-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      white-space: nowrap;
+    }
+
+    .type-tag.model {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1.03rem;
+      line-height: 1.35;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.87rem;
+      line-height: 1.45;
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-top: 8px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    /* Embedded Viewer Overlay */
+    .viewer {
+      position: fixed;
+      inset: 0;
+      background: #0f172a;
+      z-index: 200;
+      display: none;
+      flex-direction: column;
+    }
+
+    .viewer.active {
+      display: flex;
+    }
+
+    .viewer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 18px;
+      background: #1e293b;
+      color: #f8fafc;
+      gap: 12px;
+    }
+
+    .viewer-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .viewer-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .viewer-bar button,
+    .viewer-bar a {
+      background: #334155;
+      color: #f8fafc;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .viewer-bar button.close-btn {
+      background: #dc2626;
+    }
+
+    .viewer-bar button.close-btn:hover {
+      background: #b91c1c;
+    }
+
+    .viewer iframe {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #e5e7eb;
+    }
+
+    .empty-msg {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      background: var(--surface);
+      border-radius: 12px;
+      border: 1px dashed #cbd5e1;
+    }
+
+    .empty-msg.visible {
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      padding: 14px;
+      color: #64748b;
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>Computer Science &ndash; Question Papers &amp; MCQs</h1>
+        <p class="subtitle">Central Index for Grades 8, 9, and 10 (Printable A4 Landscape Sets)</p>
+      </div>
+      <div class="stats">
+        <span class="stat-pill">3 Grades</span>
+        <span class="stat-pill">7 Question Sets</span>
+        <span class="stat-pill">Print &amp; Shuffle Ready</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="controls">
+      <div class="tabs" id="gradeTabs">
+        <button class="tab-btn active" data-grade="all">All Grades (7)</button>
+        <button class="tab-btn" data-grade="8">Grade 8 (1)</button>
+        <button class="tab-btn" data-grade="9">Grade 9 (2)</button>
+        <button class="tab-btn" data-grade="10">Grade 10 (4)</button>
+      </div>
+      <input type="search" class="search-box" id="searchInput" placeholder="Search by title, chapter, or topic..." />
+    </div>
+
+    <!-- GRADE 8 -->
+    <section class="grade-section" data-grade="8">
+      <div class="section-header">
+        <span class="grade-badge badge-8">Grade 8</span>
+        <h2>Class 8 Computer Science</h2>
+      </div>
+      <div class="grid">
+        <article class="card" data-search="grade 8 class 8 mcq chapter 7 10 14 18 spreadsheet cyber law number system block programming scratch">
+          <div>
+            <div class="card-top">
+              <h3>Class 8 MCQ Test</h3>
+              <span class="type-tag">20 MCQs</span>
+            </div>
+            <p>Chapters 7, 10, 14 &amp; 18: Spreadsheet, Cyber Law &amp; Ethics, Number System, and Block Programming (Scratch).</p>
+            <div class="card-meta">
+              <span>F.M.: 20</span>
+              <span>Time: 25 mins</span>
+              <span>Shuffle + Answer Key</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="EIGHT/Class%208%20MCQ.html">Open Page</a>
+            <button class="btn btn-secondary preview-btn" data-src="EIGHT/Class%208%20MCQ.html" data-title="Class 8 MCQ Test (Chapters 7, 10, 14 &amp; 18)">Preview Here</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- GRADE 9 -->
+    <section class="grade-section" data-grade="9">
+      <div class="section-header">
+        <span class="grade-badge badge-9">Grade 9</span>
+        <h2>Class 9 Computer Science</h2>
+      </div>
+      <div class="grid">
+        <article class="card" data-search="grade 9 class 9 mcq objective shuffle print">
+          <div>
+            <div class="card-top">
+              <h3>Class 9 MCQ Test</h3>
+              <span class="type-tag">20 MCQs</span>
+            </div>
+            <p>Objective multiple-choice test covering computer fundamentals, memory, number systems, Scratch, UI/UX, and Python.</p>
+            <div class="card-meta">
+              <span>F.M.: 20</span>
+              <span>Time: 25 mins</span>
+              <span>Shuffle + Answer Key</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="nine/Class%209%20MCQ.html">Open Page</a>
+            <button class="btn btn-secondary preview-btn" data-src="nine/Class%209%20MCQ.html" data-title="Class 9 MCQ Test">Preview Here</button>
+          </div>
+        </article>
+
+        <article class="card" data-search="grade 9 class 9 model question examination 2082 sets a b c full marks 50">
+          <div>
+            <div class="card-top">
+              <h3>Class 9 Model Question (Sets A, B, C)</h3>
+              <span class="type-tag model">Model Exam</span>
+            </div>
+            <p>Three complete Grade 9 Model Examination 2082 papers (Group A, B, and C) formatted for A4 landscape printing.</p>
+            <div class="card-meta">
+              <span>F.M.: 50</span>
+              <span>Time: 2 Hours</span>
+              <span>3 Complete Sets</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="nine/Class%209%20model%20question.html">Open Page</a>
+            <button class="btn btn-secondary preview-btn" data-src="nine/Class%209%20model%20question.html" data-title="Class 9 Model Question (Sets A, B, C)">Preview Here</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- GRADE 10 -->
+    <section class="grade-section" data-grade="10">
+      <div class="section-header">
+        <span class="grade-badge badge-10">Grade 10</span>
+        <h2>Class 10 Computer Science (SEE)</h2>
+      </div>
+      <div class="grid">
+        <article class="card" data-search="grade 10 class 10 see model question full marks 50 group a b c networking dbms multimedia python ai">
+          <div>
+            <div class="card-top">
+              <h3>Class 10 SEE Model Question Set</h3>
+              <span class="type-tag model">Model Exam</span>
+            </div>
+            <p>Full 50-mark SEE specification paper (Group A: 10 MCQs + Key, Group B: 10 Short, Group C: 5 Long) across all 5 units.</p>
+            <div class="card-meta">
+              <span>F.M.: 50</span>
+              <span>Time: 2 Hours</span>
+              <span>Answer Key Toggle</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="ten/Class%2010%20model%20question.html">Open Page</a>
+            <button class="btn btn-secondary preview-btn" data-src="ten/Class%2010%20model%20question.html" data-title="Class 10 SEE Model Question Set">Preview Here</button>
+          </div>
+        </article>
+
+        <article class="card" data-search="grade 10 class 10 chapter 2 dbms database management system mcqs">
+          <div>
+            <div class="card-top">
+              <h3>Chapter 2: DBMS MCQs</h3>
+              <span class="type-tag">20 MCQs</span>
+            </div>
+            <p>Database Management System objective questions covering database concepts, keys, data types, and MySQL basics.</p>
+            <div class="card-meta">
+              <span>F.M.: 20</span>
+              <span>Chapter 2</span>
+              <span>Shuffle + Answer Key</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="ten/Class%2010%20Chapter%202%20MCQs.html">Open Page</a>
+            <button class="btn btn-secondary preview-btn" data-src="ten/Class%2010%20Chapter%202%20MCQs.html" data-title="Grade 10 - Chapter 2: DBMS MCQs">Preview Here</button>
+          </div>
+        </article>
+
+        <article class="card" data-search="grade 10 class 10 chapter 2 ddl dml sql mcqs">
+          <div>
+            <div class="card-top">
+              <h3>Chapter 2: DDL &amp; DML MCQs</h3>
+              <span class="type-tag">20 MCQs</span>
+            </div>
+            <p>Focused SQL practice on Data Definition Language (CREATE, ALTER, DROP) and Data Manipulation Language (SELECT, INSERT, UPDATE, DELETE).</p>
+            <div class="card-meta">
+              <span>F.M.: 20</span>
+              <span>Chapter 2 (SQL)</span>
+              <span>Shuffle + Answer Key</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="ten/Class%2010%20Chapter%202%20DDL%20DML%20MCQs.html">Open Page</a>
+            <button class="btn btn-secondary preview-btn" data-src="ten/Class%2010%20Chapter%202%20DDL%20DML%20MCQs.html" data-title="Grade 10 - Chapter 2: DDL &amp; DML MCQs">Preview Here</button>
+          </div>
+        </article>
+        <article class="card" data-search="grade 10 class 10 chapter 5 5.5 5.6 5.7 5.8 5.9 5.10 ai ethics bias privacy security iot xr vr ar mr cloud computing iaas paas saas ecommerce egovernance eeducation mcqs">
+          <div>
+            <div class="card-top">
+              <h3>Chapter 5 (5.5&ndash;5.10): AI &amp; Contemporary Tech MCQs</h3>
+              <span class="type-tag">45 MCQs</span>
+            </div>
+            <p>Important MCQs covering Integrated AI Tools, AI Ethics (Bias, Privacy, Security), IoT, XR (VR/AR/MR), Cloud Computing, and e-Commerce/e-Governance/e-Education.</p>
+            <div class="card-meta">
+              <span>F.M.: 45</span>
+              <span>Time: 45 mins</span>
+              <span>Shuffle + Answer Key</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="ten/Class%2010%20Chapter%205%20(5.5-5.10)%20MCQs.html">Open Page</a>
+            <button class="btn btn-secondary preview-btn" data-src="ten/Class%2010%20Chapter%205%20(5.5-5.10)%20MCQs.html" data-title="Grade 10 - Chapter 5 (5.5 - 5.10): AI &amp; Contemporary Tech (45 MCQs)">Preview Here</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="empty-msg" id="emptyMsg">No matching question sets found.</div>
+  </main>
+
+  <footer>
+    BPS Computer Science &bull; Grades 8, 9 &amp; 10 Question Bank
+  </footer>
+
+  <!-- Embedded Preview Modal -->
+  <div class="viewer" id="viewer">
+    <div class="viewer-bar">
+      <span class="viewer-title" id="viewerTitle">Preview</span>
+      <div class="viewer-actions">
+        <a id="viewerOpenNew" href="#" target="_blank" rel="noopener">Open in New Tab</a>
+        <button class="close-btn" id="viewerClose">Back to Index</button>
+      </div>
+    </div>
+    <iframe id="viewerFrame" src="about:blank" title="Question Paper Preview"></iframe>
+  </div>
+
+  <script>
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const sections = document.querySelectorAll(".grade-section");
+    const cards = document.querySelectorAll(".card");
+    const searchInput = document.getElementById("searchInput");
+    const emptyMsg = document.getElementById("emptyMsg");
+
+    let activeGrade = "all";
+
+    function applyFilters() {
+      const q = searchInput.value.trim().toLowerCase();
+      let visibleCards = 0;
+
+      sections.forEach(sec => {
+        const gradeMatch = activeGrade === "all" || sec.dataset.grade === activeGrade;
+        let secVisible = 0;
+
+        sec.querySelectorAll(".card").forEach(card => {
+          const textMatch = !q || card.dataset.search.includes(q) || card.textContent.toLowerCase().includes(q);
+          const show = gradeMatch && textMatch;
+          card.classList.toggle("hidden", !show);
+          if (show) {
+            secVisible++;
+            visibleCards++;
+          }
+        });
+
+        sec.classList.toggle("hidden", secVisible === 0);
+      });
+
+      emptyMsg.classList.toggle("visible", visibleCards === 0);
+    }
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeGrade = btn.dataset.grade;
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener("input", applyFilters);
+
+    // Embedded Preview
+    const viewer = document.getElementById("viewer");
+    const viewerFrame = document.getElementById("viewerFrame");
+    const viewerTitle = document.getElementById("viewerTitle");
+    const viewerOpenNew = document.getElementById("viewerOpenNew");
+
+    document.querySelectorAll(".preview-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const src = btn.dataset.src;
+        viewerTitle.textContent = btn.dataset.title;
+        viewerOpenNew.href = src;
+        viewerFrame.src = src;
+        viewer.classList.add("active");
+      });
+    });
+
+    document.getElementById("viewerClose").addEventListener("click", () => {
+      viewer.classList.remove("active");
+      viewerFrame.src = "about:blank";
+    });
+  </script>
+</body>
+</html>
