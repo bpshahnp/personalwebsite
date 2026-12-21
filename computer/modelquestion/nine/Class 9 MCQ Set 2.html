@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 9 Computer Science - Set 2 MCQs (Shuffle &amp; Print)</title>
+  <style>
+    :root {
+      --font-size: 9pt;
+      --line-height: 1.32;
+      --page-pad: 10mm;
+      --col-gap: 16mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #e5e7eb;
+      font-family: "Times New Roman", Times, serif;
+      color: #111;
+    }
+
+    /* Toolbar (hidden when printing) */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .toolbar label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .toolbar input[type="range"] {
+      width: 80px;
+      cursor: pointer;
+    }
+
+    .toolbar .val {
+      min-width: 34px;
+      color: #93c5fd;
+      font-weight: 600;
+    }
+
+    .toolbar button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 12.5px;
+    }
+
+    .toolbar button:hover {
+      background: #1d4ed8;
+    }
+
+    .toolbar button.shuffle {
+      background: #0d9488;
+    }
+
+    .toolbar button.shuffle:hover {
+      background: #0f766e;
+    }
+
+    .toolbar button.secondary {
+      background: #475569;
+    }
+
+    .toolbar button.secondary:hover {
+      background: #334155;
+    }
+
+    .toolbar .spacer {
+      flex: 1;
+    }
+
+    /* A4 Landscape Sheet Preview */
+    .sheet-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      padding: 20px;
+    }
+
+    .sheet {
+      width: 297mm;
+      height: 210mm;
+      background: #fff;
+      padding: var(--page-pad);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--col-gap);
+      position: relative;
+      overflow: hidden;
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+    }
+
+    .sheet.show-divider::after {
+      content: "";
+      position: absolute;
+      top: 6mm;
+      bottom: 6mm;
+      left: 50%;
+      border-left: 1px dashed #9ca3af;
+      pointer-events: none;
+    }
+
+    .half {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* Header */
+    .exam-title {
+      border: 1.5px solid #000;
+      text-align: center;
+      font-weight: bold;
+      font-size: 1.16em;
+      padding: 4px 8px;
+      margin-bottom: 5px;
+      letter-spacing: 0.3px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .student-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: bold;
+      margin-bottom: 4px;
+      padding: 2px 0;
+    }
+
+    .sub-note {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      border-bottom: 1px solid #000;
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+    }
+
+    /* Questions */
+    .q {
+      margin-bottom: 7.5px;
+      padding-left: 18px;
+      text-indent: -18px;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.9em;
+      background: #f3f4f6;
+      padding: 0 3px;
+      border-radius: 2px;
+    }
+
+    .opts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px 12px;
+      padding-left: 18px;
+      margin-top: 2.5px;
+      text-indent: 0;
+    }
+
+    .opts.four-col {
+      grid-template-columns: repeat(4, minmax(0, auto));
+      justify-content: space-between;
+    }
+
+    .opts.four-col .opt {
+      white-space: nowrap;
+    }
+
+    .opts.single-col {
+      grid-template-columns: 1fr;
+      gap: 1.5px 0;
+    }
+
+    .opt.correct-highlight {
+      font-weight: bold;
+      color: #15803d;
+      text-decoration: underline;
+    }
+
+    /* Answer Key Box (optional) */
+    .answer-key-sheet {
+      width: 297mm;
+      background: #fff;
+      padding: 10mm;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      font-size: 10pt;
+      display: none;
+    }
+
+    .answer-key-sheet.visible {
+      display: block;
+    }
+
+    .answer-key-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px 12px;
+      margin-top: 8px;
+    }
+
+    .ak-item {
+      border: 1px solid #d1d5db;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    [contenteditable="true"] {
+      outline: 1px dashed #60a5fa;
+      background: #eff6ff;
+    }
+
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      .sheet-wrapper {
+        padding: 0;
+        gap: 0;
+      }
+      .sheet {
+        box-shadow: none;
+        width: 297mm;
+        height: 210mm;
+      }
+      .answer-key-sheet.visible {
+        box-shadow: none;
+        page-break-before: always;
+        break-before: page;
+      }
+      .opt.correct-highlight {
+        color: #000;
+      }
+      [contenteditable="true"] {
+        outline: none;
+        background: transparent;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <button class="shuffle" id="shuffleQBtn">Shuffle Questions</button>
+    <button class="shuffle" id="shuffleOBtn">Shuffle Options</button>
+    <button class="shuffle" id="shuffleBothBtn">Shuffle Both</button>
+    <button class="secondary" id="resetBtn">Reset</button>
+
+    <label>
+      Font:
+      <input type="range" id="fontSize" min="7.5" max="11.5" step="0.25" value="9" />
+      <span class="val" id="fontSizeVal">9pt</span>
+    </label>
+
+    <label>
+      Spacing:
+      <input type="range" id="lineHeight" min="1.15" max="1.65" step="0.05" value="1.32" />
+      <span class="val" id="lineHeightVal">1.32</span>
+    </label>
+
+    <label>
+      Margin:
+      <input type="range" id="pageMargin" min="6" max="15" step="1" value="10" />
+      <span class="val" id="pageMarginVal">10mm</span>
+    </label>
+
+    <label>
+      <input type="checkbox" id="toggleDivider" checked />
+      Cut Line
+    </label>
+
+    <label>
+      <input type="checkbox" id="toggleAnswers" />
+      Answer Key
+    </label>
+
+    <div class="spacer"></div>
+
+    <button class="secondary" id="editBtn">Edit Text</button>
+    <button class="secondary" id="exportWordBtn" onclick="exportToWord()">Export Word (.doc)</button>
+    <button onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <div class="sheet-wrapper" id="sheetWrapper"></div>
+
+  <div class="sheet-wrapper" style="padding-top: 0;">
+    <div class="answer-key-sheet" id="answerKeySheet">
+      <div class="exam-title">ANSWER KEY &ndash; GRADE 9 COMPUTER SCIENCE MCQ TEST (SET 2)</div>
+      <div class="answer-key-grid" id="answerKeyGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    const ORIGINAL_MCQS = [
+      // Unit 1: Computer System
+      {
+        q: "Which input device reads pencil or pen marks on a pre-printed multiple-choice answer sheet?",
+        opts: ["OCR", "OMR", "MICR", "Barcode Reader"],
+        ans: 1
+      },
+      {
+        q: "Which non-volatile memory stores the BIOS firmware required to start up a computer?",
+        opts: ["RAM", "Cache", "ROM", "Register"],
+        ans: 2
+      },
+      {
+        q: "Which system software allows the operating system to communicate with a specific hardware device like a printer?",
+        opts: ["Compiler", "Device Driver", "Spreadsheet", "Web Browser"],
+        ans: 1
+      },
+
+      // Unit 2: Number System
+      {
+        q: "What is the decimal equivalent of the binary number (110101)<sub>2</sub>?",
+        opts: ["49", "51", "53", "55"],
+        ans: 2
+      },
+      {
+        q: "What is the octal equivalent of the decimal number (65)<sub>10</sub>?",
+        opts: ["77", "100", "101", "110"],
+        ans: 2
+      },
+      {
+        q: "What is the result of the binary subtraction (1101)<sub>2</sub> &minus; (101)<sub>2</sub>?",
+        opts: ["0110", "0111", "1000", "1010"],
+        ans: 2
+      },
+
+      // Unit 3: Block Programming
+      {
+        q: "Which Micro:bit component displays text, numbers, and icons using a 5&times;5 grid of lights?",
+        opts: ["USB Connector", "LED Matrix", "Reset Button", "Battery Pin"],
+        ans: 1
+      },
+      {
+        q: "In Scratch, which block category contains loops and decision blocks such as <code>forever</code>, <code>repeat</code>, and <code>if-else</code>?",
+        opts: ["Motion", "Control", "Looks", "Sound"],
+        ans: 1
+      },
+      {
+        q: "Which built-in sensor on a Micro:bit detects shaking, tilting, or movement?",
+        opts: ["Thermometer", "Accelerometer", "Microphone", "Speaker"],
+        ans: 1
+      },
+
+      // Unit 4: Web Technology
+      {
+        q: "Which HTML tag is used to create a clickable hyperlink to another webpage?",
+        opts: ["<code>&lt;link&gt;</code>", "<code>&lt;a&gt;</code>", "<code>&lt;href&gt;</code>", "<code>&lt;url&gt;</code>"],
+        ans: 1
+      },
+      {
+        q: "What does <b>CSS</b> stand for in web designing?",
+        opts: [
+          "Computer Style System",
+          "Cascading Style Sheets",
+          "Creative Script Syntax",
+          "Central Server Service"
+        ],
+        ans: 1
+      },
+      {
+        q: "In HTML, which heading tag displays the largest main heading on a webpage?",
+        opts: ["<code>&lt;h6&gt;</code>", "<code>&lt;h3&gt;</code>", "<code>&lt;h1&gt;</code>", "<code>&lt;head&gt;</code>"],
+        ans: 2
+      },
+
+      // Unit 5: Internet and Social Media
+      {
+        q: "Which type of tool (such as AnyDesk or TeamViewer) allows a user to access and control another computer from a distant location?",
+        opts: ["Search Engine", "Remote Login Software", "Word Processor", "Antivirus"],
+        ans: 1
+      },
+      {
+        q: "Which website format displays regularly updated posts or articles in reverse chronological order?",
+        opts: ["Blog", "Compiler", "Spreadsheet", "Router"],
+        ans: 0
+      },
+      {
+        q: "Which protocol provides encrypted and secure communication between a web browser and a web server?",
+        opts: ["HTTP", "FTP", "HTTPS", "SMTP"],
+        ans: 2
+      },
+
+      // Unit 6: Cyber Security and Digital Citizenship
+      {
+        q: "What term refers to polite, respectful, and responsible behavior while communicating online?",
+        opts: ["Phishing", "Netiquette", "Piracy", "Spoofing"],
+        ans: 1
+      },
+      {
+        q: "Which security mechanism monitors and filters incoming and outgoing network traffic to block unauthorized access?",
+        opts: ["Firewall", "Defragmenter", "Compiler", "Plotter"],
+        ans: 0
+      },
+
+      // Unit 7: Programming Concept (Python)
+      {
+        q: "In Python, which keyword checks an additional condition when the previous <code>if</code> condition is false?",
+        opts: ["else if", "elif", "elseif", "switch"],
+        ans: 1
+      },
+      {
+        q: "What will be the output of <code>print(15 // 4, 15 % 4)</code> in Python?",
+        opts: ["3.75 3", "3 3", "4 3", "3 4"],
+        ans: 1
+      },
+      {
+        q: "Which built-in Python function is used to accept text input from the user via the keyboard?",
+        opts: ["scan()", "read()", "input()", "get()"],
+        ans: 2
+      }
+    ];
+
+    let mcqs = [];
+
+    function cloneMcqs() {
+      mcqs = ORIGINAL_MCQS.map(item => ({
+        q: item.q,
+        opts: [...item.opts],
+        ans: item.ans
+      }));
+    }
+
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+    }
+
+    function shuffleQuestions() {
+      shuffleArray(mcqs);
+      render();
+    }
+
+    function shuffleOptions() {
+      mcqs.forEach(item => {
+        const correctText = item.opts[item.ans];
+        shuffleArray(item.opts);
+        item.ans = item.opts.indexOf(correctText);
+      });
+      render();
+    }
+
+    function makeHeaderHtml() {
+      return `
+        <div class="exam-title">GRADE 9 COMPUTER SCIENCE &ndash; MCQ TEST (SET 2)</div>
+        <div class="meta-row">
+          <span>Time : 25 mins</span>
+          <span>Subject: Opt II Computer Science</span>
+          <span>F.M.: 20</span>
+        </div>
+        <div class="student-row">
+          <span>Name: _____________________________</span>
+          <span>Class/Sec: _______</span>
+          <span>Roll No.: _____</span>
+        </div>
+        <div class="sub-note">
+          <span>Choose the correct answer and write it in your answer sheet.</span>
+          <span>(20 &times; 1 = 20)</span>
+        </div>
+      `;
+    }
+
+    function makeContHeaderHtml(startNum, endNum) {
+      return `
+        <div class="sub-note" style="margin-bottom: 8px;">
+          <span>Multiple Choice Questions (Continued)</span>
+          <span>Q.${startNum} &ndash; Q.${endNum}</span>
+        </div>
+      `;
+    }
+
+    function applyOptionLayout(optsEl) {
+      optsEl.classList.remove("four-col", "single-col");
+      const optTexts = Array.from(optsEl.querySelectorAll(".opt")).map(el => el.textContent.trim());
+      const maxLen = Math.max(...optTexts.map(t => t.length));
+      if (maxLen <= 14) {
+        optsEl.classList.add("four-col");
+        if (optsEl.scrollWidth > optsEl.clientWidth + 1) {
+          optsEl.classList.remove("four-col");
+        }
+      } else if (maxLen > 38) {
+        optsEl.classList.add("single-col");
+      }
+    }
+
+    function render() {
+      const wrapper = document.getElementById("sheetWrapper");
+      const akGrid = document.getElementById("answerKeyGrid");
+      const showAns = document.getElementById("toggleAnswers").checked;
+      const showDiv = document.getElementById("toggleDivider").checked;
+      const letters = ["a", "b", "c", "d"];
+
+      wrapper.innerHTML = "";
+      akGrid.innerHTML = "";
+
+      let qIdx = 0;
+      let halfIndex = 0;
+      let currentSheet = null;
+
+      while (qIdx < mcqs.length) {
+        if (halfIndex % 2 === 0) {
+          currentSheet = document.createElement("div");
+          currentSheet.className = "sheet" + (showDiv ? " show-divider" : "");
+          wrapper.appendChild(currentSheet);
+        }
+
+        const half = document.createElement("div");
+        half.className = "half editable-half";
+        currentSheet.appendChild(half);
+
+        const startNum = qIdx + 1;
+        if (halfIndex === 0) {
+          half.innerHTML = makeHeaderHtml();
+        } else {
+          half.innerHTML = makeContHeaderHtml(startNum, mcqs.length);
+        }
+
+        let placedCount = 0;
+        while (qIdx < mcqs.length) {
+          const item = mcqs[qIdx];
+          const num = qIdx + 1;
+          const qDiv = document.createElement("div");
+          qDiv.className = "q";
+
+          const optsHtml = item.opts
+            .map((opt, oi) => {
+              const hl = showAns && oi === item.ans ? " correct-highlight" : "";
+              return `<span class="opt${hl}">(${letters[oi]}) ${opt}</span>`;
+            })
+            .join("");
+
+          qDiv.innerHTML = `${num}. ${item.q}<div class="opts">${optsHtml}</div>`;
+          half.appendChild(qDiv);
+          applyOptionLayout(qDiv.querySelector(".opts"));
+
+          if (placedCount > 0 && half.scrollHeight > half.clientHeight + 1) {
+            half.removeChild(qDiv);
+            break;
+          }
+
+          placedCount++;
+          qIdx++;
+        }
+
+        if (halfIndex > 0) {
+          const rangeSpan = half.querySelector(".sub-note span:last-child");
+          if (rangeSpan) {
+            rangeSpan.innerHTML = `Q.${startNum} &ndash; Q.${qIdx}`;
+          }
+        }
+
+        halfIndex++;
+      }
+
+      if (halfIndex % 2 === 1 && currentSheet) {
+        const blankHalf = document.createElement("div");
+        blankHalf.className = "half editable-half";
+        blankHalf.innerHTML = `
+          <div class="sub-note" style="margin-bottom: 8px;">
+            <span>Rough Work / Notes</span>
+            <span>End of Paper</span>
+          </div>
+        `;
+        currentSheet.appendChild(blankHalf);
+      }
+
+      mcqs.forEach((item, idx) => {
+        const num = idx + 1;
+        const akItem = document.createElement("div");
+        akItem.className = "ak-item";
+        akItem.innerHTML = `<strong>Q.${num}:</strong> (${letters[item.ans]}) ${item.opts[item.ans]}`;
+        akGrid.appendChild(akItem);
+      });
+
+      document.getElementById("answerKeySheet").classList.toggle("visible", showAns);
+    }
+
+    // Initialize
+    cloneMcqs();
+    render();
+
+    // Shuffle Buttons
+    document.getElementById("shuffleQBtn").addEventListener("click", shuffleQuestions);
+    document.getElementById("shuffleOBtn").addEventListener("click", shuffleOptions);
+    document.getElementById("shuffleBothBtn").addEventListener("click", () => {
+      shuffleArray(mcqs);
+      shuffleOptions();
+    });
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      cloneMcqs();
+      render();
+    });
+
+    // Layout Controls
+    const root = document.documentElement;
+
+    const fontSize = document.getElementById("fontSize");
+    const fontSizeVal = document.getElementById("fontSizeVal");
+    fontSize.addEventListener("input", () => {
+      root.style.setProperty("--font-size", fontSize.value + "pt");
+      fontSizeVal.textContent = fontSize.value + "pt";
+      render();
+    });
+
+    const lineHeight = document.getElementById("lineHeight");
+    const lineHeightVal = document.getElementById("lineHeightVal");
+    lineHeight.addEventListener("input", () => {
+      root.style.setProperty("--line-height", lineHeight.value);
+      lineHeightVal.textContent = lineHeight.value;
+      render();
+    });
+
+    const pageMargin = document.getElementById("pageMargin");
+    const pageMarginVal = document.getElementById("pageMarginVal");
+    pageMargin.addEventListener("input", () => {
+      root.style.setProperty("--page-pad", pageMargin.value + "mm");
+      pageMarginVal.textContent = pageMargin.value + "mm";
+      render();
+    });
+
+    document.getElementById("toggleDivider").addEventListener("change", (e) => {
+      document.querySelectorAll(".sheet").forEach(s => s.classList.toggle("show-divider", e.target.checked));
+    });
+
+    document.getElementById("toggleAnswers").addEventListener("change", render);
+
+    const editBtn = document.getElementById("editBtn");
+    let editing = false;
+    editBtn.addEventListener("click", () => {
+      editing = !editing;
+      document.querySelectorAll(".editable-half").forEach(el => {
+        el.contentEditable = editing;
+      });
+      editBtn.textContent = editing ? "Lock Text" : "Edit Text";
+    });
+  
+    function exportToWord() {
+      const wrappers = document.querySelectorAll('.sheet-wrapper');
+      let bodyHtml = '';
+      wrappers.forEach(w => {
+        const clone = w.cloneNode(true);
+        clone.querySelectorAll('.hidden').forEach(el => el.remove());
+        const ak = clone.querySelector('.answer-key-sheet');
+        if (ak && !ak.classList.contains('visible')) ak.remove();
+        clone.querySelectorAll('.sheet').forEach(sheet => {
+          const halves = sheet.querySelectorAll('.half');
+          if (halves.length === 2) {
+            const tbl = document.createElement('table');
+            tbl.style.cssText = 'width:100%;border-collapse:collapse;table-layout:fixed;page-break-after:always;';
+            const tr = document.createElement('tr');
+            halves.forEach((h, idx) => {
+              const td = document.createElement('td');
+              td.style.cssText = 'width:50%;vertical-align:top;padding:4mm;' + (idx === 0 ? 'border-right:1px dashed #9ca3af;padding-right:6mm;' : 'padding-left:6mm;');
+              td.innerHTML = h.innerHTML;
+              tr.appendChild(td);
+            });
+            tbl.appendChild(tr);
+            sheet.replaceWith(tbl);
+          }
+        });
+        bodyHtml += clone.innerHTML;
+      });
+      const styles = '<style>@page{size:A4 landscape;margin:8mm;}body{font-family:"Times New Roman",Times,serif;font-size:9.5pt;color:#111;}.exam-title{border:1.5px solid #000;text-align:center;font-weight:bold;font-size:11pt;padding:3px 6px;margin-bottom:4px;}.meta-row,.student-row,.sub-note,.attempt-note,.group-sub{font-weight:bold;margin-bottom:3px;}.sub-note,.group-sub,.attempt-note{border-bottom:1px solid #000;padding-bottom:2px;margin-bottom:5px;}.group-title{text-align:center;font-weight:bold;font-size:10.5pt;margin:4px 0 2px;}.q{margin-bottom:5px;}.opts,.sub-opts{margin-left:14px;margin-top:2px;}.opt{margin-right:12px;}.correct-highlight{font-weight:bold;text-decoration:underline;}pre.code,code{font-family:Consolas,"Courier New",monospace;font-size:8.5pt;background:#f3f4f6;}.ak-table{width:100%;border-collapse:collapse;text-align:center;}.ak-table td{border:1px solid #000;padding:2px 4px;}.answer-key-sheet{page-break-before:always;}</style>';
+      const docHtml = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8">' + styles + '</head><body>' + bodyHtml + '</body></html>';
+      const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = (document.title || 'question-paper').replace(/[^a-z0-9\-_ ]/gi, '').trim() + '.doc';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>

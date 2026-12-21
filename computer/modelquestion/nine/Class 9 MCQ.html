@@ -132,6 +132,8 @@
       display: flex;
       flex-direction: column;
       height: 100%;
+      min-height: 0;
+      overflow: hidden;
     }
 
     /* Header */
@@ -318,41 +320,13 @@
     <div class="spacer"></div>
 
     <button class="secondary" id="editBtn">Edit Text</button>
+    <button class="secondary" id="exportWordBtn" onclick="exportToWord()">Export Word (.doc)</button>
     <button onclick="window.print()">Print / Save PDF</button>
   </div>
 
-  <div class="sheet-wrapper">
-    <div class="sheet show-divider" id="sheet">
-      <!-- LEFT HALF: Q1 - Q10 -->
-      <div class="half" id="leftHalf">
-        <div class="exam-title">GRADE 9 COMPUTER SCIENCE &ndash; MCQ TEST</div>
-        <div class="meta-row">
-          <span>Time : 25 mins</span>
-          <span>Subject: Opt II Computer Science</span>
-          <span>F.M.: 20</span>
-        </div>
-        <div class="student-row">
-          <span>Name: _____________________________</span>
-          <span>Class/Sec: _______</span>
-          <span>Roll No.: _____</span>
-        </div>
-        <div class="sub-note">
-          <span>Choose the correct answer and write it in your answer sheet.</span>
-          <span>(20 &times; 1 = 20)</span>
-        </div>
-        <div id="col1"></div>
-      </div>
+  <div class="sheet-wrapper" id="sheetWrapper"></div>
 
-      <!-- RIGHT HALF: Q11 - Q20 -->
-      <div class="half" id="rightHalf">
-        <div class="sub-note" style="margin-bottom: 6px;">
-          <span>Multiple Choice Questions (Continued)</span>
-          <span>Q.11 &ndash; Q.20</span>
-        </div>
-        <div id="col2"></div>
-      </div>
-    </div>
-
+  <div class="sheet-wrapper" style="padding-top: 0;">
     <div class="answer-key-sheet" id="answerKeySheet">
       <div class="exam-title">ANSWER KEY &ndash; GRADE 9 COMPUTER SCIENCE MCQ TEST</div>
       <div class="answer-key-grid" id="answerKeyGrid"></div>
@@ -494,37 +468,125 @@
       render();
     }
 
+    function makeHeaderHtml() {
+      return `
+        <div class="exam-title">GRADE 9 COMPUTER SCIENCE &ndash; MCQ TEST</div>
+        <div class="meta-row">
+          <span>Time : 25 mins</span>
+          <span>Subject: Opt II Computer Science</span>
+          <span>F.M.: 20</span>
+        </div>
+        <div class="student-row">
+          <span>Name: _____________________________</span>
+          <span>Class/Sec: _______</span>
+          <span>Roll No.: _____</span>
+        </div>
+        <div class="sub-note">
+          <span>Choose the correct answer and write it in your answer sheet.</span>
+          <span>(20 &times; 1 = 20)</span>
+        </div>
+      `;
+    }
+
+    function makeContHeaderHtml(startNum, endNum) {
+      return `
+        <div class="sub-note" style="margin-bottom: 6px;">
+          <span>Multiple Choice Questions (Continued)</span>
+          <span>Q.${startNum} &ndash; Q.${endNum}</span>
+        </div>
+      `;
+    }
+
+    function applyOptionLayout(optsEl) {
+      optsEl.classList.remove("two-col");
+      if (optsEl.scrollWidth > optsEl.clientWidth + 1) {
+        optsEl.classList.add("two-col");
+      }
+    }
+
     function render() {
-      const col1 = document.getElementById("col1");
-      const col2 = document.getElementById("col2");
+      const wrapper = document.getElementById("sheetWrapper");
       const akGrid = document.getElementById("answerKeyGrid");
       const showAns = document.getElementById("toggleAnswers").checked;
+      const showDiv = document.getElementById("toggleDivider").checked;
       const letters = ["a", "b", "c", "d"];
 
-      col1.innerHTML = "";
-      col2.innerHTML = "";
+      wrapper.innerHTML = "";
       akGrid.innerHTML = "";
+
+      let qIdx = 0;
+      let halfIndex = 0;
+      let currentSheet = null;
+
+      while (qIdx < mcqs.length) {
+        if (halfIndex % 2 === 0) {
+          currentSheet = document.createElement("div");
+          currentSheet.className = "sheet" + (showDiv ? " show-divider" : "");
+          wrapper.appendChild(currentSheet);
+        }
+
+        const half = document.createElement("div");
+        half.className = "half editable-half";
+        currentSheet.appendChild(half);
+
+        const startNum = qIdx + 1;
+        if (halfIndex === 0) {
+          half.innerHTML = makeHeaderHtml();
+        } else {
+          half.innerHTML = makeContHeaderHtml(startNum, mcqs.length);
+        }
+
+        let placedCount = 0;
+        while (qIdx < mcqs.length) {
+          const item = mcqs[qIdx];
+          const num = qIdx + 1;
+          const qDiv = document.createElement("div");
+          qDiv.className = "q";
+
+          const optsHtml = item.opts
+            .map((opt, oi) => {
+              const hl = showAns && oi === item.ans ? " correct-highlight" : "";
+              return `<span class="opt${hl}">(${letters[oi]}) ${opt}</span>`;
+            })
+            .join("");
+
+          qDiv.innerHTML = `${num}. ${item.q}<div class="opts">${optsHtml}</div>`;
+          half.appendChild(qDiv);
+          applyOptionLayout(qDiv.querySelector(".opts"));
+
+          if (placedCount > 0 && half.scrollHeight > half.clientHeight + 1) {
+            half.removeChild(qDiv);
+            break;
+          }
+
+          placedCount++;
+          qIdx++;
+        }
+
+        if (halfIndex > 0) {
+          const rangeSpan = half.querySelector(".sub-note span:last-child");
+          if (rangeSpan) {
+            rangeSpan.innerHTML = `Q.${startNum} &ndash; Q.${qIdx}`;
+          }
+        }
+
+        halfIndex++;
+      }
+
+      if (halfIndex % 2 === 1 && currentSheet) {
+        const blankHalf = document.createElement("div");
+        blankHalf.className = "half editable-half";
+        blankHalf.innerHTML = `
+          <div class="sub-note" style="margin-bottom: 6px;">
+            <span>Rough Work / Notes</span>
+            <span>End of Paper</span>
+          </div>
+        `;
+        currentSheet.appendChild(blankHalf);
+      }
 
       mcqs.forEach((item, idx) => {
         const num = idx + 1;
-        const qDiv = document.createElement("div");
-        qDiv.className = "q";
-
-        const optsHtml = item.opts
-          .map((opt, oi) => {
-            const hl = showAns && oi === item.ans ? " correct-highlight" : "";
-            return `<span class="opt${hl}">(${letters[oi]}) ${opt}</span>`;
-          })
-          .join("");
-
-        qDiv.innerHTML = `${num}. ${item.q}<div class="opts">${optsHtml}</div>`;
-
-        if (idx < 10) {
-          col1.appendChild(qDiv);
-        } else {
-          col2.appendChild(qDiv);
-        }
-
         const akItem = document.createElement("div");
         akItem.className = "ak-item";
         akItem.innerHTML = `<strong>Q.${num}:</strong> (${letters[item.ans]}) ${item.opts[item.ans]}`;
@@ -532,17 +594,6 @@
       });
 
       document.getElementById("answerKeySheet").classList.toggle("visible", showAns);
-      autoLayoutOptions();
-    }
-
-    function autoLayoutOptions() {
-      document.querySelectorAll(".opts").forEach(optsEl => {
-        optsEl.classList.remove("two-col");
-        // If 1x4 (with nowrap) overflows the column width, switch to 2x2
-        if (optsEl.scrollWidth > optsEl.clientWidth + 1) {
-          optsEl.classList.add("two-col");
-        }
-      });
     }
 
     // Initialize
@@ -563,14 +614,13 @@
 
     // Layout Controls
     const root = document.documentElement;
-    const sheet = document.getElementById("sheet");
 
     const fontSize = document.getElementById("fontSize");
     const fontSizeVal = document.getElementById("fontSizeVal");
     fontSize.addEventListener("input", () => {
       root.style.setProperty("--font-size", fontSize.value + "pt");
       fontSizeVal.textContent = fontSize.value + "pt";
-      autoLayoutOptions();
+      render();
     });
 
     const lineHeight = document.getElementById("lineHeight");
@@ -578,7 +628,7 @@
     lineHeight.addEventListener("input", () => {
       root.style.setProperty("--line-height", lineHeight.value);
       lineHeightVal.textContent = lineHeight.value;
-      autoLayoutOptions();
+      render();
     });
 
     const pageMargin = document.getElementById("pageMargin");
@@ -586,11 +636,11 @@
     pageMargin.addEventListener("input", () => {
       root.style.setProperty("--page-pad", pageMargin.value + "mm");
       pageMarginVal.textContent = pageMargin.value + "mm";
-      autoLayoutOptions();
+      render();
     });
 
     document.getElementById("toggleDivider").addEventListener("change", (e) => {
-      sheet.classList.toggle("show-divider", e.target.checked);
+      document.querySelectorAll(".sheet").forEach(s => s.classList.toggle("show-divider", e.target.checked));
     });
 
     document.getElementById("toggleAnswers").addEventListener("change", render);
@@ -599,10 +649,50 @@
     let editing = false;
     editBtn.addEventListener("click", () => {
       editing = !editing;
-      document.getElementById("leftHalf").contentEditable = editing;
-      document.getElementById("rightHalf").contentEditable = editing;
+      document.querySelectorAll(".editable-half").forEach(el => {
+        el.contentEditable = editing;
+      });
       editBtn.textContent = editing ? "Lock Text" : "Edit Text";
     });
+  
+    function exportToWord() {
+      const wrappers = document.querySelectorAll('.sheet-wrapper');
+      let bodyHtml = '';
+      wrappers.forEach(w => {
+        const clone = w.cloneNode(true);
+        clone.querySelectorAll('.hidden').forEach(el => el.remove());
+        const ak = clone.querySelector('.answer-key-sheet');
+        if (ak && !ak.classList.contains('visible')) ak.remove();
+        clone.querySelectorAll('.sheet').forEach(sheet => {
+          const halves = sheet.querySelectorAll('.half');
+          if (halves.length === 2) {
+            const tbl = document.createElement('table');
+            tbl.style.cssText = 'width:100%;border-collapse:collapse;table-layout:fixed;page-break-after:always;';
+            const tr = document.createElement('tr');
+            halves.forEach((h, idx) => {
+              const td = document.createElement('td');
+              td.style.cssText = 'width:50%;vertical-align:top;padding:4mm;' + (idx === 0 ? 'border-right:1px dashed #9ca3af;padding-right:6mm;' : 'padding-left:6mm;');
+              td.innerHTML = h.innerHTML;
+              tr.appendChild(td);
+            });
+            tbl.appendChild(tr);
+            sheet.replaceWith(tbl);
+          }
+        });
+        bodyHtml += clone.innerHTML;
+      });
+      const styles = '<style>@page{size:A4 landscape;margin:8mm;}body{font-family:"Times New Roman",Times,serif;font-size:9.5pt;color:#111;}.exam-title{border:1.5px solid #000;text-align:center;font-weight:bold;font-size:11pt;padding:3px 6px;margin-bottom:4px;}.meta-row,.student-row,.sub-note,.attempt-note,.group-sub{font-weight:bold;margin-bottom:3px;}.sub-note,.group-sub,.attempt-note{border-bottom:1px solid #000;padding-bottom:2px;margin-bottom:5px;}.group-title{text-align:center;font-weight:bold;font-size:10.5pt;margin:4px 0 2px;}.q{margin-bottom:5px;}.opts,.sub-opts{margin-left:14px;margin-top:2px;}.opt{margin-right:12px;}.correct-highlight{font-weight:bold;text-decoration:underline;}pre.code,code{font-family:Consolas,"Courier New",monospace;font-size:8.5pt;background:#f3f4f6;}.ak-table{width:100%;border-collapse:collapse;text-align:center;}.ak-table td{border:1px solid #000;padding:2px 4px;}.answer-key-sheet{page-break-before:always;}</style>';
+      const docHtml = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8">' + styles + '</head><body>' + bodyHtml + '</body></html>';
+      const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = (document.title || 'question-paper').replace(/[^a-z0-9\-_ ]/gi, '').trim() + '.doc';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
   </script>
 </body>
 </html>

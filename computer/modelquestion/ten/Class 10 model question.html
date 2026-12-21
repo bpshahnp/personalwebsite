@@ -331,6 +331,7 @@
     <div class="spacer"></div>
 
     <button class="secondary" id="editBtn">Enable Text Editing</button>
+    <button class="secondary" id="exportWordBtn" onclick="exportToWord()">Export Word (.doc)</button>
     <button onclick="window.print()">Print / Save PDF (A4 Landscape)</button>
   </div>
 
@@ -563,6 +564,45 @@ print(df.head())</pre>
       document.getElementById("rightHalf").contentEditable = editing;
       editBtn.textContent = editing ? "Lock Text" : "Enable Text Editing";
     });
+  
+    function exportToWord() {
+      const wrappers = document.querySelectorAll('.sheet-wrapper');
+      let bodyHtml = '';
+      wrappers.forEach(w => {
+        const clone = w.cloneNode(true);
+        clone.querySelectorAll('.hidden').forEach(el => el.remove());
+        const ak = clone.querySelector('.answer-key-sheet');
+        if (ak && !ak.classList.contains('visible')) ak.remove();
+        clone.querySelectorAll('.sheet').forEach(sheet => {
+          const halves = sheet.querySelectorAll('.half');
+          if (halves.length === 2) {
+            const tbl = document.createElement('table');
+            tbl.style.cssText = 'width:100%;border-collapse:collapse;table-layout:fixed;page-break-after:always;';
+            const tr = document.createElement('tr');
+            halves.forEach((h, idx) => {
+              const td = document.createElement('td');
+              td.style.cssText = 'width:50%;vertical-align:top;padding:4mm;' + (idx === 0 ? 'border-right:1px dashed #9ca3af;padding-right:6mm;' : 'padding-left:6mm;');
+              td.innerHTML = h.innerHTML;
+              tr.appendChild(td);
+            });
+            tbl.appendChild(tr);
+            sheet.replaceWith(tbl);
+          }
+        });
+        bodyHtml += clone.innerHTML;
+      });
+      const styles = '<style>@page{size:A4 landscape;margin:8mm;}body{font-family:"Times New Roman",Times,serif;font-size:9.5pt;color:#111;}.exam-title{border:1.5px solid #000;text-align:center;font-weight:bold;font-size:11pt;padding:3px 6px;margin-bottom:4px;}.meta-row,.student-row,.sub-note,.attempt-note,.group-sub{font-weight:bold;margin-bottom:3px;}.sub-note,.group-sub,.attempt-note{border-bottom:1px solid #000;padding-bottom:2px;margin-bottom:5px;}.group-title{text-align:center;font-weight:bold;font-size:10.5pt;margin:4px 0 2px;}.q{margin-bottom:5px;}.opts,.sub-opts{margin-left:14px;margin-top:2px;}.opt{margin-right:12px;}.correct-highlight{font-weight:bold;text-decoration:underline;}pre.code,code{font-family:Consolas,"Courier New",monospace;font-size:8.5pt;background:#f3f4f6;}.ak-table{width:100%;border-collapse:collapse;text-align:center;}.ak-table td{border:1px solid #000;padding:2px 4px;}.answer-key-sheet{page-break-before:always;}</style>';
+      const docHtml = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8">' + styles + '</head><body>' + bodyHtml + '</body></html>';
+      const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = (document.title || 'question-paper').replace(/[^a-z0-9\-_ ]/gi, '').trim() + '.doc';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
   </script>
 </body>
 </html>

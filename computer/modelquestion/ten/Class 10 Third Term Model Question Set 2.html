@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 10 Third Term Examination - Set 2 (SEE Prep)</title>
+  <style>
+    :root {
+      --font-size: 8.65pt;
+      --line-height: 1.27;
+      --page-pad: 10mm;
+      --col-gap: 16mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #e5e7eb;
+      font-family: "Times New Roman", Times, serif;
+      color: #111;
+    }
+
+    /* Toolbar (hidden when printing) */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .toolbar label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .toolbar input[type="range"] {
+      width: 85px;
+      cursor: pointer;
+    }
+
+    .toolbar .val {
+      min-width: 34px;
+      color: #93c5fd;
+      font-weight: 600;
+    }
+
+    .toolbar button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .toolbar button:hover {
+      background: #1d4ed8;
+    }
+
+    .toolbar button.secondary {
+      background: #475569;
+    }
+
+    .toolbar button.secondary:hover {
+      background: #334155;
+    }
+
+    .toolbar .spacer {
+      flex: 1;
+    }
+
+    /* A4 Landscape Sheet Preview */
+    .sheet-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .sheet {
+      width: 297mm;
+      height: 210mm;
+      background: #fff;
+      padding: var(--page-pad);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--col-gap);
+      position: relative;
+      overflow: hidden;
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+    }
+
+    /* Center cut/fold line */
+    .sheet.show-divider::after {
+      content: "";
+      position: absolute;
+      top: 6mm;
+      bottom: 6mm;
+      left: 50%;
+      border-left: 1px dashed #9ca3af;
+      pointer-events: none;
+    }
+
+    .half {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    /* Exam Header */
+    .exam-title {
+      border: 1.5px solid #000;
+      text-align: center;
+      font-weight: bold;
+      font-size: 1.16em;
+      padding: 3px 6px;
+      margin-bottom: 4px;
+      letter-spacing: 0.3px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      margin-bottom: 2px;
+    }
+
+    .attempt-note {
+      text-align: center;
+      font-weight: bold;
+      margin-bottom: 3px;
+    }
+
+    /* Group Headings */
+    .group-title {
+      text-align: center;
+      font-weight: bold;
+      font-size: 1.08em;
+      margin-top: 3px;
+      margin-bottom: 1px;
+    }
+
+    .group-sub {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      margin-bottom: 3px;
+      border-bottom: 1px solid #000;
+      padding-bottom: 2px;
+    }
+
+    /* Questions */
+    .q {
+      margin-bottom: 3.5px;
+      padding-left: 16px;
+      text-indent: -16px;
+    }
+
+    .opts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px 8px;
+      padding-left: 16px;
+      margin-top: 1px;
+      margin-bottom: 2px;
+      text-indent: 0;
+    }
+
+    .sub-opts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px 8px;
+      padding-left: 16px;
+      margin-top: 1px;
+      text-indent: 0;
+    }
+
+    .bullet-list {
+      margin: 1px 0 2px 24px;
+      padding: 0;
+      text-indent: 0;
+    }
+
+    .bullet-list li {
+      margin-bottom: 0;
+    }
+
+    pre.code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.9em;
+      line-height: 1.2;
+      margin: 2px 0 2px 18px;
+      padding: 2px 6px;
+      background: #f9fafb;
+      border-left: 2px solid #cbd5e1;
+      white-space: pre;
+      text-indent: 0;
+    }
+
+    /* Answer Key Table (inside Group A) */
+    .ak-box {
+      margin-top: auto;
+      padding-top: 4px;
+      display: none;
+    }
+
+    .ak-box.visible {
+      display: block;
+    }
+
+    .ak-title {
+      text-align: center;
+      font-weight: bold;
+      font-size: 0.95em;
+      margin-bottom: 2px;
+    }
+
+    .ak-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92em;
+      text-align: center;
+    }
+
+    .ak-table td {
+      border: 1px solid #000;
+      padding: 1.5px 3px;
+    }
+
+    .ak-table td.qnum {
+      font-weight: bold;
+      background: #f3f4f6;
+    }
+
+    .opt.correct-highlight {
+      font-weight: bold;
+      color: #15803d;
+      text-decoration: underline;
+    }
+
+    [contenteditable="true"] {
+      outline: 1px dashed #60a5fa;
+      background: #eff6ff;
+    }
+
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      .sheet-wrapper {
+        padding: 0;
+        gap: 0;
+      }
+      .sheet {
+        box-shadow: none;
+        width: 297mm;
+        height: 210mm;
+      }
+      pre.code {
+        background: transparent;
+      }
+      .opt.correct-highlight {
+        color: #000;
+      }
+      [contenteditable="true"] {
+        outline: none;
+        background: transparent;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <label>
+      Font:
+      <input type="range" id="fontSize" min="7.25" max="10.5" step="0.25" value="8.65" />
+      <span class="val" id="fontSizeVal">8.65pt</span>
+    </label>
+
+    <label>
+      Spacing:
+      <input type="range" id="lineHeight" min="1.15" max="1.55" step="0.05" value="1.27" />
+      <span class="val" id="lineHeightVal">1.27</span>
+    </label>
+
+    <label>
+      Margin:
+      <input type="range" id="pageMargin" min="6" max="15" step="1" value="10" />
+      <span class="val" id="pageMarginVal">10mm</span>
+    </label>
+
+    <label>
+      <input type="checkbox" id="toggleDivider" checked />
+      Cut Line
+    </label>
+
+    <label>
+      <input type="checkbox" id="toggleAnswers" checked />
+      Show Answer Key
+    </label>
+
+    <div class="spacer"></div>
+
+    <button class="secondary" id="editBtn">Enable Text Editing</button>
+    <button class="secondary" id="exportWordBtn" onclick="exportToWord()">Export Word (.doc)</button>
+    <button onclick="window.print()">Print / Save PDF (A4 Landscape)</button>
+  </div>
+
+  <div class="sheet-wrapper">
+    <div class="sheet show-divider" id="sheet">
+      <!-- LEFT HALF: HEADER + GROUP A -->
+      <div class="half" id="leftHalf">
+        <div class="exam-title">THIRD TERM EXAMINATION &ndash; GRADE 10 SET 2 (SEE PREP)</div>
+        <div class="meta-row">
+          <span>Full Marks: 50</span>
+          <span>Subject: Computer Science</span>
+          <span>Time : 2 Hours</span>
+        </div>
+        <div class="attempt-note">Attempt all the questions.</div>
+
+        <div class="group-title">Group 'A'</div>
+        <div class="group-sub">
+          <span>Choose the correct option from the following and write in your answer sheet.</span>
+          <span>[10 &times; 1 = 10]</span>
+        </div>
+
+        <div class="q">1. Which transmission mode allows data to flow in both directions simultaneously, as in a telephone conversation?
+          <div class="opts">
+            <span class="opt">(a) Simplex</span>
+            <span class="opt">(b) Half-Duplex</span>
+            <span class="opt" data-correct="1">(c) Full-Duplex</span>
+            <span class="opt">(d) Broadcast</span>
+          </div>
+        </div>
+
+        <div class="q">2. Which connector is standard for terminating twisted-pair Ethernet cables (UTP/STP) in a LAN?
+          <div class="opts">
+            <span class="opt">(a) BNC</span>
+            <span class="opt" data-correct="1">(b) RJ45</span>
+            <span class="opt">(c) HDMI</span>
+            <span class="opt">(d) VGA</span>
+          </div>
+        </div>
+
+        <div class="q">3. Which SQL constraint ensures that all values in a column are different and can be applied to non-primary columns?
+          <div class="opts">
+            <span class="opt">(a) NOT NULL</span>
+            <span class="opt" data-correct="1">(b) UNIQUE</span>
+            <span class="opt">(c) CHECK</span>
+            <span class="opt">(d) DEFAULT</span>
+          </div>
+        </div>
+
+        <div class="q">4. Which SQL statement removes all rows from a table <code>Logs</code> while keeping its structure intact, using DML?
+          <div class="opts">
+            <span class="opt">(a) <code>DROP TABLE Logs;</code></span>
+            <span class="opt" data-correct="1">(b) <code>DELETE FROM Logs;</code></span>
+            <span class="opt">(c) <code>REMOVE Logs;</code></span>
+            <span class="opt">(d) <code>ALTER TABLE Logs;</code></span>
+          </div>
+        </div>
+
+        <div class="q">5. Which audio property represents the height of a sound wave and determines its loudness?
+          <div class="opts">
+            <span class="opt">(a) Frequency</span>
+            <span class="opt" data-correct="1">(b) Amplitude</span>
+            <span class="opt">(c) Bitrate</span>
+            <span class="opt">(d) Frame rate</span>
+          </div>
+        </div>
+
+        <div class="q">6. What will be the output of the following Python code?
+          <pre class="code">x = [2, 4, 6, 8]
+total = 0
+for n in x:
+    if n % 4 == 0:
+        total += n
+print(total)</pre>
+          <div class="opts">
+            <span class="opt">(a) 6</span>
+            <span class="opt">(b) 10</span>
+            <span class="opt" data-correct="1">(c) 12</span>
+            <span class="opt">(d) 20</span>
+          </div>
+        </div>
+
+        <div class="q">7. Which Python statement is used inside a function to send a computed value back to the caller?
+          <div class="opts">
+            <span class="opt">(a) <code>print</code></span>
+            <span class="opt" data-correct="1">(b) <code>return</code></span>
+            <span class="opt">(c) <code>break</code></span>
+            <span class="opt">(d) <code>yield_back</code></span>
+          </div>
+        </div>
+
+        <div class="q">8. Which block in Python's exception handling runs <b>always</b>, whether an exception occurred or not?
+          <div class="opts">
+            <span class="opt">(a) <code>except</code></span>
+            <span class="opt">(b) <code>else</code></span>
+            <span class="opt" data-correct="1">(c) <code>finally</code></span>
+            <span class="opt">(d) <code>catch</code></span>
+          </div>
+        </div>
+
+        <div class="q">9. Which type of AI system learns by receiving rewards for correct actions and penalties for wrong actions?
+          <div class="opts">
+            <span class="opt">(a) Supervised Learning</span>
+            <span class="opt">(b) Unsupervised Learning</span>
+            <span class="opt" data-correct="1">(c) Reinforcement Learning</span>
+            <span class="opt">(d) Static Rule System</span>
+          </div>
+        </div>
+
+        <div class="q">10. Hackers place small stickers on a road STOP sign so an autonomous car's AI misreads it. Which AI concern does this illustrate?
+          <div class="opts">
+            <span class="opt">(a) AI Bias</span>
+            <span class="opt">(b) AI Privacy</span>
+            <span class="opt" data-correct="1">(c) AI Security</span>
+            <span class="opt">(d) Smart Compose</span>
+          </div>
+        </div>
+
+        <!-- Answer Key Table -->
+        <div class="ak-box visible" id="akBox">
+          <div class="ak-title">ANSWER KEY FOR GROUP 'A' (OBJECTIVE QUESTIONS)</div>
+          <table class="ak-table">
+            <tr>
+              <td class="qnum">1.</td><td>(c)</td>
+              <td class="qnum">2.</td><td>(b)</td>
+              <td class="qnum">3.</td><td>(b)</td>
+              <td class="qnum">4.</td><td>(b)</td>
+              <td class="qnum">5.</td><td>(b)</td>
+              <td class="qnum">6.</td><td>(c)</td>
+              <td class="qnum">7.</td><td>(b)</td>
+              <td class="qnum">8.</td><td>(c)</td>
+              <td class="qnum">9.</td><td>(c)</td>
+              <td class="qnum">10.</td><td>(c)</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- RIGHT HALF: GROUP B + GROUP C -->
+      <div class="half" id="rightHalf">
+        <div class="group-title" style="margin-top: 0;">Group 'B'</div>
+        <div class="group-sub">
+          <span>Answer the following questions briefly.</span>
+          <span>[10 &times; 2 = 20]</span>
+        </div>
+
+        <div class="q">11. Differentiate between a Hub and a Switch in terms of how they forward data packets.</div>
+        <div class="q">12. What is an Extranet? Give one practical example of how a business uses it.</div>
+        <div class="q">13. Differentiate between <code>CHAR</code> and <code>VARCHAR</code> data types in SQL with an example.</div>
+        <div class="q">14. What is a Grouped Report in DBMS? How is it different from a Filtered Report?</div>
+        <div class="q">15. What is 2D and 3D animation? Mention one software tool used for each.</div>
+        <div class="q">16. Write a Python function <code>is_prime(n)</code> that checks whether a given integer <code>n</code> is prime or not.</div>
+        <div class="q">17. What is a Syntax Error vs. a Runtime Exception in Python? Give one example of each.</div>
+        <div class="q">18. Write a Python program using the <code>random</code> library to simulate rolling a 6-sided die 5 times.</div>
+        <div class="q">19. What is Generative AI? Mention two ways students can use tools like ChatGPT or Gemini responsibly.</div>
+        <div class="q">20. Explain how AI-based robotics simulation tools (such as VEX VR) help students learn robotics safely.</div>
+
+        <div class="group-title">Group 'C'</div>
+        <div class="group-sub">
+          <span>Answer the following questions in detail.</span>
+          <span>[5 &times; 4 = 20]</span>
+        </div>
+
+        <div class="q">21. Compare Bus, Star, and Ring network topologies on the basis of: (a) Cable requirement, (b) Fault tolerance, (c) Scalability, and (d) One real-life use case.</div>
+        <div class="q">22. Consider a table <code>Product(P_ID, P_Name, Category, Price, Stock)</code>. Write SQL queries to:
+          <ul class="bullet-list">
+            <li>Create the <code>Product</code> table with <code>P_ID</code> as Primary Key</li>
+            <li>Insert two sample records into <code>Product</code></li>
+            <li>Display <code>P_Name</code> and <code>Price</code> of items in <code>'Electronics'</code> with <code>Price &lt; 25000</code></li>
+            <li>Delete all products where <code>Stock = 0</code></li>
+          </ul>
+        </div>
+        <div class="q">23. Explain the stages of creating and editing a digital video (Importing, Timeline, Cutting, Transitions, and Exporting) with their purposes.</div>
+        <div class="q">24. Study the following Python program and answer the questions below:
+          <pre class="code">def power_sum(nums, exp=2):
+    s = 0
+    for v in nums:
+        s += v ** exp
+    return s
+
+print(power_sum([1, 2, 3]))
+print(power_sum([2, 3], 3))</pre>
+          <div class="sub-opts">
+            <span>(a) What is the output of the first <code>print</code> statement?</span>
+            <span>(b) What is the output of the second <code>print</code> statement?</span>
+            <span>(c) What is <code>exp=2</code> called in the function definition?</span>
+            <span>(d) What happens if <code>return s</code> is omitted?</span>
+          </div>
+        </div>
+        <div class="q">25. Explain Machine Learning and its three main learning techniques (Supervised, Unsupervised, and Reinforcement Learning) with one real-world application of each.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const sheet = document.getElementById("sheet");
+
+    const fontSize = document.getElementById("fontSize");
+    const fontSizeVal = document.getElementById("fontSizeVal");
+    fontSize.addEventListener("input", () => {
+      root.style.setProperty("--font-size", fontSize.value + "pt");
+      fontSizeVal.textContent = fontSize.value + "pt";
+    });
+
+    const lineHeight = document.getElementById("lineHeight");
+    const lineHeightVal = document.getElementById("lineHeightVal");
+    lineHeight.addEventListener("input", () => {
+      root.style.setProperty("--line-height", lineHeight.value);
+      lineHeightVal.textContent = lineHeight.value;
+    });
+
+    const pageMargin = document.getElementById("pageMargin");
+    const pageMarginVal = document.getElementById("pageMarginVal");
+    pageMargin.addEventListener("input", () => {
+      root.style.setProperty("--page-pad", pageMargin.value + "mm");
+      pageMarginVal.textContent = pageMargin.value + "mm";
+    });
+
+    document.getElementById("toggleDivider").addEventListener("change", (e) => {
+      sheet.classList.toggle("show-divider", e.target.checked);
+    });
+
+    const toggleAnswers = document.getElementById("toggleAnswers");
+    const akBox = document.getElementById("akBox");
+    toggleAnswers.addEventListener("change", (e) => {
+      akBox.classList.toggle("visible", e.target.checked);
+      document.querySelectorAll('.opt[data-correct="1"]').forEach(el => {
+        el.classList.toggle("correct-highlight", e.target.checked);
+      });
+    });
+
+    const editBtn = document.getElementById("editBtn");
+    let editing = false;
+    editBtn.addEventListener("click", () => {
+      editing = !editing;
+      document.getElementById("leftHalf").contentEditable = editing;
+      document.getElementById("rightHalf").contentEditable = editing;
+      editBtn.textContent = editing ? "Lock Text" : "Enable Text Editing";
+    });
+
+    function exportToWord() {
+      const wrappers = document.querySelectorAll('.sheet-wrapper');
+      let bodyHtml = '';
+      wrappers.forEach(w => {
+        const clone = w.cloneNode(true);
+        clone.querySelectorAll('.hidden').forEach(el => el.remove());
+        const ak = clone.querySelector('.answer-key-sheet');
+        if (ak && !ak.classList.contains('visible')) ak.remove();
+        clone.querySelectorAll('.sheet').forEach(sheet => {
+          const halves = sheet.querySelectorAll('.half');
+          if (halves.length === 2) {
+            const tbl = document.createElement('table');
+            tbl.style.cssText = 'width:100%;border-collapse:collapse;table-layout:fixed;page-break-after:always;';
+            const tr = document.createElement('tr');
+            halves.forEach((h, idx) => {
+              const td = document.createElement('td');
+              td.style.cssText = 'width:50%;vertical-align:top;padding:4mm;' + (idx === 0 ? 'border-right:1px dashed #9ca3af;padding-right:6mm;' : 'padding-left:6mm;');
+              td.innerHTML = h.innerHTML;
+              tr.appendChild(td);
+            });
+            tbl.appendChild(tr);
+            sheet.replaceWith(tbl);
+          }
+        });
+        bodyHtml += clone.innerHTML;
+      });
+      const styles = '<style>@page{size:A4 landscape;margin:8mm;}body{font-family:"Times New Roman",Times,serif;font-size:9.5pt;color:#111;}.exam-title{border:1.5px solid #000;text-align:center;font-weight:bold;font-size:11pt;padding:3px 6px;margin-bottom:4px;}.meta-row,.student-row,.sub-note,.attempt-note,.group-sub{font-weight:bold;margin-bottom:3px;}.sub-note,.group-sub,.attempt-note{border-bottom:1px solid #000;padding-bottom:2px;margin-bottom:5px;}.group-title{text-align:center;font-weight:bold;font-size:10.5pt;margin:4px 0 2px;}.q{margin-bottom:5px;}.opts,.sub-opts{margin-left:14px;margin-top:2px;}.opt{margin-right:12px;}.correct-highlight{font-weight:bold;text-decoration:underline;}pre.code,code{font-family:Consolas,"Courier New",monospace;font-size:8.5pt;background:#f3f4f6;}.ak-table{width:100%;border-collapse:collapse;text-align:center;}.ak-table td{border:1px solid #000;padding:2px 4px;}.answer-key-sheet{page-break-before:always;}</style>';
+      const docHtml = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8">' + styles + '</head><body>' + bodyHtml + '</body></html>';
+      const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = (document.title || 'question-paper').replace(/[^a-z0-9\-_ ]/gi, '').trim() + '.doc';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
