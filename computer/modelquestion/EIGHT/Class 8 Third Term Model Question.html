@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 8 Third Terminal Examination - Model Questions (Sets A &amp; B)</title>
+  <style>
+    :root {
+      --font-size: 9pt;
+      --line-height: 1.32;
+      --page-pad: 10mm;
+      --col-gap: 16mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #e5e7eb;
+      font-family: "Times New Roman", Times, serif;
+      color: #111;
+    }
+
+    /* Toolbar (hidden when printing) */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .toolbar label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .toolbar select {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 5px;
+      padding: 5px 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .toolbar input[type="range"] {
+      width: 85px;
+      cursor: pointer;
+    }
+
+    .toolbar .val {
+      min-width: 34px;
+      color: #93c5fd;
+      font-weight: 600;
+    }
+
+    .toolbar button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .toolbar button:hover {
+      background: #1d4ed8;
+    }
+
+    .toolbar button.secondary {
+      background: #475569;
+    }
+
+    .toolbar button.secondary:hover {
+      background: #334155;
+    }
+
+    .toolbar .spacer {
+      flex: 1;
+    }
+
+    /* A4 Landscape Sheet Preview */
+    .sheet-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .sheet {
+      width: 297mm;
+      height: 210mm;
+      background: #fff;
+      padding: var(--page-pad);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--col-gap);
+      position: relative;
+      overflow: hidden;
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+    }
+
+    .sheet.hidden {
+      display: none;
+    }
+
+    /* Center cut/fold line */
+    .sheet.show-divider::after {
+      content: "";
+      position: absolute;
+      top: 6mm;
+      bottom: 6mm;
+      left: 50%;
+      border-left: 1px dashed #9ca3af;
+      pointer-events: none;
+    }
+
+    .half {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    /* Exam Header */
+    .exam-title {
+      border: 1.5px solid #000;
+      text-align: center;
+      font-weight: bold;
+      font-size: 1.16em;
+      padding: 3px 6px;
+      margin-bottom: 4px;
+      letter-spacing: 0.3px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      margin-bottom: 4px;
+      border-bottom: 1px solid #000;
+      padding-bottom: 3px;
+    }
+
+    /* Questions */
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      margin-top: 5px;
+      margin-bottom: 2px;
+    }
+
+    .q {
+      margin-bottom: 3.5px;
+      padding-left: 16px;
+      text-indent: -16px;
+    }
+
+    .opts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px 10px;
+      padding-left: 16px;
+      margin-top: 1px;
+      text-indent: 0;
+    }
+
+    .sub-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px 10px;
+      padding-left: 16px;
+      margin-bottom: 3px;
+      text-indent: 0;
+    }
+
+    .end-mark {
+      text-align: center;
+      font-weight: bold;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.92em;
+      background: #f3f4f6;
+      padding: 0 3px;
+      border-radius: 2px;
+    }
+
+    [contenteditable="true"] {
+      outline: 1px dashed #60a5fa;
+      background: #eff6ff;
+    }
+
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      .sheet-wrapper {
+        padding: 0;
+        gap: 0;
+      }
+      .sheet {
+        box-shadow: none;
+        width: 297mm;
+        height: 210mm;
+        page-break-after: always;
+        break-after: page;
+      }
+      .sheet:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      [contenteditable="true"] {
+        outline: none;
+        background: transparent;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <label>
+      View:
+      <select id="setSelect">
+        <option value="all" selected>All Sets (A &amp; B)</option>
+        <option value="setA">Set A Only (2-up)</option>
+        <option value="setB">Set B Only (2-up)</option>
+      </select>
+    </label>
+
+    <label>
+      Font:
+      <input type="range" id="fontSize" min="7.5" max="10.5" step="0.25" value="9" />
+      <span class="val" id="fontSizeVal">9pt</span>
+    </label>
+
+    <label>
+      Spacing:
+      <input type="range" id="lineHeight" min="1.15" max="1.55" step="0.05" value="1.32" />
+      <span class="val" id="lineHeightVal">1.32</span>
+    </label>
+
+    <label>
+      Margin:
+      <input type="range" id="pageMargin" min="6" max="15" step="1" value="10" />
+      <span class="val" id="pageMarginVal">10mm</span>
+    </label>
+
+    <label>
+      <input type="checkbox" id="toggleDivider" checked />
+      Cut Line
+    </label>
+
+    <div class="spacer"></div>
+
+    <button class="secondary" id="editBtn">Enable Text Editing</button>
+    <button class="secondary" id="exportWordBtn" onclick="exportToWord()">Export Word (.doc)</button>
+    <button onclick="window.print()">Print / Save PDF (A4 Landscape)</button>
+  </div>
+
+  <div class="sheet-wrapper">
+    <!-- ==================== SET A (2-UP) ==================== -->
+    <div class="sheet show-divider" id="setA">
+      <div class="half" id="setA-left"></div>
+      <div class="half" id="setA-right"></div>
+    </div>
+
+    <!-- ==================== SET B (2-UP) ==================== -->
+    <div class="sheet show-divider" id="setB">
+      <div class="half" id="setB-left"></div>
+      <div class="half" id="setB-right"></div>
+    </div>
+  </div>
+
+  <script>
+    const SET_A_HTML = `
+      <div class="exam-title">THIRD TERMINAL EXAMINATION &ndash; 2083 (SET A)</div>
+      <div class="meta-row">
+        <span>Class: Eight</span>
+        <span>Subject: Computer</span>
+        <span>Time: 45 min</span>
+        <span>F.M.: 25</span>
+      </div>
+
+      <div class="sec-head"><span>1. Choose the correct answer:</span><span>[4 &times; 1 = 4]</span></div>
+      <div class="q">a) Which Excel function is used to find the highest value in a cell range?
+        <div class="opts"><span>i) MIN</span><span>ii) MAX</span><span>iii) SUM</span><span>iv) AVERAGE</span></div>
+      </div>
+      <div class="q">b) Which pair of keys is used in a Digital Signature for authentication?
+        <div class="opts"><span>i) Primary &amp; Foreign</span><span>ii) Public &amp; Private</span><span>iii) Master &amp; Slave</span><span>iv) User &amp; Admin</span></div>
+      </div>
+      <div class="q">c) Which number system uses only the digits 0 and 1?
+        <div class="opts"><span>i) Decimal</span><span>ii) Octal</span><span>iii) Binary</span><span>iv) Hexadecimal</span></div>
+      </div>
+      <div class="q">d) What is the file extension of a Scratch 3 project saved offline?
+        <div class="opts"><span>i) .py</span><span>ii) .sb3</span><span>iii) .pptx</span><span>iv) .docx</span></div>
+      </div>
+
+      <div class="sec-head"><span>2. Write the full forms of:</span><span>[2 &times; 1 = 2]</span></div>
+      <div class="sub-grid"><span>a) ETA</span><span>b) HTML</span></div>
+
+      <div class="sec-head"><span>3. Answer the following questions:</span><span>[4 &times; 2 = 8]</span></div>
+      <div class="q">a) What is a cell reference? Write one example of an absolute cell reference.</div>
+      <div class="q">b) What is a digital footprint? Differentiate between active and passive digital footprints.</div>
+      <div class="q">c) Write down the steps to add a slide transition effect in PowerPoint.</div>
+      <div class="q">d) Write short notes on: <b>Cyberbullying and its prevention</b>.</div>
+
+      <div class="sec-head"><span>4. Do as indicated:</span><span>[4 &times; 1 = 4]</span></div>
+      <div class="sub-grid">
+        <span>a) (75)<sub>10</sub> &rarr; (?)<sub>2</sub></span>
+        <span>b) 101101 + 1101 &minus; 101</span>
+        <span>c) (2EA)<sub>16</sub> &rarr; (?)<sub>10</sub></span>
+        <span>d) 11101 &divide; 10</span>
+      </div>
+
+      <div class="sec-head"><span>5. Write down the function of the following HTML tags:</span><span>[2 &times; 1 = 2]</span></div>
+      <div class="sub-grid"><span>a) <code>&lt;BR&gt;</code></span><span>b) <code>&lt;IMG&gt;</code></span></div>
+
+      <div class="sec-head"><span>6. Write an algorithm and draw a flowchart to input a number and check whether it is positive, negative, or zero.</span><span>[1.5 + 1.5]</span></div>
+      <div class="sec-head"><span>7. Write a Python program to input the length and breadth of a rectangle and calculate its area.</span><span>[2]</span></div>
+
+      <div class="end-mark">The End</div>
+    `;
+
+    const SET_B_HTML = `
+      <div class="exam-title">THIRD TERMINAL EXAMINATION &ndash; 2083 (SET B)</div>
+      <div class="meta-row">
+        <span>Class: Eight</span>
+        <span>Subject: Computer</span>
+        <span>Time: 45 min</span>
+        <span>F.M.: 25</span>
+      </div>
+
+      <div class="sec-head"><span>1. Choose the correct answer:</span><span>[4 &times; 1 = 4]</span></div>
+      <div class="q">a) What is the small black square at the bottom-right corner of an Excel cell called?
+        <div class="opts"><span>i) Formula Bar</span><span>ii) Fill Handle</span><span>iii) Name Box</span><span>iv) Gridline</span></div>
+      </div>
+      <div class="q">b) Who is regarded as the father of Computer Ethics?
+        <div class="opts"><span>i) Alan Turing</span><span>ii) Charles Babbage</span><span>iii) Norbert Wiener</span><span>iv) Tim Berners-Lee</span></div>
+      </div>
+      <div class="q">c) How many binary digits (bits) make one nibble and one byte respectively?
+        <div class="opts"><span>i) 2 and 4</span><span>ii) 4 and 8</span><span>iii) 8 and 16</span><span>iv) 4 and 16</span></div>
+      </div>
+      <div class="q">d) Which orange block category in Scratch is used to repeat actions or check conditions?
+        <div class="opts"><span>i) Motion</span><span>ii) Control</span><span>iii) Looks</span><span>iv) Sound</span></div>
+      </div>
+
+      <div class="sec-head"><span>2. Write the full forms of:</span><span>[2 &times; 1 = 2]</span></div>
+      <div class="sub-grid"><span>a) URL</span><span>b) DBMS</span></div>
+
+      <div class="sec-head"><span>3. Answer the following questions:</span><span>[4 &times; 2 = 8]</span></div>
+      <div class="q">a) What is sorting in MS-Excel? Mention its two types.</div>
+      <div class="q">b) What is plagiarism? Write any two ways to avoid plagiarism.</div>
+      <div class="q">c) Write down the steps to insert a picture from a file in MS-PowerPoint.</div>
+      <div class="q">d) Write short notes on: <b>Components of Scratch</b>.</div>
+
+      <div class="sec-head"><span>4. Do as indicated:</span><span>[4 &times; 1 = 4]</span></div>
+      <div class="sub-grid">
+        <span>a) (206)<sub>10</sub> &rarr; (?)<sub>8</sub></span>
+        <span>b) 10111 + 1011 &minus; 110</span>
+        <span>c) (AB8)<sub>16</sub> &rarr; (?)<sub>10</sub></span>
+        <span>d) 110 &times; 101</span>
+      </div>
+
+      <div class="sec-head"><span>5. Write down the function of the following HTML tags:</span><span>[2 &times; 1 = 2]</span></div>
+      <div class="sub-grid"><span>a) <code>&lt;B&gt;</code></span><span>b) <code>&lt;P&gt;</code></span></div>
+
+      <div class="sec-head"><span>6. Write an algorithm and draw a flowchart to calculate the simple interest (SI = P &times; T &times; R / 100).</span><span>[1.5 + 1.5]</span></div>
+      <div class="sec-head"><span>7. Write a Python program to input the age of a person and check whether they are eligible to vote (age &ge; 18).</span><span>[2]</span></div>
+
+      <div class="end-mark">The End</div>
+    `;
+
+    document.getElementById("setA-left").innerHTML = SET_A_HTML;
+    document.getElementById("setA-right").innerHTML = SET_A_HTML;
+    document.getElementById("setB-left").innerHTML = SET_B_HTML;
+    document.getElementById("setB-right").innerHTML = SET_B_HTML;
+
+    const root = document.documentElement;
+    const setSelect = document.getElementById("setSelect");
+    const setA = document.getElementById("setA");
+    const setB = document.getElementById("setB");
+
+    setSelect.addEventListener("change", () => {
+      const v = setSelect.value;
+      setA.classList.toggle("hidden", v !== "all" && v !== "setA");
+      setB.classList.toggle("hidden", v !== "all" && v !== "setB");
+    });
+
+    const fontSize = document.getElementById("fontSize");
+    const fontSizeVal = document.getElementById("fontSizeVal");
+    fontSize.addEventListener("input", () => {
+      root.style.setProperty("--font-size", fontSize.value + "pt");
+      fontSizeVal.textContent = fontSize.value + "pt";
+    });
+
+    const lineHeight = document.getElementById("lineHeight");
+    const lineHeightVal = document.getElementById("lineHeightVal");
+    lineHeight.addEventListener("input", () => {
+      root.style.setProperty("--line-height", lineHeight.value);
+      lineHeightVal.textContent = lineHeight.value;
+    });
+
+    const pageMargin = document.getElementById("pageMargin");
+    const pageMarginVal = document.getElementById("pageMarginVal");
+    pageMargin.addEventListener("input", () => {
+      root.style.setProperty("--page-pad", pageMargin.value + "mm");
+      pageMarginVal.textContent = pageMargin.value + "mm";
+    });
+
+    document.getElementById("toggleDivider").addEventListener("change", (e) => {
+      document.querySelectorAll(".sheet").forEach(s => s.classList.toggle("show-divider", e.target.checked));
+    });
+
+    const editBtn = document.getElementById("editBtn");
+    let editing = false;
+    editBtn.addEventListener("click", () => {
+      editing = !editing;
+      document.querySelectorAll(".half").forEach(el => {
+        el.contentEditable = editing;
+      });
+      editBtn.textContent = editing ? "Lock Text" : "Enable Text Editing";
+    });
+
+    function exportToWord() {
+      const wrappers = document.querySelectorAll('.sheet-wrapper');
+      let bodyHtml = '';
+      wrappers.forEach(w => {
+        const clone = w.cloneNode(true);
+        clone.querySelectorAll('.hidden').forEach(el => el.remove());
+        clone.querySelectorAll('.sheet').forEach(sheet => {
+          const halves = sheet.querySelectorAll('.half');
+          if (halves.length === 2) {
+            const tbl = document.createElement('table');
+            tbl.style.cssText = 'width:100%;border-collapse:collapse;table-layout:fixed;page-break-after:always;';
+            const tr = document.createElement('tr');
+            halves.forEach((h, idx) => {
+              const td = document.createElement('td');
+              td.style.cssText = 'width:50%;vertical-align:top;padding:4mm;' + (idx === 0 ? 'border-right:1px dashed #9ca3af;padding-right:6mm;' : 'padding-left:6mm;');
+              td.innerHTML = h.innerHTML;
+              tr.appendChild(td);
+            });
+            tbl.appendChild(tr);
+            sheet.replaceWith(tbl);
+          }
+        });
+        bodyHtml += clone.innerHTML;
+      });
+      const styles = '<style>@page{size:A4 landscape;margin:8mm;}body{font-family:"Times New Roman",Times,serif;font-size:9.5pt;color:#111;}.exam-title{border:1.5px solid #000;text-align:center;font-weight:bold;font-size:11pt;padding:3px 6px;margin-bottom:4px;}.meta-row,.sec-head{font-weight:bold;margin-bottom:3px;}.meta-row{border-bottom:1px solid #000;padding-bottom:2px;}.q{margin-bottom:4px;}.opts,.sub-grid{margin-left:14px;margin-top:2px;}code{font-family:Consolas,"Courier New",monospace;font-size:8.5pt;background:#f3f4f6;}.end-mark{text-align:center;font-weight:bold;margin-top:8px;}</style>';
+      const docHtml = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8">' + styles + '</head><body>' + bodyHtml + '</body></html>';
+      const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = (document.title || 'question-paper').replace(/[^a-z0-9\-_ ]/gi, '').trim() + '.doc';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
