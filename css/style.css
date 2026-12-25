@@ -6443,3 +6443,115 @@ img { max-width: 100%; display: block; }
   border-top-color: #334155;
 }
 
+/* ---------- Editorial Study Guides (Static Curriculum Sections) ---------- */
+.editorial-guide {
+  padding: 48px 0 64px;
+  border-top: 1px solid var(--line);
+  background: var(--cream, #f8fafc);
+}
+.editorial-guide-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 32px 36px;
+  box-shadow: var(--shadow);
+}
+.editorial-guide-card h2 {
+  font-family: var(--font-display);
+  color: var(--navy-deep);
+  font-size: 1.45rem;
+  margin: 0 0 12px;
+}
+.editorial-guide-card h3 {
+  font-family: var(--font-display);
+  color: var(--navy-deep);
+  font-size: 1.12rem;
+  margin: 24px 0 8px;
+}
+.editorial-guide-card p,
+.editorial-guide-card li {
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.72;
+}
+.editorial-guide-card ul,
+.editorial-guide-card ol {
+  padding-left: 20px;
+  margin: 8px 0 16px;
+}
+.editorial-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  margin: 18px 0 22px;
+}
+.editorial-mini-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+  background: var(--cream, #f8fafc);
+}
+.editorial-mini-card h4 {
+  margin: 0 0 6px;
+  font-size: 0.98rem;
+  color: var(--navy-deep);
+}
+.editorial-mini-card p {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--mist);
+  line-height: 1.55;
+}
+.editorial-table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 20px;
+}
+.editorial-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.editorial-table th,
+.editorial-table td {
+  border: 1px solid var(--line);
+  padding: 9px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+.editorial-table th {
+  background: var(--navy-deep);
+  color: #ffffff;
+  font-weight: 600;
+}
+.editorial-table code {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.85em;
+  background: rgba(15, 23, 41, 0.06);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+[data-theme="dark"] .editorial-guide {
+  background: #0f172a;
+}
+[data-theme="dark"] .editorial-guide-card {
+  background: #1e293b;
+  border-color: #334155;
+}
+[data-theme="dark"] .editorial-mini-card {
+  background: #0f172a;
+  border-color: #334155;
+}
+[data-theme="dark"] .editorial-guide-card h2,
+[data-theme="dark"] .editorial-guide-card h3,
+[data-theme="dark"] .editorial-mini-card h4 {
+  color: #f8fafc;
+}
+[data-theme="dark"] .editorial-table code {
+  background: rgba(255, 255, 255, 0.08);
+}
+@media (max-width: 640px) {
+  .editorial-guide { padding: 32px 0 48px; }
+  .editorial-guide-card { padding: 22px 18px; }
+}
+
+

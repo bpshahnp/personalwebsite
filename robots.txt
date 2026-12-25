@@ -1,5 +1,15 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
+Disallow: /admin/
+Disallow: /quiz-share.html
+Disallow: /modeltrack.html
+Disallow: /typingcompetition2083.html
+Disallow: /spellingbee/admin.html
+Disallow: /spellingbee/scoreboard.html
+Disallow: /spellingbee/round.html
+Disallow: /osarubrics/admin.html
+Disallow: /score/
+Disallow: /loancalculator/
 
 Sitemap: https://bholaprasadshah.com.np/sitemap.xml

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About B. Prasad Shah | Computer Science &amp; MCQ Hub</title>
+  <meta name="description" content="Learn about B. Prasad Shah — Computer Science educator, curriculum developer, and creator of MCQ Hub, Python Hub, and interactive CDC study tools for Nepali students." />
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bholaprasadshah.com.np/about.html" />
+  <meta property="og:title" content="About B. Prasad Shah | Computer Science &amp; MCQ Hub" />
+  <meta property="og:description" content="Meet the educator behind MCQ Hub, Python Hub, Algorithm &amp; Flowchart Studio, and CDC Class 8–10 Computer Science study resources." />
+  <meta property="og:image" content="https://bholaprasadshah.com.np/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="B. Prasad Shah" />
+  <link rel="stylesheet" href="css/style.css?v=20260925_03" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    .about-section { padding: 48px 0 96px; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+    .about-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 34px 38px;
+      box-shadow: var(--shadow);
+    }
+    .about-card h2 {
+      font-family: var(--font-display);
+      color: var(--navy-deep);
+      margin: 28px 0 10px;
+      font-size: 1.3rem;
+    }
+    .about-card h2:first-child { margin-top: 0; }
+    .about-card p, .about-card li {
+      color: var(--ink);
+      font-size: 0.97rem;
+      line-height: 1.75;
+    }
+    .about-card ul { padding-left: 20px; margin: 10px 0 16px; }
+    .about-pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 18px 0 24px;
+    }
+    .about-pillar {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 18px;
+      background: var(--bg, #f8fafc);
+    }
+    .about-pillar h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--navy-deep);
+    }
+    .about-pillar p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--mist);
+      line-height: 1.55;
+    }
+    @media (max-width: 860px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .about-card { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">B. <span>Prasad Shah</span></a>
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html">Home</a>
+        <a href="live-quiz.html" class="nav-live-link">Live Quiz <span class="nav-live-dot" aria-hidden="true"></span></a>
+        <a href="premium.html">Premium Quiz</a>
+        <a href="mcq.html">MCQ Hub</a>
+        <a href="python.html">Python Hub</a>
+        <a href="video.html">Video Hub</a>
+        <a href="about.html" class="active">About</a>
+        <div class="dropdown">
+          <button class="dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false">More ▾</button>
+          <div class="dropdown-menu">
+            <a href="computer/class9/">💻 Grade 9 CS Slides</a>
+            <a href="computer/class10/">💻 Grade 10 CS Slides</a>
+            <a href="computer/modelquestion/">📝 Model Question Bank</a>
+            <a href="algorithm.html">📊 Algorithm &amp; Flowchart</a>
+            <a href="python-tutorial/">🐍 Python Tutorial (Grades 4-12)</a>
+            <a href="shapes/">📐 Shapes &amp; Diagrams</a>
+            <a href="mcqmaker/">📝 MCQ Paper Maker</a>
+            <a href="resources.html">Additional Resources</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle-btn" id="themeToggleBtn" type="button" aria-label="Toggle theme"></button>
+        <div class="auth-widget">
+          <button class="auth-icon-btn" id="authIconBtn" aria-label="Account"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></button>
+          <div class="auth-dropdown" id="authDropdown" hidden></div>
+        </div>
+      </div>
+
+      <div class="mobile-header-icons">
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <div class="auth-widget">
+          <button class="auth-icon-btn" id="authIconBtnMobile" aria-label="Account"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></button>
+          <div class="auth-dropdown" id="authDropdownMobile" hidden></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-drawer" id="navDrawer">
+    <button class="drawer-close" id="drawerClose" aria-label="Close menu">&times;</button>
+    <nav class="drawer-nav">
+      <a href="index.html">Home</a>
+      <a href="live-quiz.html">Live Quiz</a>
+      <a href="premium.html">Premium Quiz</a>
+      <a href="mcq.html">MCQ Hub</a>
+      <a href="python.html">Python Hub</a>
+      <a href="video.html">Video Hub</a>
+      <a href="about.html" class="active">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>About B. Prasad Shah</h1>
+      <p>Building free, curriculum-aligned Computer Science, Python programming, and exam-preparation tools for students and teachers across Nepal.</p>
+    </div>
+  </section>
+
+  <section class="about-section">
+    <div class="container about-grid">
+      <aside class="profile-card">
+        <img src="assets/profile.jpg" alt="B. Prasad Shah" class="profile-photo" />
+        <h2>B. Prasad Shah</h2>
+        <p class="profile-title">Computer Science Educator &amp; Curriculum Developer</p>
+        <ul class="contact-details">
+          <li>
+            <span class="contact-icon">🎓</span>
+            <span>CDC &amp; NEB CS Curriculum (Grades 4–12)</span>
+          </li>
+          <li>
+            <span class="contact-icon">📍</span>
+            <span>Nepal</span>
+          </li>
+          <li>
+            <span class="contact-icon">✉️</span>
+            <a href="mailto:bholapdshah.np@gmail.com">bholapdshah.np@gmail.com</a>
+          </li>
+        </ul>
+        <div class="social-links">
+          <a href="https://www.facebook.com/bpshah.np" target="_blank" rel="noopener">Facebook</a>
+          <a href="contact.html">Contact Form</a>
+        </div>
+      </aside>
+
+      <article class="about-card">
+        <h2>Our Educational Mission</h2>
+        <p>
+          <strong>bholaprasadshah.com.np</strong> was created by <strong>B. Prasad Shah</strong> to bridge the gap between textbook theory and practical digital learning for school and college students in Nepal. Many students studying Computer Science (Class 8, Class 9, Class 10 SEE, and +2 NEB) lack access to an offline or browser-based lab environment where they can write Python code, trace flowcharts, and check their understanding with immediate explanations.
+        </p>
+        <p>
+          Every module on this platform is authored, reviewed, and regularly updated around the official Curriculum Development Centre (CDC) and National Examinations Board (NEB) syllabi — covering Computer Fundamentals, Number Systems, Database Management Systems (DBMS &amp; SQL), Multimedia, Networking, Web Technology, Cyber Security, Artificial Intelligence, and Python Programming.
+        </p>
+
+        <h2>What You Will Find on This Platform</h2>
+        <div class="about-pillars">
+          <div class="about-pillar">
+            <h3>MCQ Hub &amp; Model Papers</h3>
+            <p>Chapter-wise practice quizzes with instant feedback and printable SEE/Terminal examination sets for Grades 8, 9, and 10.</p>
+          </div>
+          <div class="about-pillar">
+            <h3>Python Hub &amp; Curriculum Guide</h3>
+            <p>An in-browser Pyodide Python interpreter paired with structured lessons from Grade 4 through Grade 12 (+2).</p>
+          </div>
+          <div class="about-pillar">
+            <h3>Algorithms &amp; Flowcharts</h3>
+            <p>Step-by-step problem-solving algorithms with interactive SVG flowcharts and linked Python implementations.</p>
+          </div>
+          <div class="about-pillar">
+            <h3>Classroom Slides &amp; Teacher Tools</h3>
+            <p>Full-screen projector lessons for Class 9 and 10 units plus MCQ Paper Maker Pro and Geometry/Optics Diagram Studios.</p>
+          </div>
+        </div>
+
+        <h2>Editorial &amp; Quality Standards</h2>
+        <ul>
+          <li><strong>Original educational authoring:</strong> Lesson slides, Python exercises, flowcharts, and question banks are curated and structured specifically for classroom clarity and exam readiness.</li>
+          <li><strong>Safe student-first design:</strong> Practice tools, Python execution, and slide lessons run directly in the browser without intrusive popups or confusing redirects.</li>
+          <li><strong>Continuous curriculum updates:</strong> Content is updated ahead of terminal and board examinations (including SEE and NEB Grade 11/12 specifications) and corrected promptly when readers report issues.</li>
+        </ul>
+
+        <h2>Get in Touch</h2>
+        <p>
+          Have feedback, found a typo in a question paper, or want to suggest a new Computer Science topic? Please visit the <a href="contact.html">Contact page</a> or write directly to <a href="mailto:bholapdshah.np@gmail.com">bholapdshah.np@gmail.com</a>. You can also review our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Use</a>.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> B. Prasad Shah</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/auth-widget.js"></script>
+  <script src="js/nav-drawer.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
