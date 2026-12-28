@@ -1508,6 +1508,62 @@ function initQuestionsAdmin(currentUser) {
     cancelBtn.hidden = true;
   }
 
+  /* ---- Shared helper: bulk re-categorize existing docs by ID ---- */
+  function buildRecatUpdates(arr) {
+    return arr.map((item, i) => {
+      const id = item && item.id ? String(item.id).trim() : "";
+      if (!id) throw new Error(`Row ${i + 1}: missing document "id".`);
+      const fields = {
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+      };
+      if (item.subject !== undefined) fields.subject = String(item.subject).trim();
+      if (item.category !== undefined) fields.category = String(item.category).trim();
+      if (item.subtopic !== undefined) fields.subtopic = String(item.subtopic).trim();
+      if (item.classLevel !== undefined || item.class !== undefined) {
+        fields.classLevel = normalizeClass(item.classLevel ?? item.class);
+      }
+      if (Object.keys(fields).length <= 1) {
+        throw new Error(`Row ${i + 1}: specify at least one field to update (subject, category, subtopic, or classLevel).`);
+      }
+      return { id, fields };
+    });
+  }
+
+  function applyQuestionRecategorize(arr, statusEl) {
+    if (!arr.length) throw new Error("No update entries found.");
+    const updates = buildRecatUpdates(arr);
+
+    if (activeModeratorPerms) {
+      const unpermitted = updates.filter(({ id, fields }) => {
+        const existing = allQuestions.find((q) => q.id === id);
+        if (existing && !canModeratorManageQuestion(existing)) return true;
+        const nextCandidate = {
+          classLevel: fields.classLevel !== undefined ? fields.classLevel : (existing ? existing.classLevel : "10"),
+          subject: fields.subject !== undefined ? fields.subject : (existing ? existing.subject : ""),
+        };
+        return !canModeratorManageQuestion(nextCandidate);
+      });
+      if (unpermitted.length > 0) {
+        throw new Error(`Update rejected: ${unpermitted.length} question(s) are outside your moderator permissions.`);
+      }
+    }
+
+    statusEl.textContent = `Updating ${updates.length} question(s)…`;
+    const BATCH_SIZE = 400;
+    let chain = Promise.resolve();
+    for (let start = 0; start < updates.length; start += BATCH_SIZE) {
+      const chunk = updates.slice(start, start + BATCH_SIZE);
+      chain = chain.then(() => {
+        const batch = db.batch();
+        chunk.forEach(({ id, fields }) => {
+          batch.update(db.collection("questions").doc(id), fields);
+        });
+        return batch.commit();
+      });
+    }
+    return chain.then(() => updates.length);
+  }
+
   /* ---- Bulk import ---- */
   const importFile = document.getElementById("questionImportFile");
   const importText = document.getElementById("questionImportText");
@@ -1519,6 +1575,14 @@ function initQuestionsAdmin(currentUser) {
     importStatus.textContent = "Reading…";
     readImportInput(importFile, importText)
       .then(({ text }) => {
+        if (looksLikeJson(text)) {
+          const raw = JSON.parse(text);
+          const arr = Array.isArray(raw) ? raw : [raw];
+          if (arr.length && arr.every((x) => x && x.id && !x.question && !x.options)) {
+            return applyQuestionRecategorize(arr, importStatus).then((count) => ({ mode: "update", count }));
+          }
+        }
+
         const parsed = parseQuestionsInput(text);
 
         if (activeModeratorPerms) {
@@ -1548,11 +1612,13 @@ function initQuestionsAdmin(currentUser) {
             return batch.commit();
           });
         }
-        return chain.then(() => parsed.length);
+        return chain.then(() => ({ mode: "import", count: parsed.length }));
       })
-      .then((count) => {
+      .then(({ mode, count }) => {
         importStatus.style.color = "green";
-        importStatus.textContent = `Imported ${count} question(s) successfully.`;
+        importStatus.textContent = mode === "update"
+          ? `Updated ${count} existing question(s) successfully.`
+          : `Imported ${count} question(s) successfully.`;
         importFile.value = "";
         importText.value = "";
       })
@@ -1576,55 +1642,7 @@ function initQuestionsAdmin(currentUser) {
         .then(({ text }) => {
           const data = JSON.parse(text);
           const arr = Array.isArray(data) ? data : [data];
-          if (!arr.length) throw new Error("No update entries found.");
-
-          const updates = arr.map((item, i) => {
-            const id = item && item.id ? String(item.id).trim() : "";
-            if (!id) throw new Error(`Row ${i + 1}: missing document "id".`);
-            const fields = {
-              updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
-            };
-            if (item.subject !== undefined) fields.subject = String(item.subject).trim();
-            if (item.category !== undefined) fields.category = String(item.category).trim();
-            if (item.subtopic !== undefined) fields.subtopic = String(item.subtopic).trim();
-            if (item.classLevel !== undefined || item.class !== undefined) {
-              fields.classLevel = normalizeClass(item.classLevel ?? item.class);
-            }
-            if (Object.keys(fields).length <= 1) {
-              throw new Error(`Row ${i + 1}: specify at least one field to update (subject, category, subtopic, or classLevel).`);
-            }
-            return { id, fields };
-          });
-
-          if (activeModeratorPerms) {
-            const unpermitted = updates.filter(({ id, fields }) => {
-              const existing = allQuestions.find((q) => q.id === id);
-              if (existing && !canModeratorManageQuestion(existing)) return true;
-              const nextCandidate = {
-                classLevel: fields.classLevel !== undefined ? fields.classLevel : (existing ? existing.classLevel : "10"),
-                subject: fields.subject !== undefined ? fields.subject : (existing ? existing.subject : ""),
-              };
-              return !canModeratorManageQuestion(nextCandidate);
-            });
-            if (unpermitted.length > 0) {
-              throw new Error(`Update rejected: ${unpermitted.length} question(s) are outside your moderator permissions.`);
-            }
-          }
-
-          recatStatus.textContent = `Updating ${updates.length} question(s)…`;
-          const BATCH_SIZE = 400;
-          let chain = Promise.resolve();
-          for (let start = 0; start < updates.length; start += BATCH_SIZE) {
-            const chunk = updates.slice(start, start + BATCH_SIZE);
-            chain = chain.then(() => {
-              const batch = db.batch();
-              chunk.forEach(({ id, fields }) => {
-                batch.update(db.collection("questions").doc(id), fields);
-              });
-              return batch.commit();
-            });
-          }
-          return chain.then(() => updates.length);
+          return applyQuestionRecategorize(arr, recatStatus);
         })
         .then((count) => {
           recatStatus.style.color = "green";
