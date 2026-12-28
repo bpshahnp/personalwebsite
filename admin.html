@@ -214,6 +214,22 @@
           </div>
         </details>
 
+        <details class="admin-import" style="margin-top:10px;">
+          <summary>Bulk re-categorize existing questions (JSON)</summary>
+          <div class="admin-import-body">
+            <p class="quiz-muted">
+              Update existing question documents in place without creating duplicates.
+              Provide a JSON array of <code>{ "id": "&lt;docId&gt;", "category", "subtopic", "subject", "classLevel" }</code> objects (any omitted metadata field stays unchanged).
+            </p>
+            <input type="file" id="questionRecatFile" accept=".json,application/json" />
+            <textarea id="questionRecatText" rows="5" placeholder='[{"id":"...","subject":"Computer Science","category":"Programming in Python","subtopic":"Review of Python Programming","classLevel":"10"}]'></textarea>
+            <div class="admin-form-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="questionRecatBtn">Update categories</button>
+            </div>
+            <p class="modal-status" id="questionRecatStatus"></p>
+          </div>
+        </details>
+
         <form id="questionForm" class="admin-form">
           <input type="hidden" id="questionId" />
           <label>Question <textarea id="qText" rows="2" required></textarea></label>
