@@ -1530,17 +1530,25 @@ function initQuestionsAdmin(currentUser) {
 
         importStatus.textContent = `Importing ${parsed.length} question(s)…`;
         const baseOrder = Date.now();
-        const batch = db.batch();
-        parsed.forEach((q, i) => {
-          const ref = db.collection("questions").doc();
-          batch.set(ref, {
-            ...q,
-            order: baseOrder + i,
-            createdBy: myUid || null,
-            createdByEmail: currentUser ? currentUser.email : null,
+        const BATCH_SIZE = 400;
+        let chain = Promise.resolve();
+        for (let start = 0; start < parsed.length; start += BATCH_SIZE) {
+          const chunk = parsed.slice(start, start + BATCH_SIZE);
+          chain = chain.then(() => {
+            const batch = db.batch();
+            chunk.forEach((q, offset) => {
+              const ref = db.collection("questions").doc();
+              batch.set(ref, {
+                ...q,
+                order: baseOrder + start + offset,
+                createdBy: myUid || null,
+                createdByEmail: currentUser ? currentUser.email : null,
+              });
+            });
+            return batch.commit();
           });
-        });
-        return batch.commit().then(() => parsed.length);
+        }
+        return chain.then(() => parsed.length);
       })
       .then((count) => {
         importStatus.style.color = "green";

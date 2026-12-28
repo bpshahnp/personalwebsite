@@ -16,6 +16,7 @@
       "README.md",
       "SECURITY.md",
       "scratch/**",
+      "mcq-imports/**",
       ".github/**",
       "node_modules/**",
       ".git/**"
