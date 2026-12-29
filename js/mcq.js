@@ -1376,6 +1376,10 @@ function selectAnswer(chosenIndex) {
     correctIndex: q.correctIndex,
     chosenIndex,
     explanation: q.explanation,
+    classLevel: q.classLevel,
+    subject: q.subject || normalizeSubject(q),
+    category: q.category,
+    subtopic: q.subtopic,
   });
 }
 
@@ -1725,9 +1729,341 @@ function escapeHtml(str) {
    MCQ Question Share Modal
    ============================================================ */
 
-const mcqShareModal   = document.getElementById("mcqShareModal");
-const mcqSharePreview = document.getElementById("mcqSharePreview");
-const mcqShareClose   = document.getElementById("mcqShareModalClose");
+const mcqShareModal         = document.getElementById("mcqShareModal");
+const mcqSharePreview       = document.getElementById("mcqSharePreview");
+const mcqShareImagePreview  = document.getElementById("mcqShareImagePreview");
+const mcqShareStatus        = document.getElementById("mcqShareStatus");
+const mcqShareClose         = document.getElementById("mcqShareModalClose");
+let activeShareImageUrl     = null;
+let activeShareBlob         = null;
+
+function setShareStatus(message, isError = false) {
+  if (!mcqShareStatus) return;
+  if (!message) {
+    mcqShareStatus.hidden = true;
+    mcqShareStatus.textContent = "";
+    mcqShareStatus.classList.remove("is-error");
+    return;
+  }
+  mcqShareStatus.textContent = message;
+  mcqShareStatus.classList.toggle("is-error", isError);
+  mcqShareStatus.hidden = false;
+}
+
+function revokeShareImageUrl() {
+  if (activeShareImageUrl) {
+    URL.revokeObjectURL(activeShareImageUrl);
+    activeShareImageUrl = null;
+  }
+  activeShareBlob = null;
+}
+
+function roundedRectPath(ctx, x, y, w, h, r) {
+  const radius = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.lineTo(x + w - radius, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+  ctx.lineTo(x + w, y + h - radius);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+  ctx.lineTo(x + radius, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+  ctx.lineTo(x, y + radius);
+  ctx.quadraticCurveTo(x, y, x + radius, y);
+  ctx.closePath();
+}
+
+function wrapCanvasText(ctx, text, maxWidth) {
+  const paragraphs = String(text || "").split(/\r?\n/);
+  const lines = [];
+  paragraphs.forEach((para) => {
+    const words = para.trim().split(/\s+/).filter(Boolean);
+    if (!words.length) return;
+    let current = "";
+    words.forEach((word) => {
+      const candidate = current ? `${current} ${word}` : word;
+      if (ctx.measureText(candidate).width <= maxWidth) {
+        current = candidate;
+      } else {
+        if (current) lines.push(current);
+        if (ctx.measureText(word).width <= maxWidth) {
+          current = word;
+        } else {
+          // Break unusually long tokens cleanly
+          let chunk = "";
+          for (const ch of word) {
+            if (ctx.measureText(chunk + ch).width > maxWidth && chunk) {
+              lines.push(chunk);
+              chunk = ch;
+            } else {
+              chunk += ch;
+            }
+          }
+          current = chunk;
+        }
+      }
+    });
+    if (current) lines.push(current);
+  });
+  return lines.length ? lines : [""];
+}
+
+function renderMcqShareCardBlob(q) {
+  return new Promise((resolve, reject) => {
+    const W = 820;
+    const SCALE = 2;
+    const PAD = 38;
+    const CARD_X = 24;
+    const CARD_Y = 24;
+    const CARD_W = W - CARD_X * 2;
+    const INNER_X = CARD_X + PAD;
+    const INNER_W = CARD_W - PAD * 2;
+
+    const measureCanvas = document.createElement("canvas");
+    const mctx = measureCanvas.getContext("2d");
+    if (!mctx) {
+      reject(new Error("Canvas not supported"));
+      return;
+    }
+
+    const labels = ["A", "B", "C", "D"];
+    const qTitle = cleanText(q.question);
+    const cleanedExp = cleanText(q.explanation);
+    const options = (q.options || []).map((o) => cleanText(o));
+
+    // Measure question text
+    mctx.font = '700 25px Georgia, "Times New Roman", serif';
+    const qLines = wrapCanvasText(mctx, qTitle, INNER_W);
+    const qLineH = 34;
+
+    // Build metadata badges
+    const badges = [];
+    if (q.classLevel) badges.push(`Class ${q.classLevel}`);
+    if (q.subject) badges.push(cleanText(q.subject));
+    if (q.category) {
+      badges.push(q.subtopic ? `${cleanText(q.category)} › ${cleanText(q.subtopic)}` : cleanText(q.category));
+    }
+
+    // Measure option blocks
+    mctx.font = '600 18px Inter, "Segoe UI", Arial, sans-serif';
+    const OPT_TEXT_W = INNER_W - 110;
+    const OPT_LINE_H = 25;
+    const optionLayouts = options.map((opt) => {
+      const lines = wrapCanvasText(mctx, opt, OPT_TEXT_W);
+      const boxH = Math.max(54, lines.length * OPT_LINE_H + 24);
+      return { lines, boxH };
+    });
+
+    // Measure explanation block
+    let expLines = [];
+    const EXP_LINE_H = 23;
+    let expBoxH = 0;
+    if (cleanedExp) {
+      mctx.font = '500 16px Inter, "Segoe UI", Arial, sans-serif';
+      expLines = wrapCanvasText(mctx, cleanedExp, INNER_W - 38);
+      expBoxH = expLines.length * EXP_LINE_H + 28;
+    }
+
+    const HEADER_H = 44;
+    const BADGE_ROW_H = badges.length ? 38 : 0;
+    const Q_BLOCK_H = qLines.length * qLineH + 22;
+    const OPTS_H = optionLayouts.reduce((sum, item) => sum + item.boxH + 12, 0);
+    const EXP_SECTION_H = cleanedExp ? expBoxH + 18 : 0;
+    const FOOTER_H = 54;
+
+    const CARD_H = PAD + HEADER_H + BADGE_ROW_H + Q_BLOCK_H + OPTS_H + EXP_SECTION_H + FOOTER_H;
+    const H = CARD_H + CARD_Y * 2;
+
+    const canvas = document.createElement("canvas");
+    canvas.width = W * SCALE;
+    canvas.height = H * SCALE;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(SCALE, SCALE);
+
+    // Outer subtle slate backdrop
+    const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+    bgGrad.addColorStop(0, "#eef2ff");
+    bgGrad.addColorStop(1, "#fff7ed");
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Main white card with soft border
+    ctx.save();
+    ctx.shadowColor = "rgba(15, 23, 42, 0.12)";
+    ctx.shadowBlur = 24;
+    ctx.shadowOffsetY = 8;
+    roundedRectPath(ctx, CARD_X, CARD_Y, CARD_W, CARD_H, 20);
+    ctx.fillStyle = "#ffffff";
+    ctx.fill();
+    ctx.restore();
+
+    roundedRectPath(ctx, CARD_X, CARD_Y, CARD_W, CARD_H, 20);
+    ctx.strokeStyle = "#e2e8f0";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Top accent strip clipped inside card
+    ctx.save();
+    roundedRectPath(ctx, CARD_X, CARD_Y, CARD_W, CARD_H, 20);
+    ctx.clip();
+    const accentGrad = ctx.createLinearGradient(CARD_X, 0, CARD_X + CARD_W, 0);
+    accentGrad.addColorStop(0, "#ea580c");
+    accentGrad.addColorStop(1, "#f59e0b");
+    ctx.fillStyle = accentGrad;
+    ctx.fillRect(CARD_X, CARD_Y, CARD_W, 6);
+    ctx.restore();
+
+    let y = CARD_Y + PAD;
+
+    // Header row: Brand on left, MCQ Hub pill on right
+    ctx.font = '700 16px Inter, "Segoe UI", Arial, sans-serif';
+    ctx.fillStyle = "#0f172a";
+    ctx.textBaseline = "middle";
+    ctx.fillText("B. Prasad Shah", INNER_X, y + 14);
+    const brandW = ctx.measureText("B. Prasad Shah").width;
+    ctx.font = '500 15px Inter, "Segoe UI", Arial, sans-serif';
+    ctx.fillStyle = "#64748b";
+    ctx.fillText(" · MCQ Hub", INNER_X + brandW + 2, y + 14);
+
+    // Right pill
+    const pillLabel = "PRACTICE QUESTION";
+    ctx.font = '700 12px Inter, "Segoe UI", Arial, sans-serif';
+    const pillW = ctx.measureText(pillLabel).width + 24;
+    roundedRectPath(ctx, INNER_X + INNER_W - pillW, y + 1, pillW, 26, 13);
+    ctx.fillStyle = "rgba(234, 88, 12, 0.1)";
+    ctx.fill();
+    ctx.fillStyle = "#c2410c";
+    ctx.fillText(pillLabel, INNER_X + INNER_W - pillW + 12, y + 14);
+    y += HEADER_H;
+
+    // Badges row (Class / Subject / Category)
+    if (badges.length) {
+      let bx = INNER_X;
+      ctx.font = '600 12.5px Inter, "Segoe UI", Arial, sans-serif';
+      badges.forEach((b, bi) => {
+        const bw = ctx.measureText(b).width + 20;
+        if (bx + bw > INNER_X + INNER_W) return;
+        roundedRectPath(ctx, bx, y, bw, 24, 12);
+        ctx.fillStyle = bi === 0 ? "#fef3c7" : (bi === 1 ? "#e0f2fe" : "#f1f5f9");
+        ctx.fill();
+        ctx.fillStyle = bi === 0 ? "#92400e" : (bi === 1 ? "#0369a1" : "#334155");
+        ctx.fillText(b, bx + 10, y + 12);
+        bx += bw + 8;
+      });
+      y += BADGE_ROW_H;
+    }
+
+    // Question title
+    ctx.font = '700 25px Georgia, "Times New Roman", serif';
+    ctx.fillStyle = "#0f172a";
+    ctx.textBaseline = "top";
+    qLines.forEach((line, li) => {
+      ctx.fillText(line, INNER_X, y + li * qLineH);
+    });
+    y += Q_BLOCK_H;
+
+    // Options list
+    optionLayouts.forEach((layout, i) => {
+      const isCorrect = i === Number(q.correctIndex);
+      roundedRectPath(ctx, INNER_X, y, INNER_W, layout.boxH, 12);
+      ctx.fillStyle = isCorrect ? "#ecfdf5" : "#f8fafc";
+      ctx.fill();
+      ctx.strokeStyle = isCorrect ? "#10b981" : "#e2e8f0";
+      ctx.lineWidth = isCorrect ? 2 : 1.25;
+      ctx.stroke();
+
+      // Letter pill (A-D)
+      const badgeSize = 30;
+      const badgeX = INNER_X + 14;
+      const badgeY = y + (layout.boxH - badgeSize) / 2;
+      roundedRectPath(ctx, badgeX, badgeY, badgeSize, badgeSize, 8);
+      ctx.fillStyle = isCorrect ? "#10b981" : "#e2e8f0";
+      ctx.fill();
+
+      ctx.font = '700 14px Inter, "Segoe UI", Arial, sans-serif';
+      ctx.fillStyle = isCorrect ? "#ffffff" : "#475569";
+      ctx.textBaseline = "middle";
+      const lbl = labels[i] || String(i + 1);
+      const lblW = ctx.measureText(lbl).width;
+      ctx.fillText(lbl, badgeX + (badgeSize - lblW) / 2, badgeY + badgeSize / 2 + 0.5);
+
+      // Option text
+      ctx.font = `${isCorrect ? "700" : "500"} 18px Inter, "Segoe UI", Arial, sans-serif`;
+      ctx.fillStyle = isCorrect ? "#065f46" : "#1e293b";
+      ctx.textBaseline = "top";
+      const textStartY = y + (layout.boxH - layout.lines.length * OPT_LINE_H) / 2 + 2;
+      layout.lines.forEach((line, li) => {
+        ctx.fillText(line, INNER_X + 58, textStartY + li * OPT_LINE_H);
+      });
+
+      // Green checkmark on correct option
+      if (isCorrect) {
+        const cx = INNER_X + INNER_W - 26;
+        const cy = y + layout.boxH / 2;
+        ctx.beginPath();
+        ctx.moveTo(cx - 8, cy + 1);
+        ctx.lineTo(cx - 2, cy + 7);
+        ctx.lineTo(cx + 9, cy - 6);
+        ctx.strokeStyle = "#059669";
+        ctx.lineWidth = 3;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.stroke();
+      }
+
+      y += layout.boxH + 12;
+    });
+
+    // Explanation block
+    if (cleanedExp) {
+      y += 4;
+      roundedRectPath(ctx, INNER_X, y, INNER_W, expBoxH, 10);
+      ctx.fillStyle = "#f8fafc";
+      ctx.fill();
+      ctx.strokeStyle = "#e2e8f0";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Orange left accent bar
+      roundedRectPath(ctx, INNER_X, y, 4, expBoxH, 2);
+      ctx.fillStyle = "#ea580c";
+      ctx.fill();
+
+      ctx.font = '500 16px Inter, "Segoe UI", Arial, sans-serif';
+      ctx.fillStyle = "#334155";
+      ctx.textBaseline = "top";
+      expLines.forEach((line, li) => {
+        ctx.fillText(line, INNER_X + 18, y + 14 + li * EXP_LINE_H);
+      });
+      y += expBoxH + 14;
+    }
+
+    // Footer divider & URL watermark
+    y += 6;
+    ctx.beginPath();
+    ctx.moveTo(INNER_X, y);
+    ctx.lineTo(INNER_X + INNER_W, y);
+    ctx.strokeStyle = "#e2e8f0";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    ctx.font = '600 14px Inter, "Segoe UI", Arial, sans-serif';
+    ctx.fillStyle = "#ea580c";
+    ctx.textBaseline = "middle";
+    ctx.fillText("Practice more: bholaprasadshah.com.np/mcq.html", INNER_X, y + 24);
+
+    ctx.font = '500 13px Inter, "Segoe UI", Arial, sans-serif';
+    ctx.fillStyle = "#64748b";
+    const rightTag = "Class 8, 9 & 10";
+    const rW = ctx.measureText(rightTag).width;
+    ctx.fillText(rightTag, INNER_X + INNER_W - rW, y + 24);
+
+    canvas.toBlob((blob) => {
+      if (blob) resolve(blob);
+      else reject(new Error("Could not encode PNG"));
+    }, "image/png");
+  });
+}
 
 // Format a full question block for sharing
 function buildShareText(q) {
@@ -1743,15 +2079,39 @@ function buildShareText(q) {
   return text;
 }
 
+async function copyImageBlobToClipboard(blob) {
+  if (!blob || !navigator.clipboard || typeof ClipboardItem === "undefined") {
+    throw new Error("Clipboard image copy is not supported in this browser.");
+  }
+  await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+}
+
+function triggerPngDownload(url) {
+  if (!url) return;
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "bholaprasadshah-mcq.png";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
 function openMcqShareModal(q) {
   if (!mcqShareModal) return;
   const text = buildShareText(q);
   const encoded = encodeURIComponent(text);
   const siteUrl = encodeURIComponent("https://bholaprasadshah.com.np/mcq.html");
 
-  // Preview (truncated for readability)
+  revokeShareImageUrl();
+  setShareStatus("");
+
   if (mcqSharePreview) {
     mcqSharePreview.textContent = text.length > 220 ? text.slice(0, 220) + "…" : text;
+    mcqSharePreview.hidden = true;
+  }
+  if (mcqShareImagePreview) {
+    mcqShareImagePreview.hidden = true;
+    mcqShareImagePreview.removeAttribute("src");
   }
 
   // Build share URLs
@@ -1760,20 +2120,79 @@ function openMcqShareModal(q) {
   const tg = document.getElementById("mcqShareTelegram");
   const tw = document.getElementById("mcqShareTwitter");
   const cp = document.getElementById("mcqShareCopy");
+  const shareImgBtn = document.getElementById("mcqShareNativeImage");
+  const copyImgBtn  = document.getElementById("mcqShareCopyImage");
+  const dlImgLink   = document.getElementById("mcqShareDownloadImage");
 
   if (wa) wa.href = `https://wa.me/?text=${encoded}`;
   if (fb) fb.href = `https://www.facebook.com/sharer/sharer.php?u=${siteUrl}&quote=${encoded}`;
   if (tg) tg.href = `https://t.me/share/url?url=${siteUrl}&text=${encoded}`;
   if (tw) tw.href = `https://twitter.com/intent/tweet?text=${encoded}`;
 
+  if (dlImgLink) {
+    dlImgLink.href = "#";
+    dlImgLink.onclick = (e) => {
+      if (!activeShareImageUrl) {
+        e.preventDefault();
+        setShareStatus("Still rendering image, please wait a moment…");
+      }
+    };
+  }
+
+  if (copyImgBtn) {
+    copyImgBtn.onclick = async () => {
+      if (!activeShareBlob) {
+        setShareStatus("Image is still rendering…");
+        return;
+      }
+      try {
+        await copyImageBlobToClipboard(activeShareBlob);
+        setShareStatus("Image copied! Paste (Ctrl+V) into WhatsApp, Facebook, or anywhere.");
+      } catch (err) {
+        triggerPngDownload(activeShareImageUrl);
+        setShareStatus("Browser blocked clipboard images — downloaded PNG instead.");
+      }
+    };
+  }
+
+  if (shareImgBtn) {
+    shareImgBtn.onclick = async () => {
+      if (!activeShareBlob) {
+        setShareStatus("Image is still rendering…");
+        return;
+      }
+      const file = new File([activeShareBlob], "bholaprasadshah-mcq.png", { type: "image/png" });
+      if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: "MCQ Practice Question — B. Prasad Shah",
+            text: "Practice more at https://bholaprasadshah.com.np/mcq.html",
+          });
+          setShareStatus("Image shared!");
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+          // Fall through to copy/download fallback when OS/browser rejects file share
+        }
+      }
+      try {
+        await copyImageBlobToClipboard(activeShareBlob);
+        setShareStatus("Direct app share unavailable on this browser — copied PNG image! Paste (Ctrl+V) to share.");
+      } catch (_) {
+        triggerPngDownload(activeShareImageUrl);
+        setShareStatus("Downloaded PNG image so you can attach and share it anywhere!");
+      }
+    };
+  }
+
   if (cp) {
     cp.onclick = () => {
       navigator.clipboard.writeText(text).then(() => {
-        const orig = cp.textContent;
+        setShareStatus("Question text copied to clipboard!");
         cp.textContent = "Copied!";
         setTimeout(() => { cp.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Copy text`; }, 1800);
       }).catch(() => {
-        // Fallback
         const ta = document.createElement("textarea");
         ta.value = text;
         ta.style.position = "fixed";
@@ -1782,6 +2201,7 @@ function openMcqShareModal(q) {
         ta.select();
         document.execCommand("copy");
         document.body.removeChild(ta);
+        setShareStatus("Question text copied to clipboard!");
         cp.textContent = "Copied!";
         setTimeout(() => { cp.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Copy text`; }, 1800);
       });
@@ -1791,12 +2211,34 @@ function openMcqShareModal(q) {
   mcqShareModal.hidden = false;
   document.body.classList.add("mcq-share-modal-open");
   if (mcqShareClose) mcqShareClose.focus();
+
+  // Render crisp PNG question card asynchronously
+  renderMcqShareCardBlob(q)
+    .then((blob) => {
+      if (mcqShareModal.hidden) return;
+      activeShareBlob = blob;
+      activeShareImageUrl = URL.createObjectURL(blob);
+      if (mcqShareImagePreview) {
+        mcqShareImagePreview.src = activeShareImageUrl;
+        mcqShareImagePreview.hidden = false;
+      }
+      if (dlImgLink) {
+        dlImgLink.href = activeShareImageUrl;
+      }
+    })
+    .catch((err) => {
+      console.warn("Could not generate share card image:", err);
+      if (mcqSharePreview) mcqSharePreview.hidden = false;
+      setShareStatus("Image preview unavailable — text sharing ready.", true);
+    });
 }
 
 function closeMcqShareModal() {
   if (!mcqShareModal) return;
   mcqShareModal.hidden = true;
   document.body.classList.remove("mcq-share-modal-open");
+  revokeShareImageUrl();
+  setShareStatus("");
 }
 
 // Close handlers
@@ -1833,6 +2275,10 @@ if (reviewList) {
       options:      a.options,
       correctIndex: a.correctIndex,
       explanation:  a.explanation,
+      classLevel:   a.classLevel,
+      subject:      a.subject,
+      category:     a.category,
+      subtopic:     a.subtopic,
     });
   });
 }
