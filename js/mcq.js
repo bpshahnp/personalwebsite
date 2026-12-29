@@ -1836,13 +1836,40 @@ function renderMcqShareCardBlob(q) {
     const qLines = wrapCanvasText(mctx, qTitle, INNER_W);
     const qLineH = 34;
 
-    // Build metadata badges
-    const badges = [];
-    if (q.classLevel) badges.push(`Class ${q.classLevel}`);
-    if (q.subject) badges.push(cleanText(q.subject));
-    if (q.category) {
-      badges.push(q.subtopic ? `${cleanText(q.category)} › ${cleanText(q.subtopic)}` : cleanText(q.category));
+    // Measure top pills (Class + Subject) and wrap across rows if needed
+    const pillItems = [];
+    if (q.classLevel) pillItems.push({ label: `Class ${q.classLevel}`, bg: "#fef3c7", fg: "#92400e" });
+    const subjLabel = cleanText(q.subject || normalizeSubject(q));
+    if (subjLabel) pillItems.push({ label: subjLabel, bg: "#e0f2fe", fg: "#0369a1" });
+
+    mctx.font = '600 12.5px Inter, "Segoe UI", Arial, sans-serif';
+    const placedPills = [];
+    let pillCursorX = 0;
+    let pillRow = 0;
+    pillItems.forEach((p) => {
+      const pw = Math.min(INNER_W, mctx.measureText(p.label).width + 22);
+      if (pillCursorX > 0 && pillCursorX + pw > INNER_W) {
+        pillCursorX = 0;
+        pillRow++;
+      }
+      placedPills.push({ ...p, rx: pillCursorX, row: pillRow, w: pw });
+      pillCursorX += pw + 8;
+    });
+    const PILLS_H = pillItems.length ? (pillRow + 1) * 32 + 4 : 0;
+
+    // Measure dedicated Topic and Subtopic lines (never dropped even when long)
+    const catName = cleanText(q.category);
+    const subName = cleanText(q.subtopic);
+    const metaLines = [];
+    mctx.font = '600 14px Inter, "Segoe UI", Arial, sans-serif';
+    if (catName) {
+      wrapCanvasText(mctx, `Topic: ${catName}`, INNER_W).forEach((l) => metaLines.push({ text: l, isSub: false }));
     }
+    if (subName) {
+      wrapCanvasText(mctx, `Subtopic: ${subName}`, INNER_W).forEach((l) => metaLines.push({ text: l, isSub: true }));
+    }
+    const META_LINE_H = 20;
+    const META_BLOCK_H = metaLines.length ? metaLines.length * META_LINE_H + 12 : 0;
 
     // Measure option blocks
     mctx.font = '600 18px Inter, "Segoe UI", Arial, sans-serif';
@@ -1865,13 +1892,12 @@ function renderMcqShareCardBlob(q) {
     }
 
     const HEADER_H = 44;
-    const BADGE_ROW_H = badges.length ? 38 : 0;
     const Q_BLOCK_H = qLines.length * qLineH + 22;
     const OPTS_H = optionLayouts.reduce((sum, item) => sum + item.boxH + 12, 0);
     const EXP_SECTION_H = cleanedExp ? expBoxH + 18 : 0;
     const FOOTER_H = 54;
 
-    const CARD_H = PAD + HEADER_H + BADGE_ROW_H + Q_BLOCK_H + OPTS_H + EXP_SECTION_H + FOOTER_H;
+    const CARD_H = PAD + HEADER_H + PILLS_H + META_BLOCK_H + Q_BLOCK_H + OPTS_H + EXP_SECTION_H + FOOTER_H;
     const H = CARD_H + CARD_Y * 2;
 
     const canvas = document.createElement("canvas");
@@ -1936,21 +1962,30 @@ function renderMcqShareCardBlob(q) {
     ctx.fillText(pillLabel, INNER_X + INNER_W - pillW + 12, y + 14);
     y += HEADER_H;
 
-    // Badges row (Class / Subject / Category)
-    if (badges.length) {
-      let bx = INNER_X;
+    // Class + Subject pills row
+    if (placedPills.length) {
       ctx.font = '600 12.5px Inter, "Segoe UI", Arial, sans-serif';
-      badges.forEach((b, bi) => {
-        const bw = ctx.measureText(b).width + 20;
-        if (bx + bw > INNER_X + INNER_W) return;
-        roundedRectPath(ctx, bx, y, bw, 24, 12);
-        ctx.fillStyle = bi === 0 ? "#fef3c7" : (bi === 1 ? "#e0f2fe" : "#f1f5f9");
+      ctx.textBaseline = "middle";
+      placedPills.forEach((p) => {
+        const py = y + p.row * 32;
+        roundedRectPath(ctx, INNER_X + p.rx, py, p.w, 24, 12);
+        ctx.fillStyle = p.bg;
         ctx.fill();
-        ctx.fillStyle = bi === 0 ? "#92400e" : (bi === 1 ? "#0369a1" : "#334155");
-        ctx.fillText(b, bx + 10, y + 12);
-        bx += bw + 8;
+        ctx.fillStyle = p.fg;
+        ctx.fillText(p.label, INNER_X + p.rx + 11, py + 12);
       });
-      y += BADGE_ROW_H;
+      y += PILLS_H;
+    }
+
+    // Topic & Subtopic wrapped lines
+    if (metaLines.length) {
+      ctx.font = '600 14px Inter, "Segoe UI", Arial, sans-serif';
+      ctx.textBaseline = "top";
+      metaLines.forEach((ml, mi) => {
+        ctx.fillStyle = ml.isSub ? "#475569" : "#c2410c";
+        ctx.fillText(ml.text, INNER_X, y + mi * META_LINE_H);
+      });
+      y += META_BLOCK_H;
     }
 
     // Question title
@@ -2072,7 +2107,17 @@ function buildShareText(q) {
     const marker = i === q.correctIndex ? "✅" : `${labels[i]})`;
     return `${marker} ${cleanText(opt)}`;
   }).join("\n");
-  let text = `📝 ${cleanText(q.question)}\n\n${options}`;
+  const headerParts = [];
+  if (q.classLevel) headerParts.push(`Class ${q.classLevel}`);
+  const subj = cleanText(q.subject || normalizeSubject(q));
+  if (subj) headerParts.push(subj);
+  const cat = cleanText(q.category);
+  const sub = cleanText(q.subtopic);
+  let text = "";
+  if (headerParts.length) text += `📚 ${headerParts.join(" · ")}\n`;
+  if (cat) text += `📌 Topic: ${cat}${sub ? ` › ${sub}` : ""}\n`;
+  if (text) text += "\n";
+  text += `📝 ${cleanText(q.question)}\n\n${options}`;
   const cleanedExp = cleanText(q.explanation);
   if (cleanedExp) text += `\n\n💡 ${cleanedExp}`;
   text += "\n\n🔗 Practice more at: https://bholaprasadshah.com.np/mcq.html";
