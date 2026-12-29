@@ -1857,17 +1857,12 @@ function renderMcqShareCardBlob(q) {
     });
     const PILLS_H = pillItems.length ? (pillRow + 1) * 32 + 4 : 0;
 
-    // Measure dedicated Topic and Subtopic lines (never dropped even when long)
+    // Measure dedicated topic > subtopic line(s) without "Topic:" / "Subtopic:" labels
     const catName = cleanText(q.category);
     const subName = cleanText(q.subtopic);
-    const metaLines = [];
+    const topicPath = catName && subName ? `${catName} > ${subName}` : (catName || subName);
     mctx.font = '600 14px Inter, "Segoe UI", Arial, sans-serif';
-    if (catName) {
-      wrapCanvasText(mctx, `Topic: ${catName}`, INNER_W).forEach((l) => metaLines.push({ text: l, isSub: false }));
-    }
-    if (subName) {
-      wrapCanvasText(mctx, `Subtopic: ${subName}`, INNER_W).forEach((l) => metaLines.push({ text: l, isSub: true }));
-    }
+    const metaLines = topicPath ? wrapCanvasText(mctx, topicPath, INNER_W) : [];
     const META_LINE_H = 20;
     const META_BLOCK_H = metaLines.length ? metaLines.length * META_LINE_H + 12 : 0;
 
@@ -1977,13 +1972,13 @@ function renderMcqShareCardBlob(q) {
       y += PILLS_H;
     }
 
-    // Topic & Subtopic wrapped lines
+    // topic > subtopic wrapped lines
     if (metaLines.length) {
       ctx.font = '600 14px Inter, "Segoe UI", Arial, sans-serif';
+      ctx.fillStyle = "#c2410c";
       ctx.textBaseline = "top";
-      metaLines.forEach((ml, mi) => {
-        ctx.fillStyle = ml.isSub ? "#475569" : "#c2410c";
-        ctx.fillText(ml.text, INNER_X, y + mi * META_LINE_H);
+      metaLines.forEach((line, mi) => {
+        ctx.fillText(line, INNER_X, y + mi * META_LINE_H);
       });
       y += META_BLOCK_H;
     }
@@ -2115,7 +2110,7 @@ function buildShareText(q) {
   const sub = cleanText(q.subtopic);
   let text = "";
   if (headerParts.length) text += `📚 ${headerParts.join(" · ")}\n`;
-  if (cat) text += `📌 Topic: ${cat}${sub ? ` › ${sub}` : ""}\n`;
+  if (cat || sub) text += `📌 ${cat && sub ? `${cat} > ${sub}` : (cat || sub)}\n`;
   if (text) text += "\n";
   text += `📝 ${cleanText(q.question)}\n\n${options}`;
   const cleanedExp = cleanText(q.explanation);
