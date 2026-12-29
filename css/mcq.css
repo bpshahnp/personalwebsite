@@ -121,10 +121,15 @@
   gap: 10px !important;
   flex-shrink: 0 !important;
 }
-.mcqhub-bar-actions {
+.mcqhub-bar-actions:not([hidden]) {
   display: flex !important;
   align-items: center !important;
   gap: 10px !important;
+}
+.mcqhub-bar-actions[hidden],
+.mcq-share-modal[hidden],
+.mcq-share-row[hidden] {
+  display: none !important;
 }
 .mcqhub-bar-actions .quiz-score {
   color: #f1f5f9 !important;
@@ -1195,6 +1200,16 @@
 [data-theme="dark"] .mcq-explanation {
   background: #1e293b !important;
   color: #cbd5e1 !important;
+}
+[data-theme="dark"] .answer-verdict.is-right {
+  background: rgba(16, 185, 129, 0.14) !important;
+  color: #6ee7b7 !important;
+  border-color: rgba(16, 185, 129, 0.35) !important;
+}
+[data-theme="dark"] .answer-verdict.is-wrong {
+  background: rgba(239, 68, 68, 0.14) !important;
+  color: #fca5a5 !important;
+  border-color: rgba(239, 68, 68, 0.35) !important;
 }
 
 [data-theme="dark"] .quiz-context-card {

@@ -18,6 +18,8 @@
   let totalPointsEarned = 0;
   let speedBonusTotal = 0;
   let timerInterval = null;
+  let autoAdvanceTimer = null;
+  let questionsLoaded = false;
   let secondsRemaining = QUESTION_TIME_LIMIT;
   let questionAnswered = false;
   let selectedClass = "All"; // Always mixed — no class filter in Live Quiz
@@ -218,8 +220,9 @@
       let statusLabel = "Locked";
       let icon = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
 
-      const dayKey = `day${i}`;
-      const dayRecord = userWeeklyDays ? userWeeklyDays[dayKey] : null;
+      const dayKey = `day_${i}`;
+      const legacyDayKey = `day${i}`;
+      const dayRecord = userWeeklyDays ? (userWeeklyDays[dayKey] || userWeeklyDays[legacyDayKey]) : null;
       const hasPlayed = Boolean(dayRecord);
 
       if (isComingSoon) {
@@ -367,6 +370,7 @@
 
   /* ---------- Question Fetching & Fallback ---------- */
   async function loadDailyQuestions() {
+    questionsLoaded = false;
     if (liveQuizStatusText) liveQuizStatusText.textContent = "Loading questions for today…";
     if (startLiveQuizBtn) startLiveQuizBtn.disabled = true;
 
@@ -377,7 +381,8 @@
 
       if (customSnap.exists && Array.isArray(customSnap.data().questions) && customSnap.data().questions.length > 0) {
         currentQuestions = customSnap.data().questions.slice(0, QUIZ_SIZE);
-        onQuestionsReady();
+        questionsLoaded = true;
+        await onQuestionsReady();
         return;
       }
 
@@ -392,6 +397,7 @@
       });
 
       if (allQuestions.length === 0) {
+        questionsLoaded = true;
         if (liveQuizStatusText) liveQuizStatusText.textContent = "No questions found in database.";
         return;
       }
@@ -419,11 +425,13 @@
       const daySeed = `${userKey}_${currentWeekKey}_${currentDayKey}_class_${selectedClass}`;
       const shuffled = seededShuffle(filtered, daySeed);
       currentQuestions = shuffled.slice(0, Math.min(QUIZ_SIZE, shuffled.length));
+      questionsLoaded = true;
 
-      onQuestionsReady();
+      await onQuestionsReady();
     } catch (err) {
+      questionsLoaded = false;
       console.error("Error loading daily questions:", err);
-      if (liveQuizStatusText) liveQuizStatusText.textContent = "Failed to load questions. Please check connection.";
+      if (liveQuizStatusText) liveQuizStatusText.textContent = "Failed to load questions. Please check connection and refresh.";
     }
   }
 
@@ -438,9 +446,17 @@
       const docRef = db.collection("liveQuizScores").doc(`${user.uid}_${currentWeekKey}`);
       const snap = await docRef.get();
       if (snap.exists) {
-        userWeeklyDays = snap.data().days || {};
+        const data = snap.data() || {};
+        const days = { ...(data.days || {}) };
+        for (let i = 1; i <= 7; i++) {
+          const dotted = data[`days.day_${i}`];
+          if (dotted && !days[`day_${i}`]) {
+            days[`day_${i}`] = dotted;
+          }
+        }
+        userWeeklyDays = days;
         renderDaysStepper();
-        return userWeeklyDays[currentDayKey] || null; // returns day record or null
+        return userWeeklyDays[currentDayKey] || userWeeklyDays[`day${currentDayIndex}`] || null;
       } else {
         userWeeklyDays = {};
         renderDaysStepper();
@@ -493,14 +509,18 @@
     alreadyPlayedCountdownTimer = setInterval(updateCountdown, 1000);
   }
 
-  function resetStartUI() {
-    // Restore normal start button state (called when user logs out or switches account)
+  function showReadyStartUI() {
     if (startLiveQuizBtn) {
       startLiveQuizBtn.hidden = false;
     }
     if (liveQuizStatusText) liveQuizStatusText.hidden = false;
     if (alreadyPlayedPanel) alreadyPlayedPanel.hidden = true;
     clearInterval(alreadyPlayedCountdownTimer);
+  }
+
+  function resetStartUI() {
+    // Restore normal start button state (called when user logs out or switches account)
+    showReadyStartUI();
     userWeeklyDays = {};
     renderDaysStepper();
   }
@@ -536,8 +556,20 @@
       }
     }
 
-    // Normal ready state — show Start button
-    resetStartUI();
+    // Keep Start button visible while preserving loaded userWeeklyDays stepper state
+    showReadyStartUI();
+
+    if (!questionsLoaded || currentQuestions.length === 0) {
+      if (startLiveQuizBtn) {
+        startLiveQuizBtn.disabled = true;
+        startLiveQuizBtn.textContent = `Start Day ${currentDayIndex} Live Quiz →`;
+      }
+      if (liveQuizStatusText) {
+        liveQuizStatusText.textContent = "Loading questions for today…";
+      }
+      return;
+    }
+
     if (startLiveQuizBtn) {
       startLiveQuizBtn.disabled = false;
       startLiveQuizBtn.textContent = `Start Day ${currentDayIndex} Live Quiz →`;
@@ -575,8 +607,27 @@
   // startWarmupBtn is now an <a href="mcq.html"> link — no JS handler needed.
 
 
+  function cleanText(str) {
+    return String(str || "").replace(/\s*\[cite:\s*[^\]]*\]/gi, "").trim();
+  }
+
+  function advanceToNextQuestion() {
+    clearTimeout(autoAdvanceTimer);
+    autoAdvanceTimer = null;
+    currentQuestionIndex++;
+    if (currentQuestionIndex < currentQuestions.length) {
+      renderQuestion(currentQuestionIndex);
+    } else {
+      finishQuiz();
+    }
+  }
+
   function startLiveQuiz(practice = false) {
     if (currentQuestions.length === 0) return;
+
+    clearInterval(timerInterval);
+    clearTimeout(autoAdvanceTimer);
+    autoAdvanceTimer = null;
 
     isPracticeMode = practice || isBeforeTournamentLaunch();
     currentQuestionIndex = 0;
@@ -593,6 +644,8 @@
 
   /* ---------- Render Active Question ---------- */
   function renderQuestion(index) {
+    clearTimeout(autoAdvanceTimer);
+    autoAdvanceTimer = null;
     questionAnswered = false;
     liveFeedbackBar.hidden = true;
     liveOptsGrid.innerHTML = "";
@@ -605,8 +658,8 @@
 
     liveQIndex.textContent = `Question ${index + 1} of ${currentQuestions.length}`;
     liveRunningPoints.textContent = `${totalPointsEarned} pts`;
-    liveQCategory.textContent = q.category || "General Knowledge";
-    liveQText.textContent = q.question;
+    liveQCategory.textContent = cleanText(q.category) || "General Knowledge";
+    liveQText.textContent = cleanText(q.question);
 
     startQuestionTimer();
 
@@ -617,7 +670,16 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "mcq-opt";
-      btn.innerHTML = `<span class="opt-num">${i + 1}</span> <span>${optText}</span>`;
+
+      const numSpan = document.createElement("span");
+      numSpan.className = "opt-num";
+      numSpan.textContent = String(i + 1);
+
+      const textSpan = document.createElement("span");
+      textSpan.textContent = cleanText(optText);
+
+      btn.appendChild(numSpan);
+      btn.appendChild(textSpan);
       btn.addEventListener("click", () => handleAnswer(i, correctIdx, q.explanation));
       liveOptsGrid.appendChild(btn);
     });
@@ -709,34 +771,39 @@
       if (idx === correctIndex) btn.classList.add("is-correct");
     });
 
-    showFeedback(`⏰ Time's up! The correct answer was Option ${correctIndex + 1}.`, false, q.explanation);
+    showFeedback(`Time's up! The correct answer was Option ${correctIndex + 1}. Moving to next…`, false, q.explanation);
+    clearTimeout(autoAdvanceTimer);
+    autoAdvanceTimer = setTimeout(() => {
+      if (!liveActiveCard.hidden && questionAnswered) {
+        advanceToNextQuestion();
+      }
+    }, 2000);
   }
 
   function showFeedback(msg, isSuccess, explanation) {
     liveFeedbackBar.hidden = false;
-    let text = msg;
-    if (explanation) {
-      text += ` <br/><small class="quiz-muted">${explanation}</small>`;
+    const safeMsg = escapeHtml(msg);
+    const cleanedExplanation = cleanText(explanation);
+    let html = safeMsg;
+    if (cleanedExplanation) {
+      html += ` <br/><small class="quiz-muted">${escapeHtml(cleanedExplanation)}</small>`;
     }
-    liveFeedbackText.innerHTML = text;
+    liveFeedbackText.innerHTML = html;
     liveFeedbackBar.classList.toggle("is-correct-bar", isSuccess);
     liveFeedbackBar.classList.toggle("is-wrong-bar", !isSuccess);
   }
 
   if (liveNextBtn) {
     liveNextBtn.addEventListener("click", () => {
-      currentQuestionIndex++;
-      if (currentQuestionIndex < currentQuestions.length) {
-        renderQuestion(currentQuestionIndex);
-      } else {
-        finishQuiz();
-      }
+      advanceToNextQuestion();
     });
   }
 
   // Keyboard navigation (Keys 1-4 to answer, Space/Enter to advance)
   window.addEventListener("keydown", (e) => {
     if (!liveActiveCard || liveActiveCard.hidden) return;
+    const tag = e.target && e.target.tagName;
+    if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
 
     if (!questionAnswered) {
       const keyNum = parseInt(e.key, 10);
@@ -745,6 +812,7 @@
         if (btn && !btn.disabled) btn.click();
       }
     } else if (!liveFeedbackBar.hidden && (e.key === "Enter" || e.key === " ")) {
+      if (e.target === liveNextBtn) return;
       e.preventDefault();
       liveNextBtn.click();
     }
@@ -854,6 +922,8 @@
   /* ---------- Finish Quiz & Save Results ---------- */
   async function finishQuiz() {
     clearInterval(timerInterval);
+    clearTimeout(autoAdvanceTimer);
+    autoAdvanceTimer = null;
     liveActiveCard.hidden = true;
     liveResultsCard.hidden = false;
 
@@ -863,15 +933,17 @@
     resultSpeedBonus.textContent = `+${speedBonusTotal}`;
 
     if (isPracticeMode) {
-      if (resultHeadline) resultHeadline.textContent = "Warm-up Practice Complete!";
+      if (resultHeadline) resultHeadline.textContent = "Unranked Practice Complete!";
       resultDayStreak.textContent = "Practice Round";
       if (resultSubline) {
-        resultSubline.innerHTML = `Great warm-up! You scored <strong>${totalPointsEarned} pts</strong> (${correctCount}/${currentQuestions.length} correct). The official 7-Day Tournament kicks off <strong>this Monday (Day 1)</strong>!`;
+        resultSubline.innerHTML = isBeforeTournamentLaunch()
+          ? `Great warm-up! You scored <strong>${totalPointsEarned} pts</strong> (${correctCount}/${currentQuestions.length} correct). The official 7-Day Tournament starts on <strong>Monday, Sep 14</strong>.`
+          : `Unranked practice complete! You scored <strong>${totalPointsEarned} pts</strong> (${correctCount}/${currentQuestions.length} correct). Leaderboard scores only count on your official daily run.`;
       }
       return; // Do not submit practice scores to tournament leaderboard
     }
 
-    if (resultHeadline) resultHeadline.textContent = "Day Challenge Complete!";
+    if (resultHeadline) resultHeadline.textContent = `Day ${currentDayIndex} Challenge Complete!`;
     resultDayStreak.textContent = `Day ${currentDayIndex} of 7`;
 
     const user = auth.currentUser;
@@ -927,7 +999,7 @@
 
   if (retakePracticeBtn) {
     retakePracticeBtn.addEventListener("click", () => {
-      startLiveQuiz();
+      startLiveQuiz(true);
     });
   }
 

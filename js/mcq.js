@@ -1125,6 +1125,12 @@ function startQuizEngine() {
   quizPlay.hidden = false;
   document.body.classList.add("quiz-playing");
   renderQuestion();
+
+  const focusTarget = quizInfoCard && !quizInfoCard.hidden ? quizInfoCard : quizPlay;
+  if (focusTarget) {
+    const topPos = Math.max(0, focusTarget.getBoundingClientRect().top + window.scrollY - 84);
+    window.scrollTo({ top: topPos, behavior: "smooth" });
+  }
 }
 
 startQuizBtn.addEventListener("click", () => {
@@ -1156,10 +1162,10 @@ startQuizBtn.addEventListener("click", () => {
 function buildRailItems() {
   mcqRailList.innerHTML = "";
   quizQuestions.forEach((q, idx) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "rail-item is-unanswered";
-    btn.dataset.index = idx;
+    const row = document.createElement("div");
+    row.className = "rail-item is-unanswered";
+    row.dataset.index = idx;
+    row.style.cursor = "default";
 
     const num = document.createElement("span");
     num.className = "rail-item-num";
@@ -1168,23 +1174,20 @@ function buildRailItems() {
     const text = document.createElement("span");
     text.className = "rail-item-label";
     // Truncate long questions to keep rail tidy
-    text.textContent = (q.question || "").length > 42
-      ? (q.question || "").slice(0, 42) + "…"
-      : (q.question || "");
+    const cleanQ = cleanText(q.question);
+    text.textContent = cleanQ.length > 42
+      ? cleanQ.slice(0, 42) + "…"
+      : cleanQ;
 
     const statusIcon = document.createElement("span");
     statusIcon.className = "rail-item-status";
     statusIcon.setAttribute("aria-hidden", "true");
 
-    btn.appendChild(num);
-    btn.appendChild(text);
-    btn.appendChild(statusIcon);
+    row.appendChild(num);
+    row.appendChild(text);
+    row.appendChild(statusIcon);
 
-    // Clicking a rail item does nothing during a quiz (read-only progress view),
-    // but closes the drawer on mobile so the question is visible.
-    btn.addEventListener("click", () => closeRail());
-
-    mcqRailList.appendChild(btn);
+    mcqRailList.appendChild(row);
   });
 }
 
@@ -1280,7 +1283,7 @@ function renderQuestion() {
     quizQuestionCategory.hidden = true;
   }
 
-  quizQuestionText.textContent = q.question || "";
+  quizQuestionText.textContent = cleanText(q.question);
   answerReport.innerHTML = "";
   nextQuestionBtn.hidden = true;
   nextQuestionBtn.textContent = currentIndex === total - 1 ? "See results" : "Next question";
@@ -1390,10 +1393,11 @@ function reportAnswer(correct, correctPosition, options, q) {
     : `Not quite — the answer is ${correctPosition}${answerText ? `, ${answerText}` : ""}.`;
   answerReport.appendChild(verdict);
 
-  if (q.explanation) {
+  const cleanedExplanation = cleanText(q.explanation);
+  if (cleanedExplanation) {
     const note = document.createElement("p");
     note.className = "mcq-explanation";
-    note.textContent = q.explanation;
+    note.textContent = cleanedExplanation;
     answerReport.appendChild(note);
   }
 }
@@ -1554,12 +1558,12 @@ function renderReview() {
     const item = document.createElement("div");
     item.className = "review-item";
     item.innerHTML = `
-      <p class="review-question">${idx + 1}. ${escapeHtml(a.question)}
+      <p class="review-question">${idx + 1}. ${escapeHtml(cleanText(a.question))}
         <span class="review-tag ${isCorrect ? "review-correct" : "review-incorrect"}">${isCorrect ? "Correct" : "Missed"}</span>
       </p>
       <p class="review-answer">Your answer: <strong>${escapeHtml(a.options[a.chosenIndex] ?? "—")}</strong></p>
       ${!isCorrect ? `<p class="review-answer">Correct answer: <strong>${escapeHtml(a.options[a.correctIndex] ?? "—")}</strong></p>` : ""}
-      ${a.explanation ? `<p class="mcq-explanation">${escapeHtml(a.explanation)}</p>` : ""}
+      ${cleanText(a.explanation) ? `<p class="mcq-explanation">${escapeHtml(cleanText(a.explanation))}</p>` : ""}
       <div class="review-share-row">
         <button type="button" class="btn-mcq-share btn-mcq-share-sm" data-review-idx="${idx}" aria-label="Share this question">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
@@ -1615,7 +1619,7 @@ function getTimeBuckets() {
 function saveScoreToLeaderboard(rawScore, total, pct) {
   const user = auth.currentUser;
   if (!user) {
-    leaderboardStatus.innerHTML = `Log in (top-right 👤) to save this score to the <a href="../leaderboard/leaderboard.html">Leaderboard</a>.`;
+    leaderboardStatus.innerHTML = `Log in (top-right 👤) to save this score to the <a href="leaderboard.html">Leaderboard</a>.`;
     return;
   }
 
@@ -1681,7 +1685,7 @@ function saveScoreToLeaderboard(rawScore, total, pct) {
     });
   })
     .then(({ earned, newTotal }) => {
-      leaderboardStatus.innerHTML = `Saved! You earned <strong>${earned} points</strong>. All-time total: ${newTotal}. Check the <a href="../leaderboard/leaderboard.html">Leaderboard</a>.`;
+      leaderboardStatus.innerHTML = `Saved! You earned <strong>${earned} points</strong>. All-time total: ${newTotal}. Check the <a href="leaderboard.html">Leaderboard</a>.`;
     })
     .catch((err) => {
       leaderboardStatus.textContent = `Could not save score (${err.message}).`;
@@ -1707,6 +1711,10 @@ function formatDuration(ms) {
   return `${mins} minute${mins === 1 ? "" : "s"} ${rest} second${rest === 1 ? "" : "s"}`;
 }
 
+function cleanText(str) {
+  return String(str || "").replace(/\s*\[cite:\s*[^\]]*\]/gi, "").trim();
+}
+
 function escapeHtml(str) {
   const div = document.createElement("div");
   div.textContent = str;
@@ -1726,10 +1734,11 @@ function buildShareText(q) {
   const labels = ["A", "B", "C", "D"];
   const options = (q.options || []).map((opt, i) => {
     const marker = i === q.correctIndex ? "✅" : `${labels[i]})`;
-    return `${marker} ${opt}`;
+    return `${marker} ${cleanText(opt)}`;
   }).join("\n");
-  let text = `📝 ${q.question}\n\n${options}`;
-  if (q.explanation) text += `\n\n💡 ${q.explanation}`;
+  let text = `📝 ${cleanText(q.question)}\n\n${options}`;
+  const cleanedExp = cleanText(q.explanation);
+  if (cleanedExp) text += `\n\n💡 ${cleanedExp}`;
   text += "\n\n🔗 Practice more at: https://bholaprasadshah.com.np/mcq.html";
   return text;
 }
