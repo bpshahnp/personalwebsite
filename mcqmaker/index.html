@@ -100,7 +100,10 @@ if (!window.docx) {
 <script src="html2canvas.min.js" onerror="this.onerror=null;var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';document.head.appendChild(s);"></script>
 <script src="jspdf.umd.min.js" onerror="this.onerror=null;var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';document.head.appendChild(s);"></script>
 
-<link rel="stylesheet" href="mcqmaker.css?v=2.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mcqmaker.css?v=2.1">
 <style>
 /* Remove the static bar above the MCQ page completely */
 .preview-toolbar {
@@ -470,12 +473,27 @@ if (!window.docx) {
           <option value="Arial, sans-serif">Arial (Modern Clean)</option>
           <option value="Georgia, serif">Georgia (Book Serif)</option>
           <option value="system-ui, sans-serif">System UI (Neutral)</option>
+          <option value="'Noto Sans Devanagari', 'Kalimati', 'Mangal', sans-serif">Noto Sans Devanagari (नेपाली / देवनागरी)</option>
+          <option value="'Noto Serif Devanagari', 'Kokila', 'Mangal', serif">Noto Serif Devanagari (पुस्तक शैली)</option>
+          <option value="'Mangal', 'Kokila', 'Noto Sans Devanagari', sans-serif">Mangal / Kokila (Traditional Nepali)</option>
+          <option value="'Preeti', 'Kantipur', 'Fontasy Himali', sans-serif">Preeti (Legacy Nepali Font)</option>
+          <option value="'Kantipur', 'Preeti', 'Fontasy Himali', sans-serif">Kantipur (Legacy Nepali Font)</option>
+          <option value="'Fontasy Himali', 'Preeti', 'Sagarmatha', sans-serif">Fontasy Himali / Sagarmatha (Legacy Nepali)</option>
         </select>
       </div>
       <div>
         <label>Base Font Size (pt)</label>
         <input type="number" id="fs" value="11" min="8" max="16" step="0.5">
       </div>
+    </div>
+
+    <div class="field">
+      <label>Paper Script &amp; Numbering (अङ्क र विकल्प शैली)</label>
+      <select id="script">
+        <option value="en" selected>English — 1, 2, 3 / (A) (B) (C) (D)</option>
+        <option value="np-ka">Devanagari (Nepali) — १, २, ३ / (क) (ख) (ग) (घ)</option>
+        <option value="np-a">Devanagari (Sanskrit/Hindi) — १, २, ३ / (अ) (आ) (इ) (ई)</option>
+      </select>
     </div>
 
 
@@ -525,6 +543,7 @@ if (!window.docx) {
           <button class="math-cat-btn" data-cat="sets">Sets</button>
           <button class="math-cat-btn" data-cat="calc">Calculus</button>
           <button class="math-cat-btn" data-cat="sci">Science</button>
+          <button class="math-cat-btn" data-cat="deva">देवनागरी</button>
         </div>
         <div class="math-symbols" id="tb"></div>
       </div>
@@ -547,9 +566,9 @@ if (!window.docx) {
   <div class="tab-pane" id="tab-import">
     <div class="section-hdr">Universal Raw Text &amp; AI Import</div>
     <p style="color:var(--mute);font-size:12px;margin:0 0 8px">
-      Paste text from Word, PDF, Aiken format, or AI (ChatGPT/Claude/Gemini). Numbering, letters (A-D or A-E), and asterisk answers (*A or Answer: B) are automatically detected.
+      Paste text from Word, PDF, Aiken format, or AI (ChatGPT/Claude/Gemini). Supports both English (1. / A-F / Answer:) and Devanagari (१. / क-घ / अ-ई / उत्तर:).
     </p>
-    <textarea id="raw" rows="8" placeholder="1. What is the derivative of sin(x)?&#10;A) cos(x)&#10;B) -cos(x)&#10;C) tan(x)&#10;D) sec(x)&#10;Answer: A&#10;&#10;2. Chemical formula for table salt?&#10;A. NaCl  B. H2O  C. CO2  D. KCl&#10;Ans: A"></textarea>
+    <textarea id="raw" rows="8" placeholder="1. What is the derivative of sin(x)?&#10;A) cos(x)&#10;B) -cos(x)&#10;C) tan(x)&#10;D) sec(x)&#10;Answer: A&#10;&#10;२. नेपालको राजधानी कहाँ हो ?&#10;क) पोखरा  ख) काठमाडौँ  ग) ललितपुर  घ) विराटनगर&#10;उत्तर: ख"></textarea>
 
     <div class="btn-group" style="margin:8px 0">
       <button class="btn btn-primary" id="impadd">Import &amp; Append</button>
@@ -563,6 +582,7 @@ if (!window.docx) {
       <button class="btn btn-sm" id="load-sample-math">📐 Math &amp; Calculus</button>
       <button class="btn btn-sm" id="load-sample-physics">⚡ Physics &amp; Chemistry</button>
       <button class="btn btn-sm" id="load-sample-gk">🌍 General Science &amp; Logic</button>
+      <button class="btn btn-sm" id="load-sample-nepali">🇳🇵 नेपाली / देवनागरी</button>
     </div>
 
     <div class="section-hdr">Project Backup &amp; LMS Export</div>
@@ -746,6 +766,6 @@ if (!window.docx) {
 <!-- Toast notification container -->
 <div class="toast-container" id="toasts"></div>
 
-<script src="mcqmaker.js"></script>
+<script src="mcqmaker.js?v=2.1"></script>
 </body>
 </html>

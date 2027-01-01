@@ -3,6 +3,82 @@
    ========================================================================= */
 
 const L = ["A", "B", "C", "D", "E", "F"];
+const L_KA = ["क", "ख", "ग", "घ", "ङ", "च"];
+const L_A  = ["अ", "आ", "इ", "ई", "उ", "ऊ"];
+const DEV_DIGITS = ["०", "१", "२", "३", "४", "५", "६", "७", "८", "९"];
+
+const toDevDigits = val => String(val ?? "").replace(/\d/g, d => DEV_DIGITS[+d]);
+const fromDevDigits = val => String(val ?? "").replace(/[०-९]/g, ch => String(DEV_DIGITS.indexOf(ch)));
+const isDevScript = s => s && (s.script === "np-ka" || s.script === "np-a");
+const optLabel = (j, s) => {
+  if (s && s.script === "np-ka") return L_KA[j] || L[j] || "";
+  if (s && s.script === "np-a")  return L_A[j]  || L[j] || "";
+  return L[j] || "";
+};
+const numLabel = (n, s) => (isDevScript(s) ? toDevDigits(n) : String(n));
+const safeFileName = (str, fallback = "Exam") => {
+  const cleaned = String(str || "").replace(/[^\p{L}\p{N}\p{M}\s\-_]/gu, "").trim().replace(/\s+/g, "_");
+  return cleaned || fallback;
+};
+const paperFontCss = font => {
+  const f = String(font || "Times New Roman, serif");
+  if (/Devanagari|Mangal|Kokila|Kalimati|Preeti|Kantipur|Fontasy|Sagarmatha/i.test(f)) return f;
+  return `${f}, 'Noto Sans Devanagari', 'Mangal'`;
+};
+const getPaperUI = s => {
+  if (isDevScript(s)) {
+    return {
+      subject: "विषय", grade: "कक्षा", time: "समय", fullMarks: "पूर्णाङ्क",
+      marksUnit: "अङ्क", marksBracket: n => `${toDevDigits(n)} अङ्क`,
+      instructions: "निर्देशन",
+      name: "नाम", roll: "रोल नं.", sec: "खण्ड", date: "मिति",
+      answerKey: "उत्तर कुञ्जिका:", answerKeyTitle: "आधिकारिक उत्तर कुञ्जिका र समाधान",
+      quickMatrix: "छिटो उत्तर तालिका", qPrefix: "प्र.",
+      detailedSol: "विस्तृत समाधान र व्याख्या",
+      correctAns: "सही उत्तर:", optionWord: "विकल्प",
+      solExpl: "समाधान / व्याख्या:",
+      totalQs: "जम्मा प्रश्न",
+      evalSig: "परीक्षकको हस्ताक्षर:", verifyDate: "जाँच मिति:", totalEval: "जम्मा जाँच:",
+      examFallback: "परीक्षा प्रश्नपत्र", answerKeyFallback: "उत्तर कुञ्जिका",
+      omrTitle: "ओ.एम.आर. (OMR) उत्तरपुस्तिका",
+      omrInstTag: "निर्देशनहरू",
+      omrInst1: "• निलो वा कालो डटपेन मात्र प्रयोग गर्नुहोस्।",
+      omrInst2: "• गोलो घेरा पूरा र गाढा बनाउनुहोस्।",
+      omrInst3: "• पाना नपट्याउनुहोस् र दाग नलगाउनुहोस्।",
+      omrCandBox: "१. परीक्षार्थीको विवरण", omrName: "परीक्षार्थीको नाम:",
+      omrFather: "बुबा/अभिभावकको नाम:", omrRollWords: "रोल नं. (अक्षरमा):", omrRoom: "कोठा नं.:",
+      omrSigCand: "परीक्षार्थीको हस्ताक्षर", omrSigInv: "निरीक्षकको हस्ताक्षर",
+      omrRollBox: "२. रोल नम्बर / सिम्बल नं.", omrSetBox: "३. प्रश्नपत्र सेट", omrSetSub: "सेट कोड",
+      omrScore: "प्राप्ताङ्क:", omrRespTitle: "४. उत्तरपुस्तिका (प्रत्येक प्रश्नको सही विकल्पको घेरा गाढा बनाउनुहोस्)",
+      omrQNo: "प्र.नं.", omrCorrectEx: "सही:", omrWrongEx: "गलत:"
+    };
+  }
+  return {
+    subject: "Subject", grade: "Class", time: "Time", fullMarks: "Full Marks",
+    marksUnit: "Marks", marksBracket: n => `${n} mark${Number(n) === 1 ? "" : "s"}`,
+    instructions: "Instructions",
+    name: "Name", roll: "Roll No", sec: "Sec", date: "Date",
+    answerKey: "ANSWER KEY:", answerKeyTitle: "OFFICIAL ANSWER KEY & SOLUTIONS",
+    quickMatrix: "Quick Answer Key Matrix", qPrefix: "Q",
+    detailedSol: "Detailed Solutions & Explanations",
+    correctAns: "Correct Answer:", optionWord: "Option",
+    solExpl: "Solution / Explanation:",
+    totalQs: "Total Questions",
+    evalSig: "Evaluator Signature:", verifyDate: "Date of Verification:", totalEval: "Total Evaluated:",
+    examFallback: "Examination", answerKeyFallback: "OFFICIAL ANSWER KEY",
+    omrTitle: "OMR RESPONSE & EVALUATION SHEET",
+    omrInstTag: "INSTRUCTIONS",
+    omrInst1: "• Use <b>Blue / Black Ballpoint Pen</b> only.",
+    omrInst2: "• Darken circles <b>completely</b>.",
+    omrInst3: "• Do not fold or make stray marks.",
+    omrCandBox: "1. CANDIDATE PARTICULARS", omrName: "Candidate Name:",
+    omrFather: "Father's/Guardian's Name:", omrRollWords: "Roll No (Words):", omrRoom: "Room No:",
+    omrSigCand: "Signature of Candidate", omrSigInv: "Signature of Invigilator",
+    omrRollBox: "2. ROLL NUMBER / ID", omrSetBox: "3. TEST SET", omrSetSub: "Booklet Code",
+    omrScore: "Score:", omrRespTitle: "4. CANDIDATE RESPONSES (DARKEN THE APPROPRIATE CIRCLE FOR EACH QUESTION)",
+    omrQNo: "Q.NO", omrCorrectEx: "CORRECT:", omrWrongEx: "WRONG:"
+  };
+};
 
 // Default questions state
 let qs = [
@@ -100,6 +176,7 @@ const S = () => ({
   cols: +$("cols").value,
   copies: +$("copies").value,
   font: $("font").value,
+  script: $("script") ? $("script").value : "en",
   fs: +$("fs").value || 11,
   ol: $("ol").value,
   mode: $("mode").value,
@@ -213,13 +290,14 @@ function renderList() {
     ["col", "Layout: 4 × 1 Stacked"],
     ["auto", "Layout: Auto"]
   ];
+  const curScript = S();
 
   $("list").innerHTML = filtered.map(({ q, i }) => `
     <div class="qc" data-i="${i}" id="qc-${i}">
       <div class="qc-top">
         <div class="qc-title">
-          <span style="background:var(--primary);color:#fff;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px">${i + 1}</span>
-          <span>Question ${i + 1}</span>
+          <span style="background:var(--primary);color:#fff;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px">${numLabel(i + 1, curScript)}</span>
+          <span>Question ${numLabel(i + 1, curScript)}</span>
         </div>
         <div class="qc-actions">
           <button class="btn btn-sm" data-act="up" data-i="${i}" title="Move Up" ${i === 0 ? "disabled" : ""}>↑</button>
@@ -229,7 +307,7 @@ function renderList() {
         </div>
       </div>
       <div class="qc-body">
-        <label>Question Text (Supports LaTeX $...$ &amp; Markdown **bold**):</label>
+        <label>Question Text (Supports Devanagari, LaTeX $...$ &amp; Markdown **bold**):</label>
         <textarea data-q="${i}" rows="2">${esc(q.q)}</textarea>
 
         <div style="margin-top:8px">
@@ -237,13 +315,13 @@ function renderList() {
           ${q.o.map((o, j) => `
             <div class="oi">
               <input type="radio" name="ans-${i}" data-a="${i}:${j}" ${q.a === j ? "checked" : ""} title="Mark as correct answer">
-              <span class="oi-letter ${q.a === j ? "correct" : ""}">${L[j]}</span>
-              <input type="text" data-o="${i}:${j}" value="${esc(o)}" placeholder="Option ${L[j]}">
+              <span class="oi-letter ${q.a === j ? "correct" : ""}">${optLabel(j, curScript)}</span>
+              <input type="text" data-o="${i}:${j}" value="${esc(o)}" placeholder="Option ${optLabel(j, curScript)}">
               ${q.o.length > 2 ? `<button class="oi-del" data-del-opt="${i}:${j}" title="Remove option">✕</button>` : ""}
             </div>
           `).join("")}
           ${q.o.length < 6 ? `
-            <button class="btn btn-sm" data-add-opt="${i}" style="margin-top:6px">+ Add Option ${L[q.o.length] || ""}</button>
+            <button class="btn btn-sm" data-add-opt="${i}" style="margin-top:6px">+ Add Option ${optLabel(q.o.length, curScript)}</button>
           ` : ""}
         </div>
 
@@ -561,6 +639,15 @@ const PALETTES = {
     ["v⃗", "v⃗", "\\vec{v}"], ["F⃗", "F⃗", "\\vec{F}"], ["a⃗", "a⃗", "\\vec{a}"],
     ["ΔH", "ΔH", "\\Delta H"], ["mol", "mol", "\\text{ mol}"], ["Hz", "Hz", "\\text{ Hz}"],
     ["Ω", "Ω", "\\Omega"], ["Å", "Å", "\\text{Å}"], ["μm", "μm", "\\mu\\text{m}"]
+  ],
+  deva: [
+    ["।", "।", "।"], ["॥", "॥", "॥"], ["०", "०", "०"], ["१", "१", "१"],
+    ["२", "२", "२"], ["३", "३", "३"], ["४", "४", "४"], ["५", "५", "५"],
+    ["६", "६", "६"], ["७", "७", "७"], ["८", "८", "८"], ["९", "९", "९"],
+    ["क", "क", "क"], ["ख", "ख", "ख"], ["ग", "ग", "ग"], ["घ", "घ", "घ"],
+    ["अ", "अ", "अ"], ["आ", "आ", "आ"], ["इ", "इ", "इ"], ["ई", "ई", "ई"],
+    ["ँ", "ँ", "ँ"], ["ं", "ं", "ं"], ["ः", "ः", "ः"], ["्", "्", "्"],
+    ["रू.", "रू.", "रू."], ["₹", "₹", "₹"], ["ॐ", "ॐ", "ॐ"]
   ]
 };
 
@@ -643,7 +730,12 @@ function lay(q, s) {
   let v = q.ol || s.ol;
   const len = q.o.length;
   if (v === "auto") {
-    const maxChars = Math.max(...q.o.map(o => (o || "").replace(/\$|\\[a-zA-Z]+/g, "").length));
+    const maxChars = Math.max(...q.o.map(o =>
+      (o || "")
+        .replace(/\$|\\[a-zA-Z]+/g, "")
+        .replace(/[\u0900-\u0903\u093A-\u094F\u0951-\u0957\u0962-\u0963]/g, "")
+        .length
+    ));
     if (len === 2) v = maxChars <= 18 ? "row-2" : "col";
     else if (len === 3) v = maxChars <= 14 ? "row-3" : "col";
     else if (len === 5) v = maxChars <= 8 ? "row-5" : "col";
@@ -658,12 +750,14 @@ function lay(q, s) {
 
 function qHTML(q, i, s) {
   const isTeacher = s.mode === "teacher";
-  const marksBadge = (Number(q.marks) || 1) !== 1 ? `<span class="q-marks">[${q.marks} marks]</span>` : '';
+  const ui = getPaperUI(s);
+  const marksNum = Number(q.marks) || 1;
+  const marksBadge = marksNum !== 1 ? `<span class="q-marks">[${ui.marksBracket(marksNum)}]</span>` : '';
 
   return `
     <div class="q">
       <div class="q-title">
-        <div><b>${i + 1}.</b> ${rich(q.q)}</div>
+        <div><b>${numLabel(i + 1, s)}.</b> ${rich(q.q)}</div>
         ${marksBadge}
       </div>
       ${q.img ? `
@@ -676,7 +770,7 @@ function qHTML(q, i, s) {
           const isCorrect = isTeacher && q.a === j;
           return `
             <span class="op ${isCorrect ? "correct-marked" : ""}">
-              <span>(${L[j]})</span>
+              <span>(${optLabel(j, s)})</span>
               <span class="ot">${rich(o, 1)}</span>
               ${isCorrect ? '<span class="teacher-tick">✓</span>' : ''}
             </span>
@@ -691,14 +785,16 @@ function qHTML(q, i, s) {
    Answer Key & OMR Generator
    ========================================================================= */
 
-function keyCompactHTML() {
+function keyCompactHTML(s) {
   if (!qs.length) return "";
+  s = s && typeof s === "object" ? s : S();
+  const ui = getPaperUI(s);
   const items = qs.map((q, i) => `
-    <span class="key-compact-item"><b>${i + 1}.</b> (${L[q.a]})</span>
+    <span class="key-compact-item"><b>${numLabel(i + 1, s)}.</b> (${optLabel(q.a, s)})</span>
   `).join("");
   return `
     <div class="key-box">
-      <div class="key-box-title">ANSWER KEY:</div>
+      <div class="key-box-title">${ui.answerKey}</div>
       <div class="key-compact-items">${items}</div>
     </div>
   `;
@@ -707,8 +803,11 @@ function keyCompactHTML() {
 function keyTableHTML(s) {
   if (!qs.length) return "";
   s = s && typeof s === "object" ? s : S();
+  const ui = getPaperUI(s);
   const calculatedMarks = totalMarksCalc();
-  const fullMarksText = s.marks && s.marks.toLowerCase() !== "auto" ? s.marks : calculatedMarks + " Marks";
+  const fullMarksText = s.marks && s.marks.toLowerCase() !== "auto"
+    ? (isDevScript(s) ? toDevDigits(s.marks) : s.marks)
+    : `${numLabel(calculatedMarks, s)} ${ui.marksUnit}`;
 
   // Quick Answer Matrix: 10 questions per row
   const CHUNK_SIZE = 10;
@@ -717,8 +816,8 @@ function keyTableHTML(s) {
     const chunk = qs.slice(i, i + CHUNK_SIZE);
     matrixRows += `
       <table class="ak-matrix-table">
-        <tr>${chunk.map((q, idx) => `<th>Q${i + idx + 1}</th>`).join("")}</tr>
-        <tr class="ak-ans-row">${chunk.map(q => `<td><b>${L[q.a]}</b></td>`).join("")}</tr>
+        <tr>${chunk.map((q, idx) => `<th>${ui.qPrefix}${numLabel(i + idx + 1, s)}</th>`).join("")}</tr>
+        <tr class="ak-ans-row">${chunk.map(q => `<td><b>${optLabel(q.a, s)}</b></td>`).join("")}</tr>
       </table>
     `;
   }
@@ -733,20 +832,20 @@ function keyTableHTML(s) {
       return `
         <div class="ak-sol-card">
           <div class="ak-sol-header">
-            <span><b>${i + 1}.</b> ${rich(q.q)}</span>
-            <span class="ak-sol-marks">[${marksVal} Mark${marksVal > 1 ? 's' : ''}]</span>
+            <span><b>${numLabel(i + 1, s)}.</b> ${rich(q.q)}</span>
+            <span class="ak-sol-marks">[${ui.marksBracket(marksVal)}]</span>
           </div>
           <div class="ak-sol-correct">
-            <span>✓ Correct Answer:</span> <b>Option (${L[q.a]})</b> ${correctText ? `— ${correctText}` : ""}
+            <span>✓ ${ui.correctAns}</span> <b>${ui.optionWord} (${optLabel(q.a, s)})</b> ${correctText ? `— ${correctText}` : ""}
           </div>
-          ${expl ? `<div class="ak-sol-expl"><b>Solution / Explanation:</b><br>${expl}</div>` : ""}
+          ${expl ? `<div class="ak-sol-expl"><b>${ui.solExpl}</b><br>${expl}</div>` : ""}
         </div>
       `;
     }).join("");
 
     if (cards) {
       solHtml = `
-        <div class="ak-section-title">Detailed Solutions &amp; Explanations</div>
+        <div class="ak-section-title">${ui.detailedSol}</div>
         <div class="ak-solutions-list">${cards}</div>
       `;
     }
@@ -756,20 +855,20 @@ function keyTableHTML(s) {
     <div class="ak-container">
       <div class="ak-header">
         ${s.inst ? `<div class="ak-inst">${esc(s.inst)}</div>` : ""}
-        <div class="ak-title">${esc(s.title || "Examination")}</div>
+        <div class="ak-title">${esc(s.title || ui.examFallback)}</div>
         <div class="ak-badge-row">
-          <span class="ak-badge">OFFICIAL ANSWER KEY &amp; SOLUTIONS</span>
+          <span class="ak-badge">${ui.answerKeyTitle}</span>
         </div>
         <div class="ak-meta-grid">
-          ${s.subject ? `<span><b>Subject:</b> ${esc(s.subject)}</span>` : ""}
-          ${s.grade ? `<span><b>Class/Grade:</b> ${esc(s.grade)}</span>` : ""}
-          ${s.time ? `<span><b>Time:</b> ${esc(s.time)}</span>` : ""}
-          <span><b>Total Questions:</b> ${qs.length}</span>
-          <span><b>Full Marks:</b> ${esc(fullMarksText)}</span>
+          ${s.subject ? `<span><b>${ui.subject}:</b> ${esc(s.subject)}</span>` : ""}
+          ${s.grade ? `<span><b>${ui.grade}:</b> ${esc(s.grade)}</span>` : ""}
+          ${s.time ? `<span><b>${ui.time}:</b> ${esc(s.time)}</span>` : ""}
+          <span><b>${ui.totalQs}:</b> ${numLabel(qs.length, s)}</span>
+          <span><b>${ui.fullMarks}:</b> ${esc(fullMarksText)}</span>
         </div>
       </div>
 
-      <div class="ak-section-title">Quick Answer Key Matrix</div>
+      <div class="ak-section-title">${ui.quickMatrix}</div>
       <div class="ak-matrix-wrapper">
         ${matrixRows}
       </div>
@@ -777,21 +876,22 @@ function keyTableHTML(s) {
       ${solHtml}
 
       <div class="ak-footer">
-        <span><b>Evaluator Signature:</b> _________________________</span>
-        <span><b>Date of Verification:</b> _________________</span>
-        <span><b>Total Evaluated:</b> ${qs.length} Questions</span>
+        <span><b>${ui.evalSig}</b> _________________________</span>
+        <span><b>${ui.verifyDate}</b> _________________</span>
+        <span><b>${ui.totalEval}</b> ${numLabel(qs.length, s)}</span>
       </div>
     </div>
   `;
 }
 
 function omrSheetHTML(s) {
+  const ui = getPaperUI(s);
   const qList = qs.length ? qs : Array(20).fill(null);
   const qCount = qList.length;
 
   // Determine max options across questions (min 4, max 6)
   const maxOpts = Math.max(4, Math.min(6, Math.max(...qList.map(q => q && q.o ? q.o.length : 4))));
-  const optLetters = L.slice(0, maxOpts);
+  const optLetters = Array.from({ length: maxOpts }, (_, idx) => optLabel(idx, s));
 
   // Determine optimal column count based on question count
   let cols = 4;
@@ -809,12 +909,12 @@ function omrSheetHTML(s) {
     for (let r = 0; r < perCol; r++) {
       const idx = c * perCol + r;
       if (idx >= qCount) break;
-      const num = String(idx + 1).padStart(2, "0");
+      const num = numLabel(String(idx + 1).padStart(2, "0"), s);
       const isBlockEnd = (idx + 1) % 5 === 0 && (r + 1 < perCol) && (idx + 1 < qCount);
       const isAltBlock = Math.floor(idx / 5) % 2 === 1;
 
       const bubbles = optLetters.map(letter => `
-        <span class="omr-bubble" title="Option ${letter}">${letter}</span>
+        <span class="omr-bubble" title="${ui.optionWord} ${letter}">${letter}</span>
       `).join("");
 
       rowsHtml += `
@@ -832,7 +932,7 @@ function omrSheetHTML(s) {
     colHtml += `
       <div class="omr-col-block">
         <div class="omr-col-hdr">
-          <span class="omr-hdr-num">Q.NO</span>
+          <span class="omr-hdr-num">${ui.omrQNo}</span>
           <div class="omr-hdr-bubbles">${headerBubbles}</div>
         </div>
         <div class="omr-col-rows">
@@ -847,25 +947,29 @@ function omrSheetHTML(s) {
   const rollBoxes = Array(numDigits).fill('<div class="omr-roll-box"></div>').join("");
   let rollGridRows = "";
   for (let d = 0; d <= 9; d++) {
-    const digitBubbles = Array(numDigits).fill(`<span class="omr-bubble sm">${d}</span>`).join("");
+    const dlbl = numLabel(d, s);
+    const digitBubbles = Array(numDigits).fill(`<span class="omr-bubble sm">${dlbl}</span>`).join("");
     rollGridRows += `
       <div class="omr-roll-row">
-        <span class="omr-digit-lbl">${d}</span>
+        <span class="omr-digit-lbl">${dlbl}</span>
         ${digitBubbles}
       </div>
     `;
   }
 
-  // Set Code bubbles (A, B, C, D)
-  const setBubbles = ["A", "B", "C", "D"].map(set => `
+  // Set Code bubbles (A-D or क-घ)
+  const setBubbles = [0, 1, 2, 3].map(idx => {
+    const lbl = optLabel(idx, s);
+    return `
     <div class="omr-set-item">
-      <span class="omr-bubble sm">${set}</span>
-      <span class="omr-set-lbl">Set ${set}</span>
+      <span class="omr-bubble sm">${lbl}</span>
+      <span class="omr-set-lbl">${lbl}</span>
     </div>
-  `).join("");
+  `;
+  }).join("");
 
   return `
-    <div class="omr-sheet-wrapper">
+    <div class="omr-sheet-wrapper" style="font-family:${paperFontCss(s.font)}">
       <!-- Corner Fiducial Marks (Optical Alignment) -->
       <div class="omr-fiducial omr-fid-tl"></div>
       <div class="omr-fiducial omr-fid-tr"></div>
@@ -878,14 +982,14 @@ function omrSheetHTML(s) {
         <!-- Top Exam Header -->
         <div class="omr-exam-header">
           <div class="omr-inst-title">${esc(s.inst ? s.inst.toUpperCase() : "EXAMINATION BOARD / INSTITUTION")}</div>
-          <div class="omr-exam-title">${esc(s.title ? s.title.toUpperCase() : "MULTIPLE CHOICE QUESTION EXAMINATION")}</div>
-          <div class="omr-sheet-badge">★ OMR RESPONSE &amp; EVALUATION SHEET ★</div>
+          <div class="omr-exam-title">${esc(s.title ? s.title.toUpperCase() : ui.examFallback.toUpperCase())}</div>
+          <div class="omr-sheet-badge">★ ${ui.omrTitle} ★</div>
           
           <div class="omr-meta-strip">
-            <span><b>SUBJECT:</b> ${esc(s.subject || "General")}</span>
-            <span><b>CLASS/GRADE:</b> ${esc(s.grade || "-")}</span>
-            <span><b>DATE:</b> ___________</span>
-            <span><b>MAX MARKS:</b> ${esc(s.marks && s.marks.toLowerCase() !== "auto" ? s.marks : totalMarksCalc())}</span>
+            <span><b>${ui.subject}:</b> ${esc(s.subject || "-")}</span>
+            <span><b>${ui.grade}:</b> ${esc(s.grade || "-")}</span>
+            <span><b>${ui.date}:</b> ___________</span>
+            <span><b>${ui.fullMarks}:</b> ${esc(s.marks && s.marks.toLowerCase() !== "auto" ? numLabel(s.marks, s) : numLabel(totalMarksCalc(), s))}</span>
           </div>
         </div>
 
@@ -894,23 +998,23 @@ function omrSheetHTML(s) {
           
           <!-- Box 1: Candidate Particulars & Signatures -->
           <div class="omr-box omr-cand-box">
-            <div class="omr-box-title">1. CANDIDATE PARTICULARS</div>
+            <div class="omr-box-title">${ui.omrCandBox}</div>
             <div class="omr-cand-fields">
               <div class="omr-field-line">
-                <span class="omr-lbl">Candidate Name:</span>
+                <span class="omr-lbl">${ui.omrName}</span>
                 <span class="omr-line"></span>
               </div>
               <div class="omr-field-line">
-                <span class="omr-lbl">Father's/Guardian's Name:</span>
+                <span class="omr-lbl">${ui.omrFather}</span>
                 <span class="omr-line"></span>
               </div>
               <div class="omr-cand-row">
                 <div class="omr-field-line" style="flex:1">
-                  <span class="omr-lbl">Roll No (Words):</span>
+                  <span class="omr-lbl">${ui.omrRollWords}</span>
                   <span class="omr-line"></span>
                 </div>
                 <div class="omr-field-line" style="width:100px">
-                  <span class="omr-lbl">Room No:</span>
+                  <span class="omr-lbl">${ui.omrRoom}</span>
                   <span class="omr-line"></span>
                 </div>
               </div>
@@ -919,18 +1023,18 @@ function omrSheetHTML(s) {
             <div class="omr-signatures-grid">
               <div class="omr-sig-box">
                 <div class="omr-sig-space"></div>
-                <div class="omr-sig-label">Signature of Candidate</div>
+                <div class="omr-sig-label">${ui.omrSigCand}</div>
               </div>
               <div class="omr-sig-box">
                 <div class="omr-sig-space"></div>
-                <div class="omr-sig-label">Signature of Invigilator</div>
+                <div class="omr-sig-label">${ui.omrSigInv}</div>
               </div>
             </div>
           </div>
 
           <!-- Box 2: Roll Number / Candidate ID with 0-9 Matrix -->
           <div class="omr-box omr-roll-box-container">
-            <div class="omr-box-title">2. ROLL NUMBER / ID</div>
+            <div class="omr-box-title">${ui.omrRollBox}</div>
             <div class="omr-roll-write-row">
               <span style="width:12px"></span>
               ${rollBoxes}
@@ -942,14 +1046,14 @@ function omrSheetHTML(s) {
 
           <!-- Box 3: Test Booklet Set Code -->
           <div class="omr-box omr-set-box-container">
-            <div class="omr-box-title">3. TEST SET</div>
-            <div class="omr-set-sub">Booklet Code</div>
+            <div class="omr-box-title">${ui.omrSetBox}</div>
+            <div class="omr-set-sub">${ui.omrSetSub}</div>
             <div class="omr-set-grid">
               ${setBubbles}
             </div>
             <div class="omr-eval-box">
-              <div class="omr-eval-title">OFFICIAL SCORE</div>
-              <div class="omr-eval-marks">Score: _____</div>
+              <div class="omr-eval-title">${ui.omrScore}</div>
+              <div class="omr-eval-marks">_____</div>
             </div>
           </div>
 
@@ -958,20 +1062,20 @@ function omrSheetHTML(s) {
         <!-- Instructions Ribbon -->
         <div class="omr-instructions-ribbon">
           <div class="omr-inst-left">
-            <span class="omr-inst-tag">INSTRUCTIONS</span>
-            <span>• Use <b>Blue / Black Ballpoint Pen</b> only.</span>
-            <span>• Darken circles <b>completely</b>.</span>
-            <span>• Do not fold or make stray marks.</span>
+            <span class="omr-inst-tag">${ui.omrInstTag}</span>
+            <span>${ui.omrInst1}</span>
+            <span>${ui.omrInst2}</span>
+            <span>${ui.omrInst3}</span>
           </div>
           <div class="omr-inst-examples">
-            <div class="omr-ex-item"><span class="omr-ex-lbl">CORRECT:</span> <span class="omr-bubble sm filled">A</span></div>
-            <div class="omr-ex-item"><span class="omr-ex-lbl">WRONG:</span> <span class="omr-bubble sm strike">✓</span> <span class="omr-bubble sm strike">✕</span> <span class="omr-bubble sm strike">◐</span></div>
+            <div class="omr-ex-item"><span class="omr-ex-lbl">${ui.omrCorrectEx}</span> <span class="omr-bubble sm filled">${optLetters[0]}</span></div>
+            <div class="omr-ex-item"><span class="omr-ex-lbl">${ui.omrWrongEx}</span> <span class="omr-bubble sm strike">✓</span> <span class="omr-bubble sm strike">✕</span> <span class="omr-bubble sm strike">◐</span></div>
           </div>
         </div>
 
         <!-- Main Answer Bubble Response Grid -->
         <div class="omr-responses-container">
-          <div class="omr-responses-title">4. CANDIDATE RESPONSES (DARKEN THE APPROPRIATE CIRCLE FOR EACH QUESTION)</div>
+          <div class="omr-responses-title">${ui.omrRespTitle}</div>
           <div class="omr-questions-grid omr-cols-${cols}">
             ${colHtml}
           </div>
@@ -1057,8 +1161,11 @@ function preview() {
   }
 
   // Compute Full Marks display
+  const ui = getPaperUI(s);
   const calculatedMarks = totalMarksCalc();
-  const fullMarksText = s.marks && s.marks.toLowerCase() !== "auto" ? s.marks : calculatedMarks + " Marks";
+  const fullMarksText = s.marks && s.marks.toLowerCase() !== "auto"
+    ? numLabel(s.marks, s)
+    : `${numLabel(calculatedMarks, s)} ${ui.marksUnit}`;
 
   const makeExamHeader = () => {
     const hasMeta = s.subject || s.grade || s.time || (s.marks && s.marks.toLowerCase() !== "auto") || calculatedMarks;
@@ -1070,19 +1177,19 @@ function preview() {
         <div class="exam-title">${esc(s.title)}</div>
         ${hasMeta ? `
           <div class="exam-meta-grid">
-            ${s.subject ? `<span><b>Subject:</b> ${esc(s.subject)}</span>` : ""}
-            ${s.grade ? `<span><b>Class:</b> ${esc(s.grade)}</span>` : ""}
-            ${s.time ? `<span><b>Time:</b> ${esc(s.time)}</span>` : ""}
-            <span><b>Full Marks:</b> ${esc(fullMarksText)}</span>
+            ${s.subject ? `<span><b>${ui.subject}:</b> ${esc(s.subject)}</span>` : ""}
+            ${s.grade ? `<span><b>${ui.grade}:</b> ${esc(s.grade)}</span>` : ""}
+            ${s.time ? `<span><b>${ui.time}:</b> ${esc(s.time)}</span>` : ""}
+            <span><b>${ui.fullMarks}:</b> ${esc(fullMarksText)}</span>
           </div>
         ` : ""}
         ${s.instructions ? `<div class="exam-instructions">${esc(s.instructions)}</div>` : ""}
         ${hasStudent ? `
           <div class="student-info-box">
-            ${s.showName ? `<span>Name: ____________________</span>` : ""}
-            ${s.showRoll ? `<span>Roll No: ________</span>` : ""}
-            ${s.showSec ? `<span>Sec: ______</span>` : ""}
-            ${s.showDate ? `<span>Date: ________</span>` : ""}
+            ${s.showName ? `<span>${ui.name}: ____________________</span>` : ""}
+            ${s.showRoll ? `<span>${ui.roll}: ________</span>` : ""}
+            ${s.showSec ? `<span>${ui.sec}: ______</span>` : ""}
+            ${s.showDate ? `<span>${ui.date}: ________</span>` : ""}
           </div>
         ` : ""}
       </div>
@@ -1092,7 +1199,7 @@ function preview() {
   // Build items list
   const its = qs.map((q, i) => qHTML(q, i, s));
   if (s.keyMode === "end" && qs.length) {
-    its.push(keyCompactHTML());
+    its.push(keyCompactHTML(s));
   }
 
   const wrap = $("wrap");
@@ -1109,7 +1216,7 @@ function preview() {
     const sheetPad = isMultiCopy
       ? `0mm`
       : `${mg.top}mm ${mg.side}mm ${mg.bot}mm`;
-    sh.style.cssText = `width:${w}mm;height:${h}mm;padding:${sheetPad};font-family:${s.font};font-size:${s.fs}pt`;
+    sh.style.cssText = `width:${w}mm;height:${h}mm;padding:${sheetPad};font-family:${paperFontCss(s.font)};font-size:${s.fs}pt`;
 
     const tl = document.createElement("div");
     tl.className = "tiles";
@@ -1193,7 +1300,7 @@ function preview() {
     const padTop = Math.max(12, mg.top);
     const padSide = Math.max(14, mg.side);
     const padBot = Math.max(12, mg.bot);
-    sh.style.cssText = `width:${w}mm;height:${h}mm;padding:${padTop}mm ${padSide}mm ${padBot}mm;font-family:${s.font};font-size:${s.fs}pt;box-sizing:border-box`;
+    sh.style.cssText = `width:${w}mm;height:${h}mm;padding:${padTop}mm ${padSide}mm ${padBot}mm;font-family:${paperFontCss(s.font)};font-size:${s.fs}pt;box-sizing:border-box`;
     sh.innerHTML = keyTableHTML(s);
     wrap.appendChild(sh);
     sheets.push(sh);
@@ -1337,10 +1444,20 @@ if ($("btn-quick-toggle")) {
 [
   "inst", "title", "subject", "grade", "time", "marks", "instructions",
   "hdr-name", "hdr-roll", "hdr-sec", "hdr-date",
-  "size", "or", "margin", "cols", "copies", "font", "fs", "ol", "mode", "key-mode", "key-expl", "show-omr"
+  "size", "or", "margin", "cols", "copies", "font", "script", "fs", "ol", "mode", "key-mode", "key-expl", "show-omr"
 ].forEach(id => {
   const el = $(id);
-  if (el) el.addEventListener("input", debouncedPreview);
+  if (!el) return;
+  el.addEventListener("input", () => {
+    if (id === "script") renderList();
+    debouncedPreview();
+  });
+  if (id === "script") {
+    el.addEventListener("change", () => {
+      renderList();
+      debouncedPreview();
+    });
+  }
 });
 
 // Sync answer-key dropdowns: top-key-mode and key-mode-export mirror key-mode (authoritative)
@@ -1383,7 +1500,7 @@ async function downloadPDF() {
   const pxW = Math.round(pdfW * 3.7795);
   const pxH = Math.round(pdfH * 3.7795);
 
-  const safeTitle = (s.title || "Exam").replace(/[^a-zA-Z0-9\s\-_]/g, "").trim().replace(/\s+/g, "_") || "Exam";
+  const safeTitle = safeFileName(s.title, "Exam");
   const modeLabel = s.mode === "teacher" ? "AnswerKey" : "StudentCopy";
   const filename = safeTitle + "_" + modeLabel + ".pdf";
 
@@ -1393,6 +1510,9 @@ async function downloadPDF() {
   if (bpdfBtn) { bpdfBtn.disabled = true; bpdfBtn.textContent = "\u23f3 Generating\u2026"; }
 
   try {
+    if (document.fonts && document.fonts.ready) {
+      await document.fonts.ready;
+    }
     // Wait for libraries to be available (CDN may still be loading)
     let attempts = 0;
     while ((typeof html2canvas === "undefined" || typeof window.jspdf === "undefined") && attempts < 40) {
@@ -1534,14 +1654,32 @@ $("bdoc").onclick = async () => {
     const sz = s.fs * 2;
     const fpx = (s.fs * 96) / 72;
 
-    // Resolve font name for Microsoft Word
+    const ui = getPaperUI(s);
+
+    // Resolve fonts for Microsoft Word (including Complex Script / Devanagari & legacy Nepali fonts)
     let fontName = "Times New Roman";
-    if (s.font.includes("Arial")) fontName = "Arial";
+    if (s.font.includes("Preeti")) fontName = "Preeti";
+    else if (s.font.includes("Kantipur")) fontName = "Kantipur";
+    else if (s.font.includes("Fontasy")) fontName = "Fontasy Himali";
+    else if (s.font.includes("Sagarmatha")) fontName = "Sagarmatha";
+    else if (s.font.includes("Noto Sans Devanagari")) fontName = "Noto Sans Devanagari";
+    else if (s.font.includes("Noto Serif Devanagari")) fontName = "Noto Serif Devanagari";
+    else if (s.font.includes("Mangal")) fontName = "Mangal";
+    else if (s.font.includes("Kokila")) fontName = "Kokila";
+    else if (s.font.includes("Arial")) fontName = "Arial";
     else if (s.font.includes("Calibri")) fontName = "Calibri";
     else if (s.font.includes("Georgia")) fontName = "Georgia";
     else if (s.font.includes("Cambria")) fontName = "Cambria";
     else if (s.font.includes("Garamond")) fontName = "Garamond";
     else if (s.font.includes("Courier")) fontName = "Courier New";
+
+    const csFontName = /Devanagari|Mangal|Kokila/i.test(fontName) ? fontName : "Mangal";
+    const wordFont = {
+      ascii: fontName,
+      hAnsi: fontName,
+      eastAsia: fontName,
+      cs: csFontName
+    };
 
     const nb = { style: D.BorderStyle.NONE, size: 0, color: "FFFFFF" };
     const nob = { top: nb, bottom: nb, left: nb, right: nb, insideHorizontal: nb, insideVertical: nb };
@@ -1563,10 +1701,12 @@ $("bdoc").onclick = async () => {
 
     // Full Marks display logic
     const calculatedMarks = totalMarksCalc();
-    const fullMarksText = s.marks && s.marks.toLowerCase() !== "auto" ? s.marks : calculatedMarks + " Marks";
+    const fullMarksText = s.marks && s.marks.toLowerCase() !== "auto"
+      ? numLabel(s.marks, s)
+      : `${numLabel(calculatedMarks, s)} ${ui.marksUnit}`;
 
     const P = (t, o = {}) => new D.Paragraph({
-      children: [new D.TextRun({ text: t, size: sz, bold: !!o.b, italics: !!o.it, font: fontName })],
+      children: [new D.TextRun({ text: t, size: sz, bold: !!o.b, italics: !!o.it, font: wordFont })],
       spacing: { before: o.before || 0, after: o.after ?? 40 },
       alignment: o.al || D.AlignmentType.LEFT
     });
@@ -1576,26 +1716,26 @@ $("bdoc").onclick = async () => {
       if (s.inst) {
         hList.push(new D.Paragraph({
           alignment: D.AlignmentType.CENTER,
-          children: [new D.TextRun({ text: s.inst.toUpperCase(), bold: true, size: sz + 6, font: fontName })],
+          children: [new D.TextRun({ text: s.inst.toUpperCase(), bold: true, size: sz + 6, font: wordFont })],
           spacing: { before: 0, after: 20 }
         }));
       }
       hList.push(new D.Paragraph({
         alignment: D.AlignmentType.CENTER,
-        children: [new D.TextRun({ text: s.title || "Examination Paper", bold: true, size: sz + 2, font: fontName })],
+        children: [new D.TextRun({ text: s.title || ui.examFallback, bold: true, size: sz + 2, font: wordFont })],
         spacing: { before: 0, after: 30 }
       }));
 
       // Meta Row: Subject | Class | Time | Full Marks
       const metaParts = [];
-      if (s.subject) metaParts.push(`Subject: ${s.subject}`);
-      if (s.grade) metaParts.push(`Class: ${s.grade}`);
-      if (s.time) metaParts.push(`Time: ${s.time}`);
-      metaParts.push(`Full Marks: ${fullMarksText}`);
+      if (s.subject) metaParts.push(`${ui.subject}: ${s.subject}`);
+      if (s.grade) metaParts.push(`${ui.grade}: ${s.grade}`);
+      if (s.time) metaParts.push(`${ui.time}: ${s.time}`);
+      metaParts.push(`${ui.fullMarks}: ${fullMarksText}`);
 
       hList.push(new D.Paragraph({
         alignment: D.AlignmentType.CENTER,
-        children: [new D.TextRun({ text: metaParts.join("    |    "), bold: true, size: sz - 2, font: fontName })],
+        children: [new D.TextRun({ text: metaParts.join("    |    "), bold: true, size: sz - 2, font: wordFont })],
         spacing: { before: 0, after: 50 },
         border: {
           bottom: { style: D.BorderStyle.SINGLE, size: 8, color: "000000", space: 4 }
@@ -1604,7 +1744,7 @@ $("bdoc").onclick = async () => {
 
       if (s.instructions) {
         hList.push(new D.Paragraph({
-          children: [new D.TextRun({ text: `Instructions: ${s.instructions}`, italics: true, size: sz - 2, font: fontName })],
+          children: [new D.TextRun({ text: `${ui.instructions}: ${s.instructions}`, italics: true, size: sz - 2, font: wordFont })],
           spacing: { before: 40, after: 60 }
         }));
       }
@@ -1614,29 +1754,29 @@ $("bdoc").onclick = async () => {
       if (hasStudent) {
         if (s.copies === 1) {
           const parts = [];
-          if (s.showName) parts.push("Name: _______________________________");
-          if (s.showRoll) parts.push("Roll No: _________");
-          if (s.showSec) parts.push("Sec: _______");
-          if (s.showDate) parts.push("Date: _________");
+          if (s.showName) parts.push(`${ui.name}: _______________________________`);
+          if (s.showRoll) parts.push(`${ui.roll}: _________`);
+          if (s.showSec) parts.push(`${ui.sec}: _______`);
+          if (s.showDate) parts.push(`${ui.date}: _________`);
           hList.push(new D.Paragraph({
-            children: [new D.TextRun({ text: parts.join("    "), size: sz - 2, font: fontName })],
+            children: [new D.TextRun({ text: parts.join("    "), size: sz - 2, font: wordFont })],
             spacing: { before: 30, after: 90 }
           }));
         } else {
           // Compact 2-line layout for half-sheet / multi-copy mode
           if (s.showName) {
             hList.push(new D.Paragraph({
-              children: [new D.TextRun({ text: "Name: _______________________________________", size: sz - 2, font: fontName })],
+              children: [new D.TextRun({ text: `${ui.name}: _______________________________________`, size: sz - 2, font: wordFont })],
               spacing: { before: 20, after: 20 }
             }));
           }
           const subParts = [];
-          if (s.showRoll) subParts.push("Roll No: ________");
-          if (s.showSec) subParts.push("Sec: ______");
-          if (s.showDate) subParts.push("Date: ________");
+          if (s.showRoll) subParts.push(`${ui.roll}: ________`);
+          if (s.showSec) subParts.push(`${ui.sec}: ______`);
+          if (s.showDate) subParts.push(`${ui.date}: ________`);
           if (subParts.length) {
             hList.push(new D.Paragraph({
-              children: [new D.TextRun({ text: subParts.join("     "), size: sz - 2, font: fontName })],
+              children: [new D.TextRun({ text: subParts.join("     "), size: sz - 2, font: wordFont })],
               spacing: { before: 0, after: 80 }
             }));
           }
@@ -1648,11 +1788,11 @@ $("bdoc").onclick = async () => {
     const rp = async (t, o = {}) => {
       const out = [];
       let first = true;
-      let runs = o.pre ? [new D.TextRun({ text: o.pre, bold: !!o.bp, font: fontName, size: sz })] : [];
+      let runs = o.pre ? [new D.TextRun({ text: o.pre, bold: !!o.bp, font: wordFont, size: sz })] : [];
 
       const flush = al => {
         out.push(new D.Paragraph({
-          children: runs.length ? runs : [new D.TextRun({ text: "", font: fontName, size: sz })],
+          children: runs.length ? runs : [new D.TextRun({ text: "", font: wordFont, size: sz })],
           alignment: al,
           spacing: { before: first ? (o.before || 0) : 0, after: o.after ?? 40 },
           keepNext: !!o.kn
@@ -1680,7 +1820,7 @@ $("bdoc").onclick = async () => {
                 text: ln,
                 bold: isB,
                 italics: isIt,
-                font: fontName,
+                font: wordFont,
                 size: sz,
                 break: i ? 1 : 0
               }));
@@ -1693,7 +1833,7 @@ $("bdoc").onclick = async () => {
           try { m = await mathPNG(g.m, g.d && !o.inl, fpx); } catch (e) {}
         }
         if (!m) {
-          runs.push(new D.TextRun({ text: "$" + g.m + "$", font: fontName, size: sz }));
+          runs.push(new D.TextRun({ text: "$" + g.m + "$", font: wordFont, size: sz }));
           continue;
         }
         const im = new D.ImageRun({
@@ -1732,9 +1872,9 @@ $("bdoc").onclick = async () => {
 
       for (const [i, q] of qs.entries()) {
         const marksVal = Number(q.marks) || 1;
-        const marksTxt = marksVal !== 1 ? `  [${marksVal} marks]` : '';
+        const marksTxt = marksVal !== 1 ? `  [${ui.marksBracket(marksVal)}]` : '';
         out.push(...await rp((q.q || "") + marksTxt, {
-          pre: `${i + 1}. `,
+          pre: `${numLabel(i + 1, s)}. `,
           bp: 1,
           before: 80,
           kn: 1,
@@ -1750,7 +1890,7 @@ $("bdoc").onclick = async () => {
             const isAns = isTeacher && q.a === j;
             const mark = isAns ? " [✓]" : "";
             out.push(...await rp((q.o[j] || "") + mark, {
-              pre: `(${L[j]}) `,
+              pre: `(${optLabel(j, s)}) `,
               bp: isAns,
               inl: 1,
               after: 20
@@ -1772,7 +1912,7 @@ $("bdoc").onclick = async () => {
                   borders: nob,
                   margins: { top: 30, bottom: 30, left: 40, right: 40 },
                   children: await rp((q.o[j] || "") + mark, {
-                    pre: `(${L[j]}) `,
+                    pre: `(${optLabel(j, s)}) `,
                     bp: isAns,
                     inl: 1,
                     after: 0
@@ -1803,7 +1943,7 @@ $("bdoc").onclick = async () => {
 
       // Professional Answer Key Box at end of paper
       if (s.keyMode !== "none" && qs.length) {
-        const keyItems = qs.map((q, i) => `${i + 1}. (${L[q.a]})`).join("    ");
+        const keyItems = qs.map((q, i) => `${numLabel(i + 1, s)}. (${optLabel(q.a, s)})`).join("    ");
         const keyBoxBorder = { style: D.BorderStyle.SINGLE, size: 8, color: "334155" };
         const keyTable = new D.Table({
           width: { size: inner, type: DXA },
@@ -1822,11 +1962,11 @@ $("bdoc").onclick = async () => {
                   margins: { top: 80, bottom: 80, left: 100, right: 100 },
                   children: [
                     new D.Paragraph({
-                      children: [new D.TextRun({ text: "ANSWER KEY", bold: true, size: sz - 2, font: fontName, color: "0F172A" })],
+                      children: [new D.TextRun({ text: ui.answerKey, bold: true, size: sz - 2, font: wordFont, color: "0F172A" })],
                       spacing: { before: 0, after: 40 }
                     }),
                     new D.Paragraph({
-                      children: [new D.TextRun({ text: keyItems, bold: true, size: sz - 2, font: fontName, color: "1E293B" })],
+                      children: [new D.TextRun({ text: keyItems, bold: true, size: sz - 2, font: wordFont, color: "1E293B" })],
                       spacing: { before: 0, after: 0 }
                     })
                   ]
@@ -1893,7 +2033,7 @@ $("bdoc").onclick = async () => {
         default: {
           document: {
             run: {
-              font: fontName,
+              font: wordFont,
               size: sz,
               color: "000000"
             }
@@ -1906,7 +2046,7 @@ $("bdoc").onclick = async () => {
     const blob = await D.Packer.toBlob(doc);
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = (s.title || "mcq_exam").replace(/[^\w-]+/g, "_") + ".docx";
+    a.download = safeFileName(s.title, "mcq_exam") + ".docx";
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     showToast("DOCX file generated and downloaded!");
@@ -1927,10 +2067,26 @@ function parseRaw(txt) {
   let cur = null;
   let blank = true;
 
-  const optRe = /^\s*(\*?)\s*\(?([A-Fa-f])[\)\.\:\-]\s*(\*?)\s*(.*?)\s*(\*?)\s*$/;
-  const ansRe = /^\s*(?:correct\s*answer|answer|ans|key)\s*[:\-=]\s*\(?([A-Fa-f])\b/i;
-  const explRe = /^\s*(?:explanation|solution|reason)\s*[:\-=]\s*(.*)$/i;
-  const numRe = /^\s*(?:q(?:uestion)?\s*)?\d+\s*[\.\)\:\-]\s*/i;
+  const optIndexOf = sym => {
+    const t = String(sym || "").trim();
+    if (!t) return -1;
+    const en = L.indexOf(t.toUpperCase());
+    if (en >= 0) return en;
+    const ka = L_KA.indexOf(t);
+    if (ka >= 0) return ka;
+    const a = L_A.indexOf(t);
+    if (a >= 0) return a;
+    const asciiNum = parseInt(fromDevDigits(t), 10);
+    if (!isNaN(asciiNum) && asciiNum >= 1 && asciiNum <= 6) return asciiNum - 1;
+    return -1;
+  };
+
+  // Supports A-F, क-च, अ-ऊ, or 1-6 / १-६ options
+  const optRe = /^\s*(\*?)\s*\(?([A-Fa-f]|[कखगघङच]|[अआइईउऊ]|[1-6]|[१-६])[\)\.\:\-]\s*(\*?)\s*(.*?)\s*(\*?)\s*$/;
+  // Note: avoid JS \b after non-ASCII Devanagari characters
+  const ansRe = /^\s*(?:correct\s*answer|answer|ans|key|सही\s*उत्तर|उत्तर|जवाफ)\s*[:\-=]\s*\(?([A-Fa-f]|[कखगघङच]|[अआइईउऊ]|[1-6]|[१-६])(?=$|[\s\)\.\:\-।,])/i;
+  const explRe = /^\s*(?:explanation|solution|reason|व्याख्या|स्पष्टीकरण|समाधान|कारण)\s*[:\-=]\s*(.*)$/i;
+  const numRe = /^\s*(?:(?:q(?:uestion)?|प्र\.?|प्रश्न)\s*)?[0-9०-९]+\s*[\.\)\:\-]\s*/i;
 
   const strip = s => s.replace(numRe, "").replace(/^\*+|\*+$/g, "").trim();
 
@@ -1970,15 +2126,22 @@ function parseRaw(txt) {
     // Check for Answer line
     const am = line.match(ansRe);
     if (am && cur) {
-      cur.a = "ABCDEF".indexOf(am[1].toUpperCase());
+      const idx = optIndexOf(am[1]);
+      if (idx >= 0) cur.a = idx;
       blank = false;
       continue;
     }
 
-    // Check for inline options: A) ... B) ... C) ... D) ...
+    // Check for inline options: A) ... B) ..., क) ... ख) ..., अ) ... आ) ..., १) ... २) ...
     let parts = [line];
     if (/\(?[Aa][\)\.\:]\s.*\(?[Bb][\)\.\:]\s/.test(line)) {
       parts = line.split(/\s+(?=\(?[A-Fa-f][\)\.\:]\s)/);
+    } else if (/\(?क[\)\.\:]\s.*\(?ख[\)\.\:]\s/.test(line)) {
+      parts = line.split(/\s+(?=\(?[कखगघङच][\)\.\:]\s)/);
+    } else if (/\(?अ[\)\.\:]\s.*\(?आ[\)\.\:]\s/.test(line)) {
+      parts = line.split(/\s+(?=\(?[अआइईउऊ][\)\.\:]\s)/);
+    } else if (/\(?[1१][\)\.\:]\s.*\(?[2२][\)\.\:]\s/.test(line)) {
+      parts = line.split(/\s+(?=\(?[1-6१-६][\)\.\:]\s)/);
     }
 
     for (const p of parts) {
@@ -2166,6 +2329,57 @@ $("load-sample-gk").onclick = () => {
   showToast("Loaded General Knowledge Sample");
 };
 
+if ($("load-sample-nepali")) {
+  $("load-sample-nepali").onclick = () => {
+    if (qs.length && !confirm("हालका प्रश्नहरू हटाएर नेपाली / देवनागरी नमुना प्रश्नपत्र राख्ने हो?")) return;
+    qs = [
+      {
+        q: "नेपालको वर्तमान संविधान कहिले जारी गरिएको थियो ?",
+        o: ["वि.सं. २०६३ माघ १", "वि.सं. २०७२ असोज ३", "वि.सं. २०७० असोज ३", "वि.सं. २०४७ कात्तिक २३"],
+        a: 1,
+        ol: "grid",
+        marks: 1,
+        exp: "नेपालको संविधान वि.सं. २०७२ असोज ३ गते संविधान सभाबाट जारी भएको हो।"
+      },
+      {
+        q: "तलका मध्ये कुन शब्द **विशेषण** हो ?",
+        o: ["काठमाडौँ", "राम्रो", "पढ्नु", "किताब"],
+        a: 1,
+        ol: "row",
+        marks: 1,
+        exp: "नाम वा सर्वनामको गुण, दोष, रङ्ग आदि बुझाउने शब्दलाई विशेषण भनिन्छ (जस्तै: राम्रो)।"
+      },
+      {
+        q: "सगरमाथाको उचाइ कति मिटर रहेको छ ?",
+        o: ["८,८४८.८६ मिटर", "८,५८६ मिटर", "८,१६७ मिटर", "८,०९१ मिटर"],
+        a: 0,
+        ol: "grid",
+        marks: 1,
+        exp: "विश्वको सर्वोच्च शिखर सगरमाथाको उचाइ ८,८४८.८६ मिटर छ।"
+      },
+      {
+        q: "‘कम्प्युटर’ को मस्तिष्क भनेर कसलाई चिनिन्छ ?",
+        o: ["र्‍याम (RAM)", "मनिटर (Monitor)", "सी.पी.यू. (CPU)", "प्रिन्टर (Printer)"],
+        a: 2,
+        ol: "grid",
+        marks: 1,
+        exp: "Central Processing Unit (CPU) ले सम्पूर्ण गणना तथा नियन्त्रण कार्य गर्दछ।"
+      }
+    ];
+    $("inst").value = "श्री सरस्वती माध्यमिक विद्यालय";
+    $("title").value = "प्रथम त्रैमासिक परीक्षा २०८३";
+    $("subject").value = "नेपाली तथा सामान्य ज्ञान";
+    $("grade").value = "कक्षा १०";
+    $("time").value = "४५ मिनेट";
+    $("instructions").value = "सबै प्रश्नहरू अनिवार्य छन्। सही विकल्प छान्नुहोस्।";
+    if ($("script")) $("script").value = "np-ka";
+    if ($("font")) $("font").value = "'Noto Sans Devanagari', 'Kalimati', 'Mangal', sans-serif";
+    renderList();
+    preview();
+    showToast("नेपाली / देवनागरी नमुना प्रश्नपत्र लोड भयो!");
+  };
+}
+
 /* =========================================================================
    Aiken Format Export
    ========================================================================= */
@@ -2196,10 +2410,10 @@ $("btn-copy-aiken").onclick = () => {
 };
 
 $("btn-download-aiken").onclick = () => {
-  const b = new Blob([$("aiken-txt").value], { type: "text/plain" });
+  const b = new Blob(["\uFEFF" + $("aiken-txt").value], { type: "text/plain;charset=utf-8" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(b);
-  a.download = (S().title || "questions") + "_aiken.txt";
+  a.download = safeFileName(S().title, "questions") + "_aiken.txt";
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 };
@@ -2750,11 +2964,12 @@ function applyState(d) {
   const s = d.settings || d.s || {};
   const mapIds = [
     "inst", "title", "subject", "grade", "time", "marks", "instructions",
-    "size", "or", "margin", "cols", "copies", "font", "fs", "ol", "mode"
+    "size", "or", "margin", "cols", "copies", "font", "script", "fs", "ol", "mode"
   ];
   mapIds.forEach(id => {
     if (s[id] !== undefined && $(id)) $(id).value = s[id];
   });
+  if (s.script === undefined && $("script")) $("script").value = "en";
 
   if (s.showName !== undefined) $("hdr-name").checked = !!s.showName;
   if (s.showRoll !== undefined) $("hdr-roll").checked = !!s.showRoll;
@@ -2909,7 +3124,7 @@ $("library-list").addEventListener("click", async e => {
       const b = new Blob([JSON.stringify(p.data, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(b);
-      a.download = (p.title || "mcq_exam").replace(/[^\w-]+/g, "_") + ".mcq.json";
+      a.download = safeFileName(p.title, "mcq_exam") + ".mcq.json";
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     }
@@ -2980,7 +3195,7 @@ $("psave").onclick = () => {
   const b = new Blob([JSON.stringify(snapshot(), null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(b);
-  a.download = (S().title || "mcq_exam").replace(/[^\w-]+/g, "_") + ".mcq.json";
+  a.download = safeFileName(S().title, "mcq_exam") + ".mcq.json";
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   showToast("Project saved to file!");
