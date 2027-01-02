@@ -66,10 +66,33 @@ aside {
 .brand-title {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 16px;
+  gap: 9px;
+  font-size: 15.5px;
   font-weight: 700;
   color: var(--ink);
+}
+.brand-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.brand-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.15;
+}
+.brand-author {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--mute);
+  text-decoration: none;
+  line-height: 1.1;
+  transition: color 0.15s ease;
+}
+.brand-author:hover {
+  color: var(--primary);
 }
 .brand-title svg {
   color: var(--primary);
