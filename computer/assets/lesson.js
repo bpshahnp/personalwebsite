@@ -1,4 +1,4 @@
-/* Grade 9 Computer Science — Shared Classroom Slide & MCQ Engine */
+/* Grade 8 & 9 Computer Science — Shared Classroom Slide & MCQ Engine */
 (function(){
   var LESSONS = window.LESSONS || {};
   var MCQ = window.MCQ || {};
@@ -25,8 +25,9 @@
   function buildMcq(s, key){
     var d = MCQ[key];
     if (!d) return;
-    var num = key.replace(/^[cq]/i, "");
-    var label = key.charAt(0).toLowerCase() === "q" ? ("Review MCQ " + num) : ("Checkpoint Question " + num);
+    var prefix = key.charAt(0).toLowerCase();
+    var num = key.replace(/^[cqr]/i, "");
+    var label = (prefix === "q" || prefix === "r") ? ("Review MCQ " + num) : ("Checkpoint Question " + num);
     s.setAttribute("data-title", "MCQ: " + d.q);
     s.innerHTML =
       '<span class="q-tag">' + label + '</span>' +

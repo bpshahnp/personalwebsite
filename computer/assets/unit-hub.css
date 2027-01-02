@@ -1,7 +1,7 @@
-/* Grade 9 Computer Science — Shared Unit Hub Stylesheet */
+/* Grade 8, 9 & 10 Computer Science — Shared Unit Hub Stylesheet */
 :root{
   --bg:#f3f6fb; --fg:#0f1b3a; --muted:#4a587a; --card:#ffffff; --line:#cdd7ea;
-  --c1:#1f5fbf; --c2:#0b7a56; --c3:#b45309; --c4:#0e7490; --c5:#6d3fc0; --c6:#5c6f12; --c7:#9a3d17;
+  --c1:#1f5fbf; --c2:#0b7a56; --c3:#b45309; --c4:#0e7490; --c5:#6d3fc0; --c6:#5c6f12; --c7:#9a3d17; --c8:#8a6d00; --c9:#a21d6b; --c10:#1f5fbf;
   --display:'Bricolage Grotesque','Atkinson Hyperlegible',system-ui,sans-serif;
   --body:'Atkinson Hyperlegible',system-ui,sans-serif;
   color-scheme:light;
