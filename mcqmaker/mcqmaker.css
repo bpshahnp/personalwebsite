@@ -1031,6 +1031,24 @@ main {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
+  gap: 6px;
+}
+.q-stem {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  min-width: 0;
+  flex: 1;
+}
+.q-num {
+  flex: none;
+  white-space: nowrap;
+}
+.q-text {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 .q-marks {
   font-size: 0.85em;

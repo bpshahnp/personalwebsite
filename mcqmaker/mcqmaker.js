@@ -859,7 +859,10 @@ function qHTML(q, i, s) {
   return `
     <div class="q">
       <div class="q-title">
-        <div><b class="ui-lbl">${numLabel(i + 1, s)}.</b> ${rich(q.q)}</div>
+        <div class="q-stem">
+          <b class="q-num ui-lbl">${numLabel(i + 1, s)}.</b>
+          <div class="q-text">${rich(q.q)}</div>
+        </div>
         ${marksBadge}
       </div>
       ${q.img ? `
@@ -934,7 +937,10 @@ function keyTableHTML(s) {
       return `
         <div class="ak-sol-card">
           <div class="ak-sol-header">
-            <span><b class="ui-lbl">${numLabel(i + 1, s)}.</b> ${rich(q.q)}</span>
+            <div class="q-stem">
+              <b class="q-num ui-lbl">${numLabel(i + 1, s)}.</b>
+              <div class="q-text">${rich(q.q)}</div>
+            </div>
             <span class="ak-sol-marks ui-lbl">[${ui.marksBracket(marksVal)}]</span>
           </div>
           <div class="ak-sol-correct">
@@ -1901,12 +1907,18 @@ async function buildDocxBlob() {
   const rp = async (t, o = {}) => {
     const out = [];
     let first = true;
-    let runs = o.pre ? [new D.TextRun({ text: o.pre, bold: !!o.bp, font: uiFont, size: sz })] : [];
+    let runs = o.pre
+      ? (o.hang
+          ? [new D.TextRun({ text: o.pre.trimEnd(), bold: !!o.bp, font: uiFont, size: sz }), new D.TextRun({ children: [new D.Tab()], font: uiFont, size: sz })]
+          : [new D.TextRun({ text: o.pre, bold: !!o.bp, font: uiFont, size: sz })])
+      : [];
 
     const flush = al => {
       out.push(new D.Paragraph({
         children: runs.length ? runs : [new D.TextRun({ text: "", font: wordFont, size: sz })],
         alignment: al,
+        indent: o.hang ? { left: o.hang, hanging: first ? o.hang : 0 } : undefined,
+        tabStops: first && o.hang && o.pre ? [{ type: D.TabStopType.LEFT, position: o.hang }] : undefined,
         spacing: { before: first ? (o.before || 0) : 0, after: o.after ?? 40 },
         keepNext: !!o.kn
       }));
@@ -1988,6 +2000,7 @@ async function buildDocxBlob() {
       out.push(...await rp((q.q || "") + marksTxt, {
         pre: `${numLabel(i + 1, s)}. `,
         bp: 1,
+        hang: 340,
         before: 80,
         kn: 1,
         after: 35
