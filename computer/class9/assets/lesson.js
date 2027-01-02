@@ -33,7 +33,7 @@
       '<h2 class="q-text"></h2>' +
       '<div class="opts"></div>' +
       '<div class="explain" hidden></div>' +
-      '<button class="ghost reset" type="button" hidden style="margin-top:.4em">Reset question</button>';
+      '<button class="ghost reset" type="button" hidden style="margin-top:.25em">Reset question</button>';
     s.querySelector(".q-text").textContent = d.q;
     var box = s.querySelector(".opts");
     d.o.forEach(function(t, i){
@@ -73,6 +73,7 @@
     ex.appendChild(h); ex.appendChild(p);
     ex.hidden = false;
     s.querySelector(".reset").hidden = false;
+    fitSlide();
   }
 
   function reset(s, key){
@@ -82,6 +83,7 @@
     s.querySelectorAll(".opt").forEach(function(b){ b.disabled = false; b.className = "opt"; });
     s.querySelector(".explain").hidden = true;
     s.querySelector(".reset").hidden = true;
+    fitSlide();
   }
 
   slides.forEach(function(s){ if (s.dataset.q) buildMcq(s, s.dataset.q); });
@@ -90,43 +92,63 @@
   function reserveAnswer(s){
     if (!s.dataset.q || s._done || !MCQ[s.dataset.q]) return function(){};
     var ex = s.querySelector(".explain"), rs = s.querySelector(".reset");
-    var h0 = ex.hidden, r0 = rs.hidden, html0 = ex.innerHTML;
-    ex.innerHTML = "<b>Not quite. The answer is A.</b><span></span>";
+    var h0 = ex.hidden, r0 = rs.hidden, html0 = ex.innerHTML, cls0 = ex.className;
+    ex.className = "explain bad";
+    ex.innerHTML = "<b>✗ Not quite. The correct answer is D.</b><span></span>";
     ex.lastChild.textContent = MCQ[s.dataset.q].e || "";
     ex.hidden = false; rs.hidden = false;
-    return function(){ ex.hidden = h0; rs.hidden = r0; ex.innerHTML = html0; };
+    return function(){ ex.hidden = h0; rs.hidden = r0; ex.innerHTML = html0; ex.className = cls0; };
   }
 
   function fitSlide(){
     var s = slides[cur];
     if (!s) return;
+    s.classList.remove("compact");
     if (window.innerWidth <= 768) {
       s.style.fontSize = "";
       return;
     }
+    s.classList.add("measuring");
     var base = parseFloat(getComputedStyle(document.body).fontSize) || 20;
-    var lo = Math.max(11, base * 0.45), hi = base * 1.8;
+    var lo = 12, hi = Math.max(24, base * 1.65);
     var restore = reserveAnswer(s);
+
     function fits(px){
       s.style.fontSize = px + "px";
-      if (s.offsetHeight > main.clientHeight + 1) return false;
-      if (s.scrollWidth > s.clientWidth + 1) return false;
+      var rect = s.getBoundingClientRect();
+      if (rect.height > main.clientHeight - 2) return false;
+      if (main.scrollHeight > main.clientHeight) return false;
+      if (s.scrollWidth > s.clientWidth) return false;
       var sc = s.querySelectorAll(".scroll, .code, pre.code");
       for (var k = 0; k < sc.length; k++) if (sc[k].scrollWidth > sc[k].clientWidth + 1) return false;
       return true;
     }
-    var best;
-    if (fits(hi)) best = hi;
-    else if (!fits(lo)) best = lo;
-    else {
-      for (var n = 0; n < 12; n++) {
-        var mid = (lo + hi) / 2;
-        if (fits(mid)) lo = mid; else hi = mid;
+
+    function solveRange(minPx, maxPx) {
+      if (fits(maxPx)) return maxPx;
+      if (!fits(minPx)) return -1;
+      var a = minPx, b = maxPx;
+      for (var n = 0; n < 14; n++) {
+        var mid = (a + b) / 2;
+        if (fits(mid)) a = mid; else b = mid;
       }
-      best = lo;
+      return Math.floor(a * 10) / 10;
     }
+
+    var best = solveRange(16, hi);
+    if (best < 0 && s.classList.contains("mcq")) {
+      // Switch dense MCQs to compact proportions so font size stays large & readable instead of dropping tiny
+      s.classList.add("compact");
+      best = solveRange(15.5, hi);
+    }
+    if (best < 0) {
+      best = solveRange(11.5, 16);
+    }
+    if (best < 0) best = 11.5;
+
     s.style.fontSize = best + "px";
     restore();
+    s.classList.remove("measuring");
   }
 
   var fitTimer = null;

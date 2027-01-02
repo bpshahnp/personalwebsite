@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 /* Layout: One lesson slide at a time on a full-height stage */
+[hidden]:not([hidden=until-found i]){display:none!important}
 :root{
   --bg:#f3f6fb; --panel:#ffffff; --panel-2:#e8eef8; --fg:#0f1a35; --muted:#475674; --line:#c9d4e6;
   --blue:#1a4fb0; --blue-soft:#e1eafb;
@@ -28,15 +29,17 @@
 html,body{height:100%}
 body{
   margin:0; background:var(--bg); color:var(--fg);
-  font:400 var(--base)/1.45 var(--f-body);
+  font:600 var(--base)/1.38 var(--f-body);
   display:grid; grid-template-rows:auto 1fr auto; overflow:hidden;
 }
-header,footer{font-size:clamp(13px,.7vw + 6px,19px)}
+header,footer{font-size:clamp(12px,.65vw + 5.5px,17px)}
 html.fs header, html.fs footer{display:none}
 html.fs body{grid-template-rows:1fr}
 @supports (height:100dvh){html,body{height:100dvh}}
-main{touch-action:pan-y}
-.wrap{padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{touch-action:pan-y; display:flex; flex-direction:column; overflow-y:auto; overflow-x:hidden; min-height:0}
+@media (min-width:769px){main{overflow:hidden}}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(44px,env(safe-area-inset-right,0px))}
+header .wrap,footer .wrap{padding-right:max(16px,env(safe-area-inset-right,0px))}
 button{font:inherit; color:inherit; cursor:pointer}
 :focus-visible{outline:3px solid var(--pink); outline-offset:3px}
 
@@ -69,7 +72,6 @@ a.ghost{color:inherit; text-decoration:none; display:inline-flex; align-items:ce
 .bar i{display:block; height:100%; width:0; background:var(--accent,var(--blue)); transition:width .3s ease}
 
 /* stage */
-main{display:flex; flex-direction:column; overflow-y:auto; min-height:0}
 .slide{display:none; --accent:var(--blue); --accent-soft:var(--blue-soft)}
 .slide[data-lesson="1"]{--accent:var(--blue); --accent-soft:var(--blue-soft)}
 .slide[data-lesson="2"]{--accent:var(--green); --accent-soft:var(--green-soft)}
@@ -77,39 +79,45 @@ main{display:flex; flex-direction:column; overflow-y:auto; min-height:0}
 .slide[data-lesson="4"]{--accent:var(--teal); --accent-soft:var(--teal-soft)}
 .slide[data-lesson="5"]{--accent:var(--violet); --accent-soft:var(--violet-soft)}
 
-.slide.active{display:flex; flex-direction:column; gap:.8em; margin:auto; width:100%; max-width:76em; padding-block:1.1em; animation:rise .35s ease both}
-@keyframes rise{from{opacity:0; transform:translateY(.4em)} to{opacity:1; transform:none}}
+.slide.active{display:flex; flex:none; flex-direction:column; gap:.58em; margin:auto 0; margin-inline:auto; width:100%; max-width:78em; padding-block:.65em; animation:rise .22s ease both}
+@keyframes rise{from{opacity:0} to{opacity:1}}
+.measuring, .measuring *{transition:none!important; animation:none!important}
 @media (prefers-reduced-motion: reduce){.slide.active{animation:none} .bar i{transition:none}}
 
-.eyebrow{font:700 .85em/1 var(--f-body); letter-spacing:.12em; text-transform:uppercase; color:var(--accent)}
+.eyebrow{font:800 .8em/1 var(--f-body); letter-spacing:.12em; text-transform:uppercase; color:var(--accent)}
 h1,h2,h3{font-family:var(--f-display); margin:0; text-wrap:balance; line-height:1.1}
-h1{font-size:2.8em; font-weight:800}
-h2{font-size:2.05em; font-weight:800}
-h3{font-size:1.18em; font-weight:800; color:var(--accent)}
+h1{font-size:2.55em; font-weight:800}
+h2{font-size:1.88em; font-weight:800}
+h3{font-size:1.14em; font-weight:800; color:var(--accent)}
+p{margin:0}
+b,strong{font-weight:800}
 
-.lead{font-size:1.15em; color:var(--muted); max-width:44em}
-.def{border-left:4px solid var(--pink); background:var(--pink-soft); padding:.7em 1em; border-radius:0 .6em .6em 0; margin:0; font-weight:600}
-.def small{display:block; font:800 .75em/1 var(--f-body); letter-spacing:.1em; text-transform:uppercase; color:var(--pink); margin-bottom:.35em}
-.note{background:var(--accent-soft); border-left:4px solid var(--accent); padding:.65em .95em; border-radius:0 .5em .5em 0; margin:0}
+.lead{font-size:1.08em; font-weight:600; color:var(--muted); max-width:48em}
+.def{border-left:5px solid var(--pink); background:var(--pink-soft); padding:.62em .95em; border-radius:0 .55em .55em 0; margin:0; font-weight:700}
+.def small{display:block; font:800 .72em/1 var(--f-body); letter-spacing:.1em; text-transform:uppercase; color:var(--pink); margin-bottom:.3em}
+.note{background:var(--accent-soft); border-left:5px solid var(--accent); padding:.55em .9em; border-radius:0 .5em .5em 0; margin:0; font-weight:700}
 
-.grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,20em),1fr)); gap:.75em}
-.grid3{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr)); gap:.7em}
-.grid4{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10.5em),1fr)); gap:.65em}
+.grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr)); gap:.65em}
+.grid3{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr)); gap:.6em}
+.grid4{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10.5em),1fr)); gap:.55em}
 
-.box{background:var(--panel); border:1px solid var(--line); border-radius:.6em; padding:.8em 1em}
+.box{background:var(--panel); border:2px solid var(--line); border-radius:.6em; padding:.7em .9em}
 .box.hi{border-color:var(--accent); background:var(--accent-soft)}
+.box p,.box ul{margin:.32em 0 0; font-size:.94em; font-weight:600}
 
 .chips{display:flex; flex-wrap:wrap; gap:.4em}
-.tag{background:var(--accent-soft); color:var(--accent); border-radius:.4em; padding:.2em .65em; font-weight:700; font-size:.9em}
+.tag{background:var(--accent-soft); color:var(--accent); border-radius:.4em; padding:.2em .65em; font-weight:800; font-size:.9em}
 
 .scroll{overflow-x:auto}
 table{border-collapse:collapse; width:100%; background:var(--panel); border-radius:.5em; overflow:hidden}
-th,td{border:1px solid var(--line); padding:.42em .75em; text-align:left; vertical-align:top; font-size:.92em}
-th{background:var(--panel-2); font-weight:700; color:var(--fg)}
+th,td{border:1.5px solid var(--line); padding:.4em .72em; text-align:left; vertical-align:top; font-size:.92em; font-weight:600}
+th{background:var(--accent); color:var(--on-accent); font-family:var(--f-display); font-weight:800}
+td:first-child{font-weight:800}
 tr.hirow td{background:var(--accent-soft); font-weight:700}
 
-.lessons{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15.5em),1fr)); gap:.85em; margin-top:.4em}
-.card{display:flex; flex-direction:column; gap:.4em; padding:.95em 1.1em; border-radius:.7em; border:2px solid var(--line); background:var(--panel); text-align:left; transition:all .15s}
+.lessons{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr)); gap:.7em; margin-top:.3em}
+.card{display:flex; flex-direction:column; gap:.35em; padding:.75em .95em; border-radius:.65em; border:2px solid var(--line); background:var(--panel); text-align:left; transition:transform .15s, border-color .15s, box-shadow .15s, background-color .15s}
+.card p{font-weight:600}
 .card:hover{border-color:var(--accent); transform:translateY(-2px); box-shadow:0 8px 18px rgba(15,27,58,.08)}
 .card.a{border-color:var(--blue)}
 .card.b{border-color:var(--green)}
@@ -118,27 +126,31 @@ tr.hirow td{background:var(--accent-soft); font-weight:700}
 .card.e{border-color:var(--violet)}
 
 /* MCQ */
-.slide.mcq{gap:.85em}
-.q-tag{font:800 .82em/1 var(--f-body); letter-spacing:.12em; text-transform:uppercase; color:var(--accent)}
-.q-text{font:800 2.2em/1.15 var(--f-display); text-wrap:balance; margin:0}
-.opts{display:grid; gap:.55em; margin-top:.2em}
-@media (min-width:900px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.opt{display:flex; align-items:center; gap:.75em; background:var(--panel); border:2px solid var(--line); border-radius:.6em; padding:.55em .85em; text-align:left; font-weight:600; font-size:1.35em; width:100%; line-height:1.25; transition:all .15s}
+.slide.mcq{gap:.52em}
+.q-tag{font:800 .78em/1 var(--f-body); letter-spacing:.12em; text-transform:uppercase; color:var(--accent)}
+.q-text{font:800 1.6em/1.15 var(--f-display); text-wrap:balance; margin:0}
+.opts{display:grid; gap:.48em; margin-top:.15em}
+@media (min-width:860px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.opt{display:flex; align-items:center; gap:.65em; background:var(--panel); border:2px solid var(--line); border-radius:.55em; padding:.5em .78em; text-align:left; font-weight:700; font-size:1.06em; width:100%; line-height:1.25; transition:transform .14s, border-color .14s, background-color .14s, opacity .14s}
 .opt:hover:not(:disabled){border-color:var(--accent); background:var(--panel-2); transform:translateY(-1px)}
-.opt .k{flex:none; display:grid; place-items:center; width:1.7em; height:1.7em; border-radius:.35em; background:var(--panel-2); font:800 .9em/1 var(--f-display); color:var(--muted)}
+.opt .k{flex:none; display:grid; place-items:center; width:1.65em; height:1.65em; border-radius:.35em; background:var(--panel-2); font:800 .92em/1 var(--f-display); color:var(--muted)}
 .opt.correct{background:var(--ok-soft); border-color:var(--ok); color:var(--ok)}
 .opt.correct .k{background:var(--ok); color:#fff}
 .opt.wrong{background:var(--bad-soft); border-color:var(--bad); color:var(--bad)}
 .opt.wrong .k{background:var(--bad); color:#fff}
-.opt.dim{opacity:.45}
-.explain{padding:.6em 1em; border-radius:.5em; font-size:1.18em; display:flex; flex-direction:column; gap:.25em}
-.explain.good{background:var(--ok-soft); border-left:4px solid var(--ok); color:var(--ok)}
-.explain.bad{background:var(--bad-soft); border-left:4px solid var(--bad); color:var(--bad)}
-.explain b{font-size:1.05em}
+.opt.dim{opacity:.48}
+.explain{padding:.48em .88em; border-radius:.5em; font-size:.98em; font-weight:600; line-height:1.3; display:flex; flex-direction:column; gap:.18em}
+.explain.good{background:var(--ok-soft); border-left:5px solid var(--ok); color:var(--ok)}
+.explain.bad{background:var(--bad-soft); border-left:5px solid var(--bad); color:var(--bad)}
+.explain b{font-size:1.02em; font-weight:800}
+.slide.mcq.compact{gap:.38em; padding-block:.4em}
+.slide.mcq.compact .q-text{font-size:1.35em}
+.slide.mcq.compact .opt{font-size:.96em; padding:.4em .68em}
+.slide.mcq.compact .explain{font-size:.88em; padding:.38em .75em}
 
 /* Diagram components */
-.diagram-flow{display:flex; align-items:center; justify-content:center; gap:.6em; flex-wrap:wrap; padding:1em 0}
-.flow-step{background:var(--panel); border:2px solid var(--accent); border-radius:.6em; padding:.7em 1.1em; text-align:center; font-weight:700; box-shadow:0 3px 8px rgba(15,27,58,.05)}
+.diagram-flow{display:flex; align-items:center; justify-content:center; gap:.55em; flex-wrap:wrap; padding:.5em 0}
+.flow-step{background:var(--panel); border:2px solid var(--accent); border-radius:.55em; padding:.55em .9em; text-align:center; font-weight:800; box-shadow:0 3px 8px rgba(15,27,58,.05)}
 .flow-arrow{font-size:1.6em; color:var(--accent); font-weight:800}
 
 /* TOC */
@@ -1224,6 +1236,7 @@ kbd{background:var(--panel-2); border:1px solid var(--line); border-radius:.3em;
     ex.appendChild(h); ex.appendChild(p);
     ex.hidden = false;
     s.querySelector(".reset").hidden = false;
+    fitSlide();
   }
 
   function reset(s){
@@ -1231,6 +1244,7 @@ kbd{background:var(--panel-2); border:1px solid var(--line); border-radius:.3em;
     s.querySelectorAll(".opt").forEach(function(b){ b.disabled = false; b.className = "opt"; });
     s.querySelector(".explain").hidden = true;
     s.querySelector(".reset").hidden = true;
+    fitSlide();
   }
 
   slides.forEach(function(s){ if (s.dataset.q) buildMcq(s, s.dataset.q); });
@@ -1238,43 +1252,56 @@ kbd{background:var(--panel-2); border:1px solid var(--line); border-radius:.3em;
   function reserveAnswer(s){
     if (!s.dataset.q || s._done) return function(){};
     var ex = s.querySelector(".explain"), rs = s.querySelector(".reset");
-    var h0 = ex.hidden, r0 = rs.hidden, html0 = ex.innerHTML;
-    ex.innerHTML = "<b>Not quite. The answer is A.</b><span></span>";
+    var h0 = ex.hidden, r0 = rs.hidden, html0 = ex.innerHTML, cls0 = ex.className;
+    ex.className = "explain bad";
+    ex.innerHTML = "<b>✗ Not quite. The correct answer is D.</b><span></span>";
     ex.lastChild.textContent = MCQ[s.dataset.q].e;
     ex.hidden = false; rs.hidden = false;
-    return function(){ ex.hidden = h0; rs.hidden = r0; ex.innerHTML = html0; };
+    return function(){ ex.hidden = h0; rs.hidden = r0; ex.innerHTML = html0; ex.className = cls0; };
   }
 
   function fitSlide(){
     var s = slides[cur];
     if (!s) return;
+    s.classList.remove("compact");
     if (window.innerWidth <= 768) {
       s.style.fontSize = "";
       return;
     }
+    s.classList.add("measuring");
     var base = parseFloat(getComputedStyle(document.body).fontSize) || 20;
-    var lo = Math.max(11, base * 0.45), hi = base * 1.85;
+    var hi = Math.max(24, base * 1.65);
     var restore = reserveAnswer(s);
     function fits(px){
       s.style.fontSize = px + "px";
-      if (s.offsetHeight > main.clientHeight + 1) return false;
-      if (s.scrollWidth > s.clientWidth + 1) return false;
+      var rect = s.getBoundingClientRect();
+      if (rect.height > main.clientHeight - 4) return false;
+      if (main.scrollHeight > main.clientHeight) return false;
+      if (s.scrollWidth > s.clientWidth) return false;
       var sc = s.querySelectorAll(".scroll, .code");
       for (var k = 0; k < sc.length; k++) if (sc[k].scrollWidth > sc[k].clientWidth + 1) return false;
       return true;
     }
-    var best;
-    if (fits(hi)) best = hi;
-    else if (!fits(lo)) best = lo;
-    else {
-      for (var n = 0; n < 12; n++) {
-        var mid = (lo + hi) / 2;
-        if (fits(mid)) lo = mid; else hi = mid;
+    function solveRange(minPx, maxPx){
+      if (fits(maxPx)) return maxPx;
+      if (!fits(minPx)) return -1;
+      var a = minPx, b = maxPx;
+      for (var n = 0; n < 14; n++){
+        var mid = (a + b) / 2;
+        if (fits(mid)) a = mid; else b = mid;
       }
-      best = lo;
+      return Math.floor(a * 10) / 10;
     }
+    var best = solveRange(16, hi);
+    if (best < 0 && s.classList.contains("mcq")){
+      s.classList.add("compact");
+      best = solveRange(15.5, hi);
+    }
+    if (best < 0) best = solveRange(11.5, 16);
+    if (best < 0) best = 11.5;
     s.style.fontSize = best + "px";
     restore();
+    s.classList.remove("measuring");
   }
 
   var fitTimer = null;
