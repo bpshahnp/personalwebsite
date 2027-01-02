@@ -21,6 +21,7 @@ const safeFileName = (str, fallback = "Exam") => {
   return cleaned || fallback;
 };
 const isLegacyNepaliFont = s => s && /Preeti|Kantipur|Fontasy|Sagarmatha/i.test(s.font || "");
+const ic = (name, cls = "ui-ico") => `<svg class="${cls}" aria-hidden="true"><use href="#ic-${name}"></use></svg>`;
 
 function preetiToUnicode(input) {
   if (!input) return "";
@@ -392,8 +393,8 @@ function renderList() {
         <div class="qc-actions">
           <button class="btn btn-sm" data-act="up" data-i="${i}" title="Move Up" ${i === 0 ? "disabled" : ""}>↑</button>
           <button class="btn btn-sm" data-act="down" data-i="${i}" title="Move Down" ${i === qs.length - 1 ? "disabled" : ""}>↓</button>
-          <button class="btn btn-sm" data-act="dup" data-i="${i}" title="Duplicate">📋</button>
-          <button class="btn btn-sm btn-danger" data-act="del" data-i="${i}" title="Delete">🗑️</button>
+          <button class="btn btn-sm" data-act="dup" data-i="${i}" title="Duplicate">${ic("copy")}</button>
+          <button class="btn btn-sm btn-danger" data-act="del" data-i="${i}" title="Delete">${ic("trash")}</button>
         </div>
       </div>
       <div class="qc-body">
@@ -426,9 +427,9 @@ function renderList() {
           </div>
 
           <div style="display:flex;gap:4px">
-            <label class="btn btn-sm">📷 Image<input type="file" accept="image/*" data-img="${i}" hidden></label>
-            <button class="btn btn-sm" data-plot="${i}">📈 Plot</button>
-            <button class="btn btn-sm" data-shape="${i}">📐 Shapes</button>
+            <label class="btn btn-sm">${ic("image")} Image<input type="file" accept="image/*" data-img="${i}" hidden></label>
+            <button class="btn btn-sm" data-plot="${i}">${ic("chart")} Plot</button>
+            <button class="btn btn-sm" data-shape="${i}">${ic("shapes")} Shapes</button>
           </div>
         </div>
 
@@ -1254,7 +1255,7 @@ function preview() {
   const isTeacher = s.mode === "teacher";
   const tag = $("preview-mode-tag");
   if (tag) {
-    tag.textContent = isTeacher ? "👨‍🏫 Teacher Master Copy" : "🎓 Student Copy";
+    tag.textContent = isTeacher ? "Teacher Master Copy" : "Student Copy";
     tag.classList.toggle("is-teacher", isTeacher);
   }
   const btnStudent = $("btn-mode-student");
@@ -1267,7 +1268,7 @@ function preview() {
     const iconEl = $("mode-fab-icon");
     const labelEl = $("mode-fab-label");
     if (iconEl && labelEl) {
-      iconEl.textContent = isTeacher ? "👨‍🏫" : "🎓";
+      iconEl.innerHTML = ic(isTeacher ? "check-sq" : "user");
       labelEl.textContent = isTeacher ? "Teacher View" : "Student View";
     }
   }
@@ -1691,8 +1692,9 @@ async function buildPdfBlob() {
 async function downloadPDF() {
   const fab = $("btn-top-print");
   const bpdfBtn = $("bpdf");
+  const origPdfHtml = bpdfBtn ? bpdfBtn.innerHTML : "";
   if (fab) { fab.style.opacity = "0.45"; fab.style.pointerEvents = "none"; }
-  if (bpdfBtn) { bpdfBtn.disabled = true; bpdfBtn.textContent = "\u23f3 Generating\u2026"; }
+  if (bpdfBtn) { bpdfBtn.disabled = true; bpdfBtn.textContent = "Generating\u2026"; }
 
   try {
     const { blob, filename } = await buildPdfBlob();
@@ -1710,7 +1712,7 @@ async function downloadPDF() {
     window.print();
   } finally {
     if (fab) { fab.style.opacity = ""; fab.style.pointerEvents = ""; }
-    if (bpdfBtn) { bpdfBtn.disabled = false; bpdfBtn.textContent = "\ud83d\udcd1 Save as PDF"; }
+    if (bpdfBtn) { bpdfBtn.disabled = false; bpdfBtn.innerHTML = origPdfHtml; }
   }
 }
 
@@ -2173,8 +2175,9 @@ async function buildDocxBlob() {
 
 $("bdoc").onclick = async () => {
   const btn = $("bdoc");
+  const origHtml = btn.innerHTML;
   btn.disabled = true;
-  btn.textContent = "Generating Word Document...";
+  btn.textContent = "Generating…";
 
   try {
     const { blob, filename } = await buildDocxBlob();
@@ -2188,7 +2191,7 @@ $("bdoc").onclick = async () => {
     alert("DOCX export error: " + err.message);
   } finally {
     btn.disabled = false;
-    btn.textContent = "📝 Word (.docx)";
+    btn.innerHTML = origHtml;
   }
 };
 
@@ -2802,7 +2805,7 @@ let shapeQ = 0;
 function openShapesModal(qIndex) {
   shapeQ = qIndex;
   const title = $("shapes-modal-title");
-  if (title) title.textContent = `📐 Insert Diagram into Question ${shapeQ + 1}`;
+  if (title) title.textContent = `Insert Diagram into Question ${shapeQ + 1}`;
   $("modal-shapes").showModal();
 }
 
@@ -3097,16 +3100,16 @@ async function renderLibrary() {
           <span style="font-size:11px;color:var(--mute)">${timeAgo(new Date(p.updatedAt))}</span>
         </div>
         <div class="paper-card-meta">
-          ${p.subject ? `<span>📘 ${esc(p.subject)}</span> •` : ''}
-          ${p.grade ? `<span>🏫 ${esc(p.grade)}</span> •` : ''}
-          <span>📝 ${p.qCount || 0} Qs</span> •
-          <span>🎯 ${p.totalMarks || 0} Marks</span>
+          ${p.subject ? `<span>${esc(p.subject)}</span> •` : ''}
+          ${p.grade ? `<span>${esc(p.grade)}</span> •` : ''}
+          <span>${p.qCount || 0} Qs</span> •
+          <span>${p.totalMarks || 0} Marks</span>
         </div>
         <div class="paper-card-actions">
-          ${!isActive ? `<button class="btn btn-sm btn-primary" data-load-paper="${p.id}">📂 Open</button>` : ''}
-          <button class="btn btn-sm" data-dup-paper="${p.id}" title="Duplicate this paper">📑 Duplicate</button>
-          <button class="btn btn-sm" data-dl-paper="${p.id}" title="Download .json file">💾 JSON</button>
-          ${allPapers.length > 1 ? `<button class="btn btn-sm btn-danger" data-del-paper="${p.id}" title="Delete paper">🗑️</button>` : ''}
+          ${!isActive ? `<button class="btn btn-sm btn-primary" data-load-paper="${p.id}">${ic("folder-open")} Open</button>` : ''}
+          <button class="btn btn-sm" data-dup-paper="${p.id}" title="Duplicate this paper">${ic("copy")} Duplicate</button>
+          <button class="btn btn-sm" data-dl-paper="${p.id}" title="Download .json file">${ic("save")} JSON</button>
+          ${allPapers.length > 1 ? `<button class="btn btn-sm btn-danger" data-del-paper="${p.id}" title="Delete paper">${ic("trash")}</button>` : ''}
         </div>
       </div>
     `;
@@ -3768,6 +3771,7 @@ try {
   async function runDriveAction({ btnId, statusId, busyText, idleText, task }) {
     const btn = $(btnId);
     const statusEl = $(statusId);
+    const origHtml = btn ? btn.innerHTML : "";
     if (btn) { btn.disabled = true; btn.textContent = busyText; }
     if (statusEl) statusEl.textContent = busyText;
     try {
@@ -3778,7 +3782,7 @@ try {
     } finally {
       if (btn) {
         btn.disabled = false;
-        if (idleText !== null) btn.textContent = idleText;
+        if (idleText !== null) btn.innerHTML = idleText || origHtml;
       }
     }
   }
@@ -3850,7 +3854,7 @@ try {
       btnId: "btn-drive-save-json",
       statusId: "drive-library-status",
       busyText: "Saving to Drive…",
-      idleText: "☁️ Save Paper to Drive",
+      idleText: undefined,
       task: async () => {
         const { blob, filename } = currentPaperJsonBlob();
         const result = await uploadToGoogleDrive({ blob, filename, mimeType: "application/json" });
@@ -3868,7 +3872,7 @@ try {
       btnId: "btn-drive-list-json",
       statusId: "drive-library-status",
       busyText: "Loading Drive files…",
-      idleText: "📂 Open from Drive",
+      idleText: undefined,
       task: async () => {
         const files = await refreshDriveFilesList();
         $("drive-library-status").textContent = `Loaded ${files.length} paper file${files.length === 1 ? "" : "s"} from Drive (${DRIVE_FOLDER_NAME}).`;
@@ -3881,7 +3885,7 @@ try {
       btnId: "btn-drive-backup-all",
       statusId: "drive-library-status",
       busyText: "Backing up all…",
-      idleText: "🗄️ Backup All",
+      idleText: undefined,
       task: async () => {
         const all = await Storage.getAllPapers();
         const backup = {
@@ -3967,7 +3971,7 @@ try {
       btnId: "btn-drive-pdf",
       statusId: "drive-export-status",
       busyText: "Generating & uploading PDF…",
-      idleText: "☁️ PDF to Drive",
+      idleText: undefined,
       task: async () => {
         const { blob, filename } = await buildPdfBlob();
         const result = await uploadToGoogleDrive({ blob, filename, mimeType: "application/pdf" });
@@ -3982,7 +3986,7 @@ try {
       btnId: "btn-drive-docx",
       statusId: "drive-export-status",
       busyText: "Generating & uploading Word…",
-      idleText: "☁️ Word to Drive",
+      idleText: undefined,
       task: async () => {
         const { blob, filename } = await buildDocxBlob();
         const docxMime = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
@@ -3998,7 +4002,7 @@ try {
       btnId: "btn-drive-json-export",
       statusId: "drive-export-status",
       busyText: "Uploading JSON…",
-      idleText: "☁️ JSON to Drive",
+      idleText: undefined,
       task: async () => {
         const { blob, filename } = currentPaperJsonBlob();
         const result = await uploadToGoogleDrive({ blob, filename, mimeType: "application/json" });

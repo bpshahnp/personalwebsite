@@ -1857,9 +1857,41 @@ dialog::backdrop {
   transform: translateY(0);
 }
 
-/* =========================================================================
-   Reorganized Studio UI Components
-   ========================================================================= */
+/* Reorganized Studio UI Components */
+.ui-ico {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: inline-block;
+  vertical-align: -2px;
+}
+.ui-ico-sm {
+  width: 12.5px;
+  height: 12.5px;
+}
+.tab-ico svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sidebar-mode-icon svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .brand-actions {
   display: flex;
   align-items: center;
@@ -1883,7 +1915,10 @@ dialog::backdrop {
   background: var(--primary-light);
 }
 .tab-ico {
-  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 18px;
   line-height: 1;
 }
 .tab-lbl {
