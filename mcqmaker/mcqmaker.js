@@ -459,14 +459,25 @@ $("qsearch").addEventListener("input", e => {
   renderList();
 });
 
-// Expand/Collapse All
+// Expand/Collapse All & Symbols Drawer Toggle
 let allCollapsed = false;
 $("btn-expand-all").onclick = () => {
   allCollapsed = !allCollapsed;
   document.querySelectorAll(".qc").forEach(el => {
     el.classList.toggle("collapsed", allCollapsed);
   });
+  $("btn-expand-all").textContent = allCollapsed ? "Expand" : "Collapse";
 };
+const symBtn = $("btn-toggle-symbols");
+const symWrap = $("math-toolbar-wrap");
+if (symBtn && symWrap) {
+  symBtn.onclick = () => {
+    const open = symWrap.hidden;
+    symWrap.hidden = !open;
+    symBtn.setAttribute("aria-expanded", String(open));
+    symBtn.classList.toggle("active", open);
+  };
+}
 
 // Delegated inputs inside questions list
 $("list").addEventListener("input", e => {
@@ -1238,7 +1249,7 @@ function preview() {
   const tag = $("preview-mode-tag");
   if (tag) {
     tag.textContent = isTeacher ? "👨‍🏫 Teacher Master Copy" : "🎓 Student Copy";
-    tag.style.background = isTeacher ? "var(--success)" : "rgba(255,255,255,0.1)";
+    tag.classList.toggle("is-teacher", isTeacher);
   }
   const btnStudent = $("btn-mode-student");
   const btnTeacher = $("btn-mode-teacher");
@@ -3556,15 +3567,24 @@ try {
   const setDriveAuthUI = () => {
     const statusEl = $("drive-auth-status");
     const btn = $("btn-drive-connect");
-    if (!statusEl || !btn) return;
-    if (driveAccessToken && Date.now() < driveTokenExpiresAt) {
-      statusEl.textContent = driveUserEmail ? `Connected: ${driveUserEmail}` : "Connected to Google Drive";
-      statusEl.classList.add("is-connected");
-      btn.textContent = "Disconnect";
-    } else {
-      statusEl.textContent = "Not connected to Google Drive";
-      statusEl.classList.remove("is-connected");
-      btn.textContent = "Connect";
+    const exportBadge = $("drive-export-auth-badge");
+    const connected = Boolean(driveAccessToken && Date.now() < driveTokenExpiresAt);
+    if (statusEl && btn) {
+      if (connected) {
+        statusEl.textContent = driveUserEmail ? `Connected: ${driveUserEmail}` : "Connected to Google Drive";
+        statusEl.classList.add("is-connected");
+        btn.textContent = "Disconnect";
+      } else {
+        statusEl.textContent = "Not connected to Google Drive";
+        statusEl.classList.remove("is-connected");
+        btn.textContent = "Connect";
+      }
+    }
+    if (exportBadge) {
+      exportBadge.textContent = connected
+        ? (driveUserEmail ? `Connected (${driveUserEmail})` : "Connected")
+        : "Not connected";
+      exportBadge.classList.toggle("is-connected", connected);
     }
   };
 

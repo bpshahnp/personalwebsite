@@ -103,17 +103,13 @@ if (!window.docx) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="mcqmaker.css?v=2.3">
+<link rel="stylesheet" href="mcqmaker.css?v=2.5">
 <style>
-/* Remove the static bar above the MCQ page completely */
-.preview-toolbar {
-  display: none !important;
-}
-
-/* Unified Frosted Glass Design System */
+/* Unified Frosted Glass FABs & Preview HUD */
 .preview-print-fab,
-.zoom-fab {
-  background: rgba(15, 23, 42, 0.85) !important;
+.zoom-fab,
+.preview-hud {
+  background: rgba(15, 23, 42, 0.86) !important;
   backdrop-filter: blur(12px) !important;
   -webkit-backdrop-filter: blur(12px) !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
@@ -251,6 +247,7 @@ if (!window.docx) {
 @media print {
   .preview-mode-fab,
   .preview-print-fab,
+  .preview-hud,
   .zoom-fab,
   .pl,
   .preview-toolbar,
@@ -290,18 +287,19 @@ if (!window.docx) {
 <aside>
   <div class="brand">
     <div class="brand-title">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
         <polyline points="14 2 14 8 20 8"></polyline>
         <line x1="16" y1="13" x2="8" y2="13"></line>
         <line x1="16" y1="17" x2="8" y2="17"></line>
         <polyline points="10 9 9 9 8 9"></polyline>
       </svg>
-      MCQ Paper Maker
+      <span>MCQ Paper Maker</span>
+      <span class="brand-badge">Pro</span>
     </div>
-    <div style="display:flex;align-items:center;gap:6px">
-      <button class="btn btn-sm" id="btn-quick-library" title="Open Saved Papers Library">📁 Library</button>
-      <div class="brand-badge">Pro Suite</div>
+    <div class="brand-actions">
+      <button class="btn btn-sm" id="btn-quick-library" hidden aria-hidden="true">📁 Library</button>
+      <a href="../index.html" class="brand-home-link" title="Back to B. Prasad Shah Home">← Site</a>
     </div>
   </div>
 
@@ -310,247 +308,274 @@ if (!window.docx) {
     <div class="sidebar-mode-toggle" role="group" aria-label="Paper View Mode">
       <button type="button" class="sidebar-mode-btn active" id="btn-mode-student" data-mode="student" title="Student Question Paper (blank answers for exam)">
         <span class="sidebar-mode-icon">🎓</span>
-        <span class="sidebar-mode-text">Student View</span>
+        <span class="sidebar-mode-text">Student Copy</span>
       </button>
       <button type="button" class="sidebar-mode-btn" id="btn-mode-teacher" data-mode="teacher" title="Teacher Master Copy (answers highlighted with green ticks)">
         <span class="sidebar-mode-icon">👨‍🏫</span>
-        <span class="sidebar-mode-text">Teacher View</span>
+        <span class="sidebar-mode-text">Teacher Key</span>
       </button>
     </div>
   </div>
 
-  <div class="tabs">
-    <button class="tab-btn active" data-tab="library">📁 Library (<span id="lib-count-badge">0</span>)</button>
-    <button class="tab-btn" data-tab="setup">⚙️ Setup</button>
-    <button class="tab-btn" data-tab="questions">📝 Questions (<span id="qcount">0</span>)</button>
-    <button class="tab-btn" data-tab="import">📥 Import</button>
-    <button class="tab-btn" data-tab="export">🖨️ Export</button>
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="library" role="tab">
+      <span class="tab-ico">📁</span>
+      <span class="tab-lbl">Papers <span class="tab-pill" id="lib-count-badge">0</span></span>
+    </button>
+    <button class="tab-btn" data-tab="setup" role="tab">
+      <span class="tab-ico">⚙️</span>
+      <span class="tab-lbl">Setup</span>
+    </button>
+    <button class="tab-btn" data-tab="questions" role="tab">
+      <span class="tab-ico">📝</span>
+      <span class="tab-lbl">Questions <span class="tab-pill" id="qcount">0</span></span>
+    </button>
+    <button class="tab-btn" data-tab="import" role="tab">
+      <span class="tab-ico">📥</span>
+      <span class="tab-lbl">Import</span>
+    </button>
+    <button class="tab-btn" data-tab="export" role="tab">
+      <span class="tab-ico">🖨️</span>
+      <span class="tab-lbl">Export</span>
+    </button>
   </div>
 
-  <!-- Tab 0: Saved Papers Library & Storage -->
+  <!-- Tab 0: Papers Library & Cloud Sync -->
   <div class="tab-pane active" id="tab-library">
-    <div style="display:flex;gap:6px;margin-bottom:12px">
-      <button class="btn btn-primary" id="btn-new-paper" style="flex:1">➕ New Blank Paper</button>
-      <button class="btn" id="btn-save-as-copy" title="Save a copy of current paper">📑 Save as Copy</button>
-    </div>
-
     <!-- Active Paper Card -->
     <div class="active-paper-box" id="active-paper-indicator">
-      <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:var(--primary);letter-spacing:0.5px">Currently Editing:</div>
-      <div style="font-size:14px;font-weight:700;color:var(--ink);margin:2px 0" id="active-paper-title-display">Untitled Paper</div>
-      <div style="font-size:11.5px;color:var(--mute)" id="active-paper-meta-display">0 Questions • Auto-saving active</div>
+      <div class="active-paper-head">
+        <div>
+          <div class="active-kicker">Currently Editing</div>
+          <div class="active-paper-name" id="active-paper-title-display">Untitled Paper</div>
+          <div class="active-paper-meta" id="active-paper-meta-display">0 Questions • Auto-saving active</div>
+        </div>
+      </div>
+      <div class="btn-group" style="margin-top:10px">
+        <button class="btn btn-primary btn-sm" id="btn-new-paper" style="flex:1">➕ New Paper</button>
+        <button class="btn btn-sm" id="btn-save-as-copy" style="flex:1" title="Save a copy of current paper">📑 Save Copy</button>
+      </div>
     </div>
 
-    <div class="section-hdr">Saved Papers (<span id="lib-count">0</span>)</div>
-    <div class="search-bar" style="margin-bottom:8px">
-      <input type="text" id="lib-search" placeholder="🔍 Search saved papers...">
+    <div class="panel-card">
+      <div class="section-hdr" style="margin-top:0">
+        <span>Saved Papers (<span id="lib-count">0</span>)</span>
+      </div>
+      <div class="search-bar" style="margin-bottom:8px">
+        <input type="text" id="lib-search" placeholder="🔍 Search saved papers...">
+      </div>
+      <div id="library-list"></div>
+      <div class="panel-divider"></div>
+      <div class="storage-meta">
+        <span id="storage-usage-label">Storage: Calculating...</span>
+      </div>
+      <div class="btn-group" style="margin-top:6px">
+        <button class="btn btn-sm" id="btn-backup-library" style="flex:1">📥 Backup All</button>
+        <label class="btn btn-sm" style="flex:1">📤 Restore<input type="file" id="input-restore-library" accept=".json,application/json" hidden></label>
+      </div>
     </div>
 
-    <div id="library-list" style="margin-bottom:14px"></div>
-
-    <div class="section-hdr">Storage Backup &amp; Info</div>
-    <div class="field" style="font-size:11.5px;color:var(--mute);margin-bottom:8px">
-      <span id="storage-usage-label">Storage: Calculating...</span>
-    </div>
-    <div class="btn-group" style="margin-bottom:14px">
-      <button class="btn btn-sm" id="btn-backup-library">📥 Export All Papers (.json)</button>
-      <label class="btn btn-sm">📤 Restore All Papers<input type="file" id="input-restore-library" accept=".json,application/json" hidden></label>
-    </div>
-
-    <div class="section-hdr">☁️ Google Drive Cloud Sync</div>
-    <div class="drive-sync-box">
+    <div class="panel-card drive-card">
       <div class="drive-status-row">
-        <span id="drive-auth-status" class="drive-status-text">Not connected to Google Drive</span>
+        <span class="section-hdr" style="margin:0">☁️ Google Drive Sync</span>
         <button type="button" class="btn btn-sm" id="btn-drive-connect">Connect</button>
       </div>
+      <div id="drive-auth-status" class="drive-status-text" style="margin-top:4px">Not connected to Google Drive</div>
       <div class="btn-group" style="margin-top:8px">
-        <button type="button" class="btn btn-sm btn-primary" id="btn-drive-save-json">☁️ Save Paper to Drive</button>
-        <button type="button" class="btn btn-sm" id="btn-drive-list-json">📂 Open from Drive</button>
-        <button type="button" class="btn btn-sm" id="btn-drive-backup-all">🗄️ Backup All</button>
+        <button type="button" class="btn btn-sm btn-primary" id="btn-drive-save-json" style="flex:1">☁️ Save</button>
+        <button type="button" class="btn btn-sm" id="btn-drive-list-json" style="flex:1">📂 Open</button>
+        <button type="button" class="btn btn-sm" id="btn-drive-backup-all" style="flex:1">🗄️ Backup All</button>
       </div>
       <div id="drive-library-status" class="drive-note"></div>
       <div id="drive-files-list" class="drive-files-list"></div>
     </div>
   </div>
 
-  <!-- Tab 1: Setup -->
+  <!-- Tab 1: Exam Setup & Typography -->
   <div class="tab-pane" id="tab-setup">
-    <div class="section-hdr">Exam Header Information</div>
-    <div class="field">
-      <label>Institution / School / University Name</label>
-      <input type="text" id="inst" value="Springfield High School" placeholder="e.g. Apex International College">
-    </div>
-    <div class="field-row">
-      <div>
-        <label>Exam Title</label>
-        <input type="text" id="title" value="Terminal Examination 2026">
+    <details class="setup-card" open>
+      <summary class="setup-card-hdr">🏫 Exam Header &amp; Candidate Info</summary>
+      <div class="setup-card-body">
+        <div class="field">
+          <label>Institution / School Name</label>
+          <input type="text" id="inst" value="Springfield High School" placeholder="e.g. Apex International College">
+        </div>
+        <div class="field-row">
+          <div>
+            <label>Exam Title</label>
+            <input type="text" id="title" value="Terminal Examination 2026">
+          </div>
+          <div>
+            <label>Subject</label>
+            <input type="text" id="subject" value="Mathematics">
+          </div>
+        </div>
+        <div class="field-row-3">
+          <div>
+            <label>Grade / Class</label>
+            <input type="text" id="grade" value="Grade 10">
+          </div>
+          <div>
+            <label>Time Allowed</label>
+            <input type="text" id="time" value="45 Minutes">
+          </div>
+          <div>
+            <label>Full Marks</label>
+            <input type="text" id="marks" value="Auto">
+          </div>
+        </div>
+        <div class="field">
+          <label>General Instructions</label>
+          <textarea id="instructions" rows="2" placeholder="e.g. All questions are compulsory. Select the correct option.">All questions carry equal marks. Select the single best answer for each question.</textarea>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label>Student Header Fields</label>
+          <div class="check-group">
+            <label class="check-item"><input type="checkbox" id="hdr-name" checked> Name</label>
+            <label class="check-item"><input type="checkbox" id="hdr-roll" checked> Roll No</label>
+            <label class="check-item"><input type="checkbox" id="hdr-sec" checked> Section</label>
+            <label class="check-item"><input type="checkbox" id="hdr-date" checked> Date</label>
+          </div>
+        </div>
       </div>
-      <div>
-        <label>Subject</label>
-        <input type="text" id="subject" value="Mathematics">
-      </div>
-    </div>
-    <div class="field-row-3">
-      <div>
-        <label>Grade / Class</label>
-        <input type="text" id="grade" value="Grade 10">
-      </div>
-      <div>
-        <label>Time Allowed</label>
-        <input type="text" id="time" value="45 Minutes">
-      </div>
-      <div>
-        <label>Full Marks</label>
-        <input type="text" id="marks" value="Auto">
-      </div>
-    </div>
-    <div class="field">
-      <label>General Instructions</label>
-      <textarea id="instructions" rows="2" placeholder="e.g. All questions are compulsory. Select the correct option.">All questions carry equal marks. Select the single best answer for each question.</textarea>
-    </div>
+    </details>
 
-    <div class="field">
-      <label>Student Information Header Fields</label>
-      <div class="check-group">
-        <label class="check-item"><input type="checkbox" id="hdr-name" checked> Name</label>
-        <label class="check-item"><input type="checkbox" id="hdr-roll" checked> Roll No / ID</label>
-        <label class="check-item"><input type="checkbox" id="hdr-sec" checked> Section</label>
-        <label class="check-item"><input type="checkbox" id="hdr-date" checked> Date</label>
+    <details class="setup-card" open>
+      <summary class="setup-card-hdr">📐 Page Layout &amp; Grid</summary>
+      <div class="setup-card-body">
+        <div class="field-row">
+          <div>
+            <label>Paper Size</label>
+            <select id="size">
+              <option value="A4" selected>A4 (210 × 297 mm)</option>
+              <option value="Letter">Letter (8.5 × 11 in)</option>
+              <option value="Legal">Legal (8.5 × 14 in)</option>
+            </select>
+          </div>
+          <div>
+            <label>Orientation</label>
+            <select id="or">
+              <option value="p" selected>Portrait</option>
+              <option value="l">Landscape</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div>
+            <label>Page Margins</label>
+            <select id="margin">
+              <option value="tight">Tight (4 mm)</option>
+              <option value="compact" selected>Compact (6 mm)</option>
+              <option value="normal">Normal (10 mm)</option>
+              <option value="spacious">Spacious (14 mm)</option>
+              <option value="duplex">Duplex Safe (12/18 mm)</option>
+            </select>
+          </div>
+          <div>
+            <label>Columns (1-copy)</label>
+            <select id="cols">
+              <option value="1">1 Column</option>
+              <option value="2" selected>2 Columns</option>
+              <option value="3">3 Columns</option>
+              <option value="4">4 Columns</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row" style="margin-bottom:0">
+          <div>
+            <label>Copies Per Sheet</label>
+            <select id="copies">
+              <option value="1" selected>1 (Full Page)</option>
+              <option value="2">2 (Half Sheets)</option>
+              <option value="4">4 (Quarter Sheets)</option>
+            </select>
+          </div>
+          <div>
+            <label>Options Layout</label>
+            <select id="ol">
+              <option value="auto" selected>Auto (Balanced)</option>
+              <option value="row">1 × 4 Horizontal</option>
+              <option value="grid">2 × 2 Grid</option>
+              <option value="col">4 × 1 Stacked</option>
+            </select>
+          </div>
+        </div>
       </div>
-    </div>
+    </details>
 
-    <div class="section-hdr">Page &amp; Typography Settings</div>
-    <div class="field-row">
-      <div>
-        <label>Paper Size</label>
-        <select id="size">
-          <option value="A4" selected>A4 (210 × 297 mm)</option>
-          <option value="Letter">Letter (8.5 × 11 in)</option>
-          <option value="Legal">Legal (8.5 × 14 in)</option>
-        </select>
+    <details class="setup-card" open>
+      <summary class="setup-card-hdr">🔤 Fonts, Devanagari &amp; Answer Key</summary>
+      <div class="setup-card-body">
+        <div class="field-row">
+          <div>
+            <label>Font Family</label>
+            <select id="font">
+              <option value="Times New Roman, serif" selected>Times New Roman (Academic)</option>
+              <option value="Arial, sans-serif">Arial (Modern Clean)</option>
+              <option value="Georgia, serif">Georgia (Book Serif)</option>
+              <option value="system-ui, sans-serif">System UI (Neutral)</option>
+              <option value="'Noto Sans Devanagari', 'Kalimati', 'Mangal', sans-serif">Noto Sans Devanagari (नेपाली / देवनागरी)</option>
+              <option value="'Noto Serif Devanagari', 'Kokila', 'Mangal', serif">Noto Serif Devanagari (पुस्तक शैली)</option>
+              <option value="'Mangal', 'Kokila', 'Noto Sans Devanagari', sans-serif">Mangal / Kokila (Traditional Nepali)</option>
+              <option value="'Preeti', 'Kantipur', 'Fontasy Himali', sans-serif">Preeti (Legacy Nepali Font)</option>
+              <option value="'Kantipur', 'Preeti', 'Fontasy Himali', sans-serif">Kantipur (Legacy Nepali Font)</option>
+              <option value="'Fontasy Himali', 'Preeti', 'Sagarmatha', sans-serif">Fontasy Himali / Sagarmatha (Legacy Nepali)</option>
+            </select>
+          </div>
+          <div>
+            <label>Font Size (pt)</label>
+            <input type="number" id="fs" value="11" min="8" max="16" step="0.5">
+          </div>
+        </div>
+        <div class="field">
+          <label>Script &amp; Numbering (अङ्क र विकल्प)</label>
+          <select id="script">
+            <option value="en" selected>English — 1, 2, 3 / (A) (B) (C) (D)</option>
+            <option value="np-ka">Devanagari (Nepali) — १, २, ३ / (क) (ख) (ग) (घ)</option>
+            <option value="np-a">Devanagari (Sanskrit/Hindi) — १, २, ३ / (अ) (आ) (इ) (ई)</option>
+          </select>
+        </div>
+        <div class="field">
+          <button type="button" class="btn btn-sm" id="btn-convert-paper-unicode" style="width:100%" title="Convert Preeti / Kantipur / Sagarmatha text in Header and Questions into universal Unicode Devanagari">
+            🔄 Convert Preeti Paper → Unicode Devanagari
+          </button>
+        </div>
+        <div class="field-row" style="margin-bottom:0">
+          <div>
+            <label>Answer Key</label>
+            <select id="key-mode">
+              <option value="none" selected>🚫 Hide Key</option>
+              <option value="end">📄 End of Paper</option>
+              <option value="separate">📑 Separate Page</option>
+            </select>
+          </div>
+          <div>
+            <label>Exam Mode</label>
+            <select id="mode">
+              <option value="student" selected>🎓 Student Paper</option>
+              <option value="teacher">👨‍🏫 Teacher Key</option>
+            </select>
+          </div>
+        </div>
       </div>
-      <div>
-        <label>Orientation</label>
-        <select id="or">
-          <option value="p" selected>Portrait</option>
-          <option value="l">Landscape</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="field-row">
-      <div>
-        <label>Page Margins</label>
-        <select id="margin">
-          <option value="tight">Tight (4 mm)</option>
-          <option value="compact" selected>Compact (6 mm) - Recommended</option>
-          <option value="normal">Normal (10 mm)</option>
-          <option value="spacious">Spacious (14 mm)</option>
-          <option value="duplex">Duplex / Back-Print Safe (12 mm outer, 18 mm gutter)</option>
-        </select>
-      </div>
-      <div>
-        <label>Columns (1-copy mode)</label>
-        <select id="cols">
-          <option value="1">1 Column</option>
-          <option value="2" selected>2 Columns</option>
-          <option value="3">3 Columns</option>
-          <option value="4">4 Columns</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="field-row">
-      <div>
-        <label>Copies Per Sheet</label>
-        <select id="copies">
-          <option value="1" selected>1 (Full Page)</option>
-          <option value="2">2 (Half Sheets)</option>
-          <option value="4">4 (Quarter Sheets)</option>
-        </select>
-      </div>
-      <div>
-        <label>Default Options Layout</label>
-        <select id="ol">
-          <option value="auto" selected>Auto (Balanced based on option length)</option>
-          <option value="row">1 × 4 (Single Horizontal Row)</option>
-          <option value="grid">2 × 2 (Two Columns)</option>
-          <option value="col">4 × 1 (Stacked Vertically)</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="field-row">
-      <div>
-        <label>Paper Font Family</label>
-        <select id="font">
-          <option value="Times New Roman, serif" selected>Times New Roman (Academic)</option>
-          <option value="Arial, sans-serif">Arial (Modern Clean)</option>
-          <option value="Georgia, serif">Georgia (Book Serif)</option>
-          <option value="system-ui, sans-serif">System UI (Neutral)</option>
-          <option value="'Noto Sans Devanagari', 'Kalimati', 'Mangal', sans-serif">Noto Sans Devanagari (नेपाली / देवनागरी)</option>
-          <option value="'Noto Serif Devanagari', 'Kokila', 'Mangal', serif">Noto Serif Devanagari (पुस्तक शैली)</option>
-          <option value="'Mangal', 'Kokila', 'Noto Sans Devanagari', sans-serif">Mangal / Kokila (Traditional Nepali)</option>
-          <option value="'Preeti', 'Kantipur', 'Fontasy Himali', sans-serif">Preeti (Legacy Nepali Font)</option>
-          <option value="'Kantipur', 'Preeti', 'Fontasy Himali', sans-serif">Kantipur (Legacy Nepali Font)</option>
-          <option value="'Fontasy Himali', 'Preeti', 'Sagarmatha', sans-serif">Fontasy Himali / Sagarmatha (Legacy Nepali)</option>
-        </select>
-      </div>
-      <div>
-        <label>Base Font Size (pt)</label>
-        <input type="number" id="fs" value="11" min="8" max="16" step="0.5">
-      </div>
-    </div>
-
-    <div class="field">
-      <label>Paper Script &amp; Numbering (अङ्क र विकल्प शैली)</label>
-      <select id="script">
-        <option value="en" selected>English — 1, 2, 3 / (A) (B) (C) (D)</option>
-        <option value="np-ka">Devanagari (Nepali) — १, २, ३ / (क) (ख) (ग) (घ)</option>
-        <option value="np-a">Devanagari (Sanskrit/Hindi) — १, २, ३ / (अ) (आ) (इ) (ई)</option>
-      </select>
-    </div>
-    <div class="field">
-      <button type="button" class="btn btn-sm" id="btn-convert-paper-unicode" style="width:100%" title="Convert Preeti / Kantipur / Sagarmatha text in Header and Questions into universal Unicode Devanagari">
-        🔄 Convert Current Preeti Paper → Unicode Devanagari
-      </button>
-    </div>
-
-
-    <div class="section-hdr">Answer Key &amp; Paper Mode</div>
-    <div class="field-row">
-      <div>
-        <label>Answer Key</label>
-        <select id="key-mode">
-          <option value="none" selected>🚫 Hide Answer Key (Do Not Print)</option>
-          <option value="end">📄 Print at End of Paper</option>
-          <option value="separate">📑 Print on Separate Page</option>
-        </select>
-      </div>
-      <div>
-        <label>Exam Mode</label>
-        <select id="mode">
-          <option value="student" selected>🎓 Student Question Paper</option>
-          <option value="teacher">👨‍🏫 Teacher Master Copy</option>
-        </select>
-      </div>
-    </div>
+    </details>
   </div>
 
-  <!-- Tab 2: Questions Editor -->
+  <!-- Tab 2: Questions Studio -->
   <div class="tab-pane" id="tab-questions">
     <div class="questions-header-fixed">
-      <div class="search-bar">
+      <div class="search-bar" style="margin-bottom:0">
         <input type="text" id="qsearch" placeholder="🔍 Search questions...">
-        <button class="btn btn-sm" id="btn-expand-all" title="Expand or Collapse All">Toggle All</button>
+        <button class="btn btn-sm" id="btn-toggle-symbols" type="button" title="Show or hide Equations &amp; Devanagari Symbols palette" aria-expanded="false">∑ Symbols</button>
+        <button class="btn btn-sm" id="btn-expand-all" type="button" title="Expand or Collapse All">Collapse</button>
       </div>
 
-      <!-- Math & Equations Toolbar -->
-      <div class="math-toolbar">
+      <!-- Collapsible Math & Devanagari Toolbar (hidden by default for maximum editor space) -->
+      <div class="math-toolbar" id="math-toolbar-wrap" hidden style="margin-top:8px">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:4px">
-          <span style="font-size:11px;font-weight:700;color:var(--mute)">Equations &amp; Symbols Palette:</span>
+          <span style="font-size:11px;font-weight:700;color:var(--mute)">Insert Symbol:</span>
           <div class="palette-mode-toggle">
-            <button type="button" id="btn-mode-word" class="mode-toggle-btn active" title="Insert real Word-style symbols (clean, natural, no code)">📝 Word Symbols</button>
+            <button type="button" id="btn-mode-word" class="mode-toggle-btn active" title="Insert real Word-style symbols (clean, natural, no code)">📝 Symbol</button>
             <button type="button" id="btn-mode-latex" class="mode-toggle-btn" title="Insert LaTeX syntax ($...$) for complex formulas">⚡ LaTeX</button>
           </div>
         </div>
@@ -570,100 +595,112 @@ if (!window.docx) {
     </div>
 
     <div class="questions-scroll-body">
-      <!-- Question Cards List -->
       <div id="list"></div>
+    </div>
 
-      <div class="btn-group" style="margin-top:12px">
-        <button class="btn btn-primary" id="add">➕ Add Question</button>
-        <button class="btn" id="shq">🔀 Shuffle Questions</button>
-        <button class="btn" id="sho">🔀 Shuffle Options</button>
-        <button class="btn btn-danger btn-sm" id="clr">🗑️ Clear All</button>
+    <!-- Sticky Bottom Action Bar (always reachable regardless of list length) -->
+    <div class="questions-footer-fixed">
+      <button class="btn btn-primary btn-sm" id="add" style="flex:1">➕ Add Question</button>
+      <button class="btn btn-sm" id="shq" title="Shuffle question order">🔀 Qs</button>
+      <button class="btn btn-sm" id="sho" title="Shuffle option order">🔀 Opts</button>
+      <button class="btn btn-danger btn-sm" id="clr" title="Clear all questions">🗑️</button>
+    </div>
+  </div>
+
+  <!-- Tab 3: Import & Templates -->
+  <div class="tab-pane" id="tab-import">
+    <div class="panel-card">
+      <div class="section-hdr" style="margin-top:0">Paste or Upload Questions</div>
+      <div class="format-badges">
+        <span class="fmt-badge">1. / A–F / Answer:</span>
+        <span class="fmt-badge">१. / क–घ / उत्तर:</span>
+        <span class="fmt-badge">Preeti → Unicode</span>
+      </div>
+      <textarea id="raw" rows="7" placeholder="1. What is the derivative of sin(x)?&#10;A) cos(x)&#10;B) -cos(x)&#10;C) tan(x)&#10;D) sec(x)&#10;Answer: A&#10;&#10;२. नेपालको राजधानी कहाँ हो ?&#10;क) पोखरा  ख) काठमाडौँ  ग) ललितपुर  घ) विराटनगर&#10;उत्तर: ख"></textarea>
+
+      <div class="btn-grid-2" style="margin-top:8px">
+        <button class="btn btn-primary btn-sm" id="impadd">➕ Import &amp; Append</button>
+        <button class="btn btn-sm" id="imprep">♻️ Replace All</button>
+        <button type="button" class="btn btn-sm" id="btn-preeti-unicode" title="Convert pasted Preeti / Kantipur text into Unicode Devanagari">🔄 Preeti → Unicode</button>
+        <label class="btn btn-sm">📁 Load .txt File<input type="file" id="impfile" accept=".txt,text/plain" hidden></label>
+      </div>
+      <div class="note" id="imsg" style="color:var(--primary);font-size:12px;font-weight:500;margin-top:6px"></div>
+    </div>
+
+    <div class="panel-card">
+      <div class="section-hdr" style="margin-top:0">Sample Paper Templates</div>
+      <div class="btn-grid-2">
+        <button class="btn btn-sm" id="load-sample-math">📐 Math &amp; Calculus</button>
+        <button class="btn btn-sm" id="load-sample-physics">⚡ Physics &amp; Chem</button>
+        <button class="btn btn-sm" id="load-sample-gk">🌍 General Knowledge</button>
+        <button class="btn btn-sm" id="load-sample-nepali">🇳🇵 नेपाली / देवनागरी</button>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <div class="section-hdr" style="margin-top:0">Project File &amp; LMS Export</div>
+      <div class="btn-group">
+        <button class="btn btn-sm" id="psave" style="flex:1">💾 Save .json</button>
+        <label class="btn btn-sm" style="flex:1">📂 Open .json<input type="file" id="popen" accept=".json,application/json" hidden></label>
+        <button class="btn btn-sm" id="btn-export-aiken" style="flex:1">📤 Aiken</button>
       </div>
     </div>
   </div>
 
-  <!-- Tab 3: Import & Presets -->
-  <div class="tab-pane" id="tab-import">
-    <div class="section-hdr">Universal Raw Text &amp; AI Import</div>
-    <p style="color:var(--mute);font-size:12px;margin:0 0 8px">
-      Paste text from Word, PDF, Aiken format, or AI (ChatGPT/Claude/Gemini). Supports both English (1. / A-F / Answer:) and Devanagari (१. / क-घ / अ-ई / उत्तर:).
-    </p>
-    <textarea id="raw" rows="8" placeholder="1. What is the derivative of sin(x)?&#10;A) cos(x)&#10;B) -cos(x)&#10;C) tan(x)&#10;D) sec(x)&#10;Answer: A&#10;&#10;२. नेपालको राजधानी कहाँ हो ?&#10;क) पोखरा  ख) काठमाडौँ  ग) ललितपुर  घ) विराटनगर&#10;उत्तर: ख"></textarea>
-
-    <div class="btn-group" style="margin:8px 0">
-      <button class="btn btn-primary" id="impadd">Import &amp; Append</button>
-      <button class="btn" id="imprep">Import &amp; Replace All</button>
-      <button type="button" class="btn" id="btn-preeti-unicode" title="Convert pasted Preeti / Kantipur text into Unicode Devanagari">🔄 Preeti → Unicode</button>
-      <label class="btn">📁 Load .txt File<input type="file" id="impfile" accept=".txt,text/plain" hidden></label>
-    </div>
-    <div class="note" id="imsg" style="color:var(--primary);font-size:12px;font-weight:500;margin-top:4px"></div>
-
-    <div class="section-hdr">Load Ready-to-Use Sample Tests</div>
-    <div class="btn-group">
-      <button class="btn btn-sm" id="load-sample-math">📐 Math &amp; Calculus</button>
-      <button class="btn btn-sm" id="load-sample-physics">⚡ Physics &amp; Chemistry</button>
-      <button class="btn btn-sm" id="load-sample-gk">🌍 General Science &amp; Logic</button>
-      <button class="btn btn-sm" id="load-sample-nepali">🇳🇵 नेपाली / देवनागरी</button>
-    </div>
-
-    <div class="section-hdr">Project Backup &amp; LMS Export</div>
-    <div class="btn-group">
-      <button class="btn btn-sm" id="psave">💾 Save Project (.json)</button>
-      <label class="btn btn-sm">📂 Open Project<input type="file" id="popen" accept=".json,application/json" hidden></label>
-      <button class="btn btn-sm" id="btn-export-aiken">📤 Export Aiken (.txt)</button>
-    </div>
-  </div>
-
-  <!-- Tab 4: Export & OMR -->
+  <!-- Tab 4: Export, OMR & Drive -->
   <div class="tab-pane" id="tab-export">
-    <div class="section-hdr">Primary Export Options</div>
-    <div class="btn-group" style="margin-bottom:12px">
-      <button class="btn btn-primary" id="bprint" style="flex:1">🖨️ Print Paper</button>
-      <button class="btn btn-primary" id="bpdf" style="flex:1">📑 Save as PDF</button>
-      <button class="btn" id="bdoc" style="flex:1">📝 Word (.docx)</button>
+    <div class="panel-card">
+      <div class="section-hdr" style="margin-top:0">Print &amp; Local Download</div>
+      <div class="btn-group">
+        <button class="btn btn-primary" id="bprint" style="flex:1">🖨️ Print</button>
+        <button class="btn btn-primary" id="bpdf" style="flex:1">📑 Save PDF</button>
+        <button class="btn" id="bdoc" style="flex:1">📝 Word</button>
+      </div>
     </div>
 
-    <div class="section-hdr">☁️ Save Directly to Google Drive</div>
-    <div class="drive-sync-box" style="margin-bottom:16px">
+    <div class="panel-card drive-card">
+      <div class="drive-status-row" style="margin-bottom:6px">
+        <span class="section-hdr" style="margin:0">☁️ Save to Google Drive</span>
+        <span id="drive-export-auth-badge" class="drive-pill-mini">Not connected</span>
+      </div>
       <div class="btn-group">
-        <button type="button" class="btn btn-sm btn-primary" id="btn-drive-pdf" style="flex:1">☁️ PDF to Drive</button>
-        <button type="button" class="btn btn-sm" id="btn-drive-docx" style="flex:1">☁️ Word to Drive</button>
-        <button type="button" class="btn btn-sm" id="btn-drive-json-export" style="flex:1">☁️ JSON to Drive</button>
+        <button type="button" class="btn btn-sm btn-primary" id="btn-drive-pdf" style="flex:1">☁️ Drive PDF</button>
+        <button type="button" class="btn btn-sm" id="btn-drive-docx" style="flex:1">☁️ Drive Word</button>
+        <button type="button" class="btn btn-sm" id="btn-drive-json-export" style="flex:1">☁️ Drive JSON</button>
       </div>
       <div id="drive-export-status" class="drive-note"></div>
     </div>
 
-    <div class="section-hdr">Answer Key Settings</div>
-    <div class="field">
-      <label>Answer Key Placement</label>
-      <select id="key-mode-export">
-        <option value="none" selected>🚫 Hide Answer Key (Do Not Print)</option>
-        <option value="end">📄 Print Compact Key at End of Paper</option>
-        <option value="separate">📑 Print on Dedicated Separate Page</option>
-      </select>
-    </div>
-    <div class="field">
-      <label class="check-item">
-        <input type="checkbox" id="key-expl" checked> Include Explanations in Answer Key (if provided)
-      </label>
-    </div>
-
-    <div class="section-hdr">Printable OMR Bubble Sheet</div>
-    <div class="field">
-      <label class="check-item">
-        <input type="checkbox" id="show-omr"> Generate &amp; Attach Printable OMR Bubble Sheet
-      </label>
-      <div style="font-size:11.5px;color:var(--mute);margin-top:4px">
-        Adds a standardized student response sheet with Roll Number grid and circular bubbles (A-D/E) for every question.
+    <div class="panel-card">
+      <div class="section-hdr" style="margin-top:0">Answer Key &amp; OMR Sheet</div>
+      <div class="field">
+        <label>Answer Key Placement</label>
+        <select id="key-mode-export">
+          <option value="none" selected>🚫 Hide Answer Key (Do Not Print)</option>
+          <option value="end">📄 Print Compact Key at End of Paper</option>
+          <option value="separate">📑 Print on Dedicated Separate Page</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="check-item">
+          <input type="checkbox" id="key-expl" checked> Include Explanations in Answer Key
+        </label>
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label class="check-item">
+          <input type="checkbox" id="show-omr"> Attach Printable OMR Bubble Sheet
+        </label>
       </div>
     </div>
 
-    <div class="section-hdr">Print Perfection Tips</div>
-    <div style="font-size:12px;color:var(--mute);line-height:1.4">
-      • In browser print settings, set <b>Destination</b> to your printer or <b>Save as PDF</b>.<br>
-      • Ensure <b>Scale</b> is set to <b>100%</b> (or Default).<br>
-      • Uncheck <b>Headers and footers</b> to keep your exam sheet clean.
-    </div>
+    <details class="setup-card">
+      <summary class="setup-card-hdr">💡 Print Perfection Tips</summary>
+      <div class="setup-card-body" style="font-size:11.5px;color:var(--mute);line-height:1.45">
+        • Set Destination to your printer or <b>Save as PDF</b>.<br>
+        • Keep <b>Scale</b> at <b>100%</b> (Default).<br>
+        • Uncheck <b>Headers and footers</b> for clean margins.
+      </div>
+    </details>
   </div>
 
   <div class="status-bar">
@@ -674,10 +711,14 @@ if (!window.docx) {
 
 <!-- Main Preview Area -->
 <main>
-  <!-- Hidden references to maintain backwards-compatibility with JS event listeners -->
-  <span id="preview-mode-tag" style="display:none">🎓 Student Copy</span>
-  <span id="page-count-badge" style="display:none">Pages: 1</span>
   <select id="top-key-mode" style="display:none"><option value="none" selected></option></select>
+
+  <!-- Subtle Floating Status Pill (Bottom-Left) -->
+  <div class="preview-hud noprint">
+    <span id="preview-mode-tag" class="preview-hud-mode">🎓 Student Copy</span>
+    <span class="preview-hud-sep">•</span>
+    <span id="page-count-badge" class="preview-hud-pages">1 Page</span>
+  </div>
 
   <!-- Floating Print Button (Top-Right in classic printer icon format) -->
   <button class="preview-print-fab noprint" id="btn-top-print" title="Print Paper or Save as PDF (Ctrl + P)">
@@ -802,6 +843,6 @@ if (!window.docx) {
 <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
 <script src="../js/firebase-config.js"></script>
-<script src="mcqmaker.js?v=2.4"></script>
+<script src="mcqmaker.js?v=2.5"></script>
 </body>
 </html>
