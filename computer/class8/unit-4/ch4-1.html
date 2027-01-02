@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lesson 4.1: Concept of Number System · Grade 8 Computer Science</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-lesson="0">
+<header>
+  <div class="top wrap">
+    <a class="ghost" href="index.html">← Unit 4 Hub</a>
+    <span class="brand">Unit 4 · Lesson 4.1 · Grade 8</span>
+    <nav class="sel" aria-label="Lessons">
+      <button class="on" type="button" data-l="0">Overview</button>
+      <button type="button" data-l="1">4.1.1 Number Bases</button>
+      <button type="button" data-l="2">4.1.2 Base Conversions</button>
+      <button type="button" data-l="3">Review Quiz</button>
+    </nav>
+    <div class="tools">
+      <span class="score-pill" id="scorePill">MCQs: 0 / 20</span>
+      <span class="count" id="count">1 / --</span>
+      <button class="ghost" id="tocBtn" type="button" aria-haspopup="dialog">Contents</button>
+      <button class="ghost" id="fsBtn" type="button">Full screen</button>
+    </div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<main class="wrap" id="main">
+
+<!-- ==================== 0. OVERVIEW ==================== -->
+<section class="slide active" data-lesson="0" data-title="Overview">
+  <span class="eyebrow">Lesson 4.1 · CDC Grade 8 Computer Science</span>
+  <h1>Concept of Number System</h1>
+  <p class="lead">History of counting &amp; 5th-century Hindu-Arabic Decimal, Bits/Nibbles/Bytes, Binary/Octal/Hexadecimal bases, and Decimal ↔ Binary/Octal/Hex conversions.</p>
+  <div class="lessons">
+    <button class="card a" type="button" data-go="L1">
+      <span class="eyebrow" style="color:var(--blue)">Part 1 · Systems &amp; Units</span>
+      <h3 style="color:var(--blue)">Number Systems &amp; Memory Units</h3>
+      <p style="color:var(--fg);font-size:.92em">Ancient stick/finger counting, 5th-century Decimal origin, Bits/Nibbles/Bytes, and Bases 2, 8, 10, 16.</p>
+    </button>
+    <button class="card b" type="button" data-go="L2">
+      <span class="eyebrow" style="color:var(--green)">Part 2 · Conversions</span>
+      <h3 style="color:var(--green)">Worked Textbook Conversions</h3>
+      <p style="color:var(--fg);font-size:.92em">Repeated division (Decimal → Binary) and positional weight expansion (Binary/Octal/Hex → Decimal).</p>
+    </button>
+    <button class="card c" type="button" data-go="L3">
+      <span class="eyebrow" style="color:var(--violet)">Part 3 · Assessment</span>
+      <h3 style="color:var(--violet)">Review &amp; Practice Quiz</h3>
+      <p style="color:var(--fg);font-size:.92em">20 interactive textbook MCQs (checkpoints + final review) &amp; model Q&amp;A.</p>
+    </button>
+  </div>
+</section>
+
+<!-- ==================== 1. NUMBER SYSTEMS & MEMORY UNITS ==================== -->
+<section class="slide" data-lesson="1" data-title="History &amp; Number Bases">
+  <span class="eyebrow">4.1 · Number Systems &amp; Memory Units</span>
+  <h2>Counting History &amp; Four Number Bases</h2>
+  <p class="def"><small>Textbook Heritage</small>A <b>Number System</b> uses symbols &amp; rules to count and compute — evolving from Chinese counting rods and finger/Roman numerals to the <b>5th-century Hindu decimal (0–9)</b> positional system.</p>
+<div class="grid2">
+  <div class="box"><h3>Data Units</h3><p><b>Bit</b> = <code>0</code> or <code>1</code> (smallest unit)<br><b>1 Nibble</b> = 4 bits<br><b>1 Byte</b> = 8 bits = 2 Nibbles</p></div>
+  <div class="box hi"><h3>Computer Bases</h3><ul><li><b>Binary (Base 2):</b> <code>0, 1</code> (supports <code>+ − × ÷</code>)</li><li><b>Octal (Base 8):</b> <code>0–7</code></li><li><b>Hexadecimal (Base 16):</b> <code>0–9</code> + 6 letters <code>A–F</code></li></ul></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c1"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c2"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c3"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c4"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c5"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c6"></section>
+
+<!-- ==================== 2. WORKED TEXTBOOK CONVERSIONS ==================== -->
+<section class="slide" data-lesson="2" data-title="Binary, Octal &amp; Hex to Decimal">
+  <span class="eyebrow">4.1 · Worked Textbook Conversions</span>
+  <h2>Step-by-Step Worked Examples</h2>
+  <div class="grid2">
+  <div class="box hi"><h3>To Decimal (Weights)</h3><pre class="code">(1011)₂ = 8+0+2+1 = 11
+(11011)₂ = 16+8+0+2+1 = 27
+(215)₈ = 2×64 + 1×8 + 5 = 141
+(2A)₁₆ = 2×16 + 10 = 42</pre></div>
+  <div class="box"><h3>Decimal → Binary (÷ 2)</h3><pre class="code">45 ÷ 2 remainders ↑ → (101101)₂
+100₁₀ → (1100100)₂
+225₁₀ → (11100001)₂</pre><p>Read remainders bottom-to-top!</p></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="2" data-q="c7"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c8"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c9"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c10"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c11"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c12"></section>
+
+<!-- ==================== 3. REVIEW & QUIZ ==================== -->
+<section class="slide" data-lesson="3" data-title="Textbook Q&amp;A Summary">
+  <span class="eyebrow">CDC Curriculum Review · Grade 8</span>
+  <h2>Key Questions &amp; Exam Revision</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Core Concepts</h3>
+      <p><b>Q: How many bits make 1 Nibble and 1 Byte?</b><br>1 Nibble = 4 bits; 1 Byte = 8 bits (or 2 Nibbles).</p>
+      <p><b>Q: Convert Decimal 45 into Binary.</b><br>(101101)₂ (32 + 8 + 4 + 1 = 45).</p>
+    </div>
+    <div class="box">
+      <h3>Key Takeaways</h3>
+      <p><b>Q: Convert Octal (215)₈ to Decimal.</b><br>2×8² + 1×8¹ + 5×8⁰ = 128 + 8 + 5 = 141.</p>
+      <p><b>Q: Which 6 letters are used in Hexadecimal alongside 0–9?</b><br>A (10), B (11), C (12), D (13), E (14), and F (15).</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="3" data-q="q1"></section>
+<section class="slide mcq" data-lesson="3" data-q="q2"></section>
+<section class="slide mcq" data-lesson="3" data-q="q3"></section>
+<section class="slide mcq" data-lesson="3" data-q="q4"></section>
+<section class="slide mcq" data-lesson="3" data-q="q5"></section>
+<section class="slide mcq" data-lesson="3" data-q="q6"></section>
+<section class="slide mcq" data-lesson="3" data-q="q7"></section>
+<section class="slide mcq" data-lesson="3" data-q="q8"></section>
+
+<section class="slide" data-lesson="3" data-title="Lesson 4.1 Complete">
+  <span class="eyebrow" style="color:var(--ok)">Lesson 4.1 Complete · CDC Grade 8</span>
+  <h1>Well Done!</h1>
+  <p class="lead">You have completed <b>Lesson 4.1: Concept of Number System</b> including all 20 checkpoint &amp; review MCQs.</p>
+  <div class="grid2">
+    <div class="box hi" style="border-color:var(--ok)">
+      <h3 style="color:var(--ok)">Your Quiz Score</h3>
+      <p><b id="finalScore">0 / 20</b></p>
+      <p>Use <kbd>←</kbd> or <b>Contents (T)</b> to revisit any MCQ or concept slide.</p>
+    </div>
+    <div class="box hi" style="border-color:var(--blue)">
+      <h3 style="color:var(--blue)">Up Next</h3>
+      <p>Continue to Lesson 4.2: Multimedia.</p>
+    </div>
+  </div>
+  <div style="margin-top:.6em">
+    <a class="ghost" href="index.html" style="font-size:1.05em;padding:.6em 1.2em;font-weight:700">← Return to Unit 4 Hub</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="nav wrap">
+    <div class="keys">
+      <span><kbd>←</kbd> <kbd>→</kbd> Navigate slides</span>
+      <span><kbd>1</kbd>–<kbd>4</kbd> / <kbd>A</kbd>–<kbd>D</kbd> Answer MCQ</span>
+      <span><kbd>T</kbd> Table of contents</span>
+      <span><kbd>F</kbd> Fullscreen</span>
+    </div>
+    <div style="display:flex;gap:.5em">
+      <button class="ghost" id="prevBtn" type="button">Previous</button>
+      <button class="ghost" id="nextBtn" type="button" style="border-color:var(--accent,var(--blue));font-weight:700">Next</button>
+    </div>
+  </div>
+</footer>
+
+<div class="toc" id="toc" hidden>
+  <div class="toc-panel" id="tocPanel"></div>
+</div>
+
+<script>
+window.LESSONS = {"0":"Overview & Objectives","1":"4.1 Number Systems & Memory Units","2":"4.1 Worked Textbook Conversions","3":"Review Exercises & Quiz"};
+window.MCQ = {
+  "c1": {
+    "q": "How is a 'Number System' defined in textbook Chapter 14 (p.224)?",
+    "o": [
+      "A brand of mouse pad",
+      "An Excel formula for multiplying prices",
+      "A network cable color chart",
+      "A set of digits/symbols and rules used to count, express quantities, determine order, compare values, and perform calculations"
+    ],
+    "a": 3,
+    "e": "Positional systems represent values systematically using base powers."
+  },
+  "c2": {
+    "q": "Which ancient civilizations used 'finger numerals', counting sticks on tables, or symbols before decimal numerals spread (Q4a p.235 & p.224)?",
+    "o": [
+      "Automated AI robots",
+      "Modern smartphone calculators",
+      "Only 21st-century Silicon Valley engineers",
+      "Chinese used rod/stick counting on tables; ancient Greeks, Romans, and Europeans used finger/Roman numerals"
+    ],
+    "a": 3,
+    "e": "p.224 recounts early tally sticks, pebbles, finger systems, and Chinese rods."
+  },
+  "c3": {
+    "q": "Who developed the Decimal (0–9) positional number system around the fifth century (Q3e & Q4b p.235)?",
+    "o": [
+      "Douglas Engelbart in 1964",
+      "Hindu philosophers/mathematicians in ancient India around the 5th century",
+      "Tim Berners-Lee in 1991",
+      "NASA astronauts in 1969"
+    ],
+    "a": 1,
+    "e": "The Hindu-Arabic base-10 system (0 through 9) revolutionized fast calculation globally."
+  },
+  "c4": {
+    "q": "What is the smallest single unit of computer memory representation, holding `0` or `1` (Q3a & Q2f p.235)?",
+    "o": [
+      "Octet Word",
+      "Nibble",
+      "Byte",
+      "Bit (Binary digit)"
+    ],
+    "a": 3,
+    "e": "Computers store all numbers, text, audio, and video electronically as bits (`0` and `1`)."
+  },
+  "c5": {
+    "q": "What are 4 binary digits grouped together called, vs 8 binary digits (or 2 nibbles) (Q3b & Q3c p.235)?",
+    "o": [
+      "4 bits = 1 Byte; 8 bits = 1 Nibble",
+      "4 bits = 1 Kilobyte; 8 bits = 1 Terabyte",
+      "Both equal 10 bits",
+      "4 bits = 1 Nibble; 8 bits (2 Nibbles) = 1 Byte"
+    ],
+    "a": 3,
+    "e": "Q3b/Q3c/Q4f test: 4 bits -> Nibble, 8 bits -> Byte."
+  },
+  "c6": {
+    "q": "Which number system uses Base 8 and digits `0, 1, 2, 3, 4, 5, 6, 7` (Q3d & Q4c p.235)?",
+    "o": [
+      "Decimal Number System (Base 10)",
+      "Hexadecimal Number System (Base 16)",
+      "Octal Number System (Base 8)",
+      "Binary Number System (Base 2)"
+    ],
+    "a": 2,
+    "e": "Octal uses eight digits (0 to 7)."
+  },
+  "c7": {
+    "q": "Which number system uses 10 digits (`0–9`) plus 6 English letters (`A–F`) for a total of Base 16 (Q2e & Q4d p.235)?",
+    "o": [
+      "Decimal Number System",
+      "Octal Number System",
+      "Hexadecimal Number System",
+      "Binary Number System"
+    ],
+    "a": 2,
+    "e": "Hexadecimal uses 0–9 and A, B, C, D, E, F (`10..15`)."
+  },
+  "c8": {
+    "q": "How many letters are used inside the Hexadecimal number system (Q4d p.235)?",
+    "o": [
+      "6 letters (`A, B, C, D, E, F`)",
+      "8 letters (`A–H`)",
+      "26 letters (`A–Z`)",
+      "4 letters (`A–D`)"
+    ],
+    "a": 0,
+    "e": "Ten decimal digits + six alphabet letters = 16 unique symbols."
+  },
+  "c9": {
+    "q": "Using repeated division or powers of 2, convert the Binary number `(1011)_2` into Decimal (Exercise Q7a p.235).",
+    "o": [
+      "10",
+      "9",
+      "11",
+      "13"
+    ],
+    "a": 2,
+    "e": "`(1 x 8) + (0 x 4) + (1 x 2) + (1 x 1) = 8 + 2 + 1 = 11`."
+  },
+  "c10": {
+    "q": "Convert the Binary number `(11011)_2` to Decimal (Exercise Q7b p.235).",
+    "o": [
+      "29",
+      "27",
+      "31",
+      "25"
+    ],
+    "a": 1,
+    "e": "`16 + 8 + 0 + 2 + 1 = 27`."
+  },
+  "c11": {
+    "q": "Convert the Binary number `(101011)_2` into Decimal (Exercise Q7c p.235).",
+    "o": [
+      "43",
+      "41",
+      "45",
+      "53"
+    ],
+    "a": 0,
+    "e": "`32 + 0 + 8 + 0 + 2 + 1 = 43`."
+  },
+  "c12": {
+    "q": "Convert the Binary number `(1001011)_2` to Decimal (Exercise Q7d p.235).",
+    "o": [
+      "77",
+      "85",
+      "75",
+      "73"
+    ],
+    "a": 2,
+    "e": "`64 + 0 + 0 + 8 + 0 + 2 + 1 = 75`."
+  },
+  "q1": {
+    "q": "Convert the Decimal number `45` into Binary (Exercise Q8a p.235).",
+    "o": [
+      "(110101)_2",
+      "(101110)_2",
+      "(100101)_2",
+      "(101101)_2"
+    ],
+    "a": 3,
+    "e": "`45 = 32 + 8 + 4 + 1 = 101101`."
+  },
+  "q2": {
+    "q": "Convert the Decimal number `100` into Binary (Exercise Q8c p.235).",
+    "o": [
+      "(1100010)_2",
+      "(1100100)_2",
+      "(1010100)_2",
+      "(1110100)_2"
+    ],
+    "a": 1,
+    "e": "`100 = 64 + 32 + 4 = 1100100`."
+  },
+  "q3": {
+    "q": "Convert the Decimal number `225` into Binary (Exercise Q8d p.235).",
+    "o": [
+      "(11100101)_2",
+      "(11100001)_2",
+      "(11110001)_2",
+      "(11010001)_2"
+    ],
+    "a": 1,
+    "e": "`225 = 128 + 64 + 32 + 1 = 11100001`."
+  },
+  "q4": {
+    "q": "Convert the Octal number `(215)_8` into Decimal (Exercise Q9a p.235).",
+    "o": [
+      "215",
+      "137",
+      "141",
+      "145"
+    ],
+    "a": 2,
+    "e": "`(2 x 64) + (1 x 8) + (5 x 1) = 128 + 8 + 5 = 141`."
+  },
+  "q5": {
+    "q": "Convert the Octal number `(275)_8` into Decimal (Exercise Q9b p.235).",
+    "o": [
+      "179",
+      "189",
+      "275",
+      "195"
+    ],
+    "a": 1,
+    "e": "`(2 x 64) + (7 x 8) + (5 x 1) = 128 + 56 + 5 = 189`."
+  },
+  "q6": {
+    "q": "Convert the Octal number `(316)_8` into Decimal (Exercise Q9c p.235).",
+    "o": [
+      "198",
+      "206",
+      "316",
+      "216"
+    ],
+    "a": 1,
+    "e": "`(3 x 64) + (1 x 8) + (6 x 1) = 192 + 8 + 6 = 206`."
+  },
+  "q7": {
+    "q": "Can binary numbers be added, subtracted, multiplied, and divided just like decimal numbers (Q4e p.235)?",
+    "o": [
+      "No — binary only supports addition",
+      "Only inside calculators from 2026",
+      "No — binary cannot be divided",
+      "Yes — using standard binary arithmetic rules (such as `1 + 1 = 10` carry `1`)"
+    ],
+    "a": 3,
+    "e": "CPU ALUs execute all arithmetic operations directly in binary."
+  },
+  "q8": {
+    "q": "Convert the Hexadecimal number `(2A)_16` to Decimal.",
+    "o": [
+      "32",
+      "44",
+      "42",
+      "210"
+    ],
+    "a": 2,
+    "e": "`(2 x 16) + (10 x 1) = 32 + 10 = 42`."
+  }
+};
+</script>
+<script src="../assets/lesson.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="../../../js/firebase-config.js"></script>
+<script src="../../../js/comments.js?v=20261130_05"></script>
+</body>
+</html>

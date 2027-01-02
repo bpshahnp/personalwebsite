@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lesson 5.2: Programming Tools &amp; Techniques · Grade 8 Computer Science</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-lesson="0">
+<header>
+  <div class="top wrap">
+    <a class="ghost" href="index.html">← Unit 5 Hub</a>
+    <span class="brand">Unit 5 · Lesson 5.2 · Grade 8</span>
+    <nav class="sel" aria-label="Lessons">
+      <button class="on" type="button" data-l="0">Overview</button>
+      <button type="button" data-l="1">5.2.1 Algorithms &amp; Pseudocode</button>
+      <button type="button" data-l="2">5.2.2 ANSI Flowcharts</button>
+      <button type="button" data-l="3">Review Quiz</button>
+    </nav>
+    <div class="tools">
+      <span class="score-pill" id="scorePill">MCQs: 0 / 20</span>
+      <span class="count" id="count">1 / --</span>
+      <button class="ghost" id="tocBtn" type="button" aria-haspopup="dialog">Contents</button>
+      <button class="ghost" id="fsBtn" type="button">Full screen</button>
+    </div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<main class="wrap" id="main">
+
+<!-- ==================== 0. OVERVIEW ==================== -->
+<section class="slide active" data-lesson="0" data-title="Overview">
+  <span class="eyebrow">Lesson 5.2 · CDC Grade 8 Computer Science</span>
+  <h1>Programming Tools &amp; Techniques</h1>
+  <p class="lead">Algorithm (Al-Khwarizmi, Finiteness, Ordering), ANSI Flowchart shapes (Oval, Parallelogram, Rectangle, Diamond, Circle Connectors), Pseudocode &amp; Top-Down Modular Design.</p>
+  <div class="lessons">
+    <button class="card a" type="button" data-go="L1">
+      <span class="eyebrow" style="color:var(--blue)">Part 1 · Algorithms</span>
+      <h3 style="color:var(--blue)">Algorithms, Ordering &amp; Pseudocode</h3>
+      <p style="color:var(--fg);font-size:.92em">Al-Khwarizmi heritage, finiteness &amp; step ordering, plain-English Pseudocode, and Top-Down Modular Design.</p>
+    </button>
+    <button class="card b" type="button" data-go="L2">
+      <span class="eyebrow" style="color:var(--green)">Part 2 · Flowcharts</span>
+      <h3 style="color:var(--green)">Standard Flowchart Symbols &amp; Rules</h3>
+      <p style="color:var(--fg);font-size:.92em">Oval Start/Stop, Parallelogram Input/Output, Rectangle Process, Diamond Decision branching &amp; Connectors.</p>
+    </button>
+    <button class="card c" type="button" data-go="L3">
+      <span class="eyebrow" style="color:var(--violet)">Part 3 · Assessment</span>
+      <h3 style="color:var(--violet)">Review &amp; Practice Quiz</h3>
+      <p style="color:var(--fg);font-size:.92em">20 interactive textbook MCQs (checkpoints + final review) &amp; model Q&amp;A.</p>
+    </button>
+  </div>
+</section>
+
+<!-- ==================== 1. ALGORITHMS, ORDERING & PSEUDOCODE ==================== -->
+<section class="slide" data-lesson="1" data-title="Planning Before Coding">
+  <span class="eyebrow">5.2 · Algorithms, Ordering &amp; Pseudocode</span>
+  <h2>Algorithm, Pseudocode &amp; Modular Design</h2>
+  <p class="def"><small>Textbook Core</small>Inspired by 9th-century scholar <b>Al-Khwarizmi</b>, an <b>Algorithm</b> is a finite, ordered, step-by-step plain-English solution written before coding. Wrong instruction order causes failures!</p>
+<div class="grid2">
+  <div class="box hi"><h3>Sample Algorithm &amp; Pseudocode</h3><pre class="code">1. Start
+2. Input Length L, Breadth B
+3. Area = L * B
+4. Print Area
+5. Stop</pre></div>
+  <div class="box"><h3>Modular &amp; Top-Down Design</h3><p><b>Pseudocode</b> bridges English and code cleanly. <b>Top-Down Design</b> breaks large tasks into small modular subprograms; <b>Finiteness</b> ensures algorithms always terminate.</p></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c1"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c2"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c3"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c4"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c5"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c6"></section>
+
+<!-- ==================== 2. STANDARD FLOWCHART SYMBOLS & RULES ==================== -->
+<section class="slide" data-lesson="2" data-title="Standard Flowchart Shapes">
+  <span class="eyebrow">5.2 · Standard Flowchart Symbols &amp; Rules</span>
+  <h2>ANSI Flowchart Diagram Guide</h2>
+  <div class="scroll"><table>
+  <thead><tr><th>Symbol Shape</th><th>Name &amp; Use</th></tr></thead>
+  <tbody>
+    <tr class="hirow"><td><b>Oval / Rounded Box</b></td><td><b>Terminator:</b> Starts (<code>Start</code>) and ends (<code>Stop</code>) every flowchart</td></tr>
+    <tr><td><b>Parallelogram</b></td><td><b>Input / Output:</b> e.g., <code>Input P, T, R</code> or <code>Print Area</code></td></tr>
+    <tr><td><b>Rectangle</b></td><td><b>Process:</b> Formulas &amp; math e.g. <code>SI = (P * T * R) / 100</code></td></tr>
+    <tr class="hirow"><td><b>Diamond</b></td><td><b>Decision:</b> Yes/No condition branching (loops when flowing back up!)</td></tr>
+    <tr><td><b>Circle &amp; Arrows</b></td><td><b>Connector</b> (joins across columns/pages without crossing arrows) &amp; <b>Flowlines</b></td></tr>
+  </tbody>
+</table></div>
+</section>
+
+<section class="slide mcq" data-lesson="2" data-q="c7"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c8"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c9"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c10"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c11"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c12"></section>
+
+<!-- ==================== 3. REVIEW & QUIZ ==================== -->
+<section class="slide" data-lesson="3" data-title="Textbook Q&amp;A Summary">
+  <span class="eyebrow">CDC Curriculum Review · Grade 8</span>
+  <h2>Key Questions &amp; Exam Revision</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Core Concepts</h3>
+      <p><b>Q: Why is step ordering vital in algorithms?</b><br>Computers follow instructions strictly top-to-bottom — computing Area before reading Length and Breadth yields errors or garbage results.</p>
+      <p><b>Q: Contrast a Parallelogram and a Rectangle in a Flowchart.</b><br>Parallelograms represent Input/Output operations; Rectangles represent calculations and processing.</p>
+    </div>
+    <div class="box">
+      <h3>Key Takeaways</h3>
+      <p><b>Q: When do you use a labeled Circle Connector in a Flowchart?</b><br>When linking long flowchart steps across columns or pages without making flowline arrows cross over one another.</p>
+      <p><b>Q: What Python statement implements a Decision Diamond checking 'Is num &gt;= 0?'?</b><br>if num &gt;= 0: (optionally paired with else:).</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="3" data-q="q1"></section>
+<section class="slide mcq" data-lesson="3" data-q="q2"></section>
+<section class="slide mcq" data-lesson="3" data-q="q3"></section>
+<section class="slide mcq" data-lesson="3" data-q="q4"></section>
+<section class="slide mcq" data-lesson="3" data-q="q5"></section>
+<section class="slide mcq" data-lesson="3" data-q="q6"></section>
+<section class="slide mcq" data-lesson="3" data-q="q7"></section>
+<section class="slide mcq" data-lesson="3" data-q="q8"></section>
+
+<section class="slide" data-lesson="3" data-title="Lesson 5.2 Complete">
+  <span class="eyebrow" style="color:var(--ok)">Lesson 5.2 Complete · CDC Grade 8</span>
+  <h1>Well Done!</h1>
+  <p class="lead">You have completed <b>Lesson 5.2: Programming Tools &amp; Techniques</b> including all 20 checkpoint &amp; review MCQs.</p>
+  <div class="grid2">
+    <div class="box hi" style="border-color:var(--ok)">
+      <h3 style="color:var(--ok)">Your Quiz Score</h3>
+      <p><b id="finalScore">0 / 20</b></p>
+      <p>Use <kbd>←</kbd> or <b>Contents (T)</b> to revisit any MCQ or concept slide.</p>
+    </div>
+    <div class="box hi" style="border-color:var(--blue)">
+      <h3 style="color:var(--blue)">Up Next</h3>
+      <p>Continue to Lesson 5.3: Introduction to Block Programming.</p>
+    </div>
+  </div>
+  <div style="margin-top:.6em">
+    <a class="ghost" href="index.html" style="font-size:1.05em;padding:.6em 1.2em;font-weight:700">← Return to Unit 5 Hub</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="nav wrap">
+    <div class="keys">
+      <span><kbd>←</kbd> <kbd>→</kbd> Navigate slides</span>
+      <span><kbd>1</kbd>–<kbd>4</kbd> / <kbd>A</kbd>–<kbd>D</kbd> Answer MCQ</span>
+      <span><kbd>T</kbd> Table of contents</span>
+      <span><kbd>F</kbd> Fullscreen</span>
+    </div>
+    <div style="display:flex;gap:.5em">
+      <button class="ghost" id="prevBtn" type="button">Previous</button>
+      <button class="ghost" id="nextBtn" type="button" style="border-color:var(--accent,var(--blue));font-weight:700">Next</button>
+    </div>
+  </div>
+</footer>
+
+<div class="toc" id="toc" hidden>
+  <div class="toc-panel" id="tocPanel"></div>
+</div>
+
+<script>
+window.LESSONS = {"0":"Overview & Objectives","1":"5.2 Algorithms, Ordering & Pseudocode","2":"5.2 Standard Flowchart Symbols & Rules","3":"Review Exercises & Quiz"};
+window.MCQ = {
+  "c1": {
+    "q": "What are the three primary pre-coding planning tools taught in Chapter 17 (p.255)?",
+    "o": [
+      "Excel, PowerPoint, and Paint",
+      "Inkjet, Laser, and Plotter",
+      "Algorithm, Flowchart, and Pseudocode",
+      "HTML, CSS, and WordPress"
+    ],
+    "a": 2,
+    "e": "Pre-planning before typing syntax keeps logic cleanly ordered and bug-free."
+  },
+  "c2": {
+    "q": "Why is 'Ordering of Instructions' critical when writing algorithms or programs (p.255)?",
+    "o": [
+      "Because alphabetical order runs faster",
+      "Because computers execute from the bottom line upward",
+      "Computers execute steps sequentially—out-of-order steps (like calculating total BEFORE reading input marks) yield wrong results or errors",
+      "Only order of comments matters"
+    ],
+    "a": 2,
+    "e": "Sequence logic demands exact logical step order."
+  },
+  "c3": {
+    "q": "What is the textbook definition of an 'Algorithm' (p.255)?",
+    "o": [
+      "A random collection of unrelated math numbers",
+      "A finite, unambiguous step-by-step procedure written in simple English to solve a problem and produce the desired output",
+      "A binary `.exe` installer",
+      "A decorative box surrounding website headings"
+    ],
+    "a": 1,
+    "e": "Clear algorithms map smoothly into any coding language (Python, C, or Java)."
+  },
+  "c4": {
+    "q": "Which 9th-century scholar inspired the name 'Algorithm'?",
+    "o": [
+      "Blaise Pascal",
+      "Isaac Newton",
+      "Charles Babbage",
+      "Al-Khwarizmi"
+    ],
+    "a": 3,
+    "e": "A cornerstone history fact shared across programming curricula."
+  },
+  "c5": {
+    "q": "What is a 'Flowchart'?",
+    "o": [
+      "A spreadsheet calculating school fees",
+      "A hardware motherboard map",
+      "A visual diagram using standardized geometric boxes connected by directional flow arrows showing program logic and branching step-by-step",
+      "An animated 3D game"
+    ],
+    "a": 2,
+    "e": "Visualizing conditions and loops prevents tangled logic."
+  },
+  "c6": {
+    "q": "Which Flowchart symbol (`Oval / Rounded Box`) ALWAYS begins (`Start`) and ends (`Stop`) a flowchart?",
+    "o": [
+      "Decision Diamond",
+      "Process Rectangle",
+      "Input/Output Parallelogram",
+      "Terminator (Start/Stop Oval)"
+    ],
+    "a": 3,
+    "e": "Every valid flowchart opens at Start and terminates cleanly at Stop."
+  },
+  "c7": {
+    "q": "Which Flowchart symbol (`Parallelogram`) shows reading user input (`Input A, B`) or printing results (`Print Sum`)?",
+    "o": [
+      "Connector (Circle)",
+      "Input / Output (Parallelogram)",
+      "Decision (Diamond)",
+      "Process (Rectangle)"
+    ],
+    "a": 1,
+    "e": "Remember: Parallelogram = I/O (`Read / Display`); Rectangle = Calculations (`Sum = A + B`)."
+  },
+  "c8": {
+    "q": "Which Flowchart symbol (`Rectangle`) executes assignments and arithmetic formulas?",
+    "o": [
+      "Annotation box",
+      "Process box (Rectangle)",
+      "Decision box (Diamond)",
+      "Terminator Oval"
+    ],
+    "a": 1,
+    "e": "All internal variable updates and formulas go inside Rectangles."
+  },
+  "c9": {
+    "q": "Which Flowchart symbol (`Diamond`) poses a Yes/No condition (`Is Marks >= 40?`) branching into two different paths?",
+    "o": [
+      "Parallelogram",
+      "Decision box (Diamond)",
+      "Process box (Rectangle)",
+      "Terminator"
+    ],
+    "a": 1,
+    "e": "Diamond shapes have one incoming arrow and two (or more) labeled outgoing condition paths (`Yes`/`No` or `True`/`False`)."
+  },
+  "c10": {
+    "q": "What do small labeled Circle 'Connectors' solve when drawing long multi-page flowcharts?",
+    "o": [
+      "Indicate math multiplication",
+      "Print decorative bullet points",
+      "Continue flow cleanly onto another column or page without awkward crisscrossing flow arrows",
+      "Show end of operating system"
+    ],
+    "a": 2,
+    "e": "Match circle labels (like `(A)` bottom -> `(A)` next column) cleanly."
+  },
+  "c11": {
+    "q": "What is 'Pseudocode' (p.255)?",
+    "o": [
+      "Broken virus instructions",
+      "An informal structured plain-English/code-style outline describing steps cleanly without strict language-specific punctuation rules",
+      "Graphical animated cartoons",
+      "Hardware router firmware"
+    ],
+    "a": 1,
+    "e": "Pseudocode (`START`, `INPUT a, b`, `IF a > b THEN ...`, `PRINT`, `END`) translates effortlessly into Python."
+  },
+  "c12": {
+    "q": "When writing an Algorithm to find the Area of a Rectangle, what is the correct logical sequence?",
+    "o": [
+      "Start -> Input Length and Breadth -> Calculate `Area = Length * Breadth` -> Print `Area` -> Stop",
+      "Calculate Area -> Start -> Stop -> Input Breadth",
+      "Start -> Print Area -> Input Length -> Calculate Area -> Stop",
+      "Stop -> Input Area -> Print Length"
+    ],
+    "a": 0,
+    "e": "Input must arrive before processing calculations, followed by output."
+  },
+  "q1": {
+    "q": "In a Flowchart calculating simple interest `SI = (P * T * R) / 100`, which shape holds `Input P, T, R` vs `SI = (P * T * R) / 100`?",
+    "o": [
+      "`Input P, T, R` in a Parallelogram; `SI = (P * T * R) / 100` in a Rectangle",
+      "`Input P, T, R` in a Diamond; formula in a Circle",
+      "Both inside Ovals",
+      "Formula in Parallelogram; Input in Diamond"
+    ],
+    "a": 0,
+    "e": "Keep I/O parallelograms distinct from processing rectangles."
+  },
+  "q2": {
+    "q": "Which Flowchart rule keeps diagrams clean and readable?",
+    "o": [
+      "Draw five Starts per program",
+      "Leave arrows off lines completely",
+      "Flow lines carry clear directional arrowheads and NEVER cross over one another",
+      "Cram ten decisions inside one oval"
+    ],
+    "a": 2,
+    "e": "Readable flowcharts usually progress top-to-bottom and left-to-right."
+  },
+  "q3": {
+    "q": "What structure is created in a Flowchart when a 'No' arrow from a Decision diamond loops back upward above a `Process` box (e.g., `Count = Count + 1`)?",
+    "o": [
+      "A Static Webpage",
+      "A Syntax Error",
+      "An Iteration / Loop structure",
+      "A broken wire"
+    ],
+    "a": 2,
+    "e": "Backward-pointing flow arrows visually implement `while` and `for` repetition loops!"
+  },
+  "q4": {
+    "q": "What is 'Modular / Structured Programming Technique'?",
+    "o": [
+      "Breaking a large complex task down into smaller, manageable, well-tested subprograms/functions rather than one giant tangled script",
+      "Using random GOTO jumps everywhere",
+      "Writing a 5,000-line script with zero functions or comments",
+      "Replacing variables with numbers manually"
+    ],
+    "a": 0,
+    "e": "Divide-and-conquer modularity simplifies teamwork and debugging."
+  },
+  "q5": {
+    "q": "How does 'Top-Down Design' plan big software programs?",
+    "o": [
+      "Avoids algorithms completely",
+      "Starts from the overarching high-level problem goal and refines it step-by-step into smaller detailed modules/functions",
+      "Draws only page footers first",
+      "Starts guessing random bottom lines before knowing the problem"
+    ],
+    "a": 1,
+    "e": "Top-down decomposition turns massive problems into clear solvable sub-tasks."
+  },
+  "q6": {
+    "q": "Why does a good Algorithm require 'Finiteness'?",
+    "o": [
+      "So monitors shut down automatically",
+      "So flowcharts fit onto small sticky notes",
+      "So variables stay shorter than 2 letters",
+      "So the program eventually completes its job and stops after a finite number of steps instead of freezing in an endless infinite loop"
+    ],
+    "a": 3,
+    "e": "Non-terminating infinite loops (unless intentional event servers) fail correctness."
+  },
+  "q7": {
+    "q": "Which Flowchart shape connects shapes across steps showing execution direction?",
+    "o": [
+      "Flow Lines (Arrows)",
+      "Hexagons",
+      "Ovals",
+      "Trapezoids"
+    ],
+    "a": 0,
+    "e": "Directional arrows clarify forward flow and loop return paths."
+  },
+  "q8": {
+    "q": "When transitioning from Flowchart/Pseudocode to Python code, what Python statement corresponds directly to a Decision Diamond `Is num >= 0?`?",
+    "o": [
+      "`input()`",
+      "`print(num)`",
+      "`if num >= 0:` (and optional `else:`)",
+      "`# comment`"
+    ],
+    "a": 2,
+    "e": "Condition diamonds translate cleanly into `if / elif / else` or loop headers."
+  }
+};
+</script>
+<script src="../assets/lesson.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="../../../js/firebase-config.js"></script>
+<script src="../../../js/comments.js?v=20261130_05"></script>
+</body>
+</html>

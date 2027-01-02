@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lesson 5.1: Program &amp; Programming Language · Grade 8 Computer Science</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-lesson="0">
+<header>
+  <div class="top wrap">
+    <a class="ghost" href="index.html">← Unit 5 Hub</a>
+    <span class="brand">Unit 5 · Lesson 5.1 · Grade 8</span>
+    <nav class="sel" aria-label="Lessons">
+      <button class="on" type="button" data-l="0">Overview</button>
+      <button type="button" data-l="1">5.1.1 Low vs High Level</button>
+      <button type="button" data-l="2">5.1.2 Translators &amp; Bugs</button>
+      <button type="button" data-l="3">Review Quiz</button>
+    </nav>
+    <div class="tools">
+      <span class="score-pill" id="scorePill">MCQs: 0 / 20</span>
+      <span class="count" id="count">1 / --</span>
+      <button class="ghost" id="tocBtn" type="button" aria-haspopup="dialog">Contents</button>
+      <button class="ghost" id="fsBtn" type="button">Full screen</button>
+    </div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<main class="wrap" id="main">
+
+<!-- ==================== 0. OVERVIEW ==================== -->
+<section class="slide active" data-lesson="0" data-title="Overview">
+  <span class="eyebrow">Lesson 5.1 · CDC Grade 8 Computer Science</span>
+  <h1>Program &amp; Programming Language</h1>
+  <p class="lead">Programs &amp; programmers, Low-Level (1GL Machine &amp; 2GL Assembly mnemonics) vs High-Level (Python/Java/C++/QBASIC), Translators, Syntax &amp; Debugging.</p>
+  <div class="lessons">
+    <button class="card a" type="button" data-go="L1">
+      <span class="eyebrow" style="color:var(--blue)">Part 1 · Languages</span>
+      <h3 style="color:var(--blue)">Programming Concepts &amp; Levels</h3>
+      <p style="color:var(--fg);font-size:.92em">Why computers need unambiguous formal syntax, Low-level 1GL/2GL vs High-level 3GL portability.</p>
+    </button>
+    <button class="card b" type="button" data-go="L2">
+      <span class="eyebrow" style="color:var(--green)">Part 2 · Translators</span>
+      <h3 style="color:var(--green)">Compiler, Interpreter &amp; Debugging</h3>
+      <p style="color:var(--fg);font-size:.92em">Compiler (whole file upfront) vs Interpreter (line-by-line), Syntax vs Logical errors, and Control Flows.</p>
+    </button>
+    <button class="card c" type="button" data-go="L3">
+      <span class="eyebrow" style="color:var(--violet)">Part 3 · Assessment</span>
+      <h3 style="color:var(--violet)">Review &amp; Practice Quiz</h3>
+      <p style="color:var(--fg);font-size:.92em">20 interactive textbook MCQs (checkpoints + final review) &amp; model Q&amp;A.</p>
+    </button>
+  </div>
+</section>
+
+<!-- ==================== 1. PROGRAMMING CONCEPTS & LEVELS ==================== -->
+<section class="slide" data-lesson="1" data-title="What is a Computer Program?">
+  <span class="eyebrow">5.1 · Programming Concepts &amp; Levels</span>
+  <h2>Programs, Programmers &amp; Language Levels</h2>
+  <p class="def"><small>Textbook Definition</small>A <b>Program</b> is an ordered sequence of instructions directing a computer. Because natural human languages are ambiguous, <b>Programming Languages</b> provide exact grammar (<b>Syntax</b>) free from guesswork.</p>
+<div class="grid2">
+  <div class="box"><h3>Low-Level Languages</h3><p>• <b>Machine Language (1GL):</b> Pure binary <code>0s &amp; 1s</code> run directly by CPU.<br>• <b>Assembly (2GL):</b> Mnemonics (<code>ADD, SUB, MOV</code>) translated by an <b>Assembler</b>.</p></div>
+  <div class="box hi"><h3>High-Level (3GL) &amp; Portability</h3><p>English-like &amp; portable across OS platforms: <b>Python, Java, C, C++, QBASIC</b>. <b>Keywords</b> are reserved words (<code>if, while, for</code>).</p></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c1"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c2"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c3"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c4"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c5"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c6"></section>
+
+<!-- ==================== 2. COMPILER, INTERPRETER & DEBUGGING ==================== -->
+<section class="slide" data-lesson="2" data-title="From Idea to Execution">
+  <span class="eyebrow">5.1 · Compiler, Interpreter &amp; Debugging</span>
+  <h2>Translators, Control Flow &amp; Bugs</h2>
+  <div class="diagram-flow">
+  <div class="flow-step">Source Code<br><small>app.py</small></div><span class="flow-arrow">→</span>
+  <div class="flow-step">Compiler / Interpreter<br><small>Language Processor</small></div><span class="flow-arrow">→</span>
+  <div class="flow-step">Machine Code<br><small>CPU Runs 0s &amp; 1s</small></div>
+</div>
+<div class="grid2" style="margin-top:.4em">
+  <div class="box hi"><h3>Compiler vs. Interpreter</h3><p><b>Compiler</b> translates the whole file upfront into object/machine code; <b>Interpreter</b> translates and runs one line at a time.</p></div>
+  <div class="box"><h3>Control Flows &amp; Debugging</h3><p>Every language shares <b>Sequence, Selection (if/else), and Iteration (loops)</b>. <b>Debugging</b> fixes Syntax Errors (grammar) and Logic Errors (wrong operator like <code>+</code> for <code>*</code>).</p></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="2" data-q="c7"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c8"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c9"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c10"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c11"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c12"></section>
+
+<!-- ==================== 3. REVIEW & QUIZ ==================== -->
+<section class="slide" data-lesson="3" data-title="Textbook Q&amp;A Summary">
+  <span class="eyebrow">CDC Curriculum Review · Grade 8</span>
+  <h2>Key Questions &amp; Exam Revision</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Core Concepts</h3>
+      <p><b>Q: Contrast a Compiler and an Interpreter.</b><br>A Compiler converts the entire high-level program upfront into binary machine code; an Interpreter translates and runs one line at a time.</p>
+      <p><b>Q: What are mnemonics in Assembly Language?</b><br>Short abbreviations like ADD, SUB, and MOV replacing numeric binary machine instructions.</p>
+    </div>
+    <div class="box">
+      <h3>Key Takeaways</h3>
+      <p><b>Q: What is a Logical Error?</b><br>Valid syntax that compiles/runs without crashing, yet prints the wrong answer (e.g., adding instead of multiplying).</p>
+      <p><b>Q: Name the three universal program Control Flows.</b><br>Sequence, Selection (Branching), and Iteration (Looping).</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="3" data-q="q1"></section>
+<section class="slide mcq" data-lesson="3" data-q="q2"></section>
+<section class="slide mcq" data-lesson="3" data-q="q3"></section>
+<section class="slide mcq" data-lesson="3" data-q="q4"></section>
+<section class="slide mcq" data-lesson="3" data-q="q5"></section>
+<section class="slide mcq" data-lesson="3" data-q="q6"></section>
+<section class="slide mcq" data-lesson="3" data-q="q7"></section>
+<section class="slide mcq" data-lesson="3" data-q="q8"></section>
+
+<section class="slide" data-lesson="3" data-title="Lesson 5.1 Complete">
+  <span class="eyebrow" style="color:var(--ok)">Lesson 5.1 Complete · CDC Grade 8</span>
+  <h1>Well Done!</h1>
+  <p class="lead">You have completed <b>Lesson 5.1: Program &amp; Programming Language</b> including all 20 checkpoint &amp; review MCQs.</p>
+  <div class="grid2">
+    <div class="box hi" style="border-color:var(--ok)">
+      <h3 style="color:var(--ok)">Your Quiz Score</h3>
+      <p><b id="finalScore">0 / 20</b></p>
+      <p>Use <kbd>←</kbd> or <b>Contents (T)</b> to revisit any MCQ or concept slide.</p>
+    </div>
+    <div class="box hi" style="border-color:var(--blue)">
+      <h3 style="color:var(--blue)">Up Next</h3>
+      <p>Continue to Lesson 5.2: Programming Tools and Techniques.</p>
+    </div>
+  </div>
+  <div style="margin-top:.6em">
+    <a class="ghost" href="index.html" style="font-size:1.05em;padding:.6em 1.2em;font-weight:700">← Return to Unit 5 Hub</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="nav wrap">
+    <div class="keys">
+      <span><kbd>←</kbd> <kbd>→</kbd> Navigate slides</span>
+      <span><kbd>1</kbd>–<kbd>4</kbd> / <kbd>A</kbd>–<kbd>D</kbd> Answer MCQ</span>
+      <span><kbd>T</kbd> Table of contents</span>
+      <span><kbd>F</kbd> Fullscreen</span>
+    </div>
+    <div style="display:flex;gap:.5em">
+      <button class="ghost" id="prevBtn" type="button">Previous</button>
+      <button class="ghost" id="nextBtn" type="button" style="border-color:var(--accent,var(--blue));font-weight:700">Next</button>
+    </div>
+  </div>
+</footer>
+
+<div class="toc" id="toc" hidden>
+  <div class="toc-panel" id="tocPanel"></div>
+</div>
+
+<script>
+window.LESSONS = {"0":"Overview & Objectives","1":"5.1 Programming Concepts & Levels","2":"5.1 Compiler, Interpreter & Debugging","3":"Review Exercises & Quiz"};
+window.MCQ = {
+  "c1": {
+    "q": "What is a 'Computer Program' (p.247)?",
+    "o": [
+      "A single plastic keycap on a keyboard",
+      "A physical motherboard socket",
+      "A printed paper attendance book",
+      "An ordered sequence of instructions written in a programming language directing a computer to perform a specific task"
+    ],
+    "a": 3,
+    "e": "Multiple related programs together form Software (p.247 diagram)."
+  },
+  "c2": {
+    "q": "What do we call the process of writing instructions, testing, and developing software using programming languages, and the person who does it (p.247)?",
+    "o": [
+      "Programming (coding) and a Programmer",
+      "Soldering and a Carpenter",
+      "Downloading and a Browser",
+      "Formatting and a Printer"
+    ],
+    "a": 0,
+    "e": "Programmers write, test, debug, and maintain code powering websites, apps, and databases."
+  },
+  "c3": {
+    "q": "Why can computers NOT directly follow vague casual English or Nepali conversation without a Programming Language (p.247)?",
+    "o": [
+      "Because keyboards only type binary digits 0 and 1",
+      "Because computers hate human voices",
+      "Natural human languages are full of ambiguity; computers require exact unambiguous rules (syntax & semantics) translatable into binary machine code",
+      "Because monitors forbid vowels"
+    ],
+    "a": 2,
+    "e": "Computer languages bridge human reasoning cleanly into machine execution."
+  },
+  "c4": {
+    "q": "What are the two main levels of Programming Languages?",
+    "o": [
+      "Input Languages and Output Languages",
+      "Low-Level Languages (Machine Language & Assembly Language) and High-Level Languages (Python, C, C++, Java, QBASIC)",
+      "Wired Languages and Wi-Fi Languages",
+      "Softcopy and Hardcopy"
+    ],
+    "a": 1,
+    "e": "p.247 diagram highlights computer languages like C, C++, Java, and QBASIC alongside modern Python."
+  },
+  "c5": {
+    "q": "Which low-level language uses ONLY binary `0`s and `1`s and runs directly on CPU hardware?",
+    "o": [
+      "HTML",
+      "Python",
+      "Machine Language (1GL)",
+      "Assembly Language (2GL)"
+    ],
+    "a": 2,
+    "e": "Machine code needs no translator, yet is extremely tedious and machine-specific for humans."
+  },
+  "c6": {
+    "q": "How does Assembly Language improve slightly over pure binary Machine Language?",
+    "o": [
+      "Requires zero translators",
+      "Draws 3D movies natively",
+      "Runs identically across every CPU without changes",
+      "Replaces cryptic binary codes with short English-like abbreviations (`ADD`, `SUB`, `MOV`) called mnemonics—still needing an Assembler to convert to machine code"
+    ],
+    "a": 3,
+    "e": "Mnemonics speed coding over raw binary, yet remain low-level and hardware-dependent."
+  },
+  "c7": {
+    "q": "Why do beginners and professional developers write most apps in High-Level Languages like Python, C++, or Java?",
+    "o": [
+      "Because CPUs reject binary instructions",
+      "Because high-level programs run without any computer RAM",
+      "Close to English math/logic, far easier to write and debug, rich pre-built libraries, and portable across computers",
+      "Because they automatically erase bugs without testing"
+    ],
+    "a": 2,
+    "e": "High-level languages focus on solving problems rather than wrestling hardware registers."
+  },
+  "c8": {
+    "q": "What is a 'Language Processor / Translator' (p.247)?",
+    "o": [
+      "Google Translate for Nepali-English essays",
+      "A printer ribbon cartridge",
+      "An HDMI video splitter",
+      "System software (Assembler, Compiler, Interpreter) that translates source programs into binary machine code the CPU can run"
+    ],
+    "a": 3,
+    "e": "Source code becomes machine code through language translators."
+  },
+  "c9": {
+    "q": "How does a 'Compiler' differ from an 'Interpreter'?",
+    "o": [
+      "Interpreter builds `.exe` executables before execution; Compiler runs only hardware cables",
+      "Compiler translates an entire high-level program upfront into object/executable machine code; Interpreter translates and executes line by line",
+      "Both work strictly without translators",
+      "Compilers are slower because they forget lines"
+    ],
+    "a": 1,
+    "e": "C/C++ compile ahead; Python/BASIC interpret sequentially."
+  },
+  "c10": {
+    "q": "Which role is part of a Programmer's responsibilities besides writing initial lines of code (p.247)?",
+    "o": [
+      "Repairing power transformers outside schools",
+      "Testing, debugging errors, updating/maintaining existing features, and writing clear documentation",
+      "Designing paper envelopes",
+      "Physically assembling plastic laptop monitors"
+    ],
+    "a": 1,
+    "e": "Maintaining and verifying reliable software is huge part of programming."
+  },
+  "c11": {
+    "q": "In programming terminology, what is 'Syntax' vs 'Syntax Error'?",
+    "o": [
+      "Syntax is the strict grammar rule set of the language; breaking grammar (missing colon/quote) raises a Syntax Error",
+      "Syntax errors only happen after graduation",
+      "Syntax is screen wallpaper; Syntax Error turns off power",
+      "Syntax is CPU fan speed"
+    ],
+    "a": 0,
+    "e": "Learning clean syntax rules avoids parse-time failures."
+  },
+  "c12": {
+    "q": "What is 'Source Code' vs 'Executable Machine Code'?",
+    "o": [
+      "Source code cannot be edited by humans",
+      "Both are `.jpg` images",
+      "Machine code is written in MS Word; Source code is monitor pixels",
+      "Source Code is readable text written by programmers (e.g., `app.py`); Machine Code is compiled/translated binary instructions run by CPU"
+    ],
+    "a": 3,
+    "e": "Programmers maintain source code cleanly."
+  },
+  "q1": {
+    "q": "Which list contains ONLY true High-Level Programming Languages?",
+    "o": [
+      "HTML, CSS, JPEG, PNG",
+      "Python, Java, C, C++, QBASIC",
+      "Binary 0/1 and Assembly mnemonics",
+      "Audacity, GIMP, Photoshop, Canva"
+    ],
+    "a": 1,
+    "e": "Remember HTML and CSS are markup/style languages—NOT general programming languages."
+  },
+  "q2": {
+    "q": "What does 'Debug' / 'Debugging' mean when coding?",
+    "o": [
+      "Downloading extra games",
+      "Finding, tracing, and correcting errors ('bugs') in computer programs",
+      "Deleting the entire project folder whenever an error shows",
+      "Cleaning keyboard dust"
+    ],
+    "a": 1,
+    "e": "Careful debugging turns faulty drafts into accurate reliable software."
+  },
+  "q3": {
+    "q": "What is a 'Keyword (Reserved Word)' in any programming language?",
+    "o": [
+      "Special predefined words having fixed built-in meaning (e.g., `if`, `else`, `while`, `for`) that cannot be repurposed as custom variable names",
+      "Words underlined in red inside MS Word",
+      "Names of `.png` files",
+      "Search queries typed into Google"
+    ],
+    "a": 0,
+    "e": "Every language reserves core structural keywords."
+  },
+  "q4": {
+    "q": "Why is 'Portability' an advantage of High-Level Languages over Assembly?",
+    "o": [
+      "Programs written once in Python or Java run cleanly on Windows, macOS, and Linux with appropriate runtimes/compilers",
+      "High-level languages never use CPU memory",
+      "Assembly code prints automatically on paper",
+      "Portable programs run without motherboards"
+    ],
+    "a": 0,
+    "e": "Write logic cleanly rather than rewriting per processor chip."
+  },
+  "q5": {
+    "q": "What makes `QBASIC` (shown in Fig p.247) historically notable in Nepal's school computer curricula before Python?",
+    "o": [
+      "A 3D CAD renderer",
+      "Simple structured BASIC dialect widely used to teach variables, loops, and modular `SUB`/`FUNCTION` procedures",
+      "A database DBMS",
+      "A web CSS framework"
+    ],
+    "a": 1,
+    "e": "QBASIC paved the way toward modern structured Python instruction."
+  },
+  "q6": {
+    "q": "What are the three fundamental Control Flows common to virtually every programming language?",
+    "o": [
+      "Upload, Download, and Delete",
+      "Hardcopy, Softcopy, and Inkjet",
+      "Sequence (step-by-step), Selection/Branching (`if/else`), and Iteration/Looping (`for/while`)",
+      "Red, Green, and Blue"
+    ],
+    "a": 2,
+    "e": "Mastering sequence, conditions, and loops unlocks nearly all software algorithms."
+  },
+  "q7": {
+    "q": "If a student runs a program with valid syntax, yet enters `5` and `3` expecting product `15` and sees `8`, what mistake happened?",
+    "o": [
+      "A Logical Error (wrote `+` instead of `*` in the code)",
+      "A Virus Attack",
+      "A Syntax Error",
+      "A Monitor Hardware Failure"
+    ],
+    "a": 0,
+    "e": "Checking actual outputs against expected test cases catches logical mistakes."
+  },
+  "q8": {
+    "q": "Which summary describes the transition from Human Idea to Running Computer Output?",
+    "o": [
+      "Human Idea/Algorithm -> High-Level Source Code -> Language Translator (Compiler/Interpreter) -> Binary Machine Instructions -> CPU Execution & Output",
+      "Binary Code -> CSS Tags -> Notepad -> Abacus",
+      "Hardware Printer -> Human Speech -> RAM",
+      "Router -> URL -> Vinyl Record"
+    ],
+    "a": 0,
+    "e": "That pipeline underpins every application running on phones and PCs today."
+  }
+};
+</script>
+<script src="../assets/lesson.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="../../../js/firebase-config.js"></script>
+<script src="../../../js/comments.js?v=20261130_05"></script>
+</body>
+</html>

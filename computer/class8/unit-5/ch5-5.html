@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lesson 5.5: AI: Thinking Machines · Grade 8 Computer Science</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-lesson="0">
+<header>
+  <div class="top wrap">
+    <a class="ghost" href="index.html">← Unit 5 Hub</a>
+    <span class="brand">Unit 5 · Lesson 5.5 · Grade 8</span>
+    <nav class="sel" aria-label="Lessons">
+      <button class="on" type="button" data-l="0">Overview</button>
+      <button type="button" data-l="1">5.5.1 AI, NLP, Vision &amp; ML</button>
+      <button type="button" data-l="2">5.5.2 Generative AI &amp; Ethics</button>
+      <button type="button" data-l="3">Review Quiz</button>
+    </nav>
+    <div class="tools">
+      <span class="score-pill" id="scorePill">MCQs: 0 / 20</span>
+      <span class="count" id="count">1 / --</span>
+      <button class="ghost" id="tocBtn" type="button" aria-haspopup="dialog">Contents</button>
+      <button class="ghost" id="fsBtn" type="button">Full screen</button>
+    </div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<main class="wrap" id="main">
+
+<!-- ==================== 0. OVERVIEW ==================== -->
+<section class="slide active" data-lesson="0" data-title="Overview">
+  <span class="eyebrow">Lesson 5.5 · CDC Grade 8 Computer Science</span>
+  <h1>AI: Thinking Machines</h1>
+  <p class="lead">AI definition, NLP &amp; Computer Vision, Machine Learning (Data Collection, Supervised/Unsupervised/Reinforcement), Generative AI &amp; Prompts, Deepfakes, Bias &amp; Oversight.</p>
+  <div class="lessons">
+    <button class="card a" type="button" data-go="L1">
+      <span class="eyebrow" style="color:var(--blue)">Part 1 · AI &amp; ML</span>
+      <h3 style="color:var(--blue)">AI Subfields &amp; Machine Learning</h3>
+      <p style="color:var(--fg);font-size:.92em">AI intelligence, NLP (Siri/Alexa), Computer Vision (Face ID/X-rays), and ML learning types.</p>
+    </button>
+    <button class="card b" type="button" data-go="L2">
+      <span class="eyebrow" style="color:var(--green)">Part 2 · GenAI &amp; Ethics</span>
+      <h3 style="color:var(--green)">Generative AI, Prompts, Deepfakes &amp; Ethics</h3>
+      <p style="color:var(--fg);font-size:.92em">Generative AI (DALL-E / text prompts), Deepfakes vs movie de-aging, AI Bias, Privacy, Hallucinations &amp; Transparency.</p>
+    </button>
+    <button class="card c" type="button" data-go="L3">
+      <span class="eyebrow" style="color:var(--violet)">Part 3 · Assessment</span>
+      <h3 style="color:var(--violet)">Review &amp; Practice Quiz</h3>
+      <p style="color:var(--fg);font-size:.92em">20 interactive textbook MCQs (checkpoints + final review) &amp; model Q&amp;A.</p>
+    </button>
+  </div>
+</section>
+
+<!-- ==================== 1. AI SUBFIELDS & MACHINE LEARNING ==================== -->
+<section class="slide" data-lesson="1" data-title="Artificial Intelligence &amp; Machine Learning">
+  <span class="eyebrow">5.5 · AI Subfields &amp; Machine Learning</span>
+  <h2>AI Subfields &amp; Three ML Approaches</h2>
+  <p class="def"><small>Textbook Chapter 20</small><b>Artificial Intelligence (AI)</b> builds systems capable of learning, reasoning, language understanding (<b>NLP</b> — Siri/Alexa), and visual analysis (<b>Computer Vision</b> — Face ID, self-driving cars &amp; medical X-rays).</p>
+<div class="grid3">
+  <div class="box hi"><h3>Supervised Learning</h3><p>Learns from <b>labeled data</b> paired with known answers (starts with Data Collection!).</p></div>
+  <div class="box"><h3>Unsupervised Learning</h3><p>Finds natural groups in <b>unlabeled data</b> (customer shopping segments).</p></div>
+  <div class="box hi"><h3>Reinforcement Learning</h3><p>Agents learn by trial-and-error <b>Rewards &amp; Penalties</b> (game bots, lane steering).</p></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c1"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c2"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c3"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c4"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c5"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c6"></section>
+
+<!-- ==================== 2. GENERATIVE AI, PROMPTS, DEEPFAKES & ETHICS ==================== -->
+<section class="slide" data-lesson="2" data-title="Generative AI &amp; Responsible AI">
+  <span class="eyebrow">5.5 · Generative AI, Prompts, Deepfakes &amp; Ethics</span>
+  <h2>Prompts, Deepfakes, Bias &amp; Oversight</h2>
+  <div class="grid2">
+  <div class="box hi"><h3>Generative AI &amp; Prompts</h3><ul><li>Creates new text, code, music, or images (e.g., <b>DALL-E</b>) guided by user <b>Prompts</b> (like smart autocomplete/assistants).</li><li><b>Deepfakes:</b> Synthetic video/audio — misused for scams, or positive for film de-aging/dubbing.</li></ul></div>
+  <div class="box"><h3>AI Ethics &amp; Guardrails</h3><ul><li><b>Honesty &amp; Transparency:</b> Disclose AI-generated content clearly!</li><li><b>AI Bias &amp; Privacy:</b> Skewed data causes unfair outcomes; protect private datasets.</li><li><b>Human Oversight:</b> Cross-check textbooks to catch <b>AI Hallucinations</b>!</li></ul></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="2" data-q="c7"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c8"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c9"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c10"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c11"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c12"></section>
+
+<!-- ==================== 3. REVIEW & QUIZ ==================== -->
+<section class="slide" data-lesson="3" data-title="Textbook Q&amp;A Summary">
+  <span class="eyebrow">CDC Curriculum Review · Grade 8</span>
+  <h2>Key Questions &amp; Exam Revision</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Core Concepts</h3>
+      <p><b>Q: Contrast Supervised, Unsupervised, and Reinforcement Learning.</b><br>Supervised trains on labeled answers; Unsupervised groups unlabeled patterns; Reinforcement learns via Rewards and Penalties.</p>
+      <p><b>Q: Distinguish NLP and Computer Vision.</b><br>NLP understands spoken/written human language (Siri, chatbots), while Computer Vision interprets photos, Face ID, X-rays, and road signs.</p>
+    </div>
+    <div class="box">
+      <h3>Key Takeaways</h3>
+      <p><b>Q: What is a Prompt, and what is AI Hallucination?</b><br>A Prompt is your instruction/query sent to Generative AI; Hallucination is when AI confidently invents false facts — always verify against textbooks!</p>
+      <p><b>Q: Name one positive creative use and one risk of Deepfake AI.</b><br>Positive: de-aging actors or dubbing films; Risk: spreading deceptive impersonation videos or misinformation.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="3" data-q="q1"></section>
+<section class="slide mcq" data-lesson="3" data-q="q2"></section>
+<section class="slide mcq" data-lesson="3" data-q="q3"></section>
+<section class="slide mcq" data-lesson="3" data-q="q4"></section>
+<section class="slide mcq" data-lesson="3" data-q="q5"></section>
+<section class="slide mcq" data-lesson="3" data-q="q6"></section>
+<section class="slide mcq" data-lesson="3" data-q="q7"></section>
+<section class="slide mcq" data-lesson="3" data-q="q8"></section>
+
+<section class="slide" data-lesson="3" data-title="Lesson 5.5 Complete">
+  <span class="eyebrow" style="color:var(--ok)">Lesson 5.5 Complete · CDC Grade 8</span>
+  <h1>Well Done!</h1>
+  <p class="lead">You have completed <b>Lesson 5.5: AI: Thinking Machines</b> including all 20 checkpoint &amp; review MCQs.</p>
+  <div class="grid2">
+    <div class="box hi" style="border-color:var(--ok)">
+      <h3 style="color:var(--ok)">Your Quiz Score</h3>
+      <p><b id="finalScore">0 / 20</b></p>
+      <p>Use <kbd>←</kbd> or <b>Contents (T)</b> to revisit any MCQ or concept slide.</p>
+    </div>
+    <div class="box hi" style="border-color:var(--blue)">
+      <h3 style="color:var(--blue)">Up Next</h3>
+      <p>Congratulations — you completed all 5 Grade 8 Computer Science units! Test yourself on MCQ Hub next.</p>
+    </div>
+  </div>
+  <div style="margin-top:.6em">
+    <a class="ghost" href="index.html" style="font-size:1.05em;padding:.6em 1.2em;font-weight:700">← Return to Unit 5 Hub</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="nav wrap">
+    <div class="keys">
+      <span><kbd>←</kbd> <kbd>→</kbd> Navigate slides</span>
+      <span><kbd>1</kbd>–<kbd>4</kbd> / <kbd>A</kbd>–<kbd>D</kbd> Answer MCQ</span>
+      <span><kbd>T</kbd> Table of contents</span>
+      <span><kbd>F</kbd> Fullscreen</span>
+    </div>
+    <div style="display:flex;gap:.5em">
+      <button class="ghost" id="prevBtn" type="button">Previous</button>
+      <button class="ghost" id="nextBtn" type="button" style="border-color:var(--accent,var(--blue));font-weight:700">Next</button>
+    </div>
+  </div>
+</footer>
+
+<div class="toc" id="toc" hidden>
+  <div class="toc-panel" id="tocPanel"></div>
+</div>
+
+<script>
+window.LESSONS = {"0":"Overview & Objectives","1":"5.5 AI Subfields & Machine Learning","2":"5.5 Generative AI, Prompts, Deepfakes & Ethics","3":"Review Exercises & Quiz"};
+window.MCQ = {
+  "c1": {
+    "q": "What is 'Artificial Intelligence (AI)' as defined on textbook p.310?",
+    "o": [
+      "Replacing all humans entirely with physical gears",
+      "Wiring school LAN switches manually",
+      "The branch of computer science focused on creating machines/systems capable of tasks requiring human-like intelligence—learning, reasoning, language understanding, pattern recognition, and decision-making",
+      "Only storing plain numbers in Excel"
+    ],
+    "a": 2,
+    "e": "p.310 combines 'Artificial' (human-made) + 'Intelligence' (ability to think and learn), noting AI augments rather than replaces humans."
+  },
+  "c2": {
+    "q": "Which AI subfield powers Siri, Alexa, and Google Assistant to understand and respond to spoken human language (p.310)?",
+    "o": [
+      "SQL DDL",
+      "Computer Vision only",
+      "Binary Arithmetic",
+      "Natural Language Processing (NLP)"
+    ],
+    "a": 3,
+    "e": "Question 2c (p.317) & p.310 identify NLP as the AI branch understanding, interpreting, and generating human speech/text."
+  },
+  "c3": {
+    "q": "Which AI field enables smartphones to unlock via Face Recognition and analyze photos or medical X-rays visually (p.310 & 2d p.317)?",
+    "o": [
+      "Natural Language Processing",
+      "Computer Vision",
+      "Relational Joins",
+      "Data Redundancy"
+    ],
+    "a": 1,
+    "e": "Question 2d p.317 defines Computer Vision as giving machines the ability to interpret visual images and videos."
+  },
+  "c4": {
+    "q": "What is 'Machine Learning (ML)' in relation to AI (2b p.317)?",
+    "o": [
+      "Installing Windows updates",
+      "A subset of AI where computers learn patterns directly from data without being explicitly programmed with hard-coded rules for every scenario",
+      "Repairing physical broken printers",
+      "Drawing bitmap grids manually"
+    ],
+    "a": 1,
+    "e": "Question 2b p.317 concisely captures ML as learning from data."
+  },
+  "c5": {
+    "q": "What is the FIRST step in a standard Machine Learning process (Exercise Q.l p.317)?",
+    "o": [
+      "Testing before having data",
+      "Random Guessing",
+      "Data Collection",
+      "Deployment"
+    ],
+    "a": 2,
+    "e": "Exercise Q.l: Collect Data -> Train Model -> Test/Evaluate -> Deploy Predictions."
+  },
+  "c6": {
+    "q": "In which type of Machine Learning does an AI learn from LABELED data paired with known correct answers (Exercise Q.m p.317)?",
+    "o": [
+      "Supervised Learning",
+      "Unsupervised Learning",
+      "Static Learning",
+      "Reinforcement Learning"
+    ],
+    "a": 0,
+    "e": "Exercise Q.m contrasts Supervised Learning (labeled answer sheets) with Unsupervised Learning."
+  },
+  "c7": {
+    "q": "Which Machine Learning type groups supermarket customers automatically based on shopping patterns WITHOUT predefined labels (Exercise Q.n p.317)?",
+    "o": [
+      "Unsupervised Learning",
+      "Prompt Learning",
+      "Supervised Learning",
+      "Reinforcement Learning"
+    ],
+    "a": 0,
+    "e": "Exercise Q.n highlights clustering unlabeled data automatically."
+  },
+  "c8": {
+    "q": "Which Machine Learning approach trains agents (such as game bots or self-driving lane systems) through trial-and-error Rewards and Penalties?",
+    "o": [
+      "Static CSS",
+      "Reinforcement Learning",
+      "Spreadsheet Sorting",
+      "SQL DDL"
+    ],
+    "a": 1,
+    "e": "Agents learn optimal long-term decisions by maximizing rewards."
+  },
+  "c9": {
+    "q": "What type of AI generates brand-new text, music, code, or images from prompts based on learned patterns (Exercise Q.o & 2e p.317)?",
+    "o": [
+      "Expert Rules only",
+      "Machine Compiler",
+      "Generative AI (GenAI)",
+      "Antivirus Scanner"
+    ],
+    "a": 2,
+    "e": "Exercise Q.o & 2e distinguish Generative AI content creation from simple classification."
+  },
+  "c10": {
+    "q": "Which tool from Exercise Q.p (p.317) specializes specifically in AI-based Image Generation from text prompts?",
+    "o": [
+      "Google Translate",
+      "ChatGPT text baseline",
+      "Siri",
+      "DALL-E (alongside Midjourney / Imagen)"
+    ],
+    "a": 3,
+    "e": "Exercise Q.p tests DALL-E's text-to-image generation vs Siri/Translate."
+  },
+  "c11": {
+    "q": "What is a 'Prompt' when using Generative AI tools (Exercise Q.q p.317)?",
+    "o": [
+      "An assembly mnemonic",
+      "The text instruction, description, or question a user gives to an AI system to guide its response",
+      "A motherboard PCIe slot",
+      "A computer boot-sector virus"
+    ],
+    "a": 1,
+    "e": "Exercise Q.q clarifies prompt engineering begins with clear user instructions."
+  },
+  "c12": {
+    "q": "Which AI Ethical principle requires being upfront and always clearly identifying/disclosing when content was AI-generated (Exercise Q.r p.317)?",
+    "o": [
+      "Secrecy and Hiding",
+      "Pixelation",
+      "Honesty and Transparency",
+      "Virus Propagation"
+    ],
+    "a": 2,
+    "e": "Exercise Q.r stresses disclosing synthetic AI media honestly."
+  },
+  "q1": {
+    "q": "What are 'Deepfakes' (Exercise Q.s p.317)?",
+    "o": [
+      "Medical X-ray databases",
+      "Deep sea fiber-optic internet cables",
+      "AI-generated synthetic fake video/audio media showing real people appearing to say or do things they never actually did",
+      "Supervised sorting tables"
+    ],
+    "a": 2,
+    "e": "Exercise Q.s warns against deepfake impersonation, blackmail, and fake news."
+  },
+  "q2": {
+    "q": "What is a legitimate POSITIVE creative application of deepfake/synthetic AI face technology noted in Exercise Q.t (p.317)?",
+    "o": [
+      "Harassing classmates",
+      "Spreading fake political news",
+      "Scamming parents via fake voice calls",
+      "De-aging actors in movies (or realistic multilingual dubbing/film restoration)"
+    ],
+    "a": 3,
+    "e": "Exercise Q.t highlights entertainment VFX like film de-aging while rejecting harmful scams."
+  },
+  "q3": {
+    "q": "What is 'AI Bias' as an ethical concern?",
+    "o": [
+      "Faster monitor speeds",
+      "Computers preferring even numbers over odd numbers",
+      "Unfair discriminatory decisions produced when an AI model learns historical prejudices or imbalances from skewed training data",
+      "Strong encryption keys"
+    ],
+    "a": 2,
+    "e": "Training datasets must be balanced and audited so algorithms treat everyone fairly."
+  },
+  "q4": {
+    "q": "Why must 'Human Oversight' remain vital even when hospitals or banks use advanced AI assistants?",
+    "o": [
+      "AI lacks true human empathy, moral accountability, and can hallucinate errors—qualified humans must review high-stakes medical or financial choices",
+      "Because AI forgets addition daily",
+      "Because Python forbids loops",
+      "Because monitors turn off"
+    ],
+    "a": 0,
+    "e": "Textbook p.310 reinforces: AI augments human capabilities, rather than replacing human accountability."
+  },
+  "q5": {
+    "q": "How do 'Smart Autocomplete & Spellcheck' on phones when texting illustrate AI in daily life (p.310)?",
+    "o": [
+      "Monitors scroll pages automatically",
+      "RAM deletes spaces",
+      "Language prediction models analyze word context in real time to suggest likely next words and catch typos",
+      "Phones hire typists manually inside chips"
+    ],
+    "a": 2,
+    "e": "Everyday keyboards and assistants run ML models continuously."
+  },
+  "q6": {
+    "q": "Which everyday tool combines Computer Vision AND Decision-Making AI?",
+    "o": [
+      "A plain text calculator adding `2 + 2`",
+      "An offline notepad document",
+      "An ink stamp on paper",
+      "Self-driving vehicles recognizing pedestrians/traffic signs and steering safely"
+    ],
+    "a": 3,
+    "e": "Perception + planning enables autonomous robotics and navigation."
+  },
+  "q7": {
+    "q": "Why does Privacy Protection matter strongly when training AI systems?",
+    "o": [
+      "Because AI forbids passwords",
+      "Because JPEG photos lose color",
+      "Massive datasets often contain personal photos, medical scans, or chats that must stay anonymized and consented so individuals aren't exposed",
+      "Because HTML hides privacy"
+    ],
+    "a": 2,
+    "e": "Respecting consent and protecting personal records prevents leaks."
+  },
+  "q8": {
+    "q": "If you ask ChatGPT or Gemini a historical date or science fact for school homework, what good practice prevents falling for AI Hallucination?",
+    "o": [
+      "Cross-check important facts against your textbook or authoritative verified sources",
+      "Assume chatbots never make mistakes",
+      "Erase your textbook permanently",
+      "Submit it blindly without reading a single word"
+    ],
+    "a": 0,
+    "e": "Verifying generative outputs keeps learning accurate and trustworthy."
+  }
+};
+</script>
+<script src="../assets/lesson.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="../../../js/firebase-config.js"></script>
+<script src="../../../js/comments.js?v=20261130_05"></script>
+</body>
+</html>

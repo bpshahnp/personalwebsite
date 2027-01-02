@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lesson 5.4: Introduction to Python Programming · Grade 8 Computer Science</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-lesson="0">
+<header>
+  <div class="top wrap">
+    <a class="ghost" href="index.html">← Unit 5 Hub</a>
+    <span class="brand">Unit 5 · Lesson 5.4 · Grade 8</span>
+    <nav class="sel" aria-label="Lessons">
+      <button class="on" type="button" data-l="0">Overview</button>
+      <button type="button" data-l="1">5.4.1 Variables, Input &amp; Types</button>
+      <button type="button" data-l="2">5.4.2 Operators, If &amp; Loops</button>
+      <button type="button" data-l="3">Review Quiz</button>
+    </nav>
+    <div class="tools">
+      <span class="score-pill" id="scorePill">MCQs: 0 / 20</span>
+      <span class="count" id="count">1 / --</span>
+      <button class="ghost" id="tocBtn" type="button" aria-haspopup="dialog">Contents</button>
+      <button class="ghost" id="fsBtn" type="button">Full screen</button>
+    </div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<main class="wrap" id="main">
+
+<!-- ==================== 0. OVERVIEW ==================== -->
+<section class="slide active" data-lesson="0" data-title="Overview">
+  <span class="eyebrow">Lesson 5.4 · CDC Grade 8 Computer Science</span>
+  <h1>Introduction to Python Programming</h1>
+  <p class="lead">Guido van Rossum (1991), indentation blocks, keywords, # comments, = vs ==, input()/type()/bool()/float()/str(), // &amp; %, for range() loops &amp; if/elif/else.</p>
+  <div class="lessons">
+    <button class="card a" type="button" data-go="L1">
+      <span class="eyebrow" style="color:var(--blue)">Part 1 · Syntax &amp; Types</span>
+      <h3 style="color:var(--blue)">Python Heritage, Syntax &amp; Data Types</h3>
+      <p style="color:var(--fg);font-size:.92em">Guido van Rossum (1991), indentation vs {}, # comments, Keywords, = vs ==, type(), float()/str()/bool().</p>
+    </button>
+    <button class="card b" type="button" data-go="L2">
+      <span class="eyebrow" style="color:var(--green)">Part 2 · Ops &amp; Loops</span>
+      <h3 style="color:var(--green)">Operators, Conditionals &amp; For Loops</h3>
+      <p style="color:var(--fg);font-size:.92em">Floor division (//), modulus (%), logical not, if/elif/else grading, and for i in range(start, stop, step).</p>
+    </button>
+    <button class="card c" type="button" data-go="L3">
+      <span class="eyebrow" style="color:var(--violet)">Part 3 · Assessment</span>
+      <h3 style="color:var(--violet)">Review &amp; Practice Quiz</h3>
+      <p style="color:var(--fg);font-size:.92em">20 interactive textbook MCQs (checkpoints + final review) &amp; model Q&amp;A.</p>
+    </button>
+  </div>
+</section>
+
+<!-- ==================== 1. PYTHON HERITAGE, SYNTAX & DATA TYPES ==================== -->
+<section class="slide" data-lesson="1" data-title="Python Syntax &amp; Rules">
+  <span class="eyebrow">5.4 · Python Heritage, Syntax &amp; Data Types</span>
+  <h2>Why Python? Indentation, Comments &amp; Variables</h2>
+  <p class="def"><small>Textbook Chapter 19</small>Created by <b>Guido van Rossum (1991)</b>, <b>Python</b> uses readable English-like syntax and <b>consistent Indentation</b> (instead of <code>{ }</code> braces) to group blocks — powering AI, Web apps, Data Science &amp; Cybersecurity.</p>
+<div class="grid2">
+  <div class="box hi"><h3>Comments, Keywords &amp; Assignment</h3><ul><li><code>#</code> starts single-line comments; <b>Keywords</b> (<code>if, for, def, True, not</code>) are reserved.</li><li><b><code>=</code></b> assigns a value (<code>x = 5</code>); <b><code>==</code></b> compares equality (<code>True/False</code>).</li><li><code>type(x)</code> checks data type; <code>bool(0)</code> → <code>False</code>.</li></ul></div>
+  <div class="box"><h3>Strings, Input &amp; Casting</h3><pre class="code">"10" + "20"      # "1020" (concat)
+float("3.14")    # 3.14
+print("Age: " + str(14))
+x = input("Name: ") # Always str!</pre></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c1"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c2"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c3"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c4"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c5"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c6"></section>
+
+<!-- ==================== 2. OPERATORS, CONDITIONALS & FOR LOOPS ==================== -->
+<section class="slide" data-lesson="2" data-title="Math, Branching &amp; Iteration">
+  <span class="eyebrow">5.4 · Operators, Conditionals &amp; For Loops</span>
+  <h2>Operators, if/elif/else &amp; range()</h2>
+  <div class="grid2">
+  <div class="box"><h3>Operators &amp; Decisions</h3><pre class="code">15 // 4  # 3 (floor quotient)
+15 % 4   # 3 (remainder)
+not True # False
+
+if marks &gt;= 80: print("A")
+elif marks &gt;= 40: print("Pass")
+else: print("Try again")</pre></div>
+  <div class="box hi"><h3>Counted Loops with <code>for</code></h3><pre class="code">for i in range(1, 6, 2):
+    print(i, end=" ")
+# Output: 1 3 5</pre><p>Use a <b><code>for</code> loop</b> with <code>range()</code> when iteration count is known beforehand!</p></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="2" data-q="c7"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c8"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c9"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c10"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c11"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c12"></section>
+
+<!-- ==================== 3. REVIEW & QUIZ ==================== -->
+<section class="slide" data-lesson="3" data-title="Textbook Q&amp;A Summary">
+  <span class="eyebrow">CDC Curriculum Review · Grade 8</span>
+  <h2>Key Questions &amp; Exam Revision</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Core Concepts</h3>
+      <p><b>Q: What is the output of '10' + '20' vs 15 // 4 and 15 % 4?</b><br>'10' + '20' concatenates to '1020'; 15 // 4 evaluates to 3 (floor division) and 15 % 4 evaluates to 3 (remainder).</p>
+      <p><b>Q: Contrast = and == in Python.</b><br>= stores a value inside a variable (x = 5); == compares two values and returns True or False (x == 5).</p>
+    </div>
+    <div class="box">
+      <h3>Key Takeaways</h3>
+      <p><b>Q: Why does print('Age: ' + 14) fail, and how does str(14) fix it?</b><br>Python forbids joining a str directly with an int; str(14) converts 14 into text so concatenation succeeds.</p>
+      <p><b>Q: What does for i in range(1, 6, 2): print(i, end=' ') print?</b><br>1 3 5 (starts at 1, steps by 2, stops before 6).</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="3" data-q="q1"></section>
+<section class="slide mcq" data-lesson="3" data-q="q2"></section>
+<section class="slide mcq" data-lesson="3" data-q="q3"></section>
+<section class="slide mcq" data-lesson="3" data-q="q4"></section>
+<section class="slide mcq" data-lesson="3" data-q="q5"></section>
+<section class="slide mcq" data-lesson="3" data-q="q6"></section>
+<section class="slide mcq" data-lesson="3" data-q="q7"></section>
+<section class="slide mcq" data-lesson="3" data-q="q8"></section>
+
+<section class="slide" data-lesson="3" data-title="Lesson 5.4 Complete">
+  <span class="eyebrow" style="color:var(--ok)">Lesson 5.4 Complete · CDC Grade 8</span>
+  <h1>Well Done!</h1>
+  <p class="lead">You have completed <b>Lesson 5.4: Introduction to Python Programming</b> including all 20 checkpoint &amp; review MCQs.</p>
+  <div class="grid2">
+    <div class="box hi" style="border-color:var(--ok)">
+      <h3 style="color:var(--ok)">Your Quiz Score</h3>
+      <p><b id="finalScore">0 / 20</b></p>
+      <p>Use <kbd>←</kbd> or <b>Contents (T)</b> to revisit any MCQ or concept slide.</p>
+    </div>
+    <div class="box hi" style="border-color:var(--blue)">
+      <h3 style="color:var(--blue)">Up Next</h3>
+      <p>Continue to Lesson 5.5: Artificial Intelligence: Thinking Machines.</p>
+    </div>
+  </div>
+  <div style="margin-top:.6em">
+    <a class="ghost" href="index.html" style="font-size:1.05em;padding:.6em 1.2em;font-weight:700">← Return to Unit 5 Hub</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="nav wrap">
+    <div class="keys">
+      <span><kbd>←</kbd> <kbd>→</kbd> Navigate slides</span>
+      <span><kbd>1</kbd>–<kbd>4</kbd> / <kbd>A</kbd>–<kbd>D</kbd> Answer MCQ</span>
+      <span><kbd>T</kbd> Table of contents</span>
+      <span><kbd>F</kbd> Fullscreen</span>
+    </div>
+    <div style="display:flex;gap:.5em">
+      <button class="ghost" id="prevBtn" type="button">Previous</button>
+      <button class="ghost" id="nextBtn" type="button" style="border-color:var(--accent,var(--blue));font-weight:700">Next</button>
+    </div>
+  </div>
+</footer>
+
+<div class="toc" id="toc" hidden>
+  <div class="toc-panel" id="tocPanel"></div>
+</div>
+
+<script>
+window.LESSONS = {"0":"Overview & Objectives","1":"5.4 Python Heritage, Syntax & Data Types","2":"5.4 Operators, Conditionals & For Loops","3":"Review Exercises & Quiz"};
+window.MCQ = {
+  "c1": {
+    "q": "Who created Python, and in which year was it released (p.279)?",
+    "o": [
+      "Tim Berners-Lee in 1991",
+      "Herman Hollerith in 1890",
+      "John McCarthy in 1956",
+      "Guido van Rossum in 1991"
+    ],
+    "a": 3,
+    "e": "Guido van Rossum designed Python for clean readability and versatility."
+  },
+  "c2": {
+    "q": "What unique syntactic feature does Python use instead of curly braces `{ }` to group blocks of code inside loops and `if` statements (p.279)?",
+    "o": [
+      "Consistent Indentation (leading spaces/tabs)",
+      "Semicolons at line ends",
+      "Parentheses around entire programs",
+      "HTML `<div>` tags"
+    ],
+    "a": 0,
+    "e": "p.279 emphasizes indentation makes Python clean and structured."
+  },
+  "c3": {
+    "q": "What does the `\"10\" + \"20\"` expression evaluate to in Python (Exercise Q.i p.307)?",
+    "o": [
+      "`\"30\"`",
+      "`30`",
+      "`\"1020\"` (string concatenation joining text literals)",
+      "Error"
+    ],
+    "a": 2,
+    "e": "Exercise Q.i: Since both operands are quoted strings, `+` concatenates them into `\"1020\"` instead of numerical addition!"
+  },
+  "c4": {
+    "q": "Which loop is best suited when the exact number of iterations (e.g., 1 to 10) is known beforehand (Exercise Q.j)?",
+    "o": [
+      "`for` loop (e.g., `for i in range(1, 11):`)",
+      "`do-while` loop (doesn't exist in Python)",
+      "`while` loop only",
+      "Infinite crash loop"
+    ],
+    "a": 0,
+    "e": "Exercise Q.j contrasts counted `for` iteration vs condition-driven `while`."
+  },
+  "c5": {
+    "q": "What Boolean result does `bool(0)` return in Python (Exercise Q.k p.307)?",
+    "o": [
+      "`False` (numeric 0, empty string `\"\"`, empty list `[]`, and `None` are falsy)",
+      "`0`",
+      "`True`",
+      "`None`"
+    ],
+    "a": 0,
+    "e": "Exercise Q.k: `bool(0)` evaluates `False`; non-zero integers like `bool(5)` or `bool(-1)` evaluate `True`."
+  },
+  "c6": {
+    "q": "Which of the following is a Relational (comparison) operator in Python (Exercise Q.l p.307)?",
+    "o": [
+      "`==` (equal-to comparison)",
+      "`and` (logical operator)",
+      "`+=` (compound assignment)",
+      "`=` (assignment)"
+    ],
+    "a": 0,
+    "e": "Exercise Q.l distinguishes `==` (comparison) vs `=` (assignment)—one of Python's top beginner distinctions (Q3c p.307)!"
+  },
+  "c7": {
+    "q": "What are 'Keywords' in Python (Exercise Q.m p.307)?",
+    "o": [
+      "Graphical UI widgets",
+      "Custom variable names invented by users",
+      "Special reserved words having predefined syntactic purpose (`if`, `for`, `def`, `True`, `not`) that cannot be used as variable names",
+      "Words ignored as comments"
+    ],
+    "a": 2,
+    "e": "Exercise Q.m confirms keywords hold special reserved meaning."
+  },
+  "c8": {
+    "q": "For what purpose is the `input()` function used in Python (Exercise Q.n p.307)?",
+    "o": [
+      "To declare numeric constants automatically",
+      "To display results on monitor",
+      "To retrieve text data entered by the user from the keyboard",
+      "To calculate factorials"
+    ],
+    "a": 2,
+    "e": "Exercise Q.n & Q2f: `input()` reads user input (always as a string unless cast with `int()`/`float()`)."
+  },
+  "c9": {
+    "q": "What does `float(\"3.14\")` return in Python (Exercise Q.o p.307)?",
+    "o": [
+      "`3.14` (floating-point number, converting from string)",
+      "Error",
+      "`\"3.14\"` (stays string)",
+      "`3`"
+    ],
+    "a": 0,
+    "e": "Exercise Q.o: Explicit type casting `float(\"3.14\")` produces numeric float `3.14`."
+  },
+  "c10": {
+    "q": "What does the logical `not` operator perform in Python (Exercise Q.p p.307)?",
+    "o": [
+      "Converts strings to numbers",
+      "Negates/inverts a Boolean value or expression (`not True -> False`)",
+      "Checks equality between integers",
+      "Forces True always"
+    ],
+    "a": 1,
+    "e": "Exercise Q.p confirms `not` flips boolean truth values."
+  },
+  "c11": {
+    "q": "How are Single-line comments written in Python (Q2d p.307)?",
+    "o": [
+      "Starting with the hash symbol `#`",
+      "Using `<!-- comment -->`",
+      "Using `// comment`",
+      "Using `/* comment */`"
+    ],
+    "a": 0,
+    "e": "Q2d tests `#` comments (ignored by interpreter)."
+  },
+  "c12": {
+    "q": "What is the difference between `=` and `==` in Python (Q3c p.307)?",
+    "o": [
+      "`=` compares values; `==` assigns variables",
+      "Both perform division",
+      "Neither works on strings",
+      "`=` assigns a value to a variable (`x = 5`); `==` compares two values returning `True` or `False` (`x == 5`)"
+    ],
+    "a": 3,
+    "e": "Mixing `=` and `==` inside `if` headers causes SyntaxError in Python."
+  },
+  "q1": {
+    "q": "What is a 'Variable' and an 'Identifier' in Python (Q2b & Q3b p.307)?",
+    "o": [
+      "Identifiers must start with digits like `1x`",
+      "Variables only run inside C++",
+      "A variable is a named memory container storing data values; its identifier is the valid name assigned following Python lexical rules",
+      "Variables are unchangeable constant errors"
+    ],
+    "a": 2,
+    "e": "Identifier rules: start with letter or `_`, use letters/digits/`_`, case-sensitive, no keywords/spaces."
+  },
+  "q2": {
+    "q": "What does `print(15 // 4)` and `print(15 % 4)` output in Python?",
+    "o": [
+      "`60` and `15`",
+      "`3` (floor quotient) and `3` (remainder)",
+      "`4` and `1`",
+      "`3.75` and `0`"
+    ],
+    "a": 1,
+    "e": "15 divided by 4 gives whole quotient `3` (`//`) and remainder `3` (`%`)."
+  },
+  "q3": {
+    "q": "Which list of Python application domains is highlighted directly on p.279?",
+    "o": [
+      "Only CRT screen manufacturing",
+      "Only physical motherboard soldering",
+      "Web development, data science & machine learning, AI, automation/scripting, game development, web scraping, and cybersecurity",
+      "Manual pencil bookkeeping"
+    ],
+    "a": 2,
+    "e": "p.279 explains why learning Python unlocks real software and AI careers."
+  },
+  "q4": {
+    "q": "What does `print(\"Age: \" + str(14))` accomplish compared to `print(\"Age: \" + 14)`?",
+    "o": [
+      "`\"Age: \" + 14` converts `\"Age: \"` to an integer",
+      "Both output identical strings with zero difference",
+      "Using `str(14)` avoids a `TypeError` because Python cannot directly concatenate a `str` with an `int` using `+`",
+      "`str(14)` adds `14` mathematically"
+    ],
+    "a": 2,
+    "e": "Use `str(...)`, comma-separated `print(\"Age:\", 14)`, or f-strings `f\"Age: {14}\"` cleanly."
+  },
+  "q5": {
+    "q": "Which built-in Python function checks and displays the data type of a variable `x = 3.5`?",
+    "o": [
+      "`datatype(x)`",
+      "`typeof(x)`",
+      "`kind(x)`",
+      "`type(x)` (returns `<class 'float'>`)"
+    ],
+    "a": 3,
+    "e": "`type()` inspects dynamic variable types immediately in IDLE."
+  },
+  "q6": {
+    "q": "Trace the output of:\n`for i in range(1, 6, 2): print(i, end=\" \")`",
+    "o": [
+      "`1 2 3 4 5`",
+      "`2 4 6`",
+      "`1 3 5 6`",
+      "`1 3 5`"
+    ],
+    "a": 3,
+    "e": "`range(1, 6, 2)` steps by 2 starting at 1 and stopping strictly before 6."
+  },
+  "q7": {
+    "q": "Which conditional structure selects among 3 or more mutually exclusive mark ranges (`>=80`, `>=60`, `>=40`, `<40`)?",
+    "o": [
+      "`if ... elif ... elif ... else`",
+      "A `break` keyword",
+      "`import math`",
+      "Only three unrelated `while` loops"
+    ],
+    "a": 0,
+    "e": "`elif` chains cleanly evaluate conditions top-to-bottom."
+  },
+  "q8": {
+    "q": "Why does the textbook say Python has 'beginner-friendly syntax without having to start from scratch' (p.279)?",
+    "o": [
+      "Because Python installs zero functions",
+      "Because Python forbids numbers",
+      "Readable English-like code paired with an extensive Standard Library of pre-built tools lets learners solve problems quickly",
+      "Because Python uses complex curly brackets and pointers"
+    ],
+    "a": 2,
+    "e": "Simple syntax + batteries-included libraries make Python ideal for Grade 8 learners."
+  }
+};
+</script>
+<script src="../assets/lesson.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="../../../js/firebase-config.js"></script>
+<script src="../../../js/comments.js?v=20261130_05"></script>
+</body>
+</html>

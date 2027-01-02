@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lesson 3.2: Data Communication &amp; Network · Grade 8 Computer Science</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-lesson="0">
+<header>
+  <div class="top wrap">
+    <a class="ghost" href="index.html">← Unit 3 Hub</a>
+    <span class="brand">Unit 3 · Lesson 3.2 · Grade 8</span>
+    <nav class="sel" aria-label="Lessons">
+      <button class="on" type="button" data-l="0">Overview</button>
+      <button type="button" data-l="1">3.2.1 Components &amp; Modes</button>
+      <button type="button" data-l="2">3.2.2 Networks &amp; Topologies</button>
+      <button type="button" data-l="3">Review Quiz</button>
+    </nav>
+    <div class="tools">
+      <span class="score-pill" id="scorePill">MCQs: 0 / 20</span>
+      <span class="count" id="count">1 / --</span>
+      <button class="ghost" id="tocBtn" type="button" aria-haspopup="dialog">Contents</button>
+      <button class="ghost" id="fsBtn" type="button">Full screen</button>
+    </div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<main class="wrap" id="main">
+
+<!-- ==================== 0. OVERVIEW ==================== -->
+<section class="slide active" data-lesson="0" data-title="Overview">
+  <span class="eyebrow">Lesson 3.2 · CDC Grade 8 Computer Science</span>
+  <h1>Data Communication &amp; Network</h1>
+  <p class="lead">5 Data Communication components, Simplex/Half-Duplex/Full-Duplex modes, PAN/LAN/MAN/WAN, Fiber Optic &amp; UTP/STP, Topologies (Star/Bus/Ring), NIC, Router &amp; ISP.</p>
+  <div class="lessons">
+    <button class="card a" type="button" data-go="L1">
+      <span class="eyebrow" style="color:var(--blue)">Part 1 · Communication</span>
+      <h3 style="color:var(--blue)">Data Communication &amp; Transmission Modes</h3>
+      <p style="color:var(--fg);font-size:.92em">Sender, Receiver, Message, Medium, Protocol — plus Simplex, Half-Duplex, Full-Duplex &amp; Guided/Unguided media.</p>
+    </button>
+    <button class="card b" type="button" data-go="L2">
+      <span class="eyebrow" style="color:var(--green)">Part 2 · Networks</span>
+      <h3 style="color:var(--green)">Network Types, Devices &amp; Topologies</h3>
+      <p style="color:var(--fg);font-size:.92em">PAN (Bluetooth), LAN, MAN, WAN, Fiber-Optic light pulses, NIC, Router, Modem, NOS, and Star/Bus/Ring.</p>
+    </button>
+    <button class="card c" type="button" data-go="L3">
+      <span class="eyebrow" style="color:var(--violet)">Part 3 · Assessment</span>
+      <h3 style="color:var(--violet)">Review &amp; Practice Quiz</h3>
+      <p style="color:var(--fg);font-size:.92em">20 interactive textbook MCQs (checkpoints + final review) &amp; model Q&amp;A.</p>
+    </button>
+  </div>
+</section>
+
+<!-- ==================== 1. DATA COMMUNICATION & TRANSMISSION MODES ==================== -->
+<section class="slide" data-lesson="1" data-title="5 Components &amp; Transmission Modes">
+  <span class="eyebrow">3.2 · Data Communication &amp; Transmission Modes</span>
+  <h2>Data Communication Essentials</h2>
+  <div class="diagram-flow">
+  <div class="flow-step">1. Sender</div><span class="flow-arrow">→</span>
+  <div class="flow-step">2. Message<br><small>Governed by Protocol</small></div><span class="flow-arrow">→</span>
+  <div class="flow-step">3. Medium<br><small>UTP/STP / Fiber / Wi-Fi</small></div><span class="flow-arrow">→</span>
+  <div class="flow-step">4. Receiver</div>
+</div>
+<div class="grid3" style="margin-top:.4em">
+  <div class="box"><h3>Simplex</h3><p>One-way only (TV/Radio broadcast, Keyboard → PC).</p></div>
+  <div class="box"><h3>Half-Duplex</h3><p>Both directions, one at a time (Walkie-Talkie).</p></div>
+  <div class="box hi"><h3>Full-Duplex</h3><p>Simultaneous two-way flow (Phone &amp; Video calls).</p></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c1"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c2"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c3"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c4"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c5"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c6"></section>
+
+<!-- ==================== 2. NETWORK TYPES, DEVICES & TOPOLOGIES ==================== -->
+<section class="slide" data-lesson="2" data-title="Networks, Hardware &amp; Topologies">
+  <span class="eyebrow">3.2 · Network Types, Devices &amp; Topologies</span>
+  <h2>PAN/LAN/MAN/WAN, Media &amp; Devices</h2>
+  <div class="grid2">
+  <div class="box hi"><h3>Scale &amp; Media</h3><ul><li><b>PAN:</b> Personal (~10m Bluetooth); <b>LAN:</b> Building/school; <b>MAN:</b> City; <b>WAN:</b> Global Internet.</li><li><b>UTP / STP</b> twisted copper vs <b>Fiber-Optic</b> ultra-fast light pulses in glass; <b>Wi-Fi</b> radio LAN.</li></ul></div>
+  <div class="box"><h3>Hardware &amp; Topologies</h3><ul><li><b>NIC</b> (adapter), <b>Router</b> (best packet path), <b>Modem</b>, Repeater, Media Converter, <b>NOS</b> &amp; <b>ISP</b>.</li><li><b>Star</b> (central Hub/Switch), <b>Bus</b> (single backbone + terminators), <b>Ring</b> (closed loop).</li></ul></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="2" data-q="c7"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c8"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c9"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c10"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c11"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c12"></section>
+
+<!-- ==================== 3. REVIEW & QUIZ ==================== -->
+<section class="slide" data-lesson="3" data-title="Textbook Q&amp;A Summary">
+  <span class="eyebrow">CDC Curriculum Review · Grade 8</span>
+  <h2>Key Questions &amp; Exam Revision</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Core Concepts</h3>
+      <p><b>Q: Name the 5 essential components of Data Communication.</b><br>Sender, Receiver, Message, Transmission Medium, and Protocol.</p>
+      <p><b>Q: Distinguish between LAN, MAN, and WAN.</b><br>LAN connects one local room/campus, MAN spans a city/metro area, and WAN links across countries/continents (like the Internet).</p>
+    </div>
+    <div class="box">
+      <h3>Key Takeaways</h3>
+      <p><b>Q: Which wired medium carries light pulses at maximum speed and bandwidth?</b><br>Fiber-Optic Cable (Optical Fiber).</p>
+      <p><b>Q: Which device decides the best route for packets across separate networks?</b><br>A Router.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="3" data-q="q1"></section>
+<section class="slide mcq" data-lesson="3" data-q="q2"></section>
+<section class="slide mcq" data-lesson="3" data-q="q3"></section>
+<section class="slide mcq" data-lesson="3" data-q="q4"></section>
+<section class="slide mcq" data-lesson="3" data-q="q5"></section>
+<section class="slide mcq" data-lesson="3" data-q="q6"></section>
+<section class="slide mcq" data-lesson="3" data-q="q7"></section>
+<section class="slide mcq" data-lesson="3" data-q="q8"></section>
+
+<section class="slide" data-lesson="3" data-title="Lesson 3.2 Complete">
+  <span class="eyebrow" style="color:var(--ok)">Lesson 3.2 Complete · CDC Grade 8</span>
+  <h1>Well Done!</h1>
+  <p class="lead">You have completed <b>Lesson 3.2: Data Communication &amp; Network</b> including all 20 checkpoint &amp; review MCQs.</p>
+  <div class="grid2">
+    <div class="box hi" style="border-color:var(--ok)">
+      <h3 style="color:var(--ok)">Your Quiz Score</h3>
+      <p><b id="finalScore">0 / 20</b></p>
+      <p>Use <kbd>←</kbd> or <b>Contents (T)</b> to revisit any MCQ or concept slide.</p>
+    </div>
+    <div class="box hi" style="border-color:var(--blue)">
+      <h3 style="color:var(--blue)">Up Next</h3>
+      <p>Unit 3 Complete! Continue to Unit 4: Number System and Multimedia.</p>
+    </div>
+  </div>
+  <div style="margin-top:.6em">
+    <a class="ghost" href="index.html" style="font-size:1.05em;padding:.6em 1.2em;font-weight:700">← Return to Unit 3 Hub</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="nav wrap">
+    <div class="keys">
+      <span><kbd>←</kbd> <kbd>→</kbd> Navigate slides</span>
+      <span><kbd>1</kbd>–<kbd>4</kbd> / <kbd>A</kbd>–<kbd>D</kbd> Answer MCQ</span>
+      <span><kbd>T</kbd> Table of contents</span>
+      <span><kbd>F</kbd> Fullscreen</span>
+    </div>
+    <div style="display:flex;gap:.5em">
+      <button class="ghost" id="prevBtn" type="button">Previous</button>
+      <button class="ghost" id="nextBtn" type="button" style="border-color:var(--accent,var(--blue));font-weight:700">Next</button>
+    </div>
+  </div>
+</footer>
+
+<div class="toc" id="toc" hidden>
+  <div class="toc-panel" id="tocPanel"></div>
+</div>
+
+<script>
+window.LESSONS = {"0":"Overview & Objectives","1":"3.2 Data Communication & Transmission Modes","2":"3.2 Network Types, Devices & Topologies","3":"Review Exercises & Quiz"};
+window.MCQ = {
+  "c1": {
+    "q": "What is 'Data Communication' (p.202)?",
+    "o": [
+      "The process of transferring electronic data or information from a sender to a receiver across a transmission medium",
+      "Sorting numbers inside one offline spreadsheet",
+      "Printing books manually inside a library",
+      "Drawing bitmap shapes in MS Paint"
+    ],
+    "a": 0,
+    "e": "Ch 13 defines data communication around 5 basic elements."
+  },
+  "c2": {
+    "q": "What are the 5 essential components of a Data Communication system shown on textbook p.202?",
+    "o": [
+      "Binary, Octal, Decimal, Hex, and Parity",
+      "Message, Sender, Receiver, Medium (Communication Channel), and Encoder/Decoder",
+      "HTML, CSS, PHP, SQL, and Python",
+      "Monitor, Printer, Paper, Toner, and Desk"
+    ],
+    "a": 1,
+    "e": "Fig p.202 shows: `Sender -> Encoder -> [Message over Communication Channel] -> Decoder -> Receiver`."
+  },
+  "c3": {
+    "q": "In Data Communication, how do 'Simplex', 'Half-Duplex', and 'Full-Duplex' transmission modes differ (Q3g & Q5a p.221)?",
+    "o": [
+      "Half-Duplex flows one way forever; Simplex flows both ways",
+      "Both Half and Full require zero cables",
+      "Full-Duplex carries only silent text",
+      "Simplex flows one way only (TV/radio); Half-Duplex flows both ways one at a time (walkie-talkie); Full-Duplex flows both ways simultaneously (telephone/chat)"
+    ],
+    "a": 3,
+    "e": "Q3g & Q5a specifically test Half-Duplex ('both directions, one at a time') vs Full-Duplex ('simultaneously')."
+  },
+  "c4": {
+    "q": "What was the world's first wide-area packet-switching computer network that pioneered today's Internet (Q2a & Q5b p.221)?",
+    "o": [
+      "ARPANET (Advanced Research Projects Agency Network)",
+      "Windows LAN",
+      "Ethernet 802",
+      "YouTube Net"
+    ],
+    "a": 0,
+    "e": "Q2a/Q5b confirm ARPANET evolved into the modern TCP/IP Internet."
+  },
+  "c5": {
+    "q": "How do `LAN`, `MAN`, and `WAN` classify Computer Networks by geographic coverage (Q2c & Q3a/b p.221)?",
+    "o": [
+      "LAN covers a small local room/building/campus; MAN spans a city or metropolitan area; WAN spans across countries and continents (Internet)",
+      "WAN covers one desk; LAN covers the whole Earth",
+      "MAN operates only inside wristwatches",
+      "LAN connects strictly satellites"
+    ],
+    "a": 0,
+    "e": "Coverage grows steadily: PAN (personal few meters) -> LAN (building/school) -> MAN (city) -> WAN (global)."
+  },
+  "c6": {
+    "q": "What does `PAN` stand for, and what short-range wireless technology commonly connects earphones or keyboards to a laptop nearby (Q3e & Q4n)?",
+    "o": [
+      "Public Access Network — via undersea fiber",
+      "Printer Area Node — via coaxial TV lines",
+      "Protocol Address Number — via satellites",
+      "Personal Area Network — commonly linked via Bluetooth over ~10 meters"
+    ],
+    "a": 3,
+    "e": "Q3e & Q4n test PAN and short-range Bluetooth wireless pairing."
+  },
+  "c7": {
+    "q": "Which wired guided medium transmits light pulses inside glass strands at the speed of light with massive bandwidth (Q3d & Q5g p.221)?",
+    "o": [
+      "Fiber-Optic Cable (Optical Fiber)",
+      "Coaxial Cable",
+      "Unshielded Twisted Pair (UTP)",
+      "Paper wire"
+    ],
+    "a": 0,
+    "e": "Q3d & Q5g highlight Fiber Optics transferring data via light pulses immune to electromagnetic interference."
+  },
+  "c8": {
+    "q": "What do `UTP` and `STP` stand for in Twisted Pair Ethernet cabling (Q4f/Q4g p.221)?",
+    "o": [
+      "Unified Token Packet and Serial Time Port",
+      "Unshielded Twisted Pair (UTP) and Shielded Twisted Pair (STP)",
+      "Universal Transfer Port and Standard Text Protocol",
+      "User Terminal Path and Server Transmission Pipe"
+    ],
+    "a": 1,
+    "e": "STP wraps foil/braided shielding around twisted copper pairs to block electrical noise."
+  },
+  "c9": {
+    "q": "Which intelligent network connecting device determines the BEST path to forward packets between separate networks (Q3c p.221)?",
+    "o": [
+      "Router",
+      "Coaxial Tee",
+      "USB Drive",
+      "Passive Hub"
+    ],
+    "a": 0,
+    "e": "Q3c & Q5c distinguish multi-port Switches/Hubs joining devices inside a LAN vs Routers forwarding along best paths across networks."
+  },
+  "c10": {
+    "q": "What is an `NIC (Network Interface Card)` (Q4i p.221)?",
+    "o": [
+      "A backup CD drive",
+      "The internal or built-in hardware adapter enabling a computer to connect physically (Ethernet RJ45) or wirelessly (Wi-Fi) to a network",
+      "A spreadsheet formula error",
+      "A paper visitor pass at school gates"
+    ],
+    "a": 1,
+    "e": "Every networked PC/phone needs a wired or wireless NIC with a unique MAC address."
+  },
+  "c11": {
+    "q": "What does `NOS` stand for in networking (Q3f & Q4e p.221)?",
+    "o": [
+      "Network Operating System (software managing and controlling shared network resources, users, and printers)",
+      "Numeric Octal System",
+      "National Online Service",
+      "New Output Screen"
+    ],
+    "a": 0,
+    "e": "Q3f tests NOS controlling centralized network hardware/permissions (e.g., Windows Server, Linux Server)."
+  },
+  "c12": {
+    "q": "Which network topology connects every computer straight to a central Hub or Switch in the center (Q5h p.221)?",
+    "o": [
+      "Mesh Topology",
+      "Star Topology",
+      "Bus Topology",
+      "Ring Topology"
+    ],
+    "a": 1,
+    "e": "Q5h highlights Star Topology—easy to troubleshoot broken single cables, though dependent on the central Hub/Switch."
+  },
+  "q1": {
+    "q": "How do 'Bus' and 'Ring' topologies differ structurally?",
+    "o": [
+      "Ring uses one dead-end wire; Bus uses wireless satellites only",
+      "Both require central supercomputers",
+      "Bus attaches all nodes along one shared single backbone cable (terminators at both ends); Ring links nodes in a closed circular loop",
+      "Bus connects every node to every other node separately"
+    ],
+    "a": 2,
+    "e": "Knowing Bus, Star, Ring, Tree, and Mesh shapes is classic networking fundamentals."
+  },
+  "q2": {
+    "q": "What does `ISP` stand for (Q4l p.221)?",
+    "o": [
+      "Internal System Protocol",
+      "Integrated Spreadsheet Program",
+      "Input Storage Port",
+      "Internet Service Provider (company providing public Internet access to homes and schools)"
+    ],
+    "a": 3,
+    "e": "ISPs connect local users to national and global Internet backbones."
+  },
+  "q3": {
+    "q": "What does `Wi-Fi` stand for, and what communication method does it use (Q4d p.221)?",
+    "o": [
+      "Wireless Fidelity — connects devices wirelessly inside a LAN using radio waves instead of cables",
+      "Web Firewall — software blocker",
+      "Wired Fiber — optical glass cables",
+      "Wide File — huge video format"
+    ],
+    "a": 0,
+    "e": "Wi-Fi gives laptops and smartphones cable-free LAN and router access."
+  },
+  "q4": {
+    "q": "What is the role of a 'Modem' (Modulator-Demodulator) in Internet connectivity?",
+    "o": [
+      "Prints paper copies rapidly",
+      "Deletes duplicate Excel cells",
+      "Increases monitor diagonal resolution",
+      "Converts digital computer signals into carrier signals suitable for ISP lines (modulation) and converts incoming signals back to digital data (demodulation)"
+    ],
+    "a": 3,
+    "e": "Modems bridge home LANs with ISP transmission lines."
+  },
+  "q5": {
+    "q": "Which Internet communication mode lets distant participants exchange live typed or spoken messages back and forth virtually in real time (Q2e p.221)?",
+    "o": [
+      "Online Chatting / Instant Messaging & Video Conferencing",
+      "Hardcopy printing",
+      "Offline Notepad files",
+      "Postal airmail letters"
+    ],
+    "a": 0,
+    "e": "Q2e highlights real-time chat/conferencing vs asynchronous email (Q2d)."
+  },
+  "q6": {
+    "q": "What are 'Media Converters' / 'Repeaters' used for on long cable runs?",
+    "o": [
+      "Delete unused bookmarks",
+      "Encrypt passwords locally",
+      "Paint HTML headers",
+      "Repeaters boost/regenerate weak signals over long cables; Media Converters connect dissimilar media types (like copper Ethernet to Fiber Optic)"
+    ],
+    "a": 3,
+    "e": "Optical-to-copper bridges extend high-speed links cleanly across campuses."
+  },
+  "q7": {
+    "q": "What is a 'Protocol' in Data Communication (Q5d p.221)?",
+    "o": [
+      "A formal agreed set of rules governing packet format, error checks, timing, and addressing between communicating network devices (such as TCP/IP)",
+      "A Python variable holding strings",
+      "A physical wooden cabinet holding switches",
+      "A desktop screen theme"
+    ],
+    "a": 0,
+    "e": "Shared protocols let devices from different brands talk seamlessly."
+  },
+  "q8": {
+    "q": "Why do organizations link computers together into networks rather than leaving every PC standalone?",
+    "o": [
+      "To make transferring files slower with floppy disks",
+      "To increase individual printer spending tenfold",
+      "To disconnect email servers permanently",
+      "To share expensive hardware (printers/scanners), share centralized files/databases safely, communicate fast, and access the Internet collaboratively"
+    ],
+    "a": 3,
+    "e": "Resource sharing, centralized backups, and fast communication motivate networking."
+  }
+};
+</script>
+<script src="../assets/lesson.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="../../../js/firebase-config.js"></script>
+<script src="../../../js/comments.js?v=20261130_05"></script>
+</body>
+</html>

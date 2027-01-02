@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lesson 1.5: Operating System (OS) · Grade 8 Computer Science</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-lesson="0">
+<header>
+  <div class="top wrap">
+    <a class="ghost" href="index.html">← Unit 1 Hub</a>
+    <span class="brand">Unit 1 · Lesson 1.5 · Grade 8</span>
+    <nav class="sel" aria-label="Lessons">
+      <button class="on" type="button" data-l="0">Overview</button>
+      <button type="button" data-l="1">1.5.1 Booting &amp; MS-DOS</button>
+      <button type="button" data-l="2">1.5.2 Windows 11 Workflow</button>
+      <button type="button" data-l="3">Review Quiz</button>
+    </nav>
+    <div class="tools">
+      <span class="score-pill" id="scorePill">MCQs: 0 / 20</span>
+      <span class="count" id="count">1 / --</span>
+      <button class="ghost" id="tocBtn" type="button" aria-haspopup="dialog">Contents</button>
+      <button class="ghost" id="fsBtn" type="button">Full screen</button>
+    </div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<main class="wrap" id="main">
+
+<!-- ==================== 0. OVERVIEW ==================== -->
+<section class="slide active" data-lesson="0" data-title="Overview">
+  <span class="eyebrow">Lesson 1.5 · CDC Grade 8 Computer Science</span>
+  <h1>Operating System (OS)</h1>
+  <p class="lead">Booting, CUI (MS-DOS commands &amp; wildcards) vs GUI (Windows 11 Virtual Desktops, File Explorer, Cut vs Copy), Multi-user OS, and FAT.</p>
+  <div class="lessons">
+    <button class="card a" type="button" data-go="L1">
+      <span class="eyebrow" style="color:var(--blue)">Part 1 · MS-DOS &amp; CUI</span>
+      <h3 style="color:var(--blue)">OS Roles, Booting &amp; MS-DOS</h3>
+      <p style="color:var(--fg);font-size:.92em">Booting, CUI vs GUI, Root/Parent/Subdirectory tree, wildcards (* vs ?), and Internal vs External commands.</p>
+    </button>
+    <button class="card b" type="button" data-go="L2">
+      <span class="eyebrow" style="color:var(--green)">Part 2 · Windows 11</span>
+      <h3 style="color:var(--green)">Windows 11 Desktop &amp; File Management</h3>
+      <p style="color:var(--fg);font-size:.92em">Virtual Desktops, File Explorer (Win+E), Cut vs Copy, Double-click, and Microsoft Store.</p>
+    </button>
+    <button class="card c" type="button" data-go="L3">
+      <span class="eyebrow" style="color:var(--violet)">Part 3 · Assessment</span>
+      <h3 style="color:var(--violet)">Review &amp; Practice Quiz</h3>
+      <p style="color:var(--fg);font-size:.92em">20 interactive textbook MCQs (checkpoints + final review) &amp; model Q&amp;A.</p>
+    </button>
+  </div>
+</section>
+
+<!-- ==================== 1. OS ROLES, BOOTING & MS-DOS ==================== -->
+<section class="slide" data-lesson="1" data-title="OS Concepts &amp; Interfaces">
+  <span class="eyebrow">1.5 · OS Roles, Booting &amp; MS-DOS</span>
+  <h2>Booting, CUI vs. GUI &amp; File Tree</h2>
+  <div class="grid2">
+  <div class="box hi"><h3>Booting &amp; Interfaces</h3><p><b>Booting</b> loads OS system files from disk into RAM at startup.<br>• <b>CUI (MS-DOS):</b> Typed text commands.<br>• <b>GUI (Windows 11):</b> Clickable windows, icons &amp; menus.</p></div>
+  <div class="box"><h3>Directories &amp; Wildcards</h3><p><b>Root</b> (<code>C:\</code>) → Parent → Child Subdirectory.<br>• Wildcard <code>*</code> matches any 0+ characters; <code>?</code> matches any <b>one</b> character. <b>FAT</b> = File Allocation Table.</p></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c1"></section>
+
+<section class="slide" data-lesson="1" data-title="Essential MS-DOS Commands">
+  <span class="eyebrow">1.5 · OS Roles, Booting &amp; MS-DOS</span>
+  <h2>Internal vs. External DOS Commands</h2>
+  <div class="scroll"><table>
+  <thead><tr><th>Command</th><th>Type</th><th>Action</th></tr></thead>
+  <tbody>
+    <tr><td><code>DIR *.doc /p</code></td><td>Internal</td><td>Lists matching <code>.doc</code> files, pausing one screen page at a time</td></tr>
+    <tr><td><code>MD Mydir</code> / <code>CLS</code></td><td>Internal</td><td><code>MD</code> creates folder; <code>CLS</code> clears screen clutter</td></tr>
+    <tr><td><code>TYPE file.txt</code> / <code>VOL</code> / <code>DATE</code></td><td>Internal</td><td>Displays text file / Volume label / System date</td></tr>
+    <tr class="hirow"><td><code>FORMAT A:</code></td><td>External (Separate file)</td><td>Initializes disk &amp; <b>erases all files</b> on the target drive!</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c2"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c3"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c4"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c5"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c6"></section>
+
+<!-- ==================== 2. WINDOWS 11 DESKTOP & FILE MANAGEMENT ==================== -->
+<section class="slide" data-lesson="2" data-title="Windows 11 Productivity">
+  <span class="eyebrow">1.5 · Windows 11 Desktop &amp; File Management</span>
+  <h2>Virtual Desktops &amp; File Operations</h2>
+  <div class="grid2">
+  <div class="box hi"><h3>File Operations &amp; Shortcuts</h3><ul><li><b>Windows Key + E:</b> Opens File Explorer directly.</li><li><b>Cut (Ctrl+X) + Paste (Ctrl+V):</b> <b>Moves</b> file permanently from source folder; <b>Copy (Ctrl+C)</b> duplicates it.</li><li><b>Double-click:</b> Opens files or folders.</li></ul></div>
+  <div class="box"><h3>Modern OS Capabilities</h3><ul><li><b>Virtual Desktops:</b> Separate workspaces (Study vs Coding).</li><li><b>Multi-user OS:</b> Lets multiple terminal users share one host.</li><li><b>Microsoft Store:</b> Verified hub to install/auto-update apps.</li></ul></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="2" data-q="c7"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c8"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c9"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c10"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c11"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c12"></section>
+
+<!-- ==================== 3. REVIEW & QUIZ ==================== -->
+<section class="slide" data-lesson="3" data-title="Textbook Q&amp;A Summary">
+  <span class="eyebrow">CDC Curriculum Review · Grade 8</span>
+  <h2>Key Questions &amp; Exam Revision</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Core Concepts</h3>
+      <p><b>Q: Contrast Internal vs External MS-DOS commands.</b><br>Internal commands (CLS, DIR, MD, COPY, TYPE, DATE) live inside RAM-loaded COMMAND.COM; External commands (FORMAT, CHKDSK) exist as separate files on disk.</p>
+      <p><b>Q: What does *.txt match versus test?.txt?</b><br>*.txt matches all .txt files regardless of length; test?.txt matches only names like test1.txt or testA.txt (1 character at ?).</p>
+    </div>
+    <div class="box">
+      <h3>Key Takeaways</h3>
+      <p><b>Q: What shortcut opens Windows 11 File Explorer directly?</b><br>Windows Key + E.</p>
+      <p><b>Q: Contrast Cut + Paste with Copy + Paste.</b><br>Cut + Paste moves the file away from its original folder, while Copy + Paste keeps the original intact and creates a duplicate.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="3" data-q="q1"></section>
+<section class="slide mcq" data-lesson="3" data-q="q2"></section>
+<section class="slide mcq" data-lesson="3" data-q="q3"></section>
+<section class="slide mcq" data-lesson="3" data-q="q4"></section>
+<section class="slide mcq" data-lesson="3" data-q="q5"></section>
+<section class="slide mcq" data-lesson="3" data-q="q6"></section>
+<section class="slide mcq" data-lesson="3" data-q="q7"></section>
+<section class="slide mcq" data-lesson="3" data-q="q8"></section>
+
+<section class="slide" data-lesson="3" data-title="Lesson 1.5 Complete">
+  <span class="eyebrow" style="color:var(--ok)">Lesson 1.5 Complete · CDC Grade 8</span>
+  <h1>Well Done!</h1>
+  <p class="lead">You have completed <b>Lesson 1.5: Operating System (OS)</b> including all 20 checkpoint &amp; review MCQs.</p>
+  <div class="grid2">
+    <div class="box hi" style="border-color:var(--ok)">
+      <h3 style="color:var(--ok)">Your Quiz Score</h3>
+      <p><b id="finalScore">0 / 20</b></p>
+      <p>Use <kbd>←</kbd> or <b>Contents (T)</b> to revisit any MCQ or concept slide.</p>
+    </div>
+    <div class="box hi" style="border-color:var(--blue)">
+      <h3 style="color:var(--blue)">Up Next</h3>
+      <p>Continue to Lesson 1.6: Advance Features of Word Processing.</p>
+    </div>
+  </div>
+  <div style="margin-top:.6em">
+    <a class="ghost" href="index.html" style="font-size:1.05em;padding:.6em 1.2em;font-weight:700">← Return to Unit 1 Hub</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="nav wrap">
+    <div class="keys">
+      <span><kbd>←</kbd> <kbd>→</kbd> Navigate slides</span>
+      <span><kbd>1</kbd>–<kbd>4</kbd> / <kbd>A</kbd>–<kbd>D</kbd> Answer MCQ</span>
+      <span><kbd>T</kbd> Table of contents</span>
+      <span><kbd>F</kbd> Fullscreen</span>
+    </div>
+    <div style="display:flex;gap:.5em">
+      <button class="ghost" id="prevBtn" type="button">Previous</button>
+      <button class="ghost" id="nextBtn" type="button" style="border-color:var(--accent,var(--blue));font-weight:700">Next</button>
+    </div>
+  </div>
+</footer>
+
+<div class="toc" id="toc" hidden>
+  <div class="toc-panel" id="tocPanel"></div>
+</div>
+
+<script>
+window.LESSONS = {"0":"Overview & Objectives","1":"1.5 OS Roles, Booting & MS-DOS","2":"1.5 Windows 11 Desktop & File Management","3":"Review Exercises & Quiz"};
+window.MCQ = {
+  "c1": {
+    "q": "What is the main function of an Operating System (OS) inside any computer?",
+    "o": [
+      "Draws only website hyperlinks",
+      "Sends postal letters automatically",
+      "Manages all computer hardware, memory, files/folders, running applications, and provides the user interface linking human users with the machine",
+      "Replaces monitor screens permanently"
+    ],
+    "a": 2,
+    "e": "Without an OS (Windows, Linux, macOS, Android), applications cannot run or save files."
+  },
+  "c2": {
+    "q": "Which MS-DOS term describes the process of loading OS system files from storage disk into memory when powering on (Fill-in Q.2a/c p.82)?",
+    "o": [
+      "Compressing",
+      "Booting (checking BIOS/POST and loading system files from disk into RAM)",
+      "Scanning",
+      "Uploading"
+    ],
+    "a": 1,
+    "e": "Ch 5 Q2a/2c p.82: The OS is stored on disk and Booting loads system files into memory at startup."
+  },
+  "c3": {
+    "q": "How does 'CUI (Character/Command User Interface)' in MS-DOS differ from 'GUI (Graphical User Interface)' in Windows 11 (p.82 Q2e/Q3)?",
+    "o": [
+      "Both lack keyboards",
+      "MS-DOS uses 3D VR headsets while Windows 11 uses punch cards",
+      "CUI requires typing text commands (`DIR`, `CD`, `COPY`), whereas GUI lets users click visual windows, icons, menus, and pointers visually",
+      "CUI requires mice while GUI rejects mice"
+    ],
+    "a": 2,
+    "e": "MS-DOS is CUI-based; Microsoft Windows is GUI-based."
+  },
+  "c4": {
+    "q": "In MS-DOS wildcards (Table p.65 & Q2d p.82), what does `*` match vs `?`?",
+    "o": [
+      "Both match strictly digits 0–9",
+      "`*` swaps hard disks; `?` prints folders",
+      "`*` represents any group/set of zero or more characters; `?` matches any single single character",
+      "`*` deletes files; `?` asks user prompts"
+    ],
+    "a": 2,
+    "e": "Table p.65: `*` matches string sequences (`*.doc`), `?` matches one character, `*.*` matches any name & extension."
+  },
+  "c5": {
+    "q": "In MS-DOS (p.65), what do 'Root Directory', 'Parent Directory', and 'Subdirectory (Child)' mean?",
+    "o": [
+      "Parent holds wall outlets; Child holds USB mice",
+      "All three delete `.txt` files",
+      "Root lives inside every document file; Subdirectory holds monitors",
+      "Root (`C:\\`) is the top drive directory; Parent contains a child folder; Subdirectory lives inside another directory"
+    ],
+    "a": 3,
+    "e": "Disk hierarchies form inverted directory trees starting at `C:\\` or `D:\\`."
+  },
+  "c6": {
+    "q": "How do 'Internal Commands' differ from 'External Commands' in MS-DOS (p.65)?",
+    "o": [
+      "Both erase RAM immediately",
+      "External commands work only outdoors with umbrellas",
+      "Internal commands cannot use keyboards",
+      "Internal commands (`CLS`, `DIR`, `DATE`, `COPY`, `MD`) live inside `COMMAND.COM` loaded in RAM at boot; External commands (`FORMAT`, `EDIT`, `CHKDSK`) sit as separate disk files"
+    ],
+    "a": 3,
+    "e": "Memory-resident internal commands work anytime without separate `.exe`/`.com` files on disk."
+  },
+  "c7": {
+    "q": "What does the MS-DOS command `C:\\> DIR *.doc /p` accomplish (Exercise Q4a p.82)?",
+    "o": [
+      "Prints every document onto paper",
+      "Creates a folder named `*.doc`",
+      "Lists all `.doc` files in the current directory, pausing (`/p`) one full screen page at a time",
+      "Deletes every `.doc` file permanently"
+    ],
+    "a": 2,
+    "e": "Option `/p` pauses long `DIR` listings screen-by-screen."
+  },
+  "c8": {
+    "q": "What does the MS-DOS command `D:\\> TYPE class8.txt` do (Exercise Q4b p.82)?",
+    "o": [
+      "Copies `class8.txt` onto printer",
+      "Renames `class8.txt` into a folder",
+      "Displays the text contents of `class8.txt` on the screen",
+      "Formats drive `D:` completely"
+    ],
+    "a": 2,
+    "e": "`TYPE filename` outputs a text file's contents cleanly to console."
+  },
+  "c9": {
+    "q": "Which MS-DOS command creates a new directory (folder) named `Mydir` (`F:\\> MD Mydir`, Exercise Q4d)?",
+    "o": [
+      "`DEL` (Delete)",
+      "`MD` (Make Directory, or `MKDIR`)",
+      "`CD` (Change Directory)",
+      "`RD` (Remove Directory)"
+    ],
+    "a": 1,
+    "e": "`MD` creates folders, `CD` navigates into them, and `RD` removes empty folders."
+  },
+  "c10": {
+    "q": "Which MS-DOS internal command clears all previous text clutter off the command screen (p.65)?",
+    "o": [
+      "`WIPE`",
+      "`CLS`",
+      "`CLEAR_ALL`",
+      "`ERASE SCREEN`"
+    ],
+    "a": 1,
+    "e": "Typing `CLS` clears the DOS/Command Prompt display cleanly."
+  },
+  "c11": {
+    "q": "What does `C:\\> VOL` display in MS-DOS (Exercise Q4h p.82)?",
+    "o": [
+      "Displays the disk volume label and serial number of drive `C:`",
+      "Formats floppy discs",
+      "Checks system RAM",
+      "Changes computer speaker volume"
+    ],
+    "a": 0,
+    "e": "`VOL` stands for Disk Volume label, NOT audio speaker volume!"
+  },
+  "c12": {
+    "q": "What is the danger of running `D:\\> FORMAT A:` in MS-DOS (Exercise Q4f p.82)?",
+    "o": [
+      "Only renames files alphabetically",
+      "Checks spelling mistakes",
+      "Saves a Word document safely",
+      "Erases all existing files/data cleanly by preparing/initializing fresh file allocation structure on drive `A:`"
+    ],
+    "a": 3,
+    "e": "Never run `FORMAT` on drives containing unbacked-up personal files."
+  },
+  "q1": {
+    "q": "Which Windows 11 feature lets users maintain multiple separate desktop workspaces for different tasks like Study vs Coding (Exercise Q.u p.82)?",
+    "o": [
+      "Virtual Desktops (Task View)",
+      "Recycle Bin",
+      "Disk Cleaner",
+      "Windows Paint"
+    ],
+    "a": 0,
+    "e": "Exercise Q.u: Task View (`Win + Tab`) manages multiple Virtual Desktops cleanly; Snap Layouts tile open windows cleanly."
+  },
+  "q2": {
+    "q": "In Windows 11, what happens when you 'Cut' a file (`Ctrl + X`) and then 'Paste' (`Ctrl + V`) into a new folder vs 'Copy' (`Ctrl + C`) (Exercise Q.v)?",
+    "o": [
+      "Cut deletes the file permanently without pasting",
+      "Copy moves the file and erases source",
+      "Both rename file extensions to `.txt`",
+      "Cut + Paste MOVES the file cleanly (removing it from the original folder); Copy + Paste duplicates it leaving original intact"
+    ],
+    "a": 3,
+    "e": "Exercise Q.v: Cut/Paste relocates; Copy/Paste creates a duplicate."
+  },
+  "q3": {
+    "q": "Which keyboard shortcut opens Windows 11 File Explorer directly (Exercise Q.w)?",
+    "o": [
+      "`Windows Key + S`",
+      "`Ctrl + E`",
+      "`Alt + F4`",
+      "`Windows Key + E`"
+    ],
+    "a": 3,
+    "e": "Exercise Q.w: `Win + E` launches File Explorer; `Alt + F4` closes active windows; `Win + L` locks PC."
+  },
+  "q4": {
+    "q": "What typically opens a file or folder in Windows 11 with a mouse (Exercise Q.y)?",
+    "o": [
+      "Single hovering without clicking",
+      "Right-clicking and choosing Delete",
+      "Double-clicking the left mouse button on its icon (or selecting and pressing `Enter`)",
+      "Dragging it directly into Recycle Bin"
+    ],
+    "a": 2,
+    "e": "Exercise Q.y contrasts opening (`Double-click`) vs single-click selection."
+  },
+  "q5": {
+    "q": "Which OS type allows multiple users connected from separate terminals to share one computer concurrently (Fill-in Q.2b p.82)?",
+    "o": [
+      "BIOS Only",
+      "Single-user DOS",
+      "Multi-user Operating System",
+      "Uniprocessing ROM"
+    ],
+    "a": 2,
+    "e": "Exercise Q2b: Multi-user OS manages concurrent isolated user sessions (Linux/Unix/Windows Server)."
+  },
+  "q6": {
+    "q": "What does 'FAT' stand for in OS file systems (Exercise Q3e p.82)?",
+    "o": [
+      "File Allocation Table",
+      "Folder Archive Tool",
+      "Firmware Address Type",
+      "Fast Access Terminal"
+    ],
+    "a": 0,
+    "e": "Exercise Q3e: DOS/USB sticks traditionally used FAT/FAT32 alongside modern Windows NTFS."
+  },
+  "q7": {
+    "q": "Which MS-DOS command displays or sets the system date (`MM-DD-YY` format, p.65 & Q5a)?",
+    "o": [
+      "`TIME_DAY`",
+      "`CLOCK`",
+      "`CALENDAR`",
+      "`DATE`"
+    ],
+    "a": 3,
+    "e": "`DATE` views/updates system date; `TIME` views/updates system clock."
+  },
+  "q8": {
+    "q": "What is the purpose of the redesigned Microsoft Store in Windows 11 (Exercise Q.x)?",
+    "o": [
+      "Disabling File Explorer permanently",
+      "Providing a cleaner safer hub to discover, install, and auto-update verified apps and games",
+      "Serving exclusively as an HTML text editor",
+      "Formatting local hard disks weekly"
+    ],
+    "a": 1,
+    "e": "Exercise Q.x highlights Windows 11's modernized Store experience."
+  }
+};
+</script>
+<script src="../assets/lesson.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="../../../js/firebase-config.js"></script>
+<script src="../../../js/comments.js?v=20261130_05"></script>
+</body>
+</html>

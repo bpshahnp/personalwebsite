@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lesson 5.3: Introduction to Block Programming · Grade 8 Computer Science</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-lesson="0">
+<header>
+  <div class="top wrap">
+    <a class="ghost" href="index.html">← Unit 5 Hub</a>
+    <span class="brand">Unit 5 · Lesson 5.3 · Grade 8</span>
+    <nav class="sel" aria-label="Lessons">
+      <button class="on" type="button" data-l="0">Overview</button>
+      <button type="button" data-l="1">5.3.1 Scratch, Blockly &amp; Snap!</button>
+      <button type="button" data-l="2">5.3.2 Block Categories</button>
+      <button type="button" data-l="3">Review Quiz</button>
+    </nav>
+    <div class="tools">
+      <span class="score-pill" id="scorePill">MCQs: 0 / 20</span>
+      <span class="count" id="count">1 / --</span>
+      <button class="ghost" id="tocBtn" type="button" aria-haspopup="dialog">Contents</button>
+      <button class="ghost" id="fsBtn" type="button">Full screen</button>
+    </div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<main class="wrap" id="main">
+
+<!-- ==================== 0. OVERVIEW ==================== -->
+<section class="slide active" data-lesson="0" data-title="Overview">
+  <span class="eyebrow">Lesson 5.3 · CDC Grade 8 Computer Science</span>
+  <h1>Introduction to Block Programming</h1>
+  <p class="lead">Scratch, Blockly &amp; Snap!, Stage &amp; Sprites, Motion/Looks/Control/Events/Operators/Sensing/Variables, Costumes, Remixing &amp; Micro:bit/Arduino robotics.</p>
+  <div class="lessons">
+    <button class="card a" type="button" data-go="L1">
+      <span class="eyebrow" style="color:var(--blue)">Part 1 · Visual Blocks</span>
+      <h3 style="color:var(--blue)">Block Programming Fundamentals</h3>
+      <p style="color:var(--fg);font-size:.92em">Puzzle-piece snap safety, Scratch/Blockly/Snap!, Sprite vs Stage, and physical robotics.</p>
+    </button>
+    <button class="card b" type="button" data-go="L2">
+      <span class="eyebrow" style="color:var(--green)">Part 2 · Block Groups</span>
+      <h3 style="color:var(--green)">Core Block Categories</h3>
+      <p style="color:var(--fg);font-size:.92em">Motion (Blue), Looks (Purple), Control loops, Operators, Sensing prompts &amp; Variables.</p>
+    </button>
+    <button class="card c" type="button" data-go="L3">
+      <span class="eyebrow" style="color:var(--violet)">Part 3 · Assessment</span>
+      <h3 style="color:var(--violet)">Review &amp; Practice Quiz</h3>
+      <p style="color:var(--fg);font-size:.92em">20 interactive textbook MCQs (checkpoints + final review) &amp; model Q&amp;A.</p>
+    </button>
+  </div>
+</section>
+
+<!-- ==================== 1. BLOCK PROGRAMMING FUNDAMENTALS ==================== -->
+<section class="slide" data-lesson="1" data-title="How Block Coding Works">
+  <span class="eyebrow">5.3 · Block Programming Fundamentals</span>
+  <h2>Blocks + Programming = Visual Logic</h2>
+  <p class="def"><small>Textbook Chapter 18</small><b>Block Programming</b> snaps colorful puzzle blocks together in <b>Scratch, Blockly, and Snap!</b> — eliminating typing typos &amp; syntax errors while training algorithmic thinking for future Python coding.</p>
+<div class="grid2">
+  <div class="box hi"><h3>Sprites, Stage &amp; Costumes</h3><ul><li><b>Stage:</b> Canvas backdrop where scripts play out.</li><li><b>Sprite:</b> Programmable character; cycling <b>Costumes</b> animates walking.</li><li><b>Green Flag</b> (Events): Runs scripts when clicked.</li></ul></div>
+  <div class="box"><h3>Remix &amp; Hardware</h3><ul><li><b>Remix:</b> Customize a shared project with automatic credit.</li><li><b>Physical Computing:</b> Control <b>BBC Micro:bit, Arduino, LEGO/VEX</b> via MakeCode &amp; extensions!</li></ul></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c1"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c2"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c3"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c4"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c5"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c6"></section>
+
+<!-- ==================== 2. CORE BLOCK CATEGORIES ==================== -->
+<section class="slide" data-lesson="2" data-title="Color-Coded Scratch Categories">
+  <span class="eyebrow">5.3 · Core Block Categories</span>
+  <h2>Motion, Control, Operators, Sensing &amp; Variables</h2>
+  <div class="scroll"><table>
+  <thead><tr><th>Category</th><th>Key Blocks</th><th>Role</th></tr></thead>
+  <tbody>
+    <tr><td><b>Motion (Blue)</b></td><td><code>move 10 steps</code>, <code>turn 15°</code>, <code>go to x: y:</code>, <code>if on edge, bounce</code></td><td>Sprite coordinates &amp; movement</td></tr>
+    <tr><td><b>Looks (Purple)</b></td><td><code>say</code>, <code>next costume</code>, <code>show/hide</code>, backdrops</td><td>Visual dialogue, size &amp; poses</td></tr>
+    <tr class="hirow"><td><b>Control</b></td><td><code>repeat 10</code>, <code>forever</code>, <code>wait</code>, <code>if ... then ... else</code></td><td>Loops, timing &amp; decisions</td></tr>
+    <tr><td><b>Operators (Green)</b></td><td><code>+ - * /</code>, <code>&gt; &lt; =</code>, <code>and/or/not</code>, <code>join</code>, random</td><td>Math, logic &amp; text ops</td></tr>
+    <tr><td><b>Sensing &amp; Variables</b></td><td><code>touching color?</code>, <code>ask</code>; <code>score</code>, <code>timer</code></td><td>Player interaction &amp; scores</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+<section class="slide mcq" data-lesson="2" data-q="c7"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c8"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c9"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c10"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c11"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c12"></section>
+
+<!-- ==================== 3. REVIEW & QUIZ ==================== -->
+<section class="slide" data-lesson="3" data-title="Textbook Q&amp;A Summary">
+  <span class="eyebrow">CDC Curriculum Review · Grade 8</span>
+  <h2>Key Questions &amp; Exam Revision</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Core Concepts</h3>
+      <p><b>Q: List four advantages of Block Programming from the textbook.</b><br>No syntax worries, focus on problem-solving &amp; creativity, fewer typing typos, and engaging visual feedback.</p>
+      <p><b>Q: How do Sensing and Variables collaborate in a Scratch game?</b><br>Sensing detects events (like touching a coin or key press), and Variables store/update dynamic numbers like score or timer.</p>
+    </div>
+    <div class="box">
+      <h3>Key Takeaways</h3>
+      <p><b>Q: What happens if 'move 10 steps' and 'if on edge, bounce' are inside a 'forever' block?</b><br>The sprite moves back and forth endlessly across the Stage, bouncing smoothly off edges.</p>
+      <p><b>Q: What does 'Remix' mean in Scratch?</b><br>Copying a shared community project to inspect, modify, or expand its blocks while crediting the original creator.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="3" data-q="q1"></section>
+<section class="slide mcq" data-lesson="3" data-q="q2"></section>
+<section class="slide mcq" data-lesson="3" data-q="q3"></section>
+<section class="slide mcq" data-lesson="3" data-q="q4"></section>
+<section class="slide mcq" data-lesson="3" data-q="q5"></section>
+<section class="slide mcq" data-lesson="3" data-q="q6"></section>
+<section class="slide mcq" data-lesson="3" data-q="q7"></section>
+<section class="slide mcq" data-lesson="3" data-q="q8"></section>
+
+<section class="slide" data-lesson="3" data-title="Lesson 5.3 Complete">
+  <span class="eyebrow" style="color:var(--ok)">Lesson 5.3 Complete · CDC Grade 8</span>
+  <h1>Well Done!</h1>
+  <p class="lead">You have completed <b>Lesson 5.3: Introduction to Block Programming</b> including all 20 checkpoint &amp; review MCQs.</p>
+  <div class="grid2">
+    <div class="box hi" style="border-color:var(--ok)">
+      <h3 style="color:var(--ok)">Your Quiz Score</h3>
+      <p><b id="finalScore">0 / 20</b></p>
+      <p>Use <kbd>←</kbd> or <b>Contents (T)</b> to revisit any MCQ or concept slide.</p>
+    </div>
+    <div class="box hi" style="border-color:var(--blue)">
+      <h3 style="color:var(--blue)">Up Next</h3>
+      <p>Continue to Lesson 5.4: Introduction to Python Programming.</p>
+    </div>
+  </div>
+  <div style="margin-top:.6em">
+    <a class="ghost" href="index.html" style="font-size:1.05em;padding:.6em 1.2em;font-weight:700">← Return to Unit 5 Hub</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="nav wrap">
+    <div class="keys">
+      <span><kbd>←</kbd> <kbd>→</kbd> Navigate slides</span>
+      <span><kbd>1</kbd>–<kbd>4</kbd> / <kbd>A</kbd>–<kbd>D</kbd> Answer MCQ</span>
+      <span><kbd>T</kbd> Table of contents</span>
+      <span><kbd>F</kbd> Fullscreen</span>
+    </div>
+    <div style="display:flex;gap:.5em">
+      <button class="ghost" id="prevBtn" type="button">Previous</button>
+      <button class="ghost" id="nextBtn" type="button" style="border-color:var(--accent,var(--blue));font-weight:700">Next</button>
+    </div>
+  </div>
+</footer>
+
+<div class="toc" id="toc" hidden>
+  <div class="toc-panel" id="tocPanel"></div>
+</div>
+
+<script>
+window.LESSONS = {"0":"Overview & Objectives","1":"5.3 Block Programming Fundamentals","2":"5.3 Core Block Categories","3":"Review Exercises & Quiz"};
+window.MCQ = {
+  "c1": {
+    "q": "What are the two root ideas behind 'Block Programming' (Ch 18 p.265)?",
+    "o": [
+      "Router switches + HTML CSS",
+      "Concrete building bricks + Word processors",
+      "Blocks (snap-together colorful puzzle-like pieces) + Programming (instructing a computer or device what to perform)",
+      "Database rows + Email folders"
+    ],
+    "a": 2,
+    "e": "p.265 explains visual puzzle pieces eliminate tricky text syntax barriers for beginners."
+  },
+  "c2": {
+    "q": "Which visual block platforms are named directly on textbook p.265?",
+    "o": [
+      "MySQL, Oracle, and PostgreSQL",
+      "Scratch, Blockly, and Snap!",
+      "C++, Assembly, and NASM",
+      "Photoshop, CorelDRAW, and GIMP"
+    ],
+    "a": 1,
+    "e": "Scratch, Blockly, Snap!, MakeCode, and Code.org all share intuitive drag-and-drop snapping."
+  },
+  "c3": {
+    "q": "What are the four main Advantages of Block Programming listed on p.265?",
+    "o": [
+      "Requires paid enterprise database servers",
+      "Forbids loops and variables",
+      "No syntax/grammar worries, more focus on creativity & problem-solving logic, fewer typing mistakes, and engaging visual fun",
+      "Generates huge 500-line syntax typos, slow typing, and zero visuals"
+    ],
+    "a": 2,
+    "e": "Learners focus directly on logic, sequencing, events, and storytelling without missing semicolons."
+  },
+  "c4": {
+    "q": "How do block editors prevent invalid code combinations visually?",
+    "o": [
+      "By erasing the monitor after every wrong click",
+      "By requiring assembly compilation",
+      "Incompatible block shapes physically refuse to snap together—acting as visual syntax safety",
+      "By disabling the mouse completely"
+    ],
+    "a": 2,
+    "e": "Notches, hexagons, ovals, and C-wrappers match shapes strictly where valid."
+  },
+  "c5": {
+    "q": "In Scratch, what is a 'Sprite' vs the 'Stage'?",
+    "o": [
+      "Sprite holds hardware RAM",
+      "Both describe printer buttons",
+      "Stage is the audio recorder; Sprite is a font file",
+      "Sprite is a visual programmable character/object; Stage is the background area where sprites act and move"
+    ],
+    "a": 3,
+    "e": "You animate sprites across Stage backdrops using Motion, Looks, Events, and Control blocks."
+  },
+  "c6": {
+    "q": "Which Scratch Events block starts almost every interactive animation or game when the user presses the green flag icon?",
+    "o": [
+      "`say [Hello!]`",
+      "`when [green flag] clicked`",
+      "`forever`",
+      "`move (10) steps`"
+    ],
+    "a": 1,
+    "e": "Yellow Hat Event blocks sit at the very top of block stacks to trigger scripts."
+  },
+  "c7": {
+    "q": "Which colored Scratch category contains `move 10 steps`, `turn 15 degrees`, and `go to x: y:`?",
+    "o": [
+      "Looks (Purple)",
+      "Control (Orange)",
+      "Operators (Green)",
+      "Motion (Blue)"
+    ],
+    "a": 3,
+    "e": "Color coding helps students find commands rapidly."
+  },
+  "c8": {
+    "q": "Which Scratch category contains loops like `repeat 10`, `forever`, `wait 1 secs`, and conditions `if ... then ... else`?",
+    "o": [
+      "Variables",
+      "Control",
+      "Sound",
+      "Motion"
+    ],
+    "a": 1,
+    "e": "Control blocks govern flow repetition and conditional branching."
+  },
+  "c9": {
+    "q": "Which Scratch block category changes sprite Costumes, Backdrops, Speech Bubbles (`say`), Size, and Show/Hide visibility?",
+    "o": [
+      "Events (Yellow)",
+      "Looks (Purple)",
+      "Sensing (Light Blue)",
+      "Motion (Blue)"
+    ],
+    "a": 1,
+    "e": "Looks blocks control visual appearance and dialogue on the Stage."
+  },
+  "c10": {
+    "q": "In Block Programming, what does a 'Variable' block (like `score` or `timer`) allow a game to keep track of?",
+    "o": [
+      "Monitor resolution in pixels",
+      "Dynamic changing values such as points earned, remaining lives, or player answers",
+      "Static printer toner",
+      "Physical keyboard wire thickness"
+    ],
+    "a": 1,
+    "e": "Variables behave identically in concept to Python variables later."
+  },
+  "c11": {
+    "q": "What does the green `Operators` block category compute in Scratch/Blockly?",
+    "o": [
+      "Drawing bitmap costumes",
+      "Exporting PowerPoint slides",
+      "Recording microphone sound effects",
+      "Math arithmetic (`+ - * /`), random number picking, comparisons (`>`, `<`, `=`), logical `and/or/not`, and string `join`"
+    ],
+    "a": 3,
+    "e": "Operators combine reporters and evaluate True/False conditions."
+  },
+  "c12": {
+    "q": "How do 'Sensing' blocks make block-coded games truly interactive?",
+    "o": [
+      "Let sprites react when touching colors/objects, pressing keyboard keys, moving the mouse, or answering `ask ... and wait` prompts",
+      "Convert projects into spreadsheets",
+      "Delete all costumes automatically",
+      "Measure computer battery temperature only"
+    ],
+    "a": 0,
+    "e": "Pairing `Sensing` + `Control if` builds responsive collision detection and controls."
+  },
+  "q1": {
+    "q": "Why does textbook p.265 say Block Programming helps students transition smoothly to text-based Python later?",
+    "o": [
+      "Because Python uses identical drag-and-drop Lego bricks",
+      "Because Python has no loops or variables",
+      "Because Scratch exports directly into C++ firmware automatically",
+      "Students already grasp sequences, loops, conditions, variables, events, and operators before learning typed Python syntax"
+    ],
+    "a": 3,
+    "e": "Understanding core logic visually removes half the challenge when starting Python in Ch 19."
+  },
+  "q2": {
+    "q": "What does 'Remix' mean in Scratch's online educational community?",
+    "o": [
+      "Compressing audio tracks into WAV",
+      "Deleting classmates' accounts",
+      "Opening someone's shared public project to inspect its blocks, customize or add new features, and publish with automatic credit",
+      "Copying private passwords"
+    ],
+    "a": 2,
+    "e": "Remixing teaches by exploring real working code collaboratively with attribution."
+  },
+  "q3": {
+    "q": "Which physical-computing devices can be programmed using Block Programming platforms like MakeCode or Scratch extensions?",
+    "o": [
+      "CRT monitors only",
+      "Dot-matrix paper ribbons",
+      "Mechanical abacuses",
+      "BBC Micro:bit, Arduino kits, and educational LEGO/VEX robots"
+    ],
+    "a": 3,
+    "e": "Block coding powers robotics, smart LED badges, and sensor experiments."
+  },
+  "q4": {
+    "q": "What happens if you wrap `move 10 steps` and `if on edge, bounce` inside a `forever` loop?",
+    "o": [
+      "The sprite glides continuously back and forth, bouncing cleanly off Stage borders until stopped",
+      "The sprite moves 10 pixels once and stops",
+      "The sprite disappears immediately",
+      "Scratch shuts down after 2 seconds"
+    ],
+    "a": 0,
+    "e": "`forever` sustains continuous animation loops cleanly."
+  },
+  "q5": {
+    "q": "Which application area fits Block Programming best according to Ch 18?",
+    "o": [
+      "Interactive games, digital storytelling/animations, beginner robotics, educational math/science simulations, and physical computing",
+      "Writing 10-million-line OS drivers",
+      "Manual paper bookkeeping",
+      "High-frequency banking mainframe kernels"
+    ],
+    "a": 0,
+    "e": "Block environments shine for visual learning, prototyping, games, and education."
+  },
+  "q6": {
+    "q": "What role does `Costume` switching play when coding an animated character in Scratch?",
+    "o": [
+      "Saves spreadsheets automatically",
+      "Changes the computer desktop theme",
+      "Compiles HTML tables",
+      "Rapidly cycling through multiple drawn poses (`next costume`) creates realistic walking, flying, or blinking motion"
+    ],
+    "a": 3,
+    "e": "Costume frames mirror classic 2D animation."
+  },
+  "q7": {
+    "q": "What happens when you drag a Scratch block script into an unused sprite or empty Block Palette area?",
+    "o": [
+      "Clears OS hard drive",
+      "Prints the block on paper",
+      "Drag to palette deletes that block stack cleanly (`Ctrl+Z` restores if accidental); dragging onto another sprite copies the script to it",
+      "Crashes the web browser immediately"
+    ],
+    "a": 2,
+    "e": "Intuitive workspace management makes iterating experiments fast."
+  },
+  "q8": {
+    "q": "Which summary best describes Block Programming?",
+    "o": [
+      "A visual, syntax-error-free puzzle-piece approach that builds core computational thinking through interactive games, animations, and robotics",
+      "A tool solely for editing photographs",
+      "A spreadsheet alternative without math",
+      "An outdated 1950s punch-card system"
+    ],
+    "a": 0,
+    "e": "Block programming launches young coders confidently toward Python and AI."
+  }
+};
+</script>
+<script src="../assets/lesson.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="../../../js/firebase-config.js"></script>
+<script src="../../../js/comments.js?v=20261130_05"></script>
+</body>
+</html>

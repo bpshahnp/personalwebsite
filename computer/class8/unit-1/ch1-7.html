@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lesson 1.7: Advance Features of Spreadsheet · Grade 8 Computer Science</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-lesson="0">
+<header>
+  <div class="top wrap">
+    <a class="ghost" href="index.html">← Unit 1 Hub</a>
+    <span class="brand">Unit 1 · Lesson 1.7 · Grade 8</span>
+    <nav class="sel" aria-label="Lessons">
+      <button class="on" type="button" data-l="0">Overview</button>
+      <button type="button" data-l="1">1.7.1 Formulas &amp; References</button>
+      <button type="button" data-l="2">1.7.2 Sort, Filter &amp; Charts</button>
+      <button type="button" data-l="3">Review Quiz</button>
+    </nav>
+    <div class="tools">
+      <span class="score-pill" id="scorePill">MCQs: 0 / 20</span>
+      <span class="count" id="count">1 / --</span>
+      <button class="ghost" id="tocBtn" type="button" aria-haspopup="dialog">Contents</button>
+      <button class="ghost" id="fsBtn" type="button">Full screen</button>
+    </div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<main class="wrap" id="main">
+
+<!-- ==================== 0. OVERVIEW ==================== -->
+<section class="slide active" data-lesson="0" data-title="Overview">
+  <span class="eyebrow">Lesson 1.7 · CDC Grade 8 Computer Science</span>
+  <h1>Advance Features of Spreadsheet</h1>
+  <p class="lead">Excel 2016 grids (16,384 cols), = formulas, =PRODUCT/RANK/COUNT/AVERAGE/IF/OR, $A$1 absolute references, Fill Handle, Sorting vs Filtering, &amp; Charts.</p>
+  <div class="lessons">
+    <button class="card a" type="button" data-go="L1">
+      <span class="eyebrow" style="color:var(--blue)">Part 1 · Formulas</span>
+      <h3 style="color:var(--blue)">Excel Grid, Functions &amp; References</h3>
+      <p style="color:var(--fg);font-size:.92em">Workbooks (.xlsx), leading = rule, range (:), $A$1 absolute lock, Fill Handle, and operator precedence.</p>
+    </button>
+    <button class="card b" type="button" data-go="L2">
+      <span class="eyebrow" style="color:var(--green)">Part 2 · Analysis</span>
+      <h3 style="color:var(--green)">Sorting, Filtering, Formatting &amp; Charts</h3>
+      <p style="color:var(--fg);font-size:.92em">Sorting vs AutoFilter, Conditional Formatting, Freeze Panes, Custom Margins, and Pie/Column/Line charts.</p>
+    </button>
+    <button class="card c" type="button" data-go="L3">
+      <span class="eyebrow" style="color:var(--violet)">Part 3 · Assessment</span>
+      <h3 style="color:var(--violet)">Review &amp; Practice Quiz</h3>
+      <p style="color:var(--fg);font-size:.92em">20 interactive textbook MCQs (checkpoints + final review) &amp; model Q&amp;A.</p>
+    </button>
+  </div>
+</section>
+
+<!-- ==================== 1. EXCEL GRID, FUNCTIONS & REFERENCES ==================== -->
+<section class="slide" data-lesson="1" data-title="Spreadsheet Structure">
+  <span class="eyebrow">1.7 · Excel Grid, Functions &amp; References</span>
+  <h2>Rows, Columns &amp; Formula Rules</h2>
+  <div class="grid2">
+  <div class="box hi"><h3>Worksheet Grid (<code>.xlsx</code>)</h3><p>MS Excel 2016 sheets hold <b>1,048,576 rows</b> and <b>16,384 columns</b> (<code>A</code> to <code>XFD</code>). Every formula or function <b>must start with <code>=</code></b>.</p></div>
+  <div class="box"><h3>Fill Handle &amp; <code>$A$1</code> Lock</h3><p>Drag the bottom-right <b>Fill Handle</b> square to copy formulas fast. Prefix <code>$</code> (e.g. <code>$A$1</code>) for <b>Absolute Reference</b> so addresses don't shift on copy! Precedence follows <code>* /</code> before <code>+ -</code>.</p></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c1"></section>
+
+<section class="slide" data-lesson="1" data-title="Essential Functions">
+  <span class="eyebrow">1.7 · Excel Grid, Functions &amp; References</span>
+  <h2>Math, Stats &amp; Logic Functions</h2>
+  <div class="scroll"><table>
+  <thead><tr><th>Formula</th><th>What It Returns</th></tr></thead>
+  <tbody>
+    <tr class="hirow"><td><code>=SUM(A1:A10)</code> / <code>=PRODUCT(A1:A5)</code></td><td>Colon <code>:</code> spans range A1..A10; <code>PRODUCT</code> multiplies values</td></tr>
+    <tr><td><code>=AVERAGE(B2:B20)</code> / <code>=COUNT(B2:B20)</code></td><td>Arithmetic mean / Count of numeric cells</td></tr>
+    <tr><td><code>=RANK(D2, $D$2:$D$30)</code></td><td>Computes student position (1st, 2nd, 3rd…) in marks ledger</td></tr>
+    <tr class="hirow"><td><code>=IF(E2>=40, "Pass", "Fail")</code></td><td>Conditional branch (35 evaluates to <code>"Fail"</code>)</td></tr>
+    <tr><td><code>=OR(A1>50, B1>50)</code></td><td>Returns <code>TRUE</code> if at least one test passes (<code>#DIV/0!</code> means /0)</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c2"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c3"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c4"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c5"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c6"></section>
+
+<!-- ==================== 2. SORTING, FILTERING, FORMATTING & CHARTS ==================== -->
+<section class="slide" data-lesson="2" data-title="Data Tools &amp; Charts">
+  <span class="eyebrow">1.7 · Sorting, Filtering, Formatting &amp; Charts</span>
+  <h2>Organizing &amp; Visualizing Marks Data</h2>
+  <div class="grid2">
+  <div class="box hi"><h3>Sort, AutoFilter &amp; Conditional Formatting</h3><ul><li><b>Sorting:</b> Reorders all rows (A–Z / Smallest–Largest).</li><li><b>AutoFilter:</b> Temporarily hides non-matching rows cleanly.</li><li><b>Conditional Formatting:</b> Auto-colors scores (red &lt;40, green ≥80).</li></ul></div>
+  <div class="box"><h3>Freeze Panes, Print &amp; Charts</h3><ul><li><b>Freeze Panes (View):</b> Locks header row while scrolling down.</li><li><b>Margins:</b> Page Layout → Margins → Custom Margins.</li><li><b>Pie Chart:</b> Shows % shares summing to 100%; Line = trends.</li></ul></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="2" data-q="c7"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c8"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c9"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c10"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c11"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c12"></section>
+
+<!-- ==================== 3. REVIEW & QUIZ ==================== -->
+<section class="slide" data-lesson="3" data-title="Textbook Q&amp;A Summary">
+  <span class="eyebrow">CDC Curriculum Review · Grade 8</span>
+  <h2>Key Questions &amp; Exam Revision</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Core Concepts</h3>
+      <p><b>Q: Why write $D$2:$D$30 instead of D2:D30 inside =RANK(D2, $D$2:$D$30)?</b><br>The $ lock makes the lookup table Absolute so dragging the Fill Handle down doesn't shift the table off the marks rows.</p>
+      <p><b>Q: Contrast Sorting vs AutoFiltering in Excel.</b><br>Sorting keeps all rows visible while changing row order; AutoFilter temporarily hides rows that don't match selected criteria.</p>
+    </div>
+    <div class="box">
+      <h3>Key Takeaways</h3>
+      <p><b>Q: What does #DIV/0! mean in a cell?</b><br>The formula attempted to divide a value by zero or an empty cell.</p>
+      <p><b>Q: Evaluate =A1+B1*C1 if A1=2, B1=3, C1=4.</b><br>14, because multiplication (3×4=12) precedes addition (2+12).</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="3" data-q="q1"></section>
+<section class="slide mcq" data-lesson="3" data-q="q2"></section>
+<section class="slide mcq" data-lesson="3" data-q="q3"></section>
+<section class="slide mcq" data-lesson="3" data-q="q4"></section>
+<section class="slide mcq" data-lesson="3" data-q="q5"></section>
+<section class="slide mcq" data-lesson="3" data-q="q6"></section>
+<section class="slide mcq" data-lesson="3" data-q="q7"></section>
+<section class="slide mcq" data-lesson="3" data-q="q8"></section>
+
+<section class="slide" data-lesson="3" data-title="Lesson 1.7 Complete">
+  <span class="eyebrow" style="color:var(--ok)">Lesson 1.7 Complete · CDC Grade 8</span>
+  <h1>Well Done!</h1>
+  <p class="lead">You have completed <b>Lesson 1.7: Advance Features of Spreadsheet</b> including all 20 checkpoint &amp; review MCQs.</p>
+  <div class="grid2">
+    <div class="box hi" style="border-color:var(--ok)">
+      <h3 style="color:var(--ok)">Your Quiz Score</h3>
+      <p><b id="finalScore">0 / 20</b></p>
+      <p>Use <kbd>←</kbd> or <b>Contents (T)</b> to revisit any MCQ or concept slide.</p>
+    </div>
+    <div class="box hi" style="border-color:var(--blue)">
+      <h3 style="color:var(--blue)">Up Next</h3>
+      <p>Continue to Lesson 1.8: Advance Presentation Techniques.</p>
+    </div>
+  </div>
+  <div style="margin-top:.6em">
+    <a class="ghost" href="index.html" style="font-size:1.05em;padding:.6em 1.2em;font-weight:700">← Return to Unit 1 Hub</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="nav wrap">
+    <div class="keys">
+      <span><kbd>←</kbd> <kbd>→</kbd> Navigate slides</span>
+      <span><kbd>1</kbd>–<kbd>4</kbd> / <kbd>A</kbd>–<kbd>D</kbd> Answer MCQ</span>
+      <span><kbd>T</kbd> Table of contents</span>
+      <span><kbd>F</kbd> Fullscreen</span>
+    </div>
+    <div style="display:flex;gap:.5em">
+      <button class="ghost" id="prevBtn" type="button">Previous</button>
+      <button class="ghost" id="nextBtn" type="button" style="border-color:var(--accent,var(--blue));font-weight:700">Next</button>
+    </div>
+  </div>
+</footer>
+
+<div class="toc" id="toc" hidden>
+  <div class="toc-panel" id="tocPanel"></div>
+</div>
+
+<script>
+window.LESSONS = {"0":"Overview & Objectives","1":"1.7 Excel Grid, Functions & References","2":"1.7 Sorting, Filtering, Formatting & Charts","3":"Review Exercises & Quiz"};
+window.MCQ = {
+  "c1": {
+    "q": "What is a 'Spreadsheet' program (such as MS Excel 2016 or Google Sheets)?",
+    "o": [
+      "Software organizing data into a tabular grid of rows and columns for calculations, formulas, analysis, and charting",
+      "An antivirus cleaner",
+      "A word processor for long poetry only",
+      "A remote desktop support tool"
+    ],
+    "a": 0,
+    "e": "Each worksheet holds rows (numbers `1, 2, 3...`), columns (letters `A, B, C...`), and intersecting Cells (e.g., `B4`)."
+  },
+  "c2": {
+    "q": "What symbol MUST begin every formula or function typed inside an MS Excel cell (Q2d p.123)?",
+    "o": [
+      "Hash (`#`)",
+      "Dollar (`$`)",
+      "At (`@`)",
+      "Equals sign (`=`)"
+    ],
+    "a": 3,
+    "e": "Q2d p.123: Without a leading `=`, Excel treats `SUM(A1:A5)` as plain text rather than evaluating it."
+  },
+  "c3": {
+    "q": "What is the exact filename extension of a standard Microsoft Excel 2016+ workbook (Q2i p.123)?",
+    "o": [
+      ".pptx",
+      ".csvx",
+      ".xlsx",
+      ".docx"
+    ],
+    "a": 2,
+    "e": "Workbook files save as `.xlsx` containing one or more sheet tabs."
+  },
+  "c4": {
+    "q": "Which Excel function multiplies all numbers inside a specified cell range (Exercise Q.n p.123)?",
+    "o": [
+      "`=SUMPRODUCT_ONLY()`",
+      "`=MULTIPLY(range)`",
+      "`=PRODUCT(range)`",
+      "`=TIMES(range)`"
+    ],
+    "a": 2,
+    "e": "Exercise Q.n explicitly tests `PRODUCT` vs distractors (`MULTIPLY`, `TIMES`)."
+  },
+  "c5": {
+    "q": "What does the Excel logical function `=OR(A1>50, B1>50)` return if AT LEAST ONE condition is True (Exercise Q.p)?",
+    "o": [
+      "`FALSE`",
+      "`MAYBE`",
+      "`TRUE`",
+      "`#ERROR!`"
+    ],
+    "a": 2,
+    "e": "Exercise Q.p: `OR()` returns `TRUE` when any argument evaluates true; `AND()` requires ALL arguments true."
+  },
+  "c6": {
+    "q": "How do you copy a formula rapidly across adjacent cells using the mouse in Excel (Exercise Q.q)?",
+    "o": [
+      "Use the Format Painter",
+      "Drag the 'Fill Handle' (the tiny green square at the bottom-right corner of the selected cell)",
+      "Right-click and press Esc",
+      "Delete the cell header"
+    ],
+    "a": 1,
+    "e": "Exercise Q.q: Dragging the Fill Handle smartly copies formulas or auto-completes series (`Jan, Feb...` or `1, 2, 3...`)."
+  },
+  "c7": {
+    "q": "Which symbol creates an 'Absolute Cell Reference' (`$A$1`) so a cell address does NOT shift when copied with the Fill Handle (Q2c p.123)?",
+    "o": [
+      "Dollar sign (`$`)",
+      "Percent (`%`)",
+      "Ampersand (`&`)",
+      "Colon (`:`)"
+    ],
+    "a": 0,
+    "e": "Relative refs (`A1`) adjust relative to copy position; Absolute refs (`$A$1`) lock column & row; Mixed refs (`$A1` or `A$1`) lock one axis."
+  },
+  "c8": {
+    "q": "In an Excel formula range `SUM(A1:A10)`, what role does the colon `:` symbol play as a reference operator (Q2f p.123)?",
+    "o": [
+      "Unions disconnected sheets only",
+      "Range operator — specifies every contiguous cell from `A1` through `A10`",
+      "Marks a comment",
+      "Divides `A1` by `A10`"
+    ],
+    "a": 1,
+    "e": "Range operator (`:`) covers continuous rectangular blocks; comma (`,`) combines separate union references."
+  },
+  "c9": {
+    "q": "How many total columns (`A` through `XFD`) exist on a standard MS Excel 2016 worksheet (Q2h p.123)?",
+    "o": [
+      "500 columns",
+      "16,384 columns (and 1,048,576 rows)",
+      "1,024 columns",
+      "256 columns"
+    ],
+    "a": 1,
+    "e": "Q2h p.123 specifically asks how many columns exist in MS Excel 2016: 16,384 columns (`2^14`, `A` to `XFD`)."
+  },
+  "c10": {
+    "q": "What does the `RANK` function (e.g., `=RANK(D2, $D$2:$D$30)`) compute in a school mark ledger spreadsheet (Q2g p.123)?",
+    "o": [
+      "Converts numbers into text",
+      "Determines a student's standing/position (1st, 2nd, 3rd...) within a range of scores",
+      "Multiplies student totals by 10",
+      "Draws a bar chart automatically"
+    ],
+    "a": 1,
+    "e": "Q2g tests `RANK` commonly used on Class Marksheets with an absolute range `$D$2:$D$30`."
+  },
+  "c11": {
+    "q": "How do you set custom page margins before printing a wide worksheet in MS Excel (Exercise Q.o)?",
+    "o": [
+      "View -> Freeze Panes",
+      "Insert -> Table",
+      "Page Layout -> Margins -> Custom Margins",
+      "Formulas -> AutoSum"
+    ],
+    "a": 2,
+    "e": "Exercise Q.o checks Custom Margin setup for clean spreadsheet printing."
+  },
+  "c12": {
+    "q": "Which Excel function pair counts how many numbers exist (`COUNT`) vs finding arithmetic mean (`AVERAGE`) across cells `B2:B20`?",
+    "o": [
+      "`=COUNT(B2:B20)` and `=AVERAGE(B2:B20)`",
+      "`=SUM(B2:B20)` and `=DIVIDE(B2:B20)`",
+      "`=TOTAL(B2:B20)` and `=MEAN(B2:B20)`",
+      "`=LEN(B2:B20)` and `=AVG(B2:B20)`"
+    ],
+    "a": 0,
+    "e": "Standard statistical functions (`SUM`, `AVERAGE`, `COUNT`, `MAX`, `MIN`) operate effortlessly on ranges."
+  },
+  "q1": {
+    "q": "What does `=IF(E2>=40, \"Pass\", \"Fail\")` evaluate if cell `E2` holds `35`?",
+    "o": [
+      "Displays `\"Fail\"` because `35 >= 40` is False",
+      "Displays `\"Pass\"`",
+      "Displays `35`",
+      "Deletes cell `E2`"
+    ],
+    "a": 0,
+    "e": "`=IF(condition, value_if_true, value_if_false)` automates pass/fail grades and commission calculations."
+  },
+  "q2": {
+    "q": "What does 'Data Sorting' in Excel (Q2e & Q3e p.123) perform—and what are its two standard directions?",
+    "o": [
+      "Deletes duplicate sheets",
+      "Changes font colors randomly",
+      "Arranges rows alphabetically (`A-Z` / `Z-A`), numerically (`Smallest-Largest` / `Largest-Smallest`), or chronologically in Ascending or Descending order",
+      "Hides rows permanently"
+    ],
+    "a": 2,
+    "e": "Two standard directions: Ascending (`A->Z`, small->large) and Descending (`Z->A`, large->small)."
+  },
+  "q3": {
+    "q": "How does 'AutoFilter / Filtering' differ from 'Sorting' in a large Excel marks table?",
+    "o": [
+      "Sorting deletes unmatched rows",
+      "Filtering multiplies numbers",
+      "Both perform identical actions",
+      "Filtering temporarily hides rows that don't match criteria (e.g., show only Grade 8 students); Sorting keeps every row visible while reordering them"
+    ],
+    "a": 3,
+    "e": "Filter narrows visible subsets cleanly for inspection."
+  },
+  "q4": {
+    "q": "What does 'Conditional Formatting' do automatically inside an Excel marksheet?",
+    "o": [
+      "Changes cell fill or font color automatically based on rules—e.g., highlighting scores `< 40` in red and `>= 80` in green",
+      "Renames sheet tabs automatically",
+      "Locks cells from printing",
+      "Converts formulas into `.docx`"
+    ],
+    "a": 0,
+    "e": "Visual color rules highlight failing marks or top performers at a glance."
+  },
+  "q5": {
+    "q": "What does the Excel `#DIV/0!` error indicate in a formula cell?",
+    "o": [
+      "The column is simply too narrow to display a long number (`###` shows width issue)",
+      "You forgot quotes around `\"Pass\"`",
+      "The function name was misspelled (`#NAME?`)",
+      "Your formula attempted division by zero or an empty cell"
+    ],
+    "a": 3,
+    "e": "Distinct Excel error codes help debugging: `#DIV/0!` (divide by zero), `#NAME?` (bad function name), `###` (column too narrow)."
+  },
+  "q6": {
+    "q": "What does 'Freeze Panes' (under View tab) achieve on a 500-row Excel register?",
+    "o": [
+      "Keeps the top header row (Name, Roll, Marks) locked visibly in place while scrolling far down through student rows",
+      "Stops formulas from calculating ever again",
+      "Turns charts blue",
+      "Locks Excel with a system password"
+    ],
+    "a": 0,
+    "e": "Freezing header rows prevents losing track of column meanings on large sheets."
+  },
+  "q7": {
+    "q": "Which Excel Chart type works best to show percentage proportions summing to 100% (e.g., budget share per department)?",
+    "o": [
+      "Scatter audio plot",
+      "Pie Chart (while Column/Bar compares categories and Line tracks trends over time)",
+      "Blank worksheet",
+      "Text paragraph only"
+    ],
+    "a": 1,
+    "e": "Picking the right chart (Pie = proportions, Column = comparison, Line = time trend) communicates data clearly."
+  },
+  "q8": {
+    "q": "In `=A1+B1*C1` where `A1=2, B1=3, C1=4`, what value does Excel calculate following standard operator precedence?",
+    "o": [
+      "9",
+      "14 (since `*` evaluates before `+`: `3 * 4 = 12`, then `2 + 12 = 14`)",
+      "20",
+      "24"
+    ],
+    "a": 1,
+    "e": "Just like Python/math, Excel evaluates parentheses -> exponents -> `* /` -> `+ -`."
+  }
+};
+</script>
+<script src="../assets/lesson.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="../../../js/firebase-config.js"></script>
+<script src="../../../js/comments.js?v=20261130_05"></script>
+</body>
+</html>

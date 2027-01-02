@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lesson 2.3: Computer Virus, Remedy &amp; Protection · Grade 8 Computer Science</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-lesson="0">
+<header>
+  <div class="top wrap">
+    <a class="ghost" href="index.html">← Unit 2 Hub</a>
+    <span class="brand">Unit 2 · Lesson 2.3 · Grade 8</span>
+    <nav class="sel" aria-label="Lessons">
+      <button class="on" type="button" data-l="0">Overview</button>
+      <button type="button" data-l="1">2.3.1 Virus Types &amp; Symptoms</button>
+      <button type="button" data-l="2">2.3.2 Antivirus &amp; Remedies</button>
+      <button type="button" data-l="3">Review Quiz</button>
+    </nav>
+    <div class="tools">
+      <span class="score-pill" id="scorePill">MCQs: 0 / 20</span>
+      <span class="count" id="count">1 / --</span>
+      <button class="ghost" id="tocBtn" type="button" aria-haspopup="dialog">Contents</button>
+      <button class="ghost" id="fsBtn" type="button">Full screen</button>
+    </div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<main class="wrap" id="main">
+
+<!-- ==================== 0. OVERVIEW ==================== -->
+<section class="slide active" data-lesson="0" data-title="Overview">
+  <span class="eyebrow">Lesson 2.3 · CDC Grade 8 Computer Science</span>
+  <h1>Computer Virus, Remedy &amp; Protection</h1>
+  <p class="lead">Virus types (Boot Sector, File Infector, Macro, Multipartite, Polymorphic, Time/Logic Bomb), C-Brain/ILOVEYOU, symptoms, and Antivirus Quarantine + Firewall.</p>
+  <div class="lessons">
+    <button class="card a" type="button" data-go="L1">
+      <span class="eyebrow" style="color:var(--blue)">Part 1 · Malware Types</span>
+      <h3 style="color:var(--blue)">How Computer Viruses Work</h3>
+      <p style="color:var(--fg);font-size:.92em">Self-replicating viruses, historical C-Brain &amp; ILOVEYOU, infection symptoms, and 6 major virus families.</p>
+    </button>
+    <button class="card b" type="button" data-go="L2">
+      <span class="eyebrow" style="color:var(--green)">Part 2 · Defense</span>
+      <h3 style="color:var(--green)">Antivirus, Quarantine &amp; Prevention</h3>
+      <p style="color:var(--fg);font-size:.92em">Firewall vs Antivirus, Norton/Kaspersky/Avast/Bitdefender/Defender, Quarantine, and Worm vs Virus.</p>
+    </button>
+    <button class="card c" type="button" data-go="L3">
+      <span class="eyebrow" style="color:var(--violet)">Part 3 · Assessment</span>
+      <h3 style="color:var(--violet)">Review &amp; Practice Quiz</h3>
+      <p style="color:var(--fg);font-size:.92em">20 interactive textbook MCQs (checkpoints + final review) &amp; model Q&amp;A.</p>
+    </button>
+  </div>
+</section>
+
+<!-- ==================== 1. HOW COMPUTER VIRUSES WORK ==================== -->
+<section class="slide" data-lesson="1" data-title="What is a Computer Virus?">
+  <span class="eyebrow">2.3 · How Computer Viruses Work</span>
+  <h2>Definition, History &amp; Symptoms</h2>
+  <p class="def"><small>Textbook Definition</small>A <b>Computer Virus</b> is an unauthorized, self-replicating malicious program that attaches to host files, programs, or boot sectors and disrupts normal operation (famous history: <b>C-Brain (1986)</b>, <b>ILOVEYOU</b>, <b>AIDS</b>, <b>Time/Logic Bombs</b>).</p>
+<div class="grid2">
+  <div class="box"><h3>Common Symptoms</h3><p>Sudden PC slowdowns, unexpected reboots/freezes, missing or corrupted files, altered file sizes, and annoying pop-ups.</p></div>
+  <div class="box hi"><h3>How Viruses Spread</h3><p>Unscanned USB flash drives, suspicious email links/attachments, pirated/cracked software, and unsafe websites.</p></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c1"></section>
+
+<section class="slide" data-lesson="1" data-title="Virus Categories">
+  <span class="eyebrow">2.3 · How Computer Viruses Work</span>
+  <h2>Major Types of Computer Viruses</h2>
+  <div class="scroll"><table>
+  <thead><tr><th>Virus Type</th><th>Target / Behavior</th></tr></thead>
+  <tbody>
+    <tr><td><b>Boot Sector Virus</b></td><td>Infects Master Boot Record (MBR) / USB boot sector; loads at startup (e.g., C-Brain)</td></tr>
+    <tr><td><b>File Infector / Program</b></td><td>Attaches to executable <code>.exe / .com</code> files; triggers when launched</td></tr>
+    <tr class="hirow"><td><b>Multipartite (Hybrid)</b></td><td>Infects <b>both</b> boot sectors and executable program files</td></tr>
+    <tr><td><b>Macro Virus</b></td><td>Targets embedded macros in Word (<code>.docm</code>) &amp; Excel (<code>.xlsm</code>) files</td></tr>
+    <tr><td><b>Polymorphic / Bombs</b></td><td>Polymorphic mutates code signature; Time/Logic Bombs wait for date or condition</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c2"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c3"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c4"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c5"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c6"></section>
+
+<!-- ==================== 2. ANTIVIRUS, QUARANTINE & PREVENTION ==================== -->
+<section class="slide" data-lesson="2" data-title="Virus Protection &amp; Cure">
+  <span class="eyebrow">2.3 · Antivirus, Quarantine &amp; Prevention</span>
+  <h2>Prevention Is Better Than Cure</h2>
+  <div class="grid2">
+  <div class="box hi"><h3>Antivirus &amp; Quarantine</h3><ul><li>Tools: <b>Windows Defender, Bitdefender, Kaspersky, Avast, Norton</b>.</li><li><b>Quarantine</b> locks suspicious files safely so they can't run or spread.</li><li>Keep <b>Virus Definitions</b> updated daily for new threats!</li></ul></div>
+  <div class="box"><h3>Antivirus vs. Firewall &amp; Worms</h3><ul><li><b>Firewall</b> filters network port traffic (NOT a virus!); <b>Antivirus</b> scans files/memory.</li><li>A <b>Worm</b> spreads automatically across networks without a host file.</li><li>Always scan classmate USB drives before opening!</li></ul></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="2" data-q="c7"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c8"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c9"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c10"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c11"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c12"></section>
+
+<!-- ==================== 3. REVIEW & QUIZ ==================== -->
+<section class="slide" data-lesson="3" data-title="Textbook Q&amp;A Summary">
+  <span class="eyebrow">CDC Curriculum Review · Grade 8</span>
+  <h2>Key Questions &amp; Exam Revision</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Core Concepts</h3>
+      <p><b>Q: Wait — is C-Brain an antivirus program or a computer virus?</b><br>C-Brain (Brain, 1986) was a famous early Boot Sector Computer Virus, NOT an antivirus.</p>
+      <p><b>Q: Why is a Polymorphic Virus harder to catch?</b><br>It encrypts or alters its binary signature every time it replicates while keeping its harmful payload intact.</p>
+    </div>
+    <div class="box">
+      <h3>Key Takeaways</h3>
+      <p><b>Q: What is a Multipartite Virus?</b><br>A hybrid virus that attacks BOTH boot sectors and executable program files.</p>
+      <p><b>Q: What does 'Quarantine' do in Antivirus software?</b><br>Isolates an infected file inside a restricted container so it cannot run or damage clean files while awaiting removal.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="3" data-q="q1"></section>
+<section class="slide mcq" data-lesson="3" data-q="q2"></section>
+<section class="slide mcq" data-lesson="3" data-q="q3"></section>
+<section class="slide mcq" data-lesson="3" data-q="q4"></section>
+<section class="slide mcq" data-lesson="3" data-q="q5"></section>
+<section class="slide mcq" data-lesson="3" data-q="q6"></section>
+<section class="slide mcq" data-lesson="3" data-q="q7"></section>
+<section class="slide mcq" data-lesson="3" data-q="q8"></section>
+
+<section class="slide" data-lesson="3" data-title="Lesson 2.3 Complete">
+  <span class="eyebrow" style="color:var(--ok)">Lesson 2.3 Complete · CDC Grade 8</span>
+  <h1>Well Done!</h1>
+  <p class="lead">You have completed <b>Lesson 2.3: Computer Virus, Remedy &amp; Protection</b> including all 20 checkpoint &amp; review MCQs.</p>
+  <div class="grid2">
+    <div class="box hi" style="border-color:var(--ok)">
+      <h3 style="color:var(--ok)">Your Quiz Score</h3>
+      <p><b id="finalScore">0 / 20</b></p>
+      <p>Use <kbd>←</kbd> or <b>Contents (T)</b> to revisit any MCQ or concept slide.</p>
+    </div>
+    <div class="box hi" style="border-color:var(--blue)">
+      <h3 style="color:var(--blue)">Up Next</h3>
+      <p>Unit 2 Complete! Continue to Unit 3: Web Technology and Networking.</p>
+    </div>
+  </div>
+  <div style="margin-top:.6em">
+    <a class="ghost" href="index.html" style="font-size:1.05em;padding:.6em 1.2em;font-weight:700">← Return to Unit 2 Hub</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="nav wrap">
+    <div class="keys">
+      <span><kbd>←</kbd> <kbd>→</kbd> Navigate slides</span>
+      <span><kbd>1</kbd>–<kbd>4</kbd> / <kbd>A</kbd>–<kbd>D</kbd> Answer MCQ</span>
+      <span><kbd>T</kbd> Table of contents</span>
+      <span><kbd>F</kbd> Fullscreen</span>
+    </div>
+    <div style="display:flex;gap:.5em">
+      <button class="ghost" id="prevBtn" type="button">Previous</button>
+      <button class="ghost" id="nextBtn" type="button" style="border-color:var(--accent,var(--blue));font-weight:700">Next</button>
+    </div>
+  </div>
+</footer>
+
+<div class="toc" id="toc" hidden>
+  <div class="toc-panel" id="tocPanel"></div>
+</div>
+
+<script>
+window.LESSONS = {"0":"Overview & Objectives","1":"2.3 How Computer Viruses Work","2":"2.3 Antivirus, Quarantine & Prevention","3":"Review Exercises & Quiz"};
+window.MCQ = {
+  "c1": {
+    "q": "What is the textbook definition of a 'Computer Virus' (p.168)?",
+    "o": [
+      "A protective hardware firewall",
+      "A biological germ spreading airborne colds across classrooms",
+      "A utility tool that speeds up SSD storage",
+      "An illegal, self-replicating harmful program that attaches itself to host files, programs, or boot sectors and spreads across systems to disrupt, slow, or damage data"
+    ],
+    "a": 3,
+    "e": "p.168: Like biological viruses hijacking cells, computer viruses hijack host executables/boot sectors and replicate when run."
+  },
+  "c2": {
+    "q": "Which list contains ONLY famous historical computer viruses named on textbook p.168?",
+    "o": [
+      "Time Bomb, ILOVEYOU (I Love You), C-Brain, AIDS, and Logic Bomb",
+      "HTML, CSS, and Python",
+      "Norton, Kaspersky, Avast, and McAfee",
+      "Windows 11, Ubuntu, and macOS"
+    ],
+    "a": 0,
+    "e": "Watch out for Ch 11 Q5e: 'Is C-Brain antivirus software?' NO — C-Brain (Brain) is one of the earliest famous Boot Sector computer viruses!"
+  },
+  "c3": {
+    "q": "What are the common 'Symptoms' of a computer virus infection (p.168)?",
+    "o": [
+      "Clearer speaker music quality",
+      "Crisper 4K monitor contrast",
+      "Noticeably slower performance, unexpected freezes/crashes/reboots, unexplained missing or corrupted files, odd pop-ups, and changed file sizes",
+      "Faster boot speed and 2x more SSD storage"
+    ],
+    "a": 2,
+    "e": "Sudden sluggishness, crashes, disabled antivirus, and mysterious files signal possible infection."
+  },
+  "c4": {
+    "q": "How does a 'Boot Sector Virus' infect a computer?",
+    "o": [
+      "Attacks the Master Boot Record (MBR) or boot sector of hard drives/USB flash drives so it loads into memory immediately during startup",
+      "Deletes only `.css` borders",
+      "Rips keyboard keycaps off",
+      "Changes only PowerPoint slide colors"
+    ],
+    "a": 0,
+    "e": "Booting from infected external drives triggers boot-sector code before the OS fully loads."
+  },
+  "c5": {
+    "q": "What makes a 'Polymorphic Virus' especially difficult for basic signature-only antivirus scanners to catch (Exercise Q.i p.175)?",
+    "o": [
+      "It mutates/encrypts and changes its own binary signature code each time it replicates while keeping its malicious function intact",
+      "It draws colorful 2D polygons in Scratch",
+      "It asks user permission nicely before infecting",
+      "It runs strictly inside Excel spreadsheets"
+    ],
+    "a": 0,
+    "e": "Exercise Q.i highlights Polymorphic code mutation to evade static virus signature databases."
+  },
+  "c6": {
+    "q": "What is a 'File Infector (Program) Virus'?",
+    "o": [
+      "Scans folders cleanly for broken links",
+      "Compresses movies into `.mp4`",
+      "Attaches itself directly to executable host programs (`.exe`, `.com`), activating whenever the user runs that infected program",
+      "Assigns DHCP IP addresses"
+    ],
+    "a": 2,
+    "e": "Running the host executable launches virus code invisibly first."
+  },
+  "c7": {
+    "q": "Which virus type is also known as a 'Hybrid Virus' because it infects BOTH boot sectors AND executable program files (Q5c p.175)?",
+    "o": [
+      "Macro Virus",
+      "Polymorphic Virus only",
+      "Multipartite Virus",
+      "Stealth Firewall"
+    ],
+    "a": 2,
+    "e": "Q5c & Exercise Q.i/k cover Multipartite ('multi-part') hybrid infection vectors."
+  },
+  "c8": {
+    "q": "What does a 'Macro Virus' target?",
+    "o": [
+      "Audio microphone jacks",
+      "CMOS motherboard batteries",
+      "Documents containing embedded automation macros—such as MS Word (`.docm`) and MS Excel (`.xlsm`) files",
+      "Printer paper trays"
+    ],
+    "a": 2,
+    "e": "Never blindly click 'Enable Content / Macros' on unexpected downloaded Office documents!"
+  },
+  "c9": {
+    "q": "Which of the following is NOT a type of computer virus (Exercise Q.k p.175)?",
+    "o": [
+      "File Infector Virus",
+      "Firewall (it is a protective network security defense!)",
+      "Boot Sector Virus",
+      "Polymorphic Virus"
+    ],
+    "a": 1,
+    "e": "Exercise Q.k tests distinguishing protective tools (Firewall/Antivirus) from actual virus families."
+  },
+  "c10": {
+    "q": "How do 'Computer Viruses' typically spread from one machine to another (Q6e/Q6i p.175)?",
+    "o": [
+      "Infected USB flash drives, suspicious email attachments, cracked/pirated downloads, malicious websites, and shared network folders",
+      "Reading printed paper books beside a laptop",
+      "Typing Python comments `# test`",
+      "Dust blowing onto the monitor screen"
+    ],
+    "a": 0,
+    "e": "Exchange of infected files or removable media drives transmission."
+  },
+  "c11": {
+    "q": "What is the primary function of 'Antivirus Software' (Exercise Q.j p.175)?",
+    "o": [
+      "To draw UI wireframes",
+      "To speed up RAM clock GHz physically",
+      "To block all internet browsing permanently",
+      "To scan, detect, quarantine, and remove computer viruses and other malware from files and memory"
+    ],
+    "a": 3,
+    "e": "Examples include Windows Defender, Kaspersky, Norton, Bitdefender, Avast, AVG, ESET NOD32, and McAfee."
+  },
+  "c12": {
+    "q": "Which software trio consists ONLY of popular Antivirus / Security programs?",
+    "o": [
+      "Notepad, MS Paint, Calculator",
+      "Scratch, Arduino, Micro:bit",
+      "Norton, Kaspersky, Avast, Bitdefender, Windows Defender",
+      "C-Brain, ILOVEYOU, Logic Bomb"
+    ],
+    "a": 2,
+    "e": "Fig. p.65 displays Kaspersky, Norton, AVG, McAfee, Bitdefender, Avast, Avira, ESET NOD32."
+  },
+  "q1": {
+    "q": "What does 'Quarantine' inside an antivirus app mean when an infected file is detected?",
+    "o": [
+      "Converts the virus into a Word doc",
+      "Emails the virus to all contacts immediately",
+      "Isolates the suspicious file safely inside a locked container folder so it cannot run or spread while you decide to delete or restore it",
+      "Deletes your whole C: drive"
+    ],
+    "a": 2,
+    "e": "Quarantine prevents false-positive loss while neutralizing active execution risk."
+  },
+  "q2": {
+    "q": "What triggers a 'Time Bomb' or 'Logic Bomb' malware payload (p.168)?",
+    "o": [
+      "Updates Windows Security automatically",
+      "Clears BIOS battery once per hour",
+      "Stays dormant silently until a specific calendar date/time (Time Bomb) or specific condition/event (Logic Bomb) occurs",
+      "Explodes monitor glass physically"
+    ],
+    "a": 2,
+    "e": "Delayed triggers let attackers plant damage long before it activates."
+  },
+  "q3": {
+    "q": "Why must Antivirus Virus Definitions (Signatures) be updated regularly (Q6h p.175)?",
+    "o": [
+      "To make desktop icons larger",
+      "Hundreds of new malware variants emerge every day; fresh signature and heuristic updates keep detection current",
+      "Because Windows deletes dates after 30 days",
+      "Because old files forget their names"
+    ],
+    "a": 1,
+    "e": "Outdated antivirus cannot recognize newly engineered malware families."
+  },
+  "q4": {
+    "q": "What is the difference between a 'Worm' and a 'Virus'?",
+    "o": [
+      "A Virus needs a host file/user launch to spread; a Worm spreads autonomously across networks without attaching to host programs",
+      "A Worm runs only on paper cards",
+      "A Virus improves CPU speeds",
+      "Both are helpful OS utilities"
+    ],
+    "a": 0,
+    "e": "Both replicate maliciously, but worms crawl across network vulnerabilities automatically."
+  },
+  "q5": {
+    "q": "Why does the textbook invoke the proverb 'Prevention is better than cure' for viruses (Q7b p.175)?",
+    "o": [
+      "Because computers cannot be repaired",
+      "Because antivirus never works anywhere",
+      "Once ransomware or destructive viruses corrupt unbacked-up files, recovery may be impossible—careful habits and prevention avoid damage altogether",
+      "Because formatting erases monitors"
+    ],
+    "a": 2,
+    "e": "Safe downloads, updated software, backups, and active antivirus prevent catastrophic loss."
+  },
+  "q6": {
+    "q": "What essential precaution should you take BEFORE opening files from a classmate's USB Pen Drive?",
+    "o": [
+      "Scan the USB drive with updated antivirus software first and avoid opening unknown `.exe`/shortcut tricks",
+      "Copy the whole USB into `C:\\Windows`",
+      "Turn off Windows Defender temporarily",
+      "Run every unknown file twice quickly"
+    ],
+    "a": 0,
+    "e": "Removable USB drives remain one of the most common school lab virus vectors."
+  },
+  "q7": {
+    "q": "How do 'Antivirus' and 'Firewall' complement one another against threats (Q7d p.175)?",
+    "o": [
+      "Firewall monitors/blocks unauthorized network traffic at ports; Antivirus inspects local files, downloads, and memory for malware",
+      "Both delete all `.html` bookmarks",
+      "They perform identical file formatting",
+      "Firewall repairs broken LCD pixels; Antivirus prints essays"
+    ],
+    "a": 0,
+    "e": "Network perimeter filtering + endpoint file/memory scanning deliver layered protection."
+  },
+  "q8": {
+    "q": "Wait—textbook Q5e asks: 'Is C-Brain antivirus software?' What is the true answer?",
+    "o": [
+      "No — C-Brain is an HTML editor",
+      "Yes — C-Brain is a firewall",
+      "No — C-Brain (Brain, 1986) was an infamous early computer Boot Sector Virus, NOT an antivirus",
+      "Yes — C-Brain is Microsoft's newest antivirus"
+    ],
+    "a": 2,
+    "e": "Double-check Q5e p.175: C-Brain sits right under 'popular computer viruses' on p.168!"
+  }
+};
+</script>
+<script src="../assets/lesson.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="../../../js/firebase-config.js"></script>
+<script src="../../../js/comments.js?v=20261130_05"></script>
+</body>
+</html>

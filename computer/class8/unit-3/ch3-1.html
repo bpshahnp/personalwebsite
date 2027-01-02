@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lesson 3.1: Web Page Designing : HTML · Grade 8 Computer Science</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-lesson="0">
+<header>
+  <div class="top wrap">
+    <a class="ghost" href="index.html">← Unit 3 Hub</a>
+    <span class="brand">Unit 3 · Lesson 3.1 · Grade 8</span>
+    <nav class="sel" aria-label="Lessons">
+      <button class="on" type="button" data-l="0">Overview</button>
+      <button type="button" data-l="1">3.1.1 HTML Tags &amp; Structure</button>
+      <button type="button" data-l="2">3.1.2 Links, Tables &amp; CSS</button>
+      <button type="button" data-l="3">Review Quiz</button>
+    </nav>
+    <div class="tools">
+      <span class="score-pill" id="scorePill">MCQs: 0 / 20</span>
+      <span class="count" id="count">1 / --</span>
+      <button class="ghost" id="tocBtn" type="button" aria-haspopup="dialog">Contents</button>
+      <button class="ghost" id="fsBtn" type="button">Full screen</button>
+    </div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<main class="wrap" id="main">
+
+<!-- ==================== 0. OVERVIEW ==================== -->
+<section class="slide active" data-lesson="0" data-title="Overview">
+  <span class="eyebrow">Lesson 3.1 · CDC Grade 8 Computer Science</span>
+  <h1>Web Page Designing : HTML</h1>
+  <p class="lead">HTML &amp; Tim Berners-Lee (1991), Webpage vs Website, Container vs Empty tags, Head/Title, Hyperlinks, Tables (&lt;tr&gt;/&lt;td&gt;), &lt;marquee&gt;, and Inline/Internal/External CSS.</p>
+  <div class="lessons">
+    <button class="card a" type="button" data-go="L1">
+      <span class="eyebrow" style="color:var(--blue)">Part 1 · HTML Core</span>
+      <h3 style="color:var(--blue)">HTML Fundamentals &amp; Tag Rules</h3>
+      <p style="color:var(--fg);font-size:.92em">HyperText Markup Language, first 1991 webpage, Webpage vs Website, Container vs Empty tags, and Static vs Dynamic.</p>
+    </button>
+    <button class="card b" type="button" data-go="L2">
+      <span class="eyebrow" style="color:var(--green)">Part 2 · Links, Tables &amp; CSS</span>
+      <h3 style="color:var(--green)">Links, Tables &amp; Pairing with CSS</h3>
+      <p style="color:var(--fg);font-size:.92em">Hyperlinks (&lt;a href&gt;), HTML tables (&lt;tr&gt;/&lt;td&gt;), and CSS syntax + Inline/Internal/External methods.</p>
+    </button>
+    <button class="card c" type="button" data-go="L3">
+      <span class="eyebrow" style="color:var(--violet)">Part 3 · Assessment</span>
+      <h3 style="color:var(--violet)">Review &amp; Practice Quiz</h3>
+      <p style="color:var(--fg);font-size:.92em">20 interactive textbook MCQs (checkpoints + final review) &amp; model Q&amp;A.</p>
+    </button>
+  </div>
+</section>
+
+<!-- ==================== 1. HTML FUNDAMENTALS & TAG RULES ==================== -->
+<section class="slide" data-lesson="1" data-title="HTML Origins &amp; Tag Rules">
+  <span class="eyebrow">3.1 · HTML Fundamentals &amp; Tag Rules</span>
+  <h2>What is HTML?</h2>
+  <p class="def"><small>Textbook Fact</small><b>HTML (HyperText Markup Language)</b> is a markup language (not a programming language!) used to structure webpages — first created by <b>Tim Berners-Lee</b> on Aug 6, 1991 at CERN.</p>
+<div class="grid2">
+  <div class="box hi"><h3>Webpage vs. Website &amp; Static vs. Dynamic</h3><p>A <b>Webpage</b> is one HTML page (default white background); a <b>Website</b> links related pages under one domain. <b>Static</b> shows fixed HTML; <b>Dynamic</b> adapts per user/DB.</p></div>
+  <div class="box"><h3>Container vs. Empty Tags</h3><ul><li>No space after <code>&lt;</code> (<code>&lt;p&gt;</code>, NOT <code>&lt; p&gt;</code>); case-insensitive.</li><li><b>Container (Paired):</b> <code>&lt;b&gt;</code>, <code>&lt;i&gt;</code>, <code>&lt;u&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;title&gt;</code>.</li><li><b>Empty (Single):</b> <code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code>, <code>&lt;img&gt;</code> (<code>&lt;marquee&gt;</code> scrolls!).</li></ul></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c1"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c2"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c3"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c4"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c5"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c6"></section>
+
+<!-- ==================== 2. LINKS, TABLES & PAIRING WITH CSS ==================== -->
+<section class="slide" data-lesson="2" data-title="Links, Tables &amp; Styling with CSS">
+  <span class="eyebrow">3.1 · Links, Tables &amp; Pairing with CSS</span>
+  <h2>Hyperlinks, Tables &amp; CSS Rules</h2>
+  <div class="grid2">
+  <div class="box"><h3>Hyperlinks &amp; Tables</h3><pre class="code">&lt;a href="https://google.com"&gt;Google&lt;/a&gt;
+&lt;table&gt;
+  &lt;tr&gt;&lt;th&gt;Tag&lt;/th&gt;&lt;th&gt;Role&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&amp;lt;td&amp;gt;&lt;/td&gt;&lt;td&gt;Cell&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</pre></div>
+  <div class="box hi"><h3>CSS (Cascading Style Sheets)</h3><pre class="code">p { color: green; } /* selector { prop: val; } */</pre><p>• <b>Inline:</b> <code>style="..."</code> on one tag<br>• <b>Internal:</b> <code>&lt;style&gt;</code> inside <code>&lt;head&gt;</code><br>• <b>External:</b> Shared linked <code>.css</code> file</p></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="2" data-q="c7"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c8"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c9"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c10"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c11"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c12"></section>
+
+<!-- ==================== 3. REVIEW & QUIZ ==================== -->
+<section class="slide" data-lesson="3" data-title="Textbook Q&amp;A Summary">
+  <span class="eyebrow">CDC Curriculum Review · Grade 8</span>
+  <h2>Key Questions &amp; Exam Revision</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Core Concepts</h3>
+      <p><b>Q: When and where was the first webpage put online?</b><br>August 6, 1991 by Tim Berners-Lee at CERN in Switzerland.</p>
+      <p><b>Q: Contrast Container vs Empty HTML tags.</b><br>Container tags wrap content with opening and closing tags (&lt;b&gt;...&lt;/b&gt;); Empty tags like &lt;br&gt;, &lt;hr&gt;, and &lt;img&gt; have no closing tag.</p>
+    </div>
+    <div class="box">
+      <h3>Key Takeaways</h3>
+      <p><b>Q: What CSS property sets text foreground color, and what syntax format do CSS rules follow?</b><br>The 'color' property inside 'selector { property: value; }'.</p>
+      <p><b>Q: Why is HTML NOT considered a programming language like Python?</b><br>HTML describes static document structure and layout using tags rather than logic branching, loops, or math computations.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="3" data-q="q1"></section>
+<section class="slide mcq" data-lesson="3" data-q="q2"></section>
+<section class="slide mcq" data-lesson="3" data-q="q3"></section>
+<section class="slide mcq" data-lesson="3" data-q="q4"></section>
+<section class="slide mcq" data-lesson="3" data-q="q5"></section>
+<section class="slide mcq" data-lesson="3" data-q="q6"></section>
+<section class="slide mcq" data-lesson="3" data-q="q7"></section>
+<section class="slide mcq" data-lesson="3" data-q="q8"></section>
+
+<section class="slide" data-lesson="3" data-title="Lesson 3.1 Complete">
+  <span class="eyebrow" style="color:var(--ok)">Lesson 3.1 Complete · CDC Grade 8</span>
+  <h1>Well Done!</h1>
+  <p class="lead">You have completed <b>Lesson 3.1: Web Page Designing : HTML</b> including all 20 checkpoint &amp; review MCQs.</p>
+  <div class="grid2">
+    <div class="box hi" style="border-color:var(--ok)">
+      <h3 style="color:var(--ok)">Your Quiz Score</h3>
+      <p><b id="finalScore">0 / 20</b></p>
+      <p>Use <kbd>←</kbd> or <b>Contents (T)</b> to revisit any MCQ or concept slide.</p>
+    </div>
+    <div class="box hi" style="border-color:var(--blue)">
+      <h3 style="color:var(--blue)">Up Next</h3>
+      <p>Continue to Lesson 3.2: Introduction to Data Communication and Network.</p>
+    </div>
+  </div>
+  <div style="margin-top:.6em">
+    <a class="ghost" href="index.html" style="font-size:1.05em;padding:.6em 1.2em;font-weight:700">← Return to Unit 3 Hub</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="nav wrap">
+    <div class="keys">
+      <span><kbd>←</kbd> <kbd>→</kbd> Navigate slides</span>
+      <span><kbd>1</kbd>–<kbd>4</kbd> / <kbd>A</kbd>–<kbd>D</kbd> Answer MCQ</span>
+      <span><kbd>T</kbd> Table of contents</span>
+      <span><kbd>F</kbd> Fullscreen</span>
+    </div>
+    <div style="display:flex;gap:.5em">
+      <button class="ghost" id="prevBtn" type="button">Previous</button>
+      <button class="ghost" id="nextBtn" type="button" style="border-color:var(--accent,var(--blue));font-weight:700">Next</button>
+    </div>
+  </div>
+</footer>
+
+<div class="toc" id="toc" hidden>
+  <div class="toc-panel" id="tocPanel"></div>
+</div>
+
+<script>
+window.LESSONS = {"0":"Overview & Objectives","1":"3.1 HTML Fundamentals & Tag Rules","2":"3.1 Links, Tables & Pairing with CSS","3":"Review Exercises & Quiz"};
+window.MCQ = {
+  "c1": {
+    "q": "What does HTML stand for (p.177)?",
+    "o": [
+      "High Text Machine Language",
+      "Hyperlink Text Management",
+      "Hardware Tag Markup",
+      "HyperText Markup Language"
+    ],
+    "a": 3,
+    "e": "p.177: HTML uses markup tags to create and structure webpages viewed in web browsers."
+  },
+  "c2": {
+    "q": "When and by whom was the first webpage created and put online (p.177)?",
+    "o": [
+      "Bill Gates in 1985",
+      "Tim Berners-Lee on August 6, 1991 at CERN (Switzerland)",
+      "Charles Babbage in 1842",
+      "Guido van Rossum in 1991"
+    ],
+    "a": 1,
+    "e": "p.177 notes Tim Berners-Lee put the world's first webpage online on August 6, 1991."
+  },
+  "c3": {
+    "q": "What is the difference between a 'Webpage' and a 'Website' (p.177)?",
+    "o": [
+      "A webpage is a single HTML document viewed in a browser; a website is a collection of related linked webpages under a domain",
+      "Webpages only exist offline; websites exist on paper",
+      "A website contains only one line while a webpage holds 1,000 servers",
+      "Both terms describe browser logos"
+    ],
+    "a": 0,
+    "e": "A site groups many interconnected webpages (Home, About, MCQ, Contact)."
+  },
+  "c4": {
+    "q": "Which rule applies when typing HTML tag names inside angle brackets (Q3f p.200)?",
+    "o": [
+      "Tags are enclosed in `{ }`",
+      "No spaces should be placed immediately after `<` before the tag name (e.g., `<p>`, NOT `< p>`); HTML tags are case-insensitive (`<b>` or `<B>`)",
+      "HTML rejects lowercase letters",
+      "Always insert three spaces before the tag name"
+    ],
+    "a": 1,
+    "e": "Avoid extra spaces right after `<`; write clean tags like `<body>` or `<img>`."
+  },
+  "c5": {
+    "q": "What is the default background color of an unstyled plain HTML webpage unless changed via CSS or attributes (Q3g p.200)?",
+    "o": [
+      "Bright Pink",
+      "Navy Blue",
+      "White",
+      "Black"
+    ],
+    "a": 2,
+    "e": "Browsers render plain blank HTML backgrounds as White with Black text by default."
+  },
+  "c6": {
+    "q": "Is HTML a programming language like Python or C++ (Q3b p.200)?",
+    "o": [
+      "Only when saved inside Notepad++",
+      "Yes — HTML evaluates `for` loops mathematically",
+      "No — HTML is a Markup Language defining webpage content and structure, not calculations/loops",
+      "Yes — HTML compiles `.exe` desktop video games natively"
+    ],
+    "a": 2,
+    "e": "HTML structures content (`<h1>`, `<p>`, `<img>`); JavaScript/PHP handle programming logic."
+  },
+  "c7": {
+    "q": "Which tag scrolls text or an image horizontally across a classic webpage (Q3h p.200)?",
+    "o": [
+      "`<blink_fast>`",
+      "`<move>`",
+      "`<scroll>`",
+      "`<marquee>`"
+    ],
+    "a": 3,
+    "e": "Grade 8 Ch 12 introduces `<marquee>Welcome</marquee>` for scrolling text banners."
+  },
+  "c8": {
+    "q": "How do Container (Paired) HTML tags differ from Empty (Single) HTML tags?",
+    "o": [
+      "Container tags take zero attributes",
+      "Empty tags require `</html>` inside them",
+      "Empty tags cannot appear inside `<body>`",
+      "Container tags have both start and end tags wrapping content (`<b>...</b>`, `<p>...</p>`); Empty tags have no closing tag (`<br>`, `<hr>`, `<img>`)"
+    ],
+    "a": 3,
+    "e": "`<br>` breaks lines, `<hr>` draws horizontal lines, and `<img>` embeds images with no closing tag."
+  },
+  "c9": {
+    "q": "What are `<HEAD>` and `<TITLE>` used for inside an HTML document (Q4d p.200)?",
+    "o": [
+      "`<head>` displays images directly onto screen center",
+      "`<head>` holds document metadata, CSS links, and `<title>`, while `<title>` sets the page name displayed on the browser tab",
+      "`<title>` adds SQL links",
+      "`<title>` puts giant text at the bottom of the webpage body"
+    ],
+    "a": 1,
+    "e": "Content placed inside `<title>` shows up on browser tabs and search results, whereas page body goes inside `<body>`."
+  },
+  "c10": {
+    "q": "How do you create a clickable Hyperlink to `https://google.com` in HTML (Q2d & Q4e p.200)?",
+    "o": [
+      "`<img href=\"https://google.com\">`",
+      "`<a href=\"https://google.com\">Visit Google</a>`",
+      "`<link src=\"https://google.com\">`",
+      "`<url>https://google.com</url>`"
+    ],
+    "a": 1,
+    "e": "The Anchor `<a>` tag uses `href` to point to target destinations."
+  },
+  "c11": {
+    "q": "Which tag pair builds an HTML `<table>` row and inserts individual table data cells (Q4f p.200)?",
+    "o": [
+      "`<li>` and `<ul>`",
+      "`<row>` and `<cell>`",
+      "`<tr>` defines a Table Row, and `<td>` inserts row data cells (`<th>` for headers)",
+      "`<tr_data>` and `<tb>`"
+    ],
+    "a": 2,
+    "e": "Structured tables organize rows cleanly with `<table><tr><th>...</th></tr><tr><td>...</td></tr></table>`."
+  },
+  "c12": {
+    "q": "What does CSS stand for, and why do web designers pair CSS with HTML (p.200)?",
+    "o": [
+      "Central Server System — hosts databases",
+      "Computer Script Style — calculates spreadsheets",
+      "Cascading Style Sheets — styles colors, fonts, borders, margins, and visual layout cleanly without cluttering HTML structure",
+      "Compact SVG Storage — draws hardware buses"
+    ],
+    "a": 2,
+    "e": "CSS turns plain black-and-white HTML skeletons into polished web pages."
+  },
+  "q1": {
+    "q": "What is the correct basic CSS rule syntax (Exercise Q.l p.200)?",
+    "o": [
+      "`value { selector: property; }`",
+      "`selector { property: value; }` (e.g., `p { color: green; }`)",
+      "`selector { value: property; }`",
+      "`property { selector: value; }`"
+    ],
+    "a": 1,
+    "e": "Exercise Q.l tests exact CSS rule order: Selector -> `{ Property : Value; }`."
+  },
+  "q2": {
+    "q": "Which CSS property changes the foreground text color of an HTML element (Exercise Q.m p.200)?",
+    "o": [
+      "`background-color`",
+      "`font-color`",
+      "`text-color`",
+      "`color` (e.g., `color: green;`)"
+    ],
+    "a": 3,
+    "e": "Exercise Q.m warns students away from invalid `text-color` / `font-color`—valid property is `color`."
+  },
+  "q3": {
+    "q": "Where is 'Internal CSS' written inside an HTML page (Exercise Q.n p.200)?",
+    "o": [
+      "Inside `<script>` tags",
+      "Inside `<link>` external files only",
+      "Directly inside the `<img>` tag",
+      "Inside `<style> ... </style>` placed within the `<head>` section"
+    ],
+    "a": 3,
+    "e": "Exercise Q.n: Inline CSS uses `style=\"...\"` on tags; Internal CSS uses `<style>` in `<head>`; External CSS links `.css` via `<link>`."
+  },
+  "q4": {
+    "q": "How do 'Inline', 'Internal', and 'External' CSS differ (Q3j/k/l p.200)?",
+    "o": [
+      "Internal CSS requires Python IDLE",
+      "Inline CSS styles 100 pages at once",
+      "External CSS only changes one word",
+      "Inline styles a single element via `style=`; Internal styles one page inside `<head><style>`; External links a shared `.css` file across many pages"
+    ],
+    "a": 3,
+    "e": "Sharing an external `.css` file keeps multi-page sites clean and uniform."
+  },
+  "q5": {
+    "q": "How do Static Webpages differ from Dynamic Webpages (Q4b p.200)?",
+    "o": [
+      "Dynamic pages cannot open in Chrome",
+      "Static pages show fixed HTML content identically to all users; Dynamic pages update content interactively per user/database using server/client scripts (PHP, JS)",
+      "Both require physical USB drives",
+      "Static pages never contain text"
+    ],
+    "a": 1,
+    "e": "p.177 mentions PHP (Hypertext Preprocessor) and JavaScript as tools enabling dynamic pages."
+  },
+  "q6": {
+    "q": "Which formatting tags display Bold, Italic, Underline, and Line Break respectively?",
+    "o": [
+      "`<b>` (or `<strong>`), `<i>` (or `<em>`), `<u>`, and `<br>`",
+      "`<td>`, `<th>`, `<hr>`, and `<ul>`",
+      "`<bold>`, `<it>`, `<ul_line>`, and `<nl>`",
+      "`<p>`, `<h1>`, `<a>`, and `<tr>`"
+    ],
+    "a": 0,
+    "e": "Classic Grade 8 HTML formatting tags build clear readable documents."
+  },
+  "q7": {
+    "q": "What does the `alt` attribute inside `<img src=\"flag.png\" alt=\"Nepal Flag\">` provide?",
+    "o": [
+      "Changes image resolution",
+      "Sets alternating animated frames",
+      "Converts `.png` to `.html`",
+      "Alternative descriptive text displayed if the image fails to load and read aloud by screen readers for accessibility"
+    ],
+    "a": 3,
+    "e": "`alt` boosts accessibility and user clarity."
+  },
+  "q8": {
+    "q": "Which CSS rule correctly sets ALL `<p>` paragraphs' text color to green (Q4i p.200)?",
+    "o": [
+      "`p { text-color = green; }`",
+      "`green { color: p; }`",
+      "`<p> = green;`",
+      "`p { color: green; }`"
+    ],
+    "a": 3,
+    "e": "Select element `p`, then assign property `color` with value `green`."
+  }
+};
+</script>
+<script src="../assets/lesson.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="../../../js/firebase-config.js"></script>
+<script src="../../../js/comments.js?v=20261130_05"></script>
+</body>
+</html>
