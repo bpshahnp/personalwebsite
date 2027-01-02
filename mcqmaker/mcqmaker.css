@@ -1074,6 +1074,22 @@ main {
   word-break: normal;
   line-height: 1.4;
 }
+/* Protect structural UI labels and disable forced uppercase when using legacy ANSI fonts (Preeti/Kantipur) */
+.legacy-nepali .inst-name,
+.legacy-nepali .ak-inst,
+.legacy-nepali .omr-inst-title,
+.legacy-nepali .omr-exam-title {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+.sheet.legacy-nepali .ui-lbl,
+.omr-sheet-wrapper.legacy-nepali .ui-lbl {
+  font-family: "Times New Roman", "Noto Sans Devanagari", Arial, sans-serif !important;
+}
+.legacy-editor-input {
+  font-family: var(--legacy-editor-font, inherit) !important;
+  font-size: 14px !important;
+}
 .op.correct-marked {
   font-weight: 700;
   color: #15803d;

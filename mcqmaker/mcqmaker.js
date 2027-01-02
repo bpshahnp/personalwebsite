@@ -20,6 +20,96 @@ const safeFileName = (str, fallback = "Exam") => {
   const cleaned = String(str || "").replace(/[^\p{L}\p{N}\p{M}\s\-_]/gu, "").trim().replace(/\s+/g, "_");
   return cleaned || fallback;
 };
+const isLegacyNepaliFont = s => s && /Preeti|Kantipur|Fontasy|Sagarmatha/i.test(s.font || "");
+
+function preetiToUnicode(input) {
+  if (!input) return "";
+  const prePairs = [
+    ["O{", "ई"], ["cf]", "ओ"], ["cf}", "औ"], ["cf", "आ"],
+    ["P]", "ऐ"], ["pm", "ऊ"], ["em", "झ"], ["km", "फ"], ["qm", "फ्"]
+  ];
+  const extPairs = {
+    "c+": "अं", "cfF": "आँ", "f]": "ो", "f}": "ौ", "s\\m": "क्", "t+": "तं"
+  };
+  const charMap = {
+    "a": "ब", "b": "द", "c": "अ", "d": "म", "e": "भ", "f": "ा",
+    "g": "न", "h": "ज", "i": "ष", "j": "व", "k": "प", "l": "ि",
+    "m": "ः", "n": "ल", "o": "य", "p": "उ", "q": "त्र", "r": "च",
+    "s": "क", "t": "त", "u": "ग", "v": "ख", "w": "ध", "x": "ह",
+    "y": "थ", "z": "श",
+    "A": "ब्", "B": "द्", "C": "ऋ", "D": "म्", "E": "भ्", "F": "ँ",
+    "G": "न्", "H": "ज्", "I": "क्ष्", "J": "व्", "K": "प्", "L": "ी",
+    "M": "ं", "N": "ल्", "O": "इ", "P": "ए", "Q": "त्त", "R": "च्",
+    "S": "क्", "T": "त्", "U": "ग्", "V": "ख्", "W": "ध्", "X": "ह्",
+    "Y": "थ्", "Z": "श्",
+    "0": "ण्", "1": "ज्ञ", "2": "द्द", "3": "घ", "4": "द्ध",
+    "5": "छ", "6": "ट", "7": "ठ", "8": "ड", "9": "ढ",
+    "!": "१", "@": "२", "#": "३", "$": "४", "%": "५",
+    "^": "६", "&": "७", "*": "८", "(": "९", ")": "०",
+    "-": "(", "_": ")", "=": ".", "+": "ं",
+    "[": "ृ", "]": "े", "{": "र्", "}": "ै",
+    "\\": "्", "|": "्र",
+    ";": "स", ":": "स्", "'": "ु", "\"": "ू",
+    ",": ",", "<": "?", ".": "।", ">": "श्र",
+    "/": "र", "?": "रु", "`": "ञ", "~": "ञ्"
+  };
+
+  const C = "[\\u0915-\\u0939\\u0958-\\u095F]";
+  const N = "\\u093C?";
+  const H = "\\u094D";
+  const M = "[\\u093E-\\u094C\\u0901-\\u0903\\u094D]*";
+  const ikarRe = new RegExp(`\\u093F((?:${C}${N}${H})*${C}${N})`, "g");
+  const rephRe = new RegExp(`((?:${C}${N}${H})*${C}${N}${M})\\u0930\\u094D(?![\\u0915-\\u0939])`, "g");
+
+  const convertChunk = s => {
+    let out = "";
+    let i = 0;
+    while (i < s.length) {
+      const sub3 = s.slice(i, i + 3);
+      if (extPairs[sub3]) { out += extPairs[sub3]; i += 3; continue; }
+      const sub2 = s.slice(i, i + 2);
+      let matched = false;
+      for (const [k, v] of prePairs) {
+        if (sub2 === k) { out += v; i += 2; matched = true; break; }
+      }
+      if (matched) continue;
+      if (extPairs[sub2]) { out += extPairs[sub2]; i += 2; continue; }
+      const ch = s[i];
+      out += (ch in charMap) ? charMap[ch] : ch;
+      i++;
+    }
+    return out
+      .replace(/\u094D\u093E/g, "")
+      .replace(/अ\u093E/g, "आ")
+      .replace(/आ\u0947/g, "ओ")
+      .replace(/आ\u0948/g, "औ")
+      .replace(/ए\u0947/g, "ऐ")
+      .replace(/\u093E\u0947/g, "ो")
+      .replace(/\u093E\u0948/g, "ौ")
+      .replace(/\u094D\u094D/g, "\u094D")
+      .replace(ikarRe, "$1\u093F")
+      .replace(rephRe, "\u0930\u094D$1");
+  };
+
+  // Preserve LaTeX math segments ($...$, $$...$$, \(...\)) intact
+  return segs(String(input))
+    .map(g => (g.t !== undefined ? convertChunk(g.t) : (g.d ? `$$${g.m}$$` : `$${g.m}$`)))
+    .join("");
+}
+
+function syncEditorFontMode(s) {
+  const isLeg = isLegacyNepaliFont(s);
+  document.documentElement.style.setProperty("--legacy-editor-font", isLeg ? paperFontCss(s.font) : "inherit");
+  const ids = ["inst", "title", "subject", "grade", "time", "marks", "instructions"];
+  ids.forEach(id => {
+    const el = $(id);
+    if (el) el.classList.toggle("legacy-editor-input", isLeg);
+  });
+  document.querySelectorAll("[data-q], [data-o], [data-exp]").forEach(el => {
+    el.classList.toggle("legacy-editor-input", isLeg);
+  });
+}
+
 const paperFontCss = font => {
   const f = String(font || "Times New Roman, serif");
   if (/Devanagari|Mangal|Kokila|Kalimati|Preeti|Kantipur|Fontasy|Sagarmatha/i.test(f)) return f;
@@ -308,7 +398,7 @@ function renderList() {
       </div>
       <div class="qc-body">
         <label>Question Text (Supports Devanagari, LaTeX $...$ &amp; Markdown **bold**):</label>
-        <textarea data-q="${i}" rows="2">${esc(q.q)}</textarea>
+        <textarea data-q="${i}" rows="2" class="${isLegacyNepaliFont(curScript) ? "legacy-editor-input" : ""}">${esc(q.q)}</textarea>
 
         <div style="margin-top:8px">
           <label>Options &amp; Correct Answer:</label>
@@ -316,7 +406,7 @@ function renderList() {
             <div class="oi">
               <input type="radio" name="ans-${i}" data-a="${i}:${j}" ${q.a === j ? "checked" : ""} title="Mark as correct answer">
               <span class="oi-letter ${q.a === j ? "correct" : ""}">${optLabel(j, curScript)}</span>
-              <input type="text" data-o="${i}:${j}" value="${esc(o)}" placeholder="Option ${optLabel(j, curScript)}">
+              <input type="text" data-o="${i}:${j}" value="${esc(o)}" placeholder="Option ${optLabel(j, curScript)}" class="${isLegacyNepaliFont(curScript) ? "legacy-editor-input" : ""}">
               ${q.o.length > 2 ? `<button class="oi-del" data-del-opt="${i}:${j}" title="Remove option">✕</button>` : ""}
             </div>
           `).join("")}
@@ -355,11 +445,12 @@ function renderList() {
 
         <details style="margin-top:8px">
           <summary style="font-size:11.5px;color:var(--mute);cursor:pointer">Add Explanation / Solution (Optional)</summary>
-          <textarea data-exp="${i}" rows="1" placeholder="Explanation for answer key..." style="margin-top:4px">${esc(q.exp || "")}</textarea>
+          <textarea data-exp="${i}" rows="1" placeholder="Explanation for answer key..." class="${isLegacyNepaliFont(curScript) ? "legacy-editor-input" : ""}" style="margin-top:4px">${esc(q.exp || "")}</textarea>
         </details>
       </div>
     </div>
   `).join("");
+  syncEditorFontMode(curScript);
 }
 
 // Search filter listener
@@ -752,12 +843,12 @@ function qHTML(q, i, s) {
   const isTeacher = s.mode === "teacher";
   const ui = getPaperUI(s);
   const marksNum = Number(q.marks) || 1;
-  const marksBadge = marksNum !== 1 ? `<span class="q-marks">[${ui.marksBracket(marksNum)}]</span>` : '';
+  const marksBadge = marksNum !== 1 ? `<span class="q-marks ui-lbl">[${ui.marksBracket(marksNum)}]</span>` : '';
 
   return `
     <div class="q">
       <div class="q-title">
-        <div><b>${numLabel(i + 1, s)}.</b> ${rich(q.q)}</div>
+        <div><b class="ui-lbl">${numLabel(i + 1, s)}.</b> ${rich(q.q)}</div>
         ${marksBadge}
       </div>
       ${q.img ? `
@@ -770,9 +861,9 @@ function qHTML(q, i, s) {
           const isCorrect = isTeacher && q.a === j;
           return `
             <span class="op ${isCorrect ? "correct-marked" : ""}">
-              <span>(${optLabel(j, s)})</span>
+              <span class="ui-lbl">(${optLabel(j, s)})</span>
               <span class="ot">${rich(o, 1)}</span>
-              ${isCorrect ? '<span class="teacher-tick">✓</span>' : ''}
+              ${isCorrect ? '<span class="teacher-tick ui-lbl">✓</span>' : ''}
             </span>
           `;
         }).join("")}
@@ -790,11 +881,11 @@ function keyCompactHTML(s) {
   s = s && typeof s === "object" ? s : S();
   const ui = getPaperUI(s);
   const items = qs.map((q, i) => `
-    <span class="key-compact-item"><b>${numLabel(i + 1, s)}.</b> (${optLabel(q.a, s)})</span>
+    <span class="key-compact-item ui-lbl"><b>${numLabel(i + 1, s)}.</b> (${optLabel(q.a, s)})</span>
   `).join("");
   return `
     <div class="key-box">
-      <div class="key-box-title">${ui.answerKey}</div>
+      <div class="key-box-title ui-lbl">${ui.answerKey}</div>
       <div class="key-compact-items">${items}</div>
     </div>
   `;
@@ -815,7 +906,7 @@ function keyTableHTML(s) {
   for (let i = 0; i < qs.length; i += CHUNK_SIZE) {
     const chunk = qs.slice(i, i + CHUNK_SIZE);
     matrixRows += `
-      <table class="ak-matrix-table">
+      <table class="ak-matrix-table ui-lbl">
         <tr>${chunk.map((q, idx) => `<th>${ui.qPrefix}${numLabel(i + idx + 1, s)}</th>`).join("")}</tr>
         <tr class="ak-ans-row">${chunk.map(q => `<td><b>${optLabel(q.a, s)}</b></td>`).join("")}</tr>
       </table>
@@ -832,20 +923,20 @@ function keyTableHTML(s) {
       return `
         <div class="ak-sol-card">
           <div class="ak-sol-header">
-            <span><b>${numLabel(i + 1, s)}.</b> ${rich(q.q)}</span>
-            <span class="ak-sol-marks">[${ui.marksBracket(marksVal)}]</span>
+            <span><b class="ui-lbl">${numLabel(i + 1, s)}.</b> ${rich(q.q)}</span>
+            <span class="ak-sol-marks ui-lbl">[${ui.marksBracket(marksVal)}]</span>
           </div>
           <div class="ak-sol-correct">
-            <span>✓ ${ui.correctAns}</span> <b>${ui.optionWord} (${optLabel(q.a, s)})</b> ${correctText ? `— ${correctText}` : ""}
+            <span class="ui-lbl">✓ ${ui.correctAns}</span> <b class="ui-lbl">${ui.optionWord} (${optLabel(q.a, s)})</b> ${correctText ? `<span class="ui-lbl">—</span> ${correctText}` : ""}
           </div>
-          ${expl ? `<div class="ak-sol-expl"><b>${ui.solExpl}</b><br>${expl}</div>` : ""}
+          ${expl ? `<div class="ak-sol-expl"><b class="ui-lbl">${ui.solExpl}</b><br>${expl}</div>` : ""}
         </div>
       `;
     }).join("");
 
     if (cards) {
       solHtml = `
-        <div class="ak-section-title">${ui.detailedSol}</div>
+        <div class="ak-section-title ui-lbl">${ui.detailedSol}</div>
         <div class="ak-solutions-list">${cards}</div>
       `;
     }
@@ -857,25 +948,25 @@ function keyTableHTML(s) {
         ${s.inst ? `<div class="ak-inst">${esc(s.inst)}</div>` : ""}
         <div class="ak-title">${esc(s.title || ui.examFallback)}</div>
         <div class="ak-badge-row">
-          <span class="ak-badge">${ui.answerKeyTitle}</span>
+          <span class="ak-badge ui-lbl">${ui.answerKeyTitle}</span>
         </div>
         <div class="ak-meta-grid">
-          ${s.subject ? `<span><b>${ui.subject}:</b> ${esc(s.subject)}</span>` : ""}
-          ${s.grade ? `<span><b>${ui.grade}:</b> ${esc(s.grade)}</span>` : ""}
-          ${s.time ? `<span><b>${ui.time}:</b> ${esc(s.time)}</span>` : ""}
-          <span><b>${ui.totalQs}:</b> ${numLabel(qs.length, s)}</span>
-          <span><b>${ui.fullMarks}:</b> ${esc(fullMarksText)}</span>
+          ${s.subject ? `<span><b class="ui-lbl">${ui.subject}:</b> ${esc(s.subject)}</span>` : ""}
+          ${s.grade ? `<span><b class="ui-lbl">${ui.grade}:</b> ${esc(s.grade)}</span>` : ""}
+          ${s.time ? `<span><b class="ui-lbl">${ui.time}:</b> ${esc(s.time)}</span>` : ""}
+          <span class="ui-lbl"><b>${ui.totalQs}:</b> ${numLabel(qs.length, s)}</span>
+          <span><b class="ui-lbl">${ui.fullMarks}:</b> ${esc(fullMarksText)}</span>
         </div>
       </div>
 
-      <div class="ak-section-title">${ui.quickMatrix}</div>
+      <div class="ak-section-title ui-lbl">${ui.quickMatrix}</div>
       <div class="ak-matrix-wrapper">
         ${matrixRows}
       </div>
 
       ${solHtml}
 
-      <div class="ak-footer">
+      <div class="ak-footer ui-lbl">
         <span><b>${ui.evalSig}</b> _________________________</span>
         <span><b>${ui.verifyDate}</b> _________________</span>
         <span><b>${ui.totalEval}</b> ${numLabel(qs.length, s)}</span>
@@ -968,8 +1059,12 @@ function omrSheetHTML(s) {
   `;
   }).join("");
 
+  const isLeg = isLegacyNepaliFont(s);
+  const instDisplay = s.inst ? (isLeg ? s.inst : s.inst.toUpperCase()) : "EXAMINATION BOARD / INSTITUTION";
+  const titleDisplay = s.title ? (isLeg ? s.title : s.title.toUpperCase()) : ui.examFallback.toUpperCase();
+
   return `
-    <div class="omr-sheet-wrapper" style="font-family:${paperFontCss(s.font)}">
+    <div class="omr-sheet-wrapper${isLeg ? " legacy-nepali" : ""}" style="font-family:${paperFontCss(s.font)}">
       <!-- Corner Fiducial Marks (Optical Alignment) -->
       <div class="omr-fiducial omr-fid-tl"></div>
       <div class="omr-fiducial omr-fid-tr"></div>
@@ -981,20 +1076,20 @@ function omrSheetHTML(s) {
         
         <!-- Top Exam Header -->
         <div class="omr-exam-header">
-          <div class="omr-inst-title">${esc(s.inst ? s.inst.toUpperCase() : "EXAMINATION BOARD / INSTITUTION")}</div>
-          <div class="omr-exam-title">${esc(s.title ? s.title.toUpperCase() : ui.examFallback.toUpperCase())}</div>
-          <div class="omr-sheet-badge">★ ${ui.omrTitle} ★</div>
+          <div class="omr-inst-title">${esc(instDisplay)}</div>
+          <div class="omr-exam-title">${esc(titleDisplay)}</div>
+          <div class="omr-sheet-badge ui-lbl">★ ${ui.omrTitle} ★</div>
           
           <div class="omr-meta-strip">
-            <span><b>${ui.subject}:</b> ${esc(s.subject || "-")}</span>
-            <span><b>${ui.grade}:</b> ${esc(s.grade || "-")}</span>
-            <span><b>${ui.date}:</b> ___________</span>
-            <span><b>${ui.fullMarks}:</b> ${esc(s.marks && s.marks.toLowerCase() !== "auto" ? numLabel(s.marks, s) : numLabel(totalMarksCalc(), s))}</span>
+            <span><b class="ui-lbl">${ui.subject}:</b> ${esc(s.subject || "-")}</span>
+            <span><b class="ui-lbl">${ui.grade}:</b> ${esc(s.grade || "-")}</span>
+            <span class="ui-lbl"><b>${ui.date}:</b> ___________</span>
+            <span><b class="ui-lbl">${ui.fullMarks}:</b> ${esc(s.marks && s.marks.toLowerCase() !== "auto" ? numLabel(s.marks, s) : numLabel(totalMarksCalc(), s))}</span>
           </div>
         </div>
 
         <!-- Upper Grid: Candidate Details, Roll No Matrix, Set Code & Signatures -->
-        <div class="omr-top-grid">
+        <div class="omr-top-grid ui-lbl">
           
           <!-- Box 1: Candidate Particulars & Signatures -->
           <div class="omr-box omr-cand-box">
@@ -1060,7 +1155,7 @@ function omrSheetHTML(s) {
         </div>
 
         <!-- Instructions Ribbon -->
-        <div class="omr-instructions-ribbon">
+        <div class="omr-instructions-ribbon ui-lbl">
           <div class="omr-inst-left">
             <span class="omr-inst-tag">${ui.omrInstTag}</span>
             <span>${ui.omrInst1}</span>
@@ -1074,7 +1169,7 @@ function omrSheetHTML(s) {
         </div>
 
         <!-- Main Answer Bubble Response Grid -->
-        <div class="omr-responses-container">
+        <div class="omr-responses-container ui-lbl">
           <div class="omr-responses-title">${ui.omrRespTitle}</div>
           <div class="omr-questions-grid omr-cols-${cols}">
             ${colHtml}
@@ -1160,6 +1255,9 @@ function preview() {
     }
   }
 
+  const isLeg = isLegacyNepaliFont(s);
+  syncEditorFontMode(s);
+
   // Compute Full Marks display
   const ui = getPaperUI(s);
   const calculatedMarks = totalMarksCalc();
@@ -1177,15 +1275,15 @@ function preview() {
         <div class="exam-title">${esc(s.title)}</div>
         ${hasMeta ? `
           <div class="exam-meta-grid">
-            ${s.subject ? `<span><b>${ui.subject}:</b> ${esc(s.subject)}</span>` : ""}
-            ${s.grade ? `<span><b>${ui.grade}:</b> ${esc(s.grade)}</span>` : ""}
-            ${s.time ? `<span><b>${ui.time}:</b> ${esc(s.time)}</span>` : ""}
-            <span><b>${ui.fullMarks}:</b> ${esc(fullMarksText)}</span>
+            ${s.subject ? `<span><b class="ui-lbl">${ui.subject}:</b> ${esc(s.subject)}</span>` : ""}
+            ${s.grade ? `<span><b class="ui-lbl">${ui.grade}:</b> ${esc(s.grade)}</span>` : ""}
+            ${s.time ? `<span><b class="ui-lbl">${ui.time}:</b> ${esc(s.time)}</span>` : ""}
+            <span><b class="ui-lbl">${ui.fullMarks}:</b> ${esc(fullMarksText)}</span>
           </div>
         ` : ""}
         ${s.instructions ? `<div class="exam-instructions">${esc(s.instructions)}</div>` : ""}
         ${hasStudent ? `
-          <div class="student-info-box">
+          <div class="student-info-box ui-lbl">
             ${s.showName ? `<span>${ui.name}: ____________________</span>` : ""}
             ${s.showRoll ? `<span>${ui.roll}: ________</span>` : ""}
             ${s.showSec ? `<span>${ui.sec}: ______</span>` : ""}
@@ -1211,7 +1309,7 @@ function preview() {
   do {
     const isFirstPage = sheets.length === 0;
     const sh = document.createElement("div");
-    sh.className = "sheet";
+    sh.className = "sheet" + (isLeg ? " legacy-nepali" : "");
     // Multi-copy: tiles handle all padding internally; outer sheet gets no padding (border shown instead)
     const sheetPad = isMultiCopy
       ? `0mm`
@@ -1296,7 +1394,7 @@ function preview() {
   // Dedicated Separate Page for Answer Key
   if (s.keyMode === "separate" && qs.length) {
     const sh = document.createElement("div");
-    sh.className = "sheet";
+    sh.className = "sheet" + (isLeg ? " legacy-nepali" : "");
     const padTop = Math.max(12, mg.top);
     const padSide = Math.max(14, mg.side);
     const padBot = Math.max(12, mg.bot);
@@ -1673,6 +1771,7 @@ $("bdoc").onclick = async () => {
     else if (s.font.includes("Garamond")) fontName = "Garamond";
     else if (s.font.includes("Courier")) fontName = "Courier New";
 
+    const isLeg = isLegacyNepaliFont(s);
     const csFontName = /Devanagari|Mangal|Kokila/i.test(fontName) ? fontName : "Mangal";
     const wordFont = {
       ascii: fontName,
@@ -1680,6 +1779,9 @@ $("bdoc").onclick = async () => {
       eastAsia: fontName,
       cs: csFontName
     };
+    const uiFont = isLeg
+      ? { ascii: "Times New Roman", hAnsi: "Times New Roman", eastAsia: "Times New Roman", cs: "Mangal" }
+      : wordFont;
 
     const nb = { style: D.BorderStyle.NONE, size: 0, color: "FFFFFF" };
     const nob = { top: nb, bottom: nb, left: nb, right: nb, insideHorizontal: nb, insideVertical: nb };
@@ -1716,7 +1818,7 @@ $("bdoc").onclick = async () => {
       if (s.inst) {
         hList.push(new D.Paragraph({
           alignment: D.AlignmentType.CENTER,
-          children: [new D.TextRun({ text: s.inst.toUpperCase(), bold: true, size: sz + 6, font: wordFont })],
+          children: [new D.TextRun({ text: isLeg ? s.inst : s.inst.toUpperCase(), bold: true, size: sz + 6, font: wordFont })],
           spacing: { before: 0, after: 20 }
         }));
       }
@@ -1726,16 +1828,21 @@ $("bdoc").onclick = async () => {
         spacing: { before: 0, after: 30 }
       }));
 
-      // Meta Row: Subject | Class | Time | Full Marks
-      const metaParts = [];
-      if (s.subject) metaParts.push(`${ui.subject}: ${s.subject}`);
-      if (s.grade) metaParts.push(`${ui.grade}: ${s.grade}`);
-      if (s.time) metaParts.push(`${ui.time}: ${s.time}`);
-      metaParts.push(`${ui.fullMarks}: ${fullMarksText}`);
+      // Meta Row: Subject | Class | Time | Full Marks (keep UI boilerplate in uiFont so legacy Preeti never scrambles labels/separators)
+      const metaRuns = [];
+      const addMetaItem = (lbl, val, addSep) => {
+        if (addSep) metaRuns.push(new D.TextRun({ text: "    |    ", bold: true, size: sz - 2, font: uiFont }));
+        metaRuns.push(new D.TextRun({ text: `${lbl}: `, bold: true, size: sz - 2, font: uiFont }));
+        metaRuns.push(new D.TextRun({ text: String(val), bold: true, size: sz - 2, font: wordFont }));
+      };
+      if (s.subject) addMetaItem(ui.subject, s.subject, false);
+      if (s.grade) addMetaItem(ui.grade, s.grade, metaRuns.length > 0);
+      if (s.time) addMetaItem(ui.time, s.time, metaRuns.length > 0);
+      addMetaItem(ui.fullMarks, fullMarksText, metaRuns.length > 0);
 
       hList.push(new D.Paragraph({
         alignment: D.AlignmentType.CENTER,
-        children: [new D.TextRun({ text: metaParts.join("    |    "), bold: true, size: sz - 2, font: wordFont })],
+        children: metaRuns,
         spacing: { before: 0, after: 50 },
         border: {
           bottom: { style: D.BorderStyle.SINGLE, size: 8, color: "000000", space: 4 }
@@ -1744,7 +1851,10 @@ $("bdoc").onclick = async () => {
 
       if (s.instructions) {
         hList.push(new D.Paragraph({
-          children: [new D.TextRun({ text: `${ui.instructions}: ${s.instructions}`, italics: true, size: sz - 2, font: wordFont })],
+          children: [
+            new D.TextRun({ text: `${ui.instructions}: `, italics: true, size: sz - 2, font: uiFont }),
+            new D.TextRun({ text: s.instructions, italics: true, size: sz - 2, font: wordFont })
+          ],
           spacing: { before: 40, after: 60 }
         }));
       }
@@ -1759,14 +1869,14 @@ $("bdoc").onclick = async () => {
           if (s.showSec) parts.push(`${ui.sec}: _______`);
           if (s.showDate) parts.push(`${ui.date}: _________`);
           hList.push(new D.Paragraph({
-            children: [new D.TextRun({ text: parts.join("    "), size: sz - 2, font: wordFont })],
+            children: [new D.TextRun({ text: parts.join("    "), size: sz - 2, font: uiFont })],
             spacing: { before: 30, after: 90 }
           }));
         } else {
           // Compact 2-line layout for half-sheet / multi-copy mode
           if (s.showName) {
             hList.push(new D.Paragraph({
-              children: [new D.TextRun({ text: `${ui.name}: _______________________________________`, size: sz - 2, font: wordFont })],
+              children: [new D.TextRun({ text: `${ui.name}: _______________________________________`, size: sz - 2, font: uiFont })],
               spacing: { before: 20, after: 20 }
             }));
           }
@@ -1776,7 +1886,7 @@ $("bdoc").onclick = async () => {
           if (s.showDate) subParts.push(`${ui.date}: ________`);
           if (subParts.length) {
             hList.push(new D.Paragraph({
-              children: [new D.TextRun({ text: subParts.join("     "), size: sz - 2, font: wordFont })],
+              children: [new D.TextRun({ text: subParts.join("     "), size: sz - 2, font: uiFont })],
               spacing: { before: 0, after: 80 }
             }));
           }
@@ -1788,7 +1898,7 @@ $("bdoc").onclick = async () => {
     const rp = async (t, o = {}) => {
       const out = [];
       let first = true;
-      let runs = o.pre ? [new D.TextRun({ text: o.pre, bold: !!o.bp, font: wordFont, size: sz })] : [];
+      let runs = o.pre ? [new D.TextRun({ text: o.pre, bold: !!o.bp, font: uiFont, size: sz })] : [];
 
       const flush = al => {
         out.push(new D.Paragraph({
@@ -1962,11 +2072,11 @@ $("bdoc").onclick = async () => {
                   margins: { top: 80, bottom: 80, left: 100, right: 100 },
                   children: [
                     new D.Paragraph({
-                      children: [new D.TextRun({ text: ui.answerKey, bold: true, size: sz - 2, font: wordFont, color: "0F172A" })],
+                      children: [new D.TextRun({ text: ui.answerKey, bold: true, size: sz - 2, font: uiFont, color: "0F172A" })],
                       spacing: { before: 0, after: 40 }
                     }),
                     new D.Paragraph({
-                      children: [new D.TextRun({ text: keyItems, bold: true, size: sz - 2, font: wordFont, color: "1E293B" })],
+                      children: [new D.TextRun({ text: keyItems, bold: true, size: sz - 2, font: uiFont, color: "1E293B" })],
                       spacing: { before: 0, after: 0 }
                     })
                   ]
@@ -2083,9 +2193,9 @@ function parseRaw(txt) {
 
   // Supports A-F, क-च, अ-ऊ, or 1-6 / १-६ options
   const optRe = /^\s*(\*?)\s*\(?([A-Fa-f]|[कखगघङच]|[अआइईउऊ]|[1-6]|[१-६])[\)\.\:\-]\s*(\*?)\s*(.*?)\s*(\*?)\s*$/;
-  // Note: avoid JS \b after non-ASCII Devanagari characters
-  const ansRe = /^\s*(?:correct\s*answer|answer|ans|key|सही\s*उत्तर|उत्तर|जवाफ)\s*[:\-=]\s*\(?([A-Fa-f]|[कखगघङच]|[अआइईउऊ]|[1-6]|[१-६])(?=$|[\s\)\.\:\-।,])/i;
-  const explRe = /^\s*(?:explanation|solution|reason|व्याख्या|स्पष्टीकरण|समाधान|कारण)\s*[:\-=]\s*(.*)$/i;
+  // Note: avoid JS \b after non-ASCII Devanagari characters; also accept visarga ः as separator
+  const ansRe = /^\s*(?:correct\s*answer|answer|ans|key|सही\s*उत्तर|उत्तर|जवाफ)\s*[:\-=\u0903]\s*\(?([A-Fa-f]|[कखगघङच]|[अआइईउऊ]|[1-6]|[१-६])(?=$|[\s\)\.\:\-।,])/i;
+  const explRe = /^\s*(?:explanation|solution|reason|व्याख्या|स्पष्टीकरण|समाधान|कारण)\s*[:\-=\u0903]\s*(.*)$/i;
   const numRe = /^\s*(?:(?:q(?:uestion)?|प्र\.?|प्रश्न)\s*)?[0-9०-९]+\s*[\.\)\:\-]\s*/i;
 
   const strip = s => s.replace(numRe, "").replace(/^\*+|\*+$/g, "").trim();
@@ -2199,6 +2309,45 @@ $("imprep").onclick = () => {
     doImport(true);
   }
 };
+
+if ($("btn-preeti-unicode")) {
+  $("btn-preeti-unicode").onclick = () => {
+    const rawEl = $("raw");
+    const txt = rawEl ? rawEl.value : "";
+    if (!txt.trim()) {
+      $("imsg").textContent = "Paste Preeti / Kantipur Nepali text above first, then click Preeti → Unicode.";
+      return;
+    }
+    rawEl.value = preetiToUnicode(txt);
+    if ($("script") && $("script").value === "en") $("script").value = "np-ka";
+    if ($("font") && !/Devanagari/i.test($("font").value)) {
+      $("font").value = "'Noto Sans Devanagari', 'Kalimati', 'Mangal', sans-serif";
+    }
+    $("imsg").textContent = "Converted Preeti text to Unicode Devanagari! Review below and click Import & Append or Import & Replace All.";
+    showToast("Converted Preeti text to Unicode!");
+  };
+}
+
+if ($("btn-convert-paper-unicode")) {
+  $("btn-convert-paper-unicode").onclick = () => {
+    if (!confirm("Convert current exam header and all questions from Preeti/Kantipur into universal Unicode Devanagari?")) return;
+    ["inst", "title", "subject", "grade", "time", "marks", "instructions"].forEach(id => {
+      const el = $(id);
+      if (el && el.value) el.value = preetiToUnicode(el.value);
+    });
+    qs = qs.map(q => ({
+      ...q,
+      q: preetiToUnicode(q.q || ""),
+      o: (q.o || []).map(opt => preetiToUnicode(opt || "")),
+      exp: q.exp ? preetiToUnicode(q.exp) : ""
+    }));
+    if ($("font")) $("font").value = "'Noto Sans Devanagari', 'Kalimati', 'Mangal', sans-serif";
+    if ($("script")) $("script").value = "np-ka";
+    renderList();
+    preview();
+    showToast("Converted entire paper from Preeti to Unicode Devanagari!");
+  };
+}
 
 $("impfile").onchange = e => {
   const f = e.target.files[0];

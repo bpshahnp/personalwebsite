@@ -103,7 +103,7 @@ if (!window.docx) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="mcqmaker.css?v=2.1">
+<link rel="stylesheet" href="mcqmaker.css?v=2.2">
 <style>
 /* Remove the static bar above the MCQ page completely */
 .preview-toolbar {
@@ -495,6 +495,11 @@ if (!window.docx) {
         <option value="np-a">Devanagari (Sanskrit/Hindi) — १, २, ३ / (अ) (आ) (इ) (ई)</option>
       </select>
     </div>
+    <div class="field">
+      <button type="button" class="btn btn-sm" id="btn-convert-paper-unicode" style="width:100%" title="Convert Preeti / Kantipur / Sagarmatha text in Header and Questions into universal Unicode Devanagari">
+        🔄 Convert Current Preeti Paper → Unicode Devanagari
+      </button>
+    </div>
 
 
     <div class="section-hdr">Answer Key &amp; Paper Mode</div>
@@ -573,6 +578,7 @@ if (!window.docx) {
     <div class="btn-group" style="margin:8px 0">
       <button class="btn btn-primary" id="impadd">Import &amp; Append</button>
       <button class="btn" id="imprep">Import &amp; Replace All</button>
+      <button type="button" class="btn" id="btn-preeti-unicode" title="Convert pasted Preeti / Kantipur text into Unicode Devanagari">🔄 Preeti → Unicode</button>
       <label class="btn">📁 Load .txt File<input type="file" id="impfile" accept=".txt,text/plain" hidden></label>
     </div>
     <div class="note" id="imsg" style="color:var(--primary);font-size:12px;font-weight:500;margin-top:4px"></div>
@@ -766,6 +772,6 @@ if (!window.docx) {
 <!-- Toast notification container -->
 <div class="toast-container" id="toasts"></div>
 
-<script src="mcqmaker.js?v=2.1"></script>
+<script src="mcqmaker.js?v=2.2"></script>
 </body>
 </html>
