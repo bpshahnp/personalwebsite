@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lesson 4.4: CSS (Cascading Style Sheet) · Grade 9 Computer Science</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-lesson="0">
+<header>
+  <div class="top wrap">
+    <a class="ghost" href="index.html">← Unit 4 Hub</a>
+    <span class="brand">Unit 4 · Lesson 4.4 · Grade 9</span>
+    <nav class="sel" aria-label="Lessons">
+      <button class="on" type="button" data-l="0">Overview</button>
+      <button type="button" data-l="1">4.4.1 Inclusion &amp; Selectors</button>
+      <button type="button" data-l="2">4.4.2 Box Model &amp; Layout</button>
+      <button type="button" data-l="3">Review Quiz</button>
+    </nav>
+    <div class="tools">
+      <span class="score-pill" id="scorePill">MCQs: 0 / 20</span>
+      <span class="count" id="count">1 / --</span>
+      <button class="ghost" id="tocBtn" type="button" aria-haspopup="dialog">Contents</button>
+      <button class="ghost" id="fsBtn" type="button">Full screen</button>
+    </div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<main class="wrap" id="main">
+
+<!-- ==================== 0. OVERVIEW ==================== -->
+<section class="slide active" data-lesson="0" data-title="Overview">
+  <span class="eyebrow">Lesson 4.4 · CDC Grade 9 Computer Science</span>
+  <h1>CSS (Cascading Style Sheet)</h1>
+  <p class="lead">Inline, Internal &amp; External CSS, selectors, colors, the CSS Box Model, Flexbox/Grid, and responsive media queries.</p>
+  <div class="lessons">
+    <button class="card a" type="button" data-go="L1">
+      <span class="eyebrow" style="color:var(--blue)">Part 1 · Basics</span>
+      <h3 style="color:var(--blue)">Ways to Add CSS &amp; Selectors</h3>
+      <p style="color:var(--fg);font-size:.92em">Inline, Internal &lt;style&gt;, External &lt;link&gt;, plus element, .class, and #id selectors.</p>
+    </button>
+    <button class="card b" type="button" data-go="L2">
+      <span class="eyebrow" style="color:var(--green)">Part 2 · Box &amp; Layout</span>
+      <h3 style="color:var(--green)">Box Model, Flexbox, Grid &amp; Media Queries</h3>
+      <p style="color:var(--fg);font-size:.92em">Content, Padding, Border, Margin, 1D Flexbox vs 2D CSS Grid, and responsive @media rules.</p>
+    </button>
+    <button class="card c" type="button" data-go="L3">
+      <span class="eyebrow" style="color:var(--violet)">Part 3 · Assessment</span>
+      <h3 style="color:var(--violet)">Review &amp; Practice Quiz</h3>
+      <p style="color:var(--fg);font-size:.92em">20 interactive textbook MCQs (checkpoints + final review) &amp; model Q&amp;A.</p>
+    </button>
+  </div>
+</section>
+
+<!-- ==================== 1. WAYS TO ADD CSS & SELECTORS ==================== -->
+<section class="slide" data-lesson="1" data-title="Three Ways to Apply CSS">
+  <span class="eyebrow">4.4 · Ways to Add CSS &amp; Selectors</span>
+  <h2>Inline, Internal &amp; External CSS</h2>
+  <div class="scroll"><table>
+  <thead><tr><th>Method</th><th>How Used</th><th>Best Practice</th></tr></thead>
+  <tbody>
+    <tr><td><b>Inline CSS</b></td><td><code>&lt;p style="color:red;"&gt;</code></td><td>Quick one-off test; avoid in large projects</td></tr>
+    <tr><td><b>Internal CSS</b></td><td><code>&lt;style&gt; ... &lt;/style&gt;</code> in <code>&lt;head&gt;</code></td><td>Useful for single standalone HTML files</td></tr>
+    <tr class="hirow"><td><b>External CSS</b></td><td><code>&lt;link rel="stylesheet" href="style.css"&gt;</code></td><td>Best practice — styles an entire multi-page website from one cached file</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c1"></section>
+
+<section class="slide" data-lesson="1" data-title="Selectors &amp; Specificity">
+  <span class="eyebrow">4.4 · Ways to Add CSS &amp; Selectors</span>
+  <h2>CSS Selectors &amp; Cascade Priority</h2>
+  <div class="grid2">
+  <div class="box hi"><h3>Core Selectors</h3><pre class="code">p { color: #1e293b; }    /* Element */
+.card { padding: 16px; } /* Class (.) */
+#hero { font-size: 2rem; } /* ID (#) */</pre></div>
+  <div class="box"><h3>Specificity Order</h3><p><b>Inline style &gt; #id &gt; .class / attribute &gt; element tag</b>.<br>External stylesheets make maintenance easy across hundreds of pages.</p></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c2"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c3"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c4"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c5"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c6"></section>
+
+<!-- ==================== 2. BOX MODEL, FLEXBOX, GRID & MEDIA QUERIES ==================== -->
+<section class="slide" data-lesson="2" data-title="The CSS Box Model">
+  <span class="eyebrow">4.4 · Box Model, Flexbox, Grid &amp; Media Queries</span>
+  <h2>Content, Padding, Border &amp; Margin</h2>
+  <div class="diagram-flow">
+  <div class="flow-step">Content<br><small>Text / Image</small></div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-step">Padding<br><small>Inner cushion</small></div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-step">Border<br><small>Element frame</small></div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-step">Margin<br><small>Outer gap</small></div>
+</div>
+<p class="note">Use <code>box-sizing: border-box;</code> so padding and borders stay included inside declared widths cleanly.</p>
+</section>
+
+<section class="slide mcq" data-lesson="2" data-q="c7"></section>
+
+<section class="slide" data-lesson="2" data-title="Flexbox, Grid &amp; Media Queries">
+  <span class="eyebrow">4.4 · Box Model, Flexbox, Grid &amp; Media Queries</span>
+  <h2>Modern Responsive CSS Layout</h2>
+  <div class="grid2">
+  <div class="box hi"><h3>Flexbox vs. CSS Grid</h3><ul><li><code>display: flex</code> arranges items in one dimension (row or column).</li><li><code>display: grid</code> arranges items in two dimensions (rows AND columns simultaneously).</li></ul></div>
+  <div class="box"><h3>Media Queries</h3><pre class="code">@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+}</pre><p>Adapts typography and columns automatically for phones.</p></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="2" data-q="c8"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c9"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c10"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c11"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c12"></section>
+
+<!-- ==================== 3. REVIEW & QUIZ ==================== -->
+<section class="slide" data-lesson="3" data-title="Textbook Q&amp;A Summary">
+  <span class="eyebrow">CDC Curriculum Review · Grade 9</span>
+  <h2>Key Questions &amp; Exam Revision</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Core Concepts</h3>
+      <p><b>Q: Distinguish between CSS padding and margin.</b><br>Padding creates transparent space INSIDE the border around the content; Margin creates space OUTSIDE the border between neighboring elements.</p>
+      <p><b>Q: Which selector syntax targets an HTML element with class='btn' vs id='nav'?</b><br>.btn (dot prefix) targets class='btn'; #nav (hash prefix) targets id='nav'.</p>
+    </div>
+    <div class="box">
+      <h3>Key Takeaways</h3>
+      <p><b>Q: Why is External CSS preferred for multi-page websites?</b><br>One .css file can restyle every page consistently and browsers cache it across page views.</p>
+      <p><b>Q: Write a CSS hex color for pure blue vs pure white.</b><br>#0000FF (or #00F) is pure blue; #FFFFFF is pure white.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="3" data-q="q1"></section>
+<section class="slide mcq" data-lesson="3" data-q="q2"></section>
+<section class="slide mcq" data-lesson="3" data-q="q3"></section>
+<section class="slide mcq" data-lesson="3" data-q="q4"></section>
+<section class="slide mcq" data-lesson="3" data-q="q5"></section>
+<section class="slide mcq" data-lesson="3" data-q="q6"></section>
+<section class="slide mcq" data-lesson="3" data-q="q7"></section>
+<section class="slide mcq" data-lesson="3" data-q="q8"></section>
+
+<section class="slide" data-lesson="3" data-title="Lesson 4.4 Complete">
+  <span class="eyebrow" style="color:var(--ok)">Lesson 4.4 Complete · CDC Grade 9</span>
+  <h1>Well Done!</h1>
+  <p class="lead">You have completed <b>Lesson 4.4: CSS (Cascading Style Sheet)</b> including all 20 checkpoint &amp; review MCQs.</p>
+  <div class="grid2">
+    <div class="box hi" style="border-color:var(--ok)">
+      <h3 style="color:var(--ok)">Your Quiz Score</h3>
+      <p><b id="finalScore">0 / 20</b></p>
+      <p>Use <kbd>←</kbd> or <b>Contents (T)</b> to revisit any MCQ or concept slide.</p>
+    </div>
+    <div class="box hi" style="border-color:var(--blue)">
+      <h3 style="color:var(--blue)">Up Next</h3>
+      <p>Unit 4 complete! Open Unit 5: Internet and Social Media from the Grade 9 Units Dashboard.</p>
+    </div>
+  </div>
+  <div style="margin-top:.6em">
+    <a class="ghost" href="index.html" style="font-size:1.05em;padding:.6em 1.2em;font-weight:700">← Return to Unit 4 Hub</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="nav wrap">
+    <div class="keys">
+      <span><kbd>←</kbd> <kbd>→</kbd> Navigate slides</span>
+      <span><kbd>1</kbd>–<kbd>4</kbd> / <kbd>A</kbd>–<kbd>D</kbd> Answer MCQ</span>
+      <span><kbd>T</kbd> Table of contents</span>
+      <span><kbd>F</kbd> Fullscreen</span>
+    </div>
+    <div style="display:flex;gap:.5em">
+      <button class="ghost" id="prevBtn" type="button">Previous</button>
+      <button class="ghost" id="nextBtn" type="button" style="border-color:var(--accent,var(--blue));font-weight:700">Next</button>
+    </div>
+  </div>
+</footer>
+
+<div class="toc" id="toc" hidden>
+  <div class="toc-panel" id="tocPanel"></div>
+</div>
+
+<script>
+window.LESSONS = {"0":"Overview & Objectives","1":"4.4 Ways to Add CSS & Selectors","2":"4.4 Box Model, Flexbox, Grid & Media Queries","3":"Review Exercises & Quiz"};
+window.MCQ = {
+  "c1": {
+    "q": "What does CSS stand for, and what is its main role in web design?",
+    "o": [
+      "Cascading Style Sheets — controls the visual presentation, colors, fonts, spacing, and layout of HTML documents",
+      "Computer System Security — blocks internet phishing",
+      "Coded Script Syntax — replaces HTML completely",
+      "Central Storage System — manages HDD sectors"
+    ],
+    "a": 0,
+    "e": "Exercise Q14 & p.165: CSS styles HTML structure into attractive responsive layouts."
+  },
+  "c2": {
+    "q": "In how many standard ways can CSS be integrated into an HTML document (Exercise Q15)?",
+    "o": [
+      "2 ways only",
+      "1 way only",
+      "3 ways: Inline CSS, Internal (Embedded) CSS, and External CSS",
+      "5 ways"
+    ],
+    "a": 2,
+    "e": "Exercise Q15 & p.176 detail Inline, Internal, and External CSS integration."
+  },
+  "c3": {
+    "q": "How is 'Inline CSS' applied to a specific HTML element?",
+    "o": [
+      "Directly inside the element's opening tag using the `style=\"...\"` attribute (e.g., `<p style=\"color:pink\">`)",
+      "Inside a separate `.css` file linked in `<head>`",
+      "Using Python `print()` statements",
+      "Inside `<title>` tags"
+    ],
+    "a": 0,
+    "e": "p.165 & p.176: Inline CSS targets one single tag via its `style` attribute."
+  },
+  "c4": {
+    "q": "Where is 'Internal CSS' written inside an HTML page?",
+    "o": [
+      "In a separate file ending with `.html` only",
+      "Inside `<footer>` after `</html>`",
+      "Inside `<img>` alt attributes",
+      "Inside `<style> ... </style>` tags placed within the `<head>` section of that single HTML page"
+    ],
+    "a": 3,
+    "e": "Keywords p.176: Internal CSS styles multiple elements across one single HTML document."
+  },
+  "c5": {
+    "q": "How is 'External CSS' attached to multiple HTML webpages at once?",
+    "o": [
+      "Saved with `.exe` extension",
+      "Copied manually into every `<p>` tag",
+      "Written inside `<title>`",
+      "Saved as a pure `.css` file (with NO HTML tags inside) and linked in each HTML page's `<head>` via `<link rel=\"stylesheet\" href=\"style.css\">`"
+    ],
+    "a": 3,
+    "e": "External stylesheets keep styling consistent across an entire multi-page website cleanly."
+  },
+  "c6": {
+    "q": "What are the three structural parts of a standard CSS rule `body { color: black; }`?",
+    "o": [
+      "Selector (`body`), Property (`color`), and Value (`black`)",
+      "Variable, Operator, and Loop",
+      "Tag, Attribute, and Head",
+      "Host, Port, and Protocol"
+    ],
+    "a": 0,
+    "e": "p.168: CSS syntax follows `Selector { Property : Value; }`."
+  },
+  "c7": {
+    "q": "In the CSS rule `h1 { font-size: 24px; color: navy; }`, what is `h1` called?",
+    "o": [
+      "Property",
+      "HTML Entity",
+      "Value",
+      "Selector (targets which HTML elements get styled)"
+    ],
+    "a": 3,
+    "e": "The selector chooses matching tags, classes (`.name`), or IDs (`#id`)."
+  },
+  "c8": {
+    "q": "Which CSS rule selector targets elements having `class=\"content\"` vs `id=\"mainNav\"`?",
+    "o": [
+      "Both use angle brackets `< >`",
+      "`#content` selects class; `.mainNav` selects ID",
+      "`.content` (dot) selects a class; `#mainNav` (hash) selects a unique ID",
+      "`*content` selects class; `@mainNav` selects ID"
+    ],
+    "a": 2,
+    "e": "Dot prefixes classes reusable on multiple elements; hash `#` targets a unique element ID."
+  },
+  "c9": {
+    "q": "Into what two broad categories are CSS measuring units divided (Exercise Q17 & p.168)?",
+    "o": [
+      "Dynamic and Static bytes",
+      "Raster and Vector bits",
+      "Absolute units (fixed, like `px`, `in`, `cm`, `mm`) and Relative units (scale with parent/viewport, like `%`, `em`, `rem`, `vw`, `vh`)",
+      "Online and Offline units"
+    ],
+    "a": 2,
+    "e": "Exercise Q17 & p.168 highlight Absolute vs Relative CSS units."
+  },
+  "c10": {
+    "q": "Which CSS measuring unit is an 'Absolute' fixed unit rather than a 'Relative' unit?",
+    "o": [
+      "`%` (Percentage)",
+      "`rem` / `em`",
+      "`px` (Pixels) or `cm` / `in`",
+      "`vw` / `vh`"
+    ],
+    "a": 2,
+    "e": "Percentages, `em`, `rem`, and viewport units (`vw`/`vh`) scale relative to parent fonts or screen dimensions."
+  },
+  "c11": {
+    "q": "Why is External CSS strongly preferred over Inline CSS when building a 20-page website?",
+    "o": [
+      "External CSS works only on Internet Explorer 4",
+      "Inline CSS cannot set text color",
+      "External CSS deletes HTML files automatically",
+      "Editing one single `.css` rule updates styling across all 20 linked HTML pages instantly, saving time and avoiding duplication"
+    ],
+    "a": 3,
+    "e": "Separating presentation (CSS) from content (HTML) makes site maintenance fast and consistent."
+  },
+  "c12": {
+    "q": "Which CSS property changes the text color of an element vs its background color?",
+    "o": [
+      "`text-color` sets text; `bg` sets background",
+      "`color` sets text color; `background-color` sets background fill",
+      "`font-color` sets text; `fill` sets border",
+      "`ink` sets text; `paper` sets background"
+    ],
+    "a": 1,
+    "e": "A classic beginner trap is writing `text-color`; valid CSS property for foreground text color is simply `color`."
+  },
+  "q1": {
+    "q": "Can an external `.css` stylesheet file contain `<style>` or `<html>` tags inside it?",
+    "o": [
+      "No — an external `.css` file must contain only CSS rules and never HTML tags (p.176)",
+      "Only `<marquee>` tags belong inside `.css`",
+      "Yes, it must start with `<html>` and `<body>`",
+      "Only SQL queries belong inside `.css`"
+    ],
+    "a": 0,
+    "e": "Keywords p.176 explicitly state the external `.css` document does NOT contain HTML tags."
+  },
+  "q2": {
+    "q": "If both an External CSS rule and an Inline `style=\"...\"` rule style the exact same `<p>` tag's `color`, which one normally wins in the CSS cascade?",
+    "o": [
+      "The color turns transparent",
+      "Browser crashes with SyntaxError",
+      "External CSS always deletes inline styles",
+      "Inline `style` takes highest specificity priority over External/Internal rules (unless overridden by `!important`)"
+    ],
+    "a": 3,
+    "e": "The 'Cascading' priority order resolves conflicts by origin and specificity (Inline > ID > Class > Tag)."
+  },
+  "q3": {
+    "q": "Which CSS property controls space INSIDE an element between its content and border vs space OUTSIDE its border?",
+    "o": [
+      "`width` and `font-size`",
+      "`spacing` and `gap-out`",
+      "`margin` is inside; `padding` is outside",
+      "`padding` controls inside spacing; `margin` controls outside spacing"
+    ],
+    "a": 3,
+    "e": "Padding pushes outward inside the border; Margin pushes neighboring elements away outside."
+  },
+  "q4": {
+    "q": "Which CSS property changes the typeface (such as Arial, Inter, or Georgia) used for text?",
+    "o": [
+      "`type-font`",
+      "`font-family`",
+      "`text-style`",
+      "`font-paint`"
+    ],
+    "a": 1,
+    "e": "`font-family` sets the typeface stack, while `font-size` and `font-weight` adjust size and boldness."
+  },
+  "q5": {
+    "q": "Which HTML file extension vs CSS file extension distinguish webpage content from stylesheets?",
+    "o": [
+      ".html for CSS and .xml for videos",
+      ".html for webpage structure and .css for Cascading Style Sheets",
+      ".py for webpages and .sql for fonts",
+      ".css for structure and .txt for images"
+    ],
+    "a": 1,
+    "e": "Keeping `.html` and `.css` cleanly separated follows web standards."
+  },
+  "q6": {
+    "q": "In `p { border: 1px solid #333; border-radius: 8px; }`, what does `border-radius: 8px` do visually?",
+    "o": [
+      "Splits the paragraph into 8 columns",
+      "Makes the border invisible",
+      "Rotates text 8 degrees",
+      "Rounds the four sharp corners of the paragraph box cleanly"
+    ],
+    "a": 3,
+    "e": "`border-radius` softens box corners for modern UI cards and buttons."
+  },
+  "q7": {
+    "q": "How do you write a single-line or multi-line comment inside a CSS file?",
+    "o": [
+      "`<!-- comment -->`",
+      "`# comment`",
+      "`/* comment here */`",
+      "`// comment`"
+    ],
+    "a": 2,
+    "e": "HTML uses `<!-- -->`, Python uses `#`, and CSS uses `/* ... */`."
+  },
+  "q8": {
+    "q": "Which major advantage of CSS reduces repeated formatting attributes like obsolete `<font>` tags across pages?",
+    "o": [
+      "Converting raster images into audio",
+      "Consistent styling, cleaner HTML markup, smaller page files, and easy responsive layouts across devices",
+      "Replacing URLs with binary numbers",
+      "Automatically writing MySQL queries"
+    ],
+    "a": 1,
+    "e": "CSS keeps HTML semantic and styles entire websites cleanly from centralized rules."
+  }
+};
+</script>
+<script src="../assets/lesson.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="../../../js/firebase-config.js"></script>
+<script src="../../../js/comments.js?v=20261130_05"></script>
+</body>
+</html>

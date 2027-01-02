@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lesson 7.4: Coding, Testing &amp; Debugging · Grade 9 Computer Science</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-lesson="0">
+<header>
+  <div class="top wrap">
+    <a class="ghost" href="index.html">← Unit 7 Hub</a>
+    <span class="brand">Unit 7 · Lesson 7.4 · Grade 9</span>
+    <nav class="sel" aria-label="Lessons">
+      <button class="on" type="button" data-l="0">Overview</button>
+      <button type="button" data-l="1">7.4.1 Testing &amp; Debugging</button>
+      <button type="button" data-l="2">Review Quiz</button>
+    </nav>
+    <div class="tools">
+      <span class="score-pill" id="scorePill">MCQs: 0 / 20</span>
+      <span class="count" id="count">1 / --</span>
+      <button class="ghost" id="tocBtn" type="button" aria-haspopup="dialog">Contents</button>
+      <button class="ghost" id="fsBtn" type="button">Full screen</button>
+    </div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<main class="wrap" id="main">
+
+<!-- ==================== 0. OVERVIEW ==================== -->
+<section class="slide active" data-lesson="0" data-title="Overview">
+  <span class="eyebrow">Lesson 7.4 · CDC Grade 9 Computer Science</span>
+  <h1>Coding, Testing &amp; Debugging</h1>
+  <p class="lead">Program development lifecycle, writing clean code, syntax vs runtime vs logic errors, dry runs, and debugging techniques.</p>
+  <div class="lessons">
+    <button class="card a" type="button" data-go="L1">
+      <span class="eyebrow" style="color:var(--blue)">Part 1 · SDLC &amp; Errors</span>
+      <h3 style="color:var(--blue)">Coding, Testing &amp; Types of Bugs</h3>
+      <p style="color:var(--fg);font-size:.92em">Translating flowcharts into code, test cases, and diagnosing Syntax, Runtime, and Logic errors.</p>
+    </button>
+    <button class="card b" type="button" data-go="L2">
+      <span class="eyebrow" style="color:var(--violet)">Part 2 · Assessment</span>
+      <h3 style="color:var(--violet)">Review &amp; Practice Quiz</h3>
+      <p style="color:var(--fg);font-size:.92em">20 interactive textbook MCQs (checkpoints + final review) &amp; model Q&amp;A.</p>
+    </button>
+  </div>
+</section>
+
+<!-- ==================== 1. CODING, TESTING & TYPES OF BUGS ==================== -->
+<section class="slide" data-lesson="1" data-title="Testing vs. Debugging">
+  <span class="eyebrow">7.4 · Coding, Testing &amp; Types of Bugs</span>
+  <h2>Development &amp; Verification</h2>
+  <div class="diagram-flow">
+  <div class="flow-step">Coding<br><small>Write source code</small></div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-step">Testing<br><small>Run inputs to find failures</small></div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-step">Debugging<br><small>Locate &amp; fix the root bug</small></div>
+</div>
+<div class="grid3" style="margin-top:.5em">
+  <div class="box hi"><h3>Syntax Error</h3><p>Broken grammar (missing colon or closing bracket). Caught before running.</p></div>
+  <div class="box"><h3>Runtime Error</h3><p>Program crashes mid-run (e.g., dividing by zero or opening a missing file).</p></div>
+  <div class="box hi"><h3>Logic Error</h3><p>Hardest bug! Runs without crashing, but prints wrong answers (e.g., <code>+</code> instead of <code>*</code>).</p></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c1"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c2"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c3"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c4"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c5"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c6"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c7"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c8"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c9"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c10"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c11"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c12"></section>
+
+<!-- ==================== 2. REVIEW & QUIZ ==================== -->
+<section class="slide" data-lesson="2" data-title="Textbook Q&amp;A Summary">
+  <span class="eyebrow">CDC Curriculum Review · Grade 9</span>
+  <h2>Key Questions &amp; Exam Revision</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Core Concepts</h3>
+      <p><b>Q: Why is a Logic Error harder to spot than a Syntax Error?</b><br>Syntax errors stop immediately with clear line errors, while logic errors run cleanly and silently output incorrect calculations.</p>
+      <p><b>Q: What is a Dry Run (Desk Check)?</b><br>Manually tracing variable values line by line on paper using sample test inputs before or after coding.</p>
+    </div>
+    <div class="box">
+      <h3>Key Takeaways</h3>
+      <p><b>Q: Distinguish between Testing and Debugging.</b><br>Testing discovers whether bugs exist using normal and edge inputs; Debugging locates the exact faulty line and fixes it.</p>
+      <p><b>Q: Give an example of a Runtime Error in Python.</b><br>ZeroDivisionError (5 / 0) or ValueError when converting 'abc' via int('abc').</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="2" data-q="q1"></section>
+<section class="slide mcq" data-lesson="2" data-q="q2"></section>
+<section class="slide mcq" data-lesson="2" data-q="q3"></section>
+<section class="slide mcq" data-lesson="2" data-q="q4"></section>
+<section class="slide mcq" data-lesson="2" data-q="q5"></section>
+<section class="slide mcq" data-lesson="2" data-q="q6"></section>
+<section class="slide mcq" data-lesson="2" data-q="q7"></section>
+<section class="slide mcq" data-lesson="2" data-q="q8"></section>
+
+<section class="slide" data-lesson="2" data-title="Lesson 7.4 Complete">
+  <span class="eyebrow" style="color:var(--ok)">Lesson 7.4 Complete · CDC Grade 9</span>
+  <h1>Well Done!</h1>
+  <p class="lead">You have completed <b>Lesson 7.4: Coding, Testing &amp; Debugging</b> including all 20 checkpoint &amp; review MCQs.</p>
+  <div class="grid2">
+    <div class="box hi" style="border-color:var(--ok)">
+      <h3 style="color:var(--ok)">Your Quiz Score</h3>
+      <p><b id="finalScore">0 / 20</b></p>
+      <p>Use <kbd>←</kbd> or <b>Contents (T)</b> to revisit any MCQ or concept slide.</p>
+    </div>
+    <div class="box hi" style="border-color:var(--blue)">
+      <h3 style="color:var(--blue)">Up Next</h3>
+      <p>Continue to Lesson 7.5: Compiler and Interpreter.</p>
+    </div>
+  </div>
+  <div style="margin-top:.6em">
+    <a class="ghost" href="index.html" style="font-size:1.05em;padding:.6em 1.2em;font-weight:700">← Return to Unit 7 Hub</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="nav wrap">
+    <div class="keys">
+      <span><kbd>←</kbd> <kbd>→</kbd> Navigate slides</span>
+      <span><kbd>1</kbd>–<kbd>4</kbd> / <kbd>A</kbd>–<kbd>D</kbd> Answer MCQ</span>
+      <span><kbd>T</kbd> Table of contents</span>
+      <span><kbd>F</kbd> Fullscreen</span>
+    </div>
+    <div style="display:flex;gap:.5em">
+      <button class="ghost" id="prevBtn" type="button">Previous</button>
+      <button class="ghost" id="nextBtn" type="button" style="border-color:var(--accent,var(--blue));font-weight:700">Next</button>
+    </div>
+  </div>
+</footer>
+
+<div class="toc" id="toc" hidden>
+  <div class="toc-panel" id="tocPanel"></div>
+</div>
+
+<script>
+window.LESSONS = {"0":"Overview & Objectives","1":"7.4 Coding, Testing & Types of Bugs","2":"Review Exercises & Quiz"};
+window.MCQ = {
+  "c1": {
+    "q": "What is 'Coding' (Section 7.4.1)?",
+    "o": [
+      "Scanning paper photos with an optical scanner",
+      "Secretly hiding emails from teachers",
+      "Plugging power cables into monitors",
+      "Writing step-by-step instructions in a formal programming language (like Python) to implement planned algorithms so a computer solves a problem"
+    ],
+    "a": 3,
+    "e": "p.224 likens coding to building a house from a blueprint (algorithm/flowchart)."
+  },
+  "c2": {
+    "q": "What programming habits make Python code clean, self-explanatory, and easy for teams to maintain (p.224)?",
+    "o": [
+      "Putting 20 statements onto a single horizontal line",
+      "Misspelling keywords intentionally",
+      "Naming every variable `x1, x2, x3`, zero indentation, and zero comments",
+      "Using descriptive variable names, proper indentation, and helpful comments for tricky logic"
+    ],
+    "a": 3,
+    "e": "Clean style saves hours during testing, debugging, and grading."
+  },
+  "c3": {
+    "q": "What is an 'IDE (Integrated Development Environment)' (p.224)?",
+    "o": [
+      "A physical motherboard expansion cable",
+      "A unified software workspace combining a code editor, syntax highlighting, execution/compiler runner, and debugging tools (like VS Code, PyCharm, IDLE)",
+      "An image editing raster brush",
+      "A wireless router setting"
+    ],
+    "a": 1,
+    "e": "IDEs improve programmer productivity during writing, testing, and debugging."
+  },
+  "c4": {
+    "q": "What is 'Software Testing' (Section 7.4.2)?",
+    "o": [
+      "Systematically running a program under various test cases and inputs to verify correctness and discover defects before deployment",
+      "Deleting all source code comments",
+      "Unplugging desktop speakers",
+      "Selling unverified software before anyone runs it"
+    ],
+    "a": 0,
+    "e": "Testing checks quality assurance, reliability, security vulnerabilities, performance under load, and compliance (p.226)."
+  },
+  "c5": {
+    "q": "What is the correct 6-step Software Testing process listed on textbook p.226?",
+    "o": [
+      "Guessing -> Shipping -> Crashing -> Deleting -> Blaming -> Restarting",
+      "Requirement Analysis -> Test Planning -> Test Case Design -> Test Environment Setup -> Test Execution -> Test Closure",
+      "Fetch -> Decode -> Render -> Print",
+      "HTML -> CSS -> SQL -> FTP -> HTTP -> DNS"
+    ],
+    "a": 1,
+    "e": "Structured testing moves systematically from planning test cases against requirements through execution and closure summary."
+  },
+  "c6": {
+    "q": "What is a 'Test Case' designed during testing?",
+    "o": [
+      "A plastic laptop carrying sleeve",
+      "An HTML container tag",
+      "A database password",
+      "A clear step-by-step test scenario defining specific test inputs, execution steps, and the exact expected output to verify"
+    ],
+    "a": 3,
+    "e": "Well-chosen test cases test normal inputs, boundary values (like 0 or 100), and invalid edge cases."
+  },
+  "c7": {
+    "q": "Why is finding and fixing a bug early during Coding/Testing far better than discovering it after release?",
+    "o": [
+      "Saves huge cost, reputation damage, and prevents critical failures or security exploits for real users",
+      "Because users enjoy broken crashing apps",
+      "Because bugs disappear naturally in cloud hosting",
+      "Because late fixes take 10x less effort"
+    ],
+    "a": 0,
+    "e": "Quality Assurance emphasizes early defect detection."
+  },
+  "c8": {
+    "q": "What is 'Debugging' (Section 7.4.3)?",
+    "o": [
+      "Adding random decorative animations",
+      "Renaming variables to random letters",
+      "The systematic process of locating, diagnosing, and fixing errors ('bugs') inside program code so it executes accurately",
+      "Spraying insect repellent inside PC keyboards"
+    ],
+    "a": 2,
+    "e": "Debugging inspects tracebacks, dry-run states, or IDE breakpoints to root-cause bugs."
+  },
+  "c9": {
+    "q": "What error category occurs in `if x > 10 print(\"x is greater than 10\")` (p.227 Example 2)?",
+    "o": [
+      "Logical formula error",
+      "Network timeout",
+      "Syntax Error (missing mandatory colon `:` after condition)",
+      "Runtime ZeroDivisionError"
+    ],
+    "a": 2,
+    "e": "Violating grammar rules (missing `:`, missing closing quote in `print(\"Hello, World!)`) stops execution during parsing."
+  },
+  "c10": {
+    "q": "What error category does `result = 10 / number` raise when a user types `0` during execution (p.227)?",
+    "o": [
+      "Syntax Error",
+      "Logical Error",
+      "Runtime Error (`ZeroDivisionError`)",
+      "HTML Parsing Error"
+    ],
+    "a": 2,
+    "e": "Code is grammatically legal, yet fails mid-execution upon illegal operations like dividing by zero or `my_list[5]` out-of-range indexing."
+  },
+  "c11": {
+    "q": "How does a 'Logical Error' behave differently from BOTH Syntax Errors and Runtime Errors?",
+    "o": [
+      "Logical errors turn off monitor screens automatically",
+      "Logical errors stop before line 1 parses",
+      "Logical errors only occur in MySQL DDL",
+      "The code is grammatically valid AND runs cleanly to completion without crashing, yet computes the wrong output due to flawed reasoning/formula"
+    ],
+    "a": 3,
+    "e": "Example: calculating rectangle area as `2 * (l + b)` or taking average as `a + b / 2` without parentheses."
+  },
+  "c12": {
+    "q": "How did the historical computing term 'Bug' gain popular fame in computer engineering?",
+    "o": [
+      "Early electromechanical computer (Harvard Mark II, 1947, logged by Grace Hopper's team) literally failed due to a trapped moth stuck in a relay",
+      "ASCII keyboards lacked backspace keys",
+      "Python's mascot is a beetle",
+      "Computers were built from wooden beehives"
+    ],
+    "a": 0,
+    "e": "Grace Hopper famously taped the actual 'first actual case of bug being found' into the logbook!"
+  },
+  "q1": {
+    "q": "What is 'Dry Running' (desk-checking with a trace table) when debugging loops?",
+    "o": [
+      "Deleting test inputs from Python files",
+      "Tracing each line of code and writing updated variable values step-by-step on paper to spot where logic diverges from expectation",
+      "Drying a wet keyboard with a hairdryer",
+      "Running code strictly without monitors"
+    ],
+    "a": 1,
+    "e": "Trace tables reveal off-by-one loop bounds or wrong variable updates immediately."
+  },
+  "q2": {
+    "q": "In `my_list = [1, 2, 3]; print(my_list[5])` (p.227), which runtime exception occurs?",
+    "o": [
+      "ZeroDivisionError",
+      "IndexError (list index out of range)",
+      "SyntaxError",
+      "TypeError"
+    ],
+    "a": 1,
+    "e": "Valid indexes for a 3-element list are `0, 1, 2` (or negative `-1, -2, -3`), not `5`."
+  },
+  "q3": {
+    "q": "What does a Python 'Traceback' display when an unhandled Runtime Error occurs?",
+    "o": [
+      "All deleted emails",
+      "The exact file name, line number, call stack path, and exception name/description telling you where execution failed",
+      "Your computer's IPv6 MAC table",
+      "Every password saved inside Chrome"
+    ],
+    "a": 1,
+    "e": "Reading the bottom line and line numbers of a traceback quickly pinpoints runtime bugs."
+  },
+  "q4": {
+    "q": "Which type of testing checks whether software still meets performance expectations when 10,000 users click simultaneously (p.226)?",
+    "o": [
+      "Spellcheck",
+      "Syntax Checking",
+      "Performance / Load Testing",
+      "Color Contrast Audit"
+    ],
+    "a": 2,
+    "e": "Performance testing catches slow loops or server bottlenecks under stress."
+  },
+  "q5": {
+    "q": "When `average = a + b + c / 3` produces an unexpectedly huge wrong result in Python, what error occurred and how is it fixed?",
+    "o": [
+      "Syntax Error—add a semicolon at end",
+      "Logical Error from operator precedence—fix by writing `(a + b + c) / 3`",
+      "Hardware GPU overheat",
+      "Runtime FileNotFoundError—save to CSV"
+    ],
+    "a": 1,
+    "e": "Division `/` has higher precedence than `+`, dividing only `c` by 3 without parentheses."
+  },
+  "q6": {
+    "q": "What does 'Security Testing' verify before software releases (p.226)?",
+    "o": [
+      "Identifies coding vulnerabilities (like weak authentication or unvalidated inputs) before attackers exploit them",
+      "Adds bright animations to headings",
+      "Increases audio speaker loudness",
+      "Removes comments from files"
+    ],
+    "a": 0,
+    "e": "Proactive security testing guards sensitive user data."
+  },
+  "q7": {
+    "q": "In the textbook prime-number program (`for i in range(2, int(number**0.5) + 1):`, p.225), why is `+ 1` needed in `range()`?",
+    "o": [
+      "Because Python's `range(start, stop)` stops one BEFORE `stop`, so `+ 1` ensures the exact square root value (e.g., 5 for 25) IS tested!",
+      "To force an infinite loop",
+      "Because Python cannot multiply numbers evenly",
+      "Because `range()` starts at `-1` automatically"
+    ],
+    "a": 0,
+    "e": "Missing `+ 1` on `range()` causes a classic 'off-by-one' logical bug making perfect squares like `9` or `25` test wrongly as Prime!"
+  },
+  "q8": {
+    "q": "Which bug-finding workflow follows best engineering discipline?",
+    "o": [
+      "Change random lines wildly until syntax errors go away without checking output",
+      "Never test negative numbers or zero inputs",
+      "Understand problem -> Plan algorithm/flowchart -> Code cleanly -> Test edge/boundary cases -> Read tracebacks/dry-run to debug -> Verify all tests pass",
+      "Delete failing test cases"
+    ],
+    "a": 2,
+    "e": "Systematic testing and root-cause debugging guarantee reliable software."
+  }
+};
+</script>
+<script src="../assets/lesson.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="../../../js/firebase-config.js"></script>
+<script src="../../../js/comments.js?v=20261130_05"></script>
+</body>
+</html>

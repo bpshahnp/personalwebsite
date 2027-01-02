@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lesson 1.5: Memory (Primary &amp; Secondary) · Grade 9 Computer Science</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-lesson="0">
+<header>
+  <div class="top wrap">
+    <a class="ghost" href="index.html">← Unit 1 Hub</a>
+    <span class="brand">Unit 1 · Lesson 1.5 · Grade 9</span>
+    <nav class="sel" aria-label="Lessons">
+      <button class="on" type="button" data-l="0">Overview</button>
+      <button type="button" data-l="1">1.5.1 Primary Memory</button>
+      <button type="button" data-l="2">1.5.2 Secondary Storage</button>
+      <button type="button" data-l="3">1.5.3 Storage Units</button>
+      <button type="button" data-l="4">Review Quiz</button>
+    </nav>
+    <div class="tools">
+      <span class="score-pill" id="scorePill">MCQs: 0 / 20</span>
+      <span class="count" id="count">1 / --</span>
+      <button class="ghost" id="tocBtn" type="button" aria-haspopup="dialog">Contents</button>
+      <button class="ghost" id="fsBtn" type="button">Full screen</button>
+    </div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<main class="wrap" id="main">
+
+<!-- ==================== 0. OVERVIEW ==================== -->
+<section class="slide active" data-lesson="0" data-title="Overview">
+  <span class="eyebrow">Lesson 1.5 · CDC Grade 9 Computer Science</span>
+  <h1>Memory (Primary &amp; Secondary)</h1>
+  <p class="lead">Memory hierarchy, RAM (SRAM/DRAM), ROM (PROM/EPROM/EEPROM), Cache, HDD, SSD, optical drives, and storage units.</p>
+  <div class="lessons">
+    <button class="card a" type="button" data-go="L1">
+      <span class="eyebrow" style="color:var(--blue)">Part 1 · Hierarchy</span>
+      <h3 style="color:var(--blue)">Memory Hierarchy &amp; Primary Memory</h3>
+      <p style="color:var(--fg);font-size:.92em">CPU Registers, Cache, RAM (SRAM vs DRAM), and ROM (non-volatile firmware).</p>
+    </button>
+    <button class="card b" type="button" data-go="L2">
+      <span class="eyebrow" style="color:var(--green)">Part 2 · Secondary</span>
+      <h3 style="color:var(--green)">Secondary Storage Devices</h3>
+      <p style="color:var(--fg);font-size:.92em">Magnetic HDD, solid-state SSD &amp; flash drives, optical discs (CD/DVD/Blu-ray), and cloud storage.</p>
+    </button>
+    <button class="card c" type="button" data-go="L3">
+      <span class="eyebrow" style="color:var(--amber)">Part 3 · Units</span>
+      <h3 style="color:var(--amber)">Memory Measurement Units</h3>
+      <p style="color:var(--fg);font-size:.92em">Bit, Nibble, Byte, Kilobyte (KB), Megabyte (MB), Gigabyte (GB), Terabyte (TB), and Petabyte (PB).</p>
+    </button>
+    <button class="card d" type="button" data-go="L4">
+      <span class="eyebrow" style="color:var(--violet)">Part 4 · Assessment</span>
+      <h3 style="color:var(--violet)">Review &amp; Practice Quiz</h3>
+      <p style="color:var(--fg);font-size:.92em">20 interactive textbook MCQs (checkpoints + final review) &amp; model Q&amp;A.</p>
+    </button>
+  </div>
+</section>
+
+<!-- ==================== 1. MEMORY HIERARCHY & PRIMARY MEMORY ==================== -->
+<section class="slide" data-lesson="1" data-title="Memory Hierarchy">
+  <span class="eyebrow">1.5 · Memory Hierarchy &amp; Primary Memory</span>
+  <h2>Speed vs. Capacity Pyramid</h2>
+  <div class="diagram-flow">
+  <div class="flow-step">CPU Registers<br><small>Fastest · Bytes</small></div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-step">Cache (L1/L2/L3)<br><small>Ultra-fast · MB</small></div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-step">RAM (Primary)<br><small>Fast · 8–64 GB</small></div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-step">SSD / HDD (Secondary)<br><small>Permanent · GB–TB</small></div>
+</div>
+<p class="note">Moving down the hierarchy decreases speed and cost per bit while greatly increasing storage capacity.</p>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c1"></section>
+
+<section class="slide" data-lesson="1" data-title="RAM vs. ROM">
+  <span class="eyebrow">1.5 · Memory Hierarchy &amp; Primary Memory</span>
+  <h2>RAM and ROM Compared</h2>
+  <div class="scroll"><table>
+  <thead><tr><th>Feature</th><th>RAM (Random Access Memory)</th><th>ROM (Read-Only Memory)</th></tr></thead>
+  <tbody>
+    <tr class="hirow"><td><b>Volatility</b></td><td><b>Volatile</b> (loses data on power off)</td><td><b>Non-volatile</b> (retains data permanently)</td></tr>
+    <tr><td><b>Read / Write</b></td><td>Read and write workspace for active OS &amp; apps</td><td>Normally read-only firmware storage</td></tr>
+    <tr><td><b>Key Types</b></td><td><b>SRAM</b> (fast, Cache) &amp; <b>DRAM</b> (needs refresh, main RAM)</td><td><b>PROM, EPROM</b> (UV erased), <b>EEPROM</b> (electrically erased)</td></tr>
+    <tr><td><b>Main Use</b></td><td>Runs active programs</td><td>Stores BIOS/UEFI POST &amp; boot loader</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c2"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c3"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c4"></section>
+
+<!-- ==================== 2. SECONDARY STORAGE DEVICES ==================== -->
+<section class="slide" data-lesson="2" data-title="HDD vs. SSD">
+  <span class="eyebrow">1.5 · Secondary Storage Devices</span>
+  <h2>Magnetic Hard Disk vs. Solid State Drive</h2>
+  <div class="grid2">
+  <div class="box"><h3>Hard Disk Drive (HDD)</h3><p>Uses spinning magnetic platters and mechanical read/write heads. Offers low cost per GB and high capacity (1–20 TB), but slower seek time and sensitive to drops.</p></div>
+  <div class="box hi"><h3>Solid State Drive (SSD)</h3><p>Uses non-volatile NAND flash memory chips with zero moving parts. Boots the OS in seconds, runs silently, resists shock, and uses less battery.</p></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="2" data-q="c5"></section>
+
+<section class="slide" data-lesson="2" data-title="Optical &amp; Portable Media">
+  <span class="eyebrow">1.5 · Secondary Storage Devices</span>
+  <h2>Optical Discs &amp; Flash Media</h2>
+  <div class="scroll"><table>
+  <thead><tr><th>Medium</th><th>Technology</th><th>Typical Capacity</th></tr></thead>
+  <tbody>
+    <tr><td><b>CD (Compact Disc)</b></td><td>Red laser pits &amp; lands</td><td>~700 MB</td></tr>
+    <tr><td><b>DVD</b></td><td>Tighter optical track pitch</td><td>4.7 GB (single) – 8.5 GB (dual)</td></tr>
+    <tr><td><b>Blu-ray (BD)</b></td><td>Blue-violet laser</td><td>25 GB – 50+ GB</td></tr>
+    <tr class="hirow"><td><b>USB Flash / SD Card</b></td><td>Portable EEPROM NAND flash</td><td>8 GB – 1+ TB</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+<section class="slide mcq" data-lesson="2" data-q="c6"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c7"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c8"></section>
+
+<!-- ==================== 3. MEMORY MEASUREMENT UNITS ==================== -->
+<section class="slide" data-lesson="3" data-title="Digital Storage Units">
+  <span class="eyebrow">1.5 · Memory Measurement Units</span>
+  <h2>From Bit to Petabyte</h2>
+  <div class="scroll"><table>
+  <thead><tr><th>Unit</th><th>Equivalent Value</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td><b>1 Bit</b></td><td>0 or 1</td><td>Smallest binary unit</td></tr>
+    <tr><td><b>1 Nibble</b></td><td>4 Bits</td><td>Half a byte (one hex digit)</td></tr>
+    <tr class="hirow"><td><b>1 Byte (B)</b></td><td>8 Bits</td><td>Represents one ASCII character</td></tr>
+    <tr><td><b>1 Kilobyte (KB)</b></td><td>1,024 Bytes (2<sup>10</sup>)</td><td>Short plain-text page</td></tr>
+    <tr><td><b>1 Megabyte (MB)</b></td><td>1,024 KB</td><td>High-res photo or short MP3</td></tr>
+    <tr><td><b>1 Gigabyte (GB)</b></td><td>1,024 MB</td><td>HD movie / application install</td></tr>
+    <tr><td><b>1 Terabyte (TB) / PB</b></td><td>1,024 GB (1 PB = 1,024 TB)</td><td>Large laptops, servers &amp; data centers</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+<section class="slide mcq" data-lesson="3" data-q="c9"></section>
+
+<section class="slide mcq" data-lesson="3" data-q="c10"></section>
+
+<section class="slide mcq" data-lesson="3" data-q="c11"></section>
+
+<section class="slide mcq" data-lesson="3" data-q="c12"></section>
+
+<!-- ==================== 4. REVIEW & QUIZ ==================== -->
+<section class="slide" data-lesson="4" data-title="Textbook Q&amp;A Summary">
+  <span class="eyebrow">CDC Curriculum Review · Grade 9</span>
+  <h2>Key Questions &amp; Exam Revision</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Core Concepts</h3>
+      <p><b>Q: Why is Cache Memory made of SRAM instead of DRAM?</b><br>SRAM uses flip-flop circuits that need no periodic refreshing, delivering far lower latency to keep up with the CPU.</p>
+      <p><b>Q: What happens during POST (Power-On Self-Test)?</b><br>Firmware in ROM checks that essential hardware (RAM, keyboard, storage, GPU) is working before loading the operating system.</p>
+    </div>
+    <div class="box">
+      <h3>Key Takeaways</h3>
+      <p><b>Q: Which SSD form factor plugs straight onto modern motherboards?</b><br>M.2 NVMe SSD, which communicates directly over high-speed PCIe lanes instead of slower SATA cables.</p>
+      <p><b>Q: Convert 2 Bytes into bits and nibbles.</b><br>2 Bytes = 16 bits = 4 nibbles (since 1 Byte = 8 bits and 1 Nibble = 4 bits).</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="4" data-q="q1"></section>
+<section class="slide mcq" data-lesson="4" data-q="q2"></section>
+<section class="slide mcq" data-lesson="4" data-q="q3"></section>
+<section class="slide mcq" data-lesson="4" data-q="q4"></section>
+<section class="slide mcq" data-lesson="4" data-q="q5"></section>
+<section class="slide mcq" data-lesson="4" data-q="q6"></section>
+<section class="slide mcq" data-lesson="4" data-q="q7"></section>
+<section class="slide mcq" data-lesson="4" data-q="q8"></section>
+
+<section class="slide" data-lesson="4" data-title="Lesson 1.5 Complete">
+  <span class="eyebrow" style="color:var(--ok)">Lesson 1.5 Complete · CDC Grade 9</span>
+  <h1>Well Done!</h1>
+  <p class="lead">You have completed <b>Lesson 1.5: Memory (Primary &amp; Secondary)</b> including all 20 checkpoint &amp; review MCQs.</p>
+  <div class="grid2">
+    <div class="box hi" style="border-color:var(--ok)">
+      <h3 style="color:var(--ok)">Your Quiz Score</h3>
+      <p><b id="finalScore">0 / 20</b></p>
+      <p>Use <kbd>←</kbd> or <b>Contents (T)</b> to revisit any MCQ or concept slide.</p>
+    </div>
+    <div class="box hi" style="border-color:var(--blue)">
+      <h3 style="color:var(--blue)">Up Next</h3>
+      <p>Continue to Lesson 1.6: Output Devices to learn about monitors, printers, and plotters.</p>
+    </div>
+  </div>
+  <div style="margin-top:.6em">
+    <a class="ghost" href="index.html" style="font-size:1.05em;padding:.6em 1.2em;font-weight:700">← Return to Unit 1 Hub</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="nav wrap">
+    <div class="keys">
+      <span><kbd>←</kbd> <kbd>→</kbd> Navigate slides</span>
+      <span><kbd>1</kbd>–<kbd>4</kbd> / <kbd>A</kbd>–<kbd>D</kbd> Answer MCQ</span>
+      <span><kbd>T</kbd> Table of contents</span>
+      <span><kbd>F</kbd> Fullscreen</span>
+    </div>
+    <div style="display:flex;gap:.5em">
+      <button class="ghost" id="prevBtn" type="button">Previous</button>
+      <button class="ghost" id="nextBtn" type="button" style="border-color:var(--accent,var(--blue));font-weight:700">Next</button>
+    </div>
+  </div>
+</footer>
+
+<div class="toc" id="toc" hidden>
+  <div class="toc-panel" id="tocPanel"></div>
+</div>
+
+<script>
+window.LESSONS = {"0":"Overview & Objectives","1":"1.5 Memory Hierarchy & Primary Memory","2":"1.5 Secondary Storage Devices","3":"1.5 Memory Measurement Units","4":"Review Exercises & Quiz"};
+window.MCQ = {
+  "c1": {
+    "q": "What is the primary purpose of Computer Memory?",
+    "o": [
+      "To transmit radio waves to cell towers",
+      "To store data, program instructions, and processed results either temporarily during execution or permanently for future use",
+      "To physically draw 3D objects on paper",
+      "To clean viruses manually"
+    ],
+    "a": 1,
+    "e": "Memory gives the CPU rapid workspace and provides permanent storage across power cycles."
+  },
+  "c2": {
+    "q": "What are the two broad categories of computer memory?",
+    "o": [
+      "Input Memory and Display Memory",
+      "Primary Memory (Main/Internal) and Secondary Memory (Auxiliary/Backing Storage)",
+      "Raster Memory and Vector Memory",
+      "Public Memory and Private Memory"
+    ],
+    "a": 1,
+    "e": "Memory divides into fast CPU-connected Primary Memory and large permanent Secondary Storage."
+  },
+  "c3": {
+    "q": "What is the smallest unit of data representation in a computer, holding either 0 or 1?",
+    "o": [
+      "Kilobyte",
+      "Nibble",
+      "Byte",
+      "Bit (Binary digit)"
+    ],
+    "a": 3,
+    "e": "A single binary digit (0 or 1) is a bit (`b`)."
+  },
+  "c4": {
+    "q": "How many bits make 1 Nibble and 1 Byte respectively?",
+    "o": [
+      "1 Nibble = 4 bits; 1 Byte = 8 bits",
+      "1 Nibble = 8 bits; 1 Byte = 4 bits",
+      "1 Nibble = 10 bits; 1 Byte = 100 bits",
+      "1 Nibble = 2 bits; 1 Byte = 16 bits"
+    ],
+    "a": 0,
+    "e": "4 bits form a nibble, and 8 bits form 1 Byte (holding 1 ASCII character)."
+  },
+  "c5": {
+    "q": "In standard binary computer storage measurement, how many Kilobytes (KB) equal 1 Megabyte (MB)?",
+    "o": [
+      "512 KB",
+      "1,000 KB",
+      "2,048 KB",
+      "1,024 KB"
+    ],
+    "a": 3,
+    "e": "Textbook table 1.5.2 lists binary powers: 1 KB = 1,024 B, 1 MB = 1,024 KB, 1 GB = 1,024 MB, 1 TB = 1,024 GB."
+  },
+  "c6": {
+    "q": "Which list correctly orders storage units from SMALLEST to LARGEST?",
+    "o": [
+      "Nibble < Bit < MB < KB < GB",
+      "Byte < Bit < KB < MB < TB < GB",
+      "TB < GB < MB < KB < Byte",
+      "Bit < Nibble < Byte < KB < MB < GB < TB < PB"
+    ],
+    "a": 3,
+    "e": "Bit -> Nibble -> Byte -> KB -> MB -> GB -> TB -> PB -> EB."
+  },
+  "c7": {
+    "q": "What does 'Volatile Memory' mean, and which memory type is volatile?",
+    "o": [
+      "Memory etched permanently onto optical laser discs",
+      "Memory that survives without power forever — such as SSD",
+      "Memory that explodes if dropped — such as DVD",
+      "Memory whose contents are completely erased when electric power turns off — such as RAM"
+    ],
+    "a": 3,
+    "e": "RAM loses all active programs and unsaved documents if electricity cuts out before saving."
+  },
+  "c8": {
+    "q": "What does RAM stand for, and what does it store while you work?",
+    "o": [
+      "Rapid Archive Module — stores 10-year offline backups",
+      "Relational Access Machine — runs MySQL queries",
+      "Read Always Memory — stores unchangeable factory firmware",
+      "Random Access Memory — temporarily holds the OS, open applications, and active data currently used by the CPU"
+    ],
+    "a": 3,
+    "e": "RAM allows fast random read/write access from the CPU directly over the memory bus."
+  },
+  "c9": {
+    "q": "What does ROM stand for, and what critical firmware does it permanently store?",
+    "o": [
+      "Random Output Memory — clears every second",
+      "Removable Optical Media — writes CDs",
+      "Record Organization Module — edits photographs",
+      "Read Only Memory — non-volatile memory storing startup bootstrap firmware (BIOS/UEFI)"
+    ],
+    "a": 3,
+    "e": "ROM retains startup instructions permanently even when power is completely disconnected."
+  },
+  "c10": {
+    "q": "What is the function of 'Cache Memory' positioned between the CPU and main RAM?",
+    "o": [
+      "Permanent storage for downloaded video movies",
+      "Printing pages when ink runs out",
+      "Compressing audio files in Audacity",
+      "Extremely fast SRAM holding frequently used instructions and data so the CPU avoids waiting on slower RAM"
+    ],
+    "a": 3,
+    "e": "Textbook Ch 1 Q10: Cache speeds processing by keeping hot data right near CPU cores."
+  },
+  "c11": {
+    "q": "What is 'Buffering' in primary memory?",
+    "o": [
+      "Converting binary code into HTML links",
+      "Erasing all hard disk partitions",
+      "Cooling GPU heat sinks",
+      "Temporarily holding streaming or transfer data before passing it smoothly to the CPU, printer, or playback device"
+    ],
+    "a": 3,
+    "e": "Textbook Ch 1 Q11: Buffering absorbs speed differences between faster CPUs/networks and slower devices."
+  },
+  "c12": {
+    "q": "Why is Secondary Storage also called 'Auxiliary' or 'Backup Memory'?",
+    "o": [
+      "It stores programs, files, OS software, and backups permanently in large capacity at low cost per bit",
+      "Because the CPU executes directly from USB cables without RAM",
+      "Because it only holds 8 bits",
+      "Because it deletes data whenever Windows reboots"
+    ],
+    "a": 0,
+    "e": "Secondary memory is non-volatile and inexpensive per gigabyte compared to RAM."
+  },
+  "q1": {
+    "q": "How do Magnetic Storage Devices (HDDs and magnetic tapes) record binary 1s and 0s?",
+    "o": [
+      "By storing static electric charges inside silicon transistors",
+      "By punching holes in paper cards",
+      "Using electromagnets to magnetize tiny iron-oxide regions on spinning platters or tape surfaces",
+      "By burning pits with a red laser beam"
+    ],
+    "a": 2,
+    "e": "Magnetic read/write heads detect or alter microscopic magnetic polarities non-destructively on read."
+  },
+  "q2": {
+    "q": "What are the concentric circles and pie-wedge subdivisions on a magnetic Hard Disk platter called?",
+    "o": [
+      "Octets and Prefixes",
+      "Tracks and Sectors (with a sector typically holding 512 bytes)",
+      "Pixels and Vectors",
+      "Rows and Foreign Keys"
+    ],
+    "a": 1,
+    "e": "Section 1.5 notes HDD platters are formatted into concentric tracks divided into sectors."
+  },
+  "q3": {
+    "q": "How does a Solid State Drive (SSD) differ technologically from a traditional Hard Disk Drive (HDD)?",
+    "o": [
+      "SSDs are volatile and erase data on shutdown",
+      "HDDs contain zero magnetic parts while SSDs use spinning iron platters",
+      "HDDs access files 20x faster than NVMe SSDs",
+      "SSDs use non-volatile flash memory chips with ZERO moving spinning platters, making them much faster, quieter, and shock-resistant"
+    ],
+    "a": 3,
+    "e": "Lack of seek latency gives flash SSDs dramatic speed advantages for OS boot and app loading."
+  },
+  "q4": {
+    "q": "How do Optical Storage Devices (CD, DVD, Blu-ray) read and write data?",
+    "o": [
+      "Using static electricity across copper pins",
+      "Using magnetic tape reels",
+      "Using inkjet nozzles",
+      "By focusing laser light onto tiny reflective pits and lands on a spinning polycarbonate disc"
+    ],
+    "a": 3,
+    "e": "CD (~700 MB), DVD (~4.7 GB), and Blu-ray (~25+ GB) rely on optical laser reflection."
+  },
+  "q5": {
+    "q": "What is the typical storage capacity range of modern USB Flash Drives (Pen drives) mentioned in the textbook?",
+    "o": [
+      "Zero non-volatile memory",
+      "1 KB maximum",
+      "From megabytes (128 MB / few GB) up to several terabytes (TB), used commonly to transfer files between PCs",
+      "Strictly 1.44 MB only"
+    ],
+    "a": 2,
+    "e": "Flash pen drives offer compact portable transfer across USB ports (Ch 1 Q7 & Q14)."
+  },
+  "q6": {
+    "q": "Which storage type has the LOWEST cost per bit for huge archival capacity?",
+    "o": [
+      "L1 Cache Memory",
+      "Secondary Storage (such as HDD / optical / magnetic tape)",
+      "CPU Registers",
+      "DDR5 RAM"
+    ],
+    "a": 1,
+    "e": "Memory hierarchy trades speed against cost per bit: Registers/Cache fastest/costliest -> RAM -> Secondary storage cheapest/largest."
+  },
+  "q7": {
+    "q": "What does EEPROM / Flash Memory allow that classic masked ROM did not?",
+    "o": [
+      "Spinning at 7200 RPM",
+      "Holding only 1 bit per disc",
+      "Being electrically erased and reprogrammed in place without removing chips (used in SSDs, USBs, and UEFI BIOS updates)",
+      "Deleting data every morning automatically"
+    ],
+    "a": 2,
+    "e": "Flash is non-volatile yet electrically erasable/rewritable in blocks."
+  },
+  "q8": {
+    "q": "Which memory pair contains ONLY Non-Volatile storage media?",
+    "o": [
+      "SDRAM and DDR4 RAM",
+      "ROM, SSD, HDD, USB Pen Drive, and DVD",
+      "RAM and L1 Cache",
+      "RAM, Cache, and CPU Registers"
+    ],
+    "a": 1,
+    "e": "ROM, Flash/SSD, Magnetic HDD, and Optical discs all keep stored data even when power is disconnected."
+  }
+};
+</script>
+<script src="../assets/lesson.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="../../../js/firebase-config.js"></script>
+<script src="../../../js/comments.js?v=20261130_05"></script>
+</body>
+</html>

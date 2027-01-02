@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lesson 2.1: Concept of Number System · Grade 9 Computer Science</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-lesson="0">
+<header>
+  <div class="top wrap">
+    <a class="ghost" href="index.html">← Unit 2 Hub</a>
+    <span class="brand">Unit 2 · Lesson 2.1 · Grade 9</span>
+    <nav class="sel" aria-label="Lessons">
+      <button class="on" type="button" data-l="0">Overview</button>
+      <button type="button" data-l="1">2.1.1 Base &amp; Radix</button>
+      <button type="button" data-l="2">2.1.2 Place Values &amp; Bits</button>
+      <button type="button" data-l="3">Review Quiz</button>
+    </nav>
+    <div class="tools">
+      <span class="score-pill" id="scorePill">MCQs: 0 / 20</span>
+      <span class="count" id="count">1 / --</span>
+      <button class="ghost" id="tocBtn" type="button" aria-haspopup="dialog">Contents</button>
+      <button class="ghost" id="fsBtn" type="button">Full screen</button>
+    </div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<main class="wrap" id="main">
+
+<!-- ==================== 0. OVERVIEW ==================== -->
+<section class="slide active" data-lesson="0" data-title="Overview">
+  <span class="eyebrow">Lesson 2.1 · CDC Grade 9 Computer Science</span>
+  <h1>Concept of Number System</h1>
+  <p class="lead">Base/Radix, positional weight, Decimal, Binary, Octal, and Hexadecimal number systems.</p>
+  <div class="lessons">
+    <button class="card a" type="button" data-go="L1">
+      <span class="eyebrow" style="color:var(--blue)">Part 1 · Foundations</span>
+      <h3 style="color:var(--blue)">Number System Basics &amp; Base</h3>
+      <p style="color:var(--fg);font-size:.92em">Definition of number system, base/radix, positional value, and digits in each system.</p>
+    </button>
+    <button class="card b" type="button" data-go="L2">
+      <span class="eyebrow" style="color:var(--green)">Part 2 · Comparison</span>
+      <h3 style="color:var(--green)">MSB, LSB &amp; Hexadecimal Table</h3>
+      <p style="color:var(--fg);font-size:.92em">Most Significant Bit (MSB), Least Significant Bit (LSB), and 0–15 Decimal/Binary/Hex comparison.</p>
+    </button>
+    <button class="card c" type="button" data-go="L3">
+      <span class="eyebrow" style="color:var(--violet)">Part 3 · Assessment</span>
+      <h3 style="color:var(--violet)">Review &amp; Practice Quiz</h3>
+      <p style="color:var(--fg);font-size:.92em">20 interactive textbook MCQs (checkpoints + final review) &amp; model Q&amp;A.</p>
+    </button>
+  </div>
+</section>
+
+<!-- ==================== 1. NUMBER SYSTEM BASICS & BASE ==================== -->
+<section class="slide" data-lesson="1" data-title="What is a Number System?">
+  <span class="eyebrow">2.1 · Number System Basics &amp; Base</span>
+  <h2>Positional Number Systems</h2>
+  <p class="def"><small>Textbook Concept</small>A <b>number system</b> is a mathematical system of representing numbers consistently using a fixed set of symbols (digits) governed by a <b>Base (Radix)</b>.</p>
+<div class="grid2">
+  <div class="box hi"><h3>Base / Radix (b)</h3><p>The total number of unique digits available in that system (from <code>0</code> up to <code>b - 1</code>).</p></div>
+  <div class="box"><h3>Positional Value</h3><p>Each digit's true value equals <code>digit × base<sup>position</sup></code>, increasing from right to left starting at position <code>0</code>.</p></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c1"></section>
+
+<section class="slide" data-lesson="1" data-title="The Four Number Systems">
+  <span class="eyebrow">2.1 · Number System Basics &amp; Base</span>
+  <h2>Decimal, Binary, Octal &amp; Hexadecimal</h2>
+  <div class="scroll"><table>
+  <thead><tr><th>System</th><th>Base / Radix</th><th>Valid Digits</th><th>Computer Role</th></tr></thead>
+  <tbody>
+    <tr><td><b>Decimal</b></td><td>10</td><td>0, 1, 2, 3, 4, 5, 6, 7, 8, 9</td><td>Human everyday math &amp; currency</td></tr>
+    <tr class="hirow"><td><b>Binary</b></td><td>2</td><td>0, 1</td><td>Native machine language (OFF/ON transistors)</td></tr>
+    <tr><td><b>Octal</b></td><td>8</td><td>0, 1, 2, 3, 4, 5, 6, 7</td><td>Compact 3-bit grouping shorthand</td></tr>
+    <tr><td><b>Hexadecimal</b></td><td>16</td><td>0–9 and A, B, C, D, E, F (10–15)</td><td>Memory addresses, MAC IDs &amp; CSS colors (#2563EB)</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c2"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c3"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c4"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c5"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c6"></section>
+
+<!-- ==================== 2. MSB, LSB & HEXADECIMAL TABLE ==================== -->
+<section class="slide" data-lesson="2" data-title="MSB vs. LSB &amp; Place Weights">
+  <span class="eyebrow">2.1 · MSB, LSB &amp; Hexadecimal Table</span>
+  <h2>Bit Positions &amp; Significance</h2>
+  <div class="grid2">
+  <div class="box hi"><h3>MSB &amp; LSB</h3><p>In binary <code>10110</code>:<br>• Leftmost <code>1</code> = <b>MSB (Most Significant Bit)</b>, highest weight (2⁴ = 16).<br>• Rightmost <code>0</code> = <b>LSB (Least Significant Bit)</b>, lowest weight (2⁰ = 1).</p></div>
+  <div class="box"><h3>Hex Symbols A–F</h3><p><b>A = 10</b>, <b>B = 11</b>, <b>C = 12</b>, <b>D = 13</b>, <b>E = 14</b>, <b>F = 15</b>.<br>One Hex digit represents exactly <b>4 binary bits</b> (1 nibble).</p></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="2" data-q="c7"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c8"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c9"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c10"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c11"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c12"></section>
+
+<!-- ==================== 3. REVIEW & QUIZ ==================== -->
+<section class="slide" data-lesson="3" data-title="Textbook Q&amp;A Summary">
+  <span class="eyebrow">CDC Curriculum Review · Grade 9</span>
+  <h2>Key Questions &amp; Exam Revision</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Core Concepts</h3>
+      <p><b>Q: Why do computers strictly use Binary (Base 2) internally?</b><br>Electronic circuits reliably distinguish two stable voltage states — ON (1) and OFF (0) — resisting electrical noise.</p>
+      <p><b>Q: How many binary bits are grouped to match one Octal vs one Hexadecimal digit?</b><br>3 bits per Octal digit (000–111) and 4 bits per Hexadecimal digit (0000–1111).</p>
+    </div>
+    <div class="box">
+      <h3>Key Takeaways</h3>
+      <p><b>Q: Why is (289)₈ invalid as an Octal number?</b><br>Base 8 only permits digits 0 through 7; the digits 8 and 9 do not exist in Octal.</p>
+      <p><b>Q: What is the place value of 1 at position 3 (from right, 0-indexed) in Binary?</b><br>1 × 2³ = 8.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="3" data-q="q1"></section>
+<section class="slide mcq" data-lesson="3" data-q="q2"></section>
+<section class="slide mcq" data-lesson="3" data-q="q3"></section>
+<section class="slide mcq" data-lesson="3" data-q="q4"></section>
+<section class="slide mcq" data-lesson="3" data-q="q5"></section>
+<section class="slide mcq" data-lesson="3" data-q="q6"></section>
+<section class="slide mcq" data-lesson="3" data-q="q7"></section>
+<section class="slide mcq" data-lesson="3" data-q="q8"></section>
+
+<section class="slide" data-lesson="3" data-title="Lesson 2.1 Complete">
+  <span class="eyebrow" style="color:var(--ok)">Lesson 2.1 Complete · CDC Grade 9</span>
+  <h1>Well Done!</h1>
+  <p class="lead">You have completed <b>Lesson 2.1: Concept of Number System</b> including all 20 checkpoint &amp; review MCQs.</p>
+  <div class="grid2">
+    <div class="box hi" style="border-color:var(--ok)">
+      <h3 style="color:var(--ok)">Your Quiz Score</h3>
+      <p><b id="finalScore">0 / 20</b></p>
+      <p>Use <kbd>←</kbd> or <b>Contents (T)</b> to revisit any MCQ or concept slide.</p>
+    </div>
+    <div class="box hi" style="border-color:var(--blue)">
+      <h3 style="color:var(--blue)">Up Next</h3>
+      <p>Continue to Lesson 2.2: Binary Calculation to practice binary addition, subtraction, multiplication, and division.</p>
+    </div>
+  </div>
+  <div style="margin-top:.6em">
+    <a class="ghost" href="index.html" style="font-size:1.05em;padding:.6em 1.2em;font-weight:700">← Return to Unit 2 Hub</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="nav wrap">
+    <div class="keys">
+      <span><kbd>←</kbd> <kbd>→</kbd> Navigate slides</span>
+      <span><kbd>1</kbd>–<kbd>4</kbd> / <kbd>A</kbd>–<kbd>D</kbd> Answer MCQ</span>
+      <span><kbd>T</kbd> Table of contents</span>
+      <span><kbd>F</kbd> Fullscreen</span>
+    </div>
+    <div style="display:flex;gap:.5em">
+      <button class="ghost" id="prevBtn" type="button">Previous</button>
+      <button class="ghost" id="nextBtn" type="button" style="border-color:var(--accent,var(--blue));font-weight:700">Next</button>
+    </div>
+  </div>
+</footer>
+
+<div class="toc" id="toc" hidden>
+  <div class="toc-panel" id="tocPanel"></div>
+</div>
+
+<script>
+window.LESSONS = {"0":"Overview & Objectives","1":"2.1 Number System Basics & Base","2":"2.1 MSB, LSB & Hexadecimal Table","3":"Review Exercises & Quiz"};
+window.MCQ = {
+  "c1": {
+    "q": "What is a 'Number System'?",
+    "o": [
+      "A collection of Ethernet LAN switches",
+      "An application for writing letters",
+      "A structured set of symbols (digits) and rules used to represent quantities, determine order, and perform calculations",
+      "A folder storing JPEG photos"
+    ],
+    "a": 2,
+    "e": "In positional number systems, a digit's value depends on both the digit itself and its position multiplied by powers of the base."
+  },
+  "c2": {
+    "q": "What is meant by the 'Base' or 'Radix' of a number system?",
+    "o": [
+      "The total count of unique symbols/digits available in that number system",
+      "The largest 4-digit value written in decimals",
+      "The number of RAM sticks on a motherboard",
+      "The bottom edge of a computer monitor"
+    ],
+    "a": 0,
+    "e": "Exercise Q3: Base/Radix is the total number of digits/symbols used (2 for Binary, 8 for Octal, 10 for Decimal, 16 for Hexadecimal)."
+  },
+  "c3": {
+    "q": "Which number system is most commonly used by humans in everyday counting and commerce?",
+    "o": [
+      "Octal (Base-8)",
+      "Decimal (Base-10)",
+      "Hexadecimal (Base-16)",
+      "Binary (Base-2)"
+    ],
+    "a": 1,
+    "e": "Exercise Q1 & Q9: Humans use the Decimal system (digits 0–9) developed around fifth-century India."
+  },
+  "c4": {
+    "q": "Which number system is natively used inside computers' digital electronic circuits to represent and process all data?",
+    "o": [
+      "Binary (Base-2, using 0 and 1)",
+      "Hexadecimal only inside CPU ALUs",
+      "Roman Numerals",
+      "Decimal (Base-10)"
+    ],
+    "a": 0,
+    "e": "Exercise Q2: Electronic switches easily represent OFF (0) and ON (1), making Binary the foundation of digital logic gates."
+  },
+  "c5": {
+    "q": "What is the base (radix) and valid digit range of the Octal number system?",
+    "o": [
+      "Base 2, digits 0 and 1",
+      "Base 16, digits 0 through F",
+      "Base 10, digits 0 through 9",
+      "Base 8, digits 0 through 7"
+    ],
+    "a": 3,
+    "e": "Exercise Q4 & Q8: Octal uses eight symbols (0, 1, 2, 3, 4, 5, 6, 7); digits 8 and 9 never appear in octal."
+  },
+  "c6": {
+    "q": "What are the 16 valid symbols in the Hexadecimal (Base-16) number system?",
+    "o": [
+      "Letters A through P exclusively",
+      "Digits 0–15 separated by colons only",
+      "Digits 0–9 followed by letters A, B, C, D, E, F (representing values 10 to 15)",
+      "Digits 1 through 16"
+    ],
+    "a": 2,
+    "e": "Exercise Q6 & Q14: Hexadecimal uses 0–9 and A–F (A=10, B=11, C=12, D=13, E=14, F=15)."
+  },
+  "c7": {
+    "q": "Which number system is also called the 'Denary' or Base-10 system?",
+    "o": [
+      "Decimal number system",
+      "Binary number system",
+      "Octal number system",
+      "Hexadecimal number system"
+    ],
+    "a": 0,
+    "e": "Textbook Keywords: Decimal is also called the denary number system (base 10)."
+  },
+  "c8": {
+    "q": "In the decimal number 8765, what is the positional place value of the digit '8'?",
+    "o": [
+      "8",
+      "800",
+      "8000 (8 x 10^3)",
+      "80"
+    ],
+    "a": 2,
+    "e": "Exercise Q10: Moving left from units: 5x1, 6x10, 7x100, 8x1000."
+  },
+  "c9": {
+    "q": "In which number system is the written number (765)_8 expressed?",
+    "o": [
+      "Binary",
+      "Octal (indicated by subscript base 8)",
+      "Decimal",
+      "Hexadecimal"
+    ],
+    "a": 1,
+    "e": "Exercise Q19: Subscript 8 denotes Base-8 (Octal), and all digits 7, 6, 5 are < 8."
+  },
+  "c10": {
+    "q": "To which number system does (14BD3)_16 belong?",
+    "o": [
+      "Octal",
+      "Binary",
+      "Decimal",
+      "Hexadecimal (Base-16)"
+    ],
+    "a": 3,
+    "e": "Exercise Q20: Subscript 16 and letters B, D show it is Hexadecimal."
+  },
+  "c11": {
+    "q": "Why are Hexadecimal numbers widely used in web design (like `#FF5733`) and memory addresses instead of long binary strings?",
+    "o": [
+      "Because computers execute hex directly without transistors",
+      "Each hex digit compactly represents 4 binary bits, making long binary color codes and memory addresses concise and readable",
+      "Because CSS rejects letters A through F",
+      "Because binary cannot represent numbers over 15"
+    ],
+    "a": 1,
+    "e": "Table p.79 notes Hexadecimal compactness for web colors and memory addresses."
+  },
+  "c12": {
+    "q": "Where is the Octal number system traditionally used in modern computing (such as Unix/Linux)?",
+    "o": [
+      "Typing English essays",
+      "Configuring HDMI cables",
+      "Representing compact file permissions (e.g., chmod 755)",
+      "Rendering 4K video textures"
+    ],
+    "a": 2,
+    "e": "Table p.79 notes Octal's classic use for Unix-like file permission bits (Read=4, Write=2, Execute=1)."
+  },
+  "q1": {
+    "q": "Which of the following numbers is an INVALID Binary number?",
+    "o": [
+      "(10101)_2",
+      "(0001)_2",
+      "(1021)_2 (contains digit '2')",
+      "(1111)_2"
+    ],
+    "a": 2,
+    "e": "Binary strictly permits only digits 0 and 1."
+  },
+  "q2": {
+    "q": "Which of the following is an INVALID Octal number?",
+    "o": [
+      "(765)_8",
+      "(107)_8",
+      "(432)_8",
+      "(789)_8 (contains digits 8 and 9)"
+    ],
+    "a": 3,
+    "e": "Octal symbols end at 7; digits 8 and 9 cannot exist in Base-8."
+  },
+  "q3": {
+    "q": "Which decimal value corresponds to the Hexadecimal digit 'E'?",
+    "o": [
+      "14",
+      "15",
+      "13",
+      "12"
+    ],
+    "a": 0,
+    "e": "In Hexadecimal: A=10, B=11, C=12, D=13, E=14, F=15."
+  },
+  "q4": {
+    "q": "In a binary number `(10110)_2`, what is the rightmost bit called?",
+    "o": [
+      "MSB (Most Significant Bit)",
+      "Parity Flag",
+      "Byte Header",
+      "LSB (Least Significant Bit)"
+    ],
+    "a": 3,
+    "e": "The rightmost digit carries the smallest positional weight (2^0 = 1) and is the Least Significant Digit/Bit."
+  },
+  "q5": {
+    "q": "What is the decimal value of the binary number `(0101)_2`?",
+    "o": [
+      "4",
+      "10",
+      "6",
+      "5"
+    ],
+    "a": 3,
+    "e": "(0x8) + (1x4) + (0x2) + (1x1) = 5."
+  },
+  "q6": {
+    "q": "Why did early number methods like finger counting, pebbles, or tally sticks fail for large scientific work?",
+    "o": [
+      "They lacked compact positional place-value notation needed for large values and rapid arithmetic",
+      "Because pebbles used hexadecimal",
+      "Because fingers only count to 16",
+      "Because wood sticks were non-volatile"
+    ],
+    "a": 0,
+    "e": "Positional base systems made huge numbers compact and arithmetic systematic."
+  },
+  "q7": {
+    "q": "Which number system has Base 2?",
+    "o": [
+      "Binary number system",
+      "Hexadecimal number system",
+      "Decimal number system",
+      "Octal number system"
+    ],
+    "a": 0,
+    "e": "Exercise Q5 & Q17: Binary uses base 2 (two digits: 0 and 1)."
+  },
+  "q8": {
+    "q": "What is the positional weight of the leftmost '1' in the 4-bit binary number `(1000)_2`?",
+    "o": [
+      "2^3 = 8",
+      "2^2 = 4",
+      "2^0 = 1",
+      "2^4 = 16"
+    ],
+    "a": 0,
+    "e": "Bit positions from right start at power 0 (2^0=1, 2^1=2, 2^2=4, 2^3=8)."
+  }
+};
+</script>
+<script src="../assets/lesson.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="../../../js/firebase-config.js"></script>
+<script src="../../../js/comments.js?v=20261130_05"></script>
+</body>
+</html>

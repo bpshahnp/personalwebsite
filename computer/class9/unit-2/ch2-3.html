@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lesson 2.3: Number Conversion · Grade 9 Computer Science</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-lesson="0">
+<header>
+  <div class="top wrap">
+    <a class="ghost" href="index.html">← Unit 2 Hub</a>
+    <span class="brand">Unit 2 · Lesson 2.3 · Grade 9</span>
+    <nav class="sel" aria-label="Lessons">
+      <button class="on" type="button" data-l="0">Overview</button>
+      <button type="button" data-l="1">2.3.1 Decimal Conversions</button>
+      <button type="button" data-l="2">2.3.2 Binary Shortcuts</button>
+      <button type="button" data-l="3">Review Quiz</button>
+    </nav>
+    <div class="tools">
+      <span class="score-pill" id="scorePill">MCQs: 0 / 20</span>
+      <span class="count" id="count">1 / --</span>
+      <button class="ghost" id="tocBtn" type="button" aria-haspopup="dialog">Contents</button>
+      <button class="ghost" id="fsBtn" type="button">Full screen</button>
+    </div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<main class="wrap" id="main">
+
+<!-- ==================== 0. OVERVIEW ==================== -->
+<section class="slide active" data-lesson="0" data-title="Overview">
+  <span class="eyebrow">Lesson 2.3 · CDC Grade 9 Computer Science</span>
+  <h1>Number Conversion</h1>
+  <p class="lead">Converting Decimal ↔ Binary/Octal/Hex using repeated division and positional expansion, plus 3-bit and 4-bit grouping shortcuts.</p>
+  <div class="lessons">
+    <button class="card a" type="button" data-go="L1">
+      <span class="eyebrow" style="color:var(--blue)">Part 1 · From Decimal</span>
+      <h3 style="color:var(--blue)">Decimal to Binary, Octal &amp; Hex</h3>
+      <p style="color:var(--fg);font-size:.92em">Successive division by target base (2, 8, or 16) reading remainders bottom-to-top.</p>
+    </button>
+    <button class="card b" type="button" data-go="L2">
+      <span class="eyebrow" style="color:var(--green)">Part 2 · Shortcuts</span>
+      <h3 style="color:var(--green)">To Decimal &amp; 3-Bit / 4-Bit Grouping</h3>
+      <p style="color:var(--fg);font-size:.92em">Positional weights back to Decimal and instant Binary ↔ Octal (3-bit) &amp; Binary ↔ Hex (4-bit).</p>
+    </button>
+    <button class="card c" type="button" data-go="L3">
+      <span class="eyebrow" style="color:var(--violet)">Part 3 · Assessment</span>
+      <h3 style="color:var(--violet)">Review &amp; Practice Quiz</h3>
+      <p style="color:var(--fg);font-size:.92em">20 interactive textbook MCQs (checkpoints + final review) &amp; model Q&amp;A.</p>
+    </button>
+  </div>
+</section>
+
+<!-- ==================== 1. DECIMAL TO BINARY, OCTAL & HEX ==================== -->
+<section class="slide" data-lesson="1" data-title="Decimal to Any Base">
+  <span class="eyebrow">2.3 · Decimal to Binary, Octal &amp; Hex</span>
+  <h2>Repeated Division Remainder Method</h2>
+  <p class="def"><small>Conversion Rule</small>To convert a Decimal integer to Base <b>b</b> (2, 8, or 16), repeatedly divide by <b>b</b>, record remainders, and read remainders from <b>bottom (MSB) to top (LSB)</b>.</p>
+<div class="grid2">
+  <div class="box hi"><h3>Example: 25₁₀ → Binary</h3><pre class="code">25 ÷ 2 = 12 rem 1  ↑
+12 ÷ 2 =  6 rem 0  |
+ 6 ÷ 2 =  3 rem 0  |
+ 3 ÷ 2 =  1 rem 1  |
+ 1 ÷ 2 =  0 rem 1  |
+Result: 11001₂</pre></div>
+  <div class="box"><h3>Example: 255₁₀ → Hex</h3><pre class="code">255 ÷ 16 = 15 rem 15 (F) ↑
+ 15 ÷ 16 =  0 rem 15 (F) |
+Result: FF₁₆</pre></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c1"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c2"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c3"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c4"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c5"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c6"></section>
+
+<!-- ==================== 2. TO DECIMAL & 3-BIT / 4-BIT GROUPING ==================== -->
+<section class="slide" data-lesson="2" data-title="Any Base to Decimal">
+  <span class="eyebrow">2.3 · To Decimal &amp; 3-Bit / 4-Bit Grouping</span>
+  <h2>Positional Weight Expansion</h2>
+  <div class="grid2">
+  <div class="box"><h3>Binary → Decimal</h3><pre class="code">1101₂ = 1×2³ + 1×2² + 0×2¹ + 1×2⁰
+      = 8 + 4 + 0 + 1 = 13₁₀</pre></div>
+  <div class="box hi"><h3>3-Bit (Octal) &amp; 4-Bit (Hex) Shortcuts</h3><p>• <b>Binary ↔ Octal:</b> Group bits in <b>3s</b> from right.<br><code>101 110₂ → 56₈</code><br>• <b>Binary ↔ Hex:</b> Group bits in <b>4s</b> from right.<br><code>1010 1111₂ → AF₁₆</code></p></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="2" data-q="c7"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c8"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c9"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c10"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c11"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c12"></section>
+
+<!-- ==================== 3. REVIEW & QUIZ ==================== -->
+<section class="slide" data-lesson="3" data-title="Textbook Q&amp;A Summary">
+  <span class="eyebrow">CDC Curriculum Review · Grade 9</span>
+  <h2>Key Questions &amp; Exam Revision</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Core Concepts</h3>
+      <p><b>Q: Convert 1111₂ to Decimal and Hexadecimal.</b><br>15₁₀ and F₁₆.</p>
+      <p><b>Q: How do you convert Octal (e.g., 72₈) directly to Binary?</b><br>Replace each Octal digit with its 3-bit binary group: 7 = 111, 2 = 010 → 111010₂.</p>
+    </div>
+    <div class="box">
+      <h3>Key Takeaways</h3>
+      <p><b>Q: Convert 26₁₀ into Binary.</b><br>11010₂ (16 + 8 + 2 = 26).</p>
+      <p><b>Q: What is 1F₁₆ in Decimal?</b><br>1×16¹ + 15×16⁰ = 16 + 15 = 31₁₀.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="3" data-q="q1"></section>
+<section class="slide mcq" data-lesson="3" data-q="q2"></section>
+<section class="slide mcq" data-lesson="3" data-q="q3"></section>
+<section class="slide mcq" data-lesson="3" data-q="q4"></section>
+<section class="slide mcq" data-lesson="3" data-q="q5"></section>
+<section class="slide mcq" data-lesson="3" data-q="q6"></section>
+<section class="slide mcq" data-lesson="3" data-q="q7"></section>
+<section class="slide mcq" data-lesson="3" data-q="q8"></section>
+
+<section class="slide" data-lesson="3" data-title="Lesson 2.3 Complete">
+  <span class="eyebrow" style="color:var(--ok)">Lesson 2.3 Complete · CDC Grade 9</span>
+  <h1>Well Done!</h1>
+  <p class="lead">You have completed <b>Lesson 2.3: Number Conversion</b> including all 20 checkpoint &amp; review MCQs.</p>
+  <div class="grid2">
+    <div class="box hi" style="border-color:var(--ok)">
+      <h3 style="color:var(--ok)">Your Quiz Score</h3>
+      <p><b id="finalScore">0 / 20</b></p>
+      <p>Use <kbd>←</kbd> or <b>Contents (T)</b> to revisit any MCQ or concept slide.</p>
+    </div>
+    <div class="box hi" style="border-color:var(--blue)">
+      <h3 style="color:var(--blue)">Up Next</h3>
+      <p>Unit 2 complete! Head back to Grade 9 Units to explore Unit 3: Block Programming.</p>
+    </div>
+  </div>
+  <div style="margin-top:.6em">
+    <a class="ghost" href="index.html" style="font-size:1.05em;padding:.6em 1.2em;font-weight:700">← Return to Unit 2 Hub</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="nav wrap">
+    <div class="keys">
+      <span><kbd>←</kbd> <kbd>→</kbd> Navigate slides</span>
+      <span><kbd>1</kbd>–<kbd>4</kbd> / <kbd>A</kbd>–<kbd>D</kbd> Answer MCQ</span>
+      <span><kbd>T</kbd> Table of contents</span>
+      <span><kbd>F</kbd> Fullscreen</span>
+    </div>
+    <div style="display:flex;gap:.5em">
+      <button class="ghost" id="prevBtn" type="button">Previous</button>
+      <button class="ghost" id="nextBtn" type="button" style="border-color:var(--accent,var(--blue));font-weight:700">Next</button>
+    </div>
+  </div>
+</footer>
+
+<div class="toc" id="toc" hidden>
+  <div class="toc-panel" id="tocPanel"></div>
+</div>
+
+<script>
+window.LESSONS = {"0":"Overview & Objectives","1":"2.3 Decimal to Binary, Octal & Hex","2":"2.3 To Decimal & 3-Bit / 4-Bit Grouping","3":"Review Exercises & Quiz"};
+window.MCQ = {
+  "c1": {
+    "q": "What is the standard method to convert a Decimal whole number into Binary, Octal, or Hexadecimal?",
+    "o": [
+      "Add the digits together and divide by 3",
+      "Multiply every decimal digit by 100",
+      "Group binary digits from left to right",
+      "Repeatedly divide by the target base (2, 8, or 16) recording remainders until quotient is 0, then read remainders bottom-to-top"
+    ],
+    "a": 3,
+    "e": "Repeated base division generates digits from Least Significant (top) to Most Significant (bottom)."
+  },
+  "c2": {
+    "q": "Using repeated division by 2 (Textbook Example p.82), what is the binary equivalent of `(52)_10`?",
+    "o": [
+      "(100110)_2",
+      "(101100)_2",
+      "(110100)_2",
+      "(111000)_2"
+    ],
+    "a": 2,
+    "e": "52 = 32 + 16 + 4 = `(110100)_2`."
+  },
+  "c3": {
+    "q": "What is the binary equivalent of the decimal number `10`?",
+    "o": [
+      "(1111)_2",
+      "(110)_2",
+      "(1011)_2",
+      "(1010)_2"
+    ],
+    "a": 3,
+    "e": "Exercise Q11: 10 = 8 + 2 = `(1010)_2`."
+  },
+  "c4": {
+    "q": "What is the hexadecimal equivalent of the binary number `1011`?",
+    "o": [
+      "D",
+      "C",
+      "A",
+      "B"
+    ],
+    "a": 3,
+    "e": "Exercise Q12: `(1011)_2` = 8 + 2 + 1 = 11 decimal = `B` in Hexadecimal."
+  },
+  "c5": {
+    "q": "What is the octal equivalent of the binary number `(1001)_2`?",
+    "o": [
+      "(11)_8",
+      "(13)_8",
+      "(12)_8",
+      "(14)_8"
+    ],
+    "a": 0,
+    "e": "Exercise Q13: Grouping 3 bits from right gives `001` `001` -> `(11)_8` (= 9 decimal)."
+  },
+  "c6": {
+    "q": "Convert the hexadecimal number `(4ABC)_16` to Binary (Textbook Example p.90).",
+    "o": [
+      "(1000101010111100)_2",
+      "(0100101010101111)_2",
+      "(0100110010111010)_2",
+      "(0100101010111100)_2"
+    ],
+    "a": 3,
+    "e": "Convert each hex symbol into 4 binary bits: 4->0100, A->1010, B->1011, C->1100."
+  },
+  "c7": {
+    "q": "How many binary bits correspond directly to ONE Octal digit vs ONE Hexadecimal digit?",
+    "o": [
+      "1 Octal digit = 3 bits; 1 Hexadecimal digit = 4 bits",
+      "Both always correspond to 2 bits",
+      "1 Octal digit = 8 bits; 1 Hexadecimal digit = 16 bits",
+      "1 Octal digit = 4 bits; 1 Hexadecimal digit = 3 bits"
+    ],
+    "a": 0,
+    "e": "Since 2^3 = 8 and 2^4 = 16, Binary-to-Octal groups by 3 bits from the right and Binary-to-Hex groups by 4 bits."
+  },
+  "c8": {
+    "q": "Convert the Decimal number `(187)_10` to Hexadecimal (Base-16, Exercise Qb).",
+    "o": [
+      "(AB)_16",
+      "(BC)_16",
+      "(9F)_16",
+      "(BB)_16"
+    ],
+    "a": 3,
+    "e": "187 / 16 = 11 rem 11 -> 11=`B`, 11=`B` -> `(BB)_16` (11x16 + 11 = 187)."
+  },
+  "c9": {
+    "q": "Convert the Octal number `(345)_8` to Binary (Exercise Qc).",
+    "o": [
+      "(101100011)_2",
+      "(011101100)_2",
+      "(011100101)_2 (or 11100101)",
+      "(111010101)_2"
+    ],
+    "a": 2,
+    "e": "Replace each octal digit with 3 bits: 3->011, 4->100, 5->101 -> `011100101`."
+  },
+  "c10": {
+    "q": "Convert the Hexadecimal number `(ABC)_16` directly to Octal (Exercise Qd).",
+    "o": [
+      "(5274)_8",
+      "(5374)_8",
+      "(4274)_8",
+      "(6174)_8"
+    ],
+    "a": 0,
+    "e": "(ABC)_16 = `1010 1011 1100` in binary; regrouped by 3 bits from right: `101 010 111 100` = `(5274)_8`."
+  },
+  "c11": {
+    "q": "Convert the Binary number `(101101)_2` to Hexadecimal (Exercise Qe).",
+    "o": [
+      "(2C)_16",
+      "(2D)_16",
+      "(3D)_16",
+      "(1F)_16"
+    ],
+    "a": 1,
+    "e": "Pad left to 4-bit groups: `0010` `1101` = 2 and 13 (`D`) -> `(2D)_16`."
+  },
+  "c12": {
+    "q": "Convert `(75)_10` into Binary (Textbook Example p.82).",
+    "o": [
+      "(1101011)_2",
+      "(1001011)_2",
+      "(1001101)_2",
+      "(1010011)_2"
+    ],
+    "a": 1,
+    "e": "75 = 64 + 8 + 2 + 1 = `(1001011)_2`."
+  },
+  "q1": {
+    "q": "Convert the Binary number `(110101)_2` to Decimal.",
+    "o": [
+      "43",
+      "53",
+      "45",
+      "55"
+    ],
+    "a": 1,
+    "e": "1x32 + 1x16 + 0x8 + 1x4 + 0x2 + 1x1 = 32 + 16 + 4 + 1 = 53."
+  },
+  "q2": {
+    "q": "Convert the Decimal number `(255)_10` to Hexadecimal.",
+    "o": [
+      "(EE)_16",
+      "(FF)_16",
+      "(100)_16",
+      "(FE)_16"
+    ],
+    "a": 1,
+    "e": "255 / 16 = 15 rem 15 -> 15 is F -> `(FF)_16`."
+  },
+  "q3": {
+    "q": "When converting Binary to Octal by grouping bits into 3s from the right, what should you do if the leftmost group has fewer than 3 bits?",
+    "o": [
+      "Pad extra leading zero(s) `0` on the far LEFT side to complete the 3-bit group",
+      "Add zeros on the right side (changing the number)",
+      "Discard the leftover leftmost bits",
+      "Multiply the number by 8"
+    ],
+    "a": 0,
+    "e": "Leading zeros on the left preserve exact numerical value while completing 3-bit (or 4-bit) groups."
+  },
+  "q4": {
+    "q": "Convert `(1F)_16` to Decimal.",
+    "o": [
+      "32",
+      "21",
+      "31",
+      "16"
+    ],
+    "a": 2,
+    "e": "(1 x 16) + (15 x 1) = 16 + 15 = 31."
+  },
+  "q5": {
+    "q": "Convert `(27)_8` to Decimal.",
+    "o": [
+      "27",
+      "25",
+      "19",
+      "23"
+    ],
+    "a": 3,
+    "e": "(2 x 8^1) + (7 x 8^0) = 16 + 7 = 23."
+  },
+  "q6": {
+    "q": "What is `(101010)_2` in Octal?",
+    "o": [
+      "(42)_8",
+      "(25)_8",
+      "(52)_8",
+      "(54)_8"
+    ],
+    "a": 2,
+    "e": "`101` = 5 and `010` = 2 -> `(52)_8`."
+  },
+  "q7": {
+    "q": "Convert `(9C)_16` to Binary.",
+    "o": [
+      "(10011010)_2",
+      "(10001100)_2",
+      "(10011100)_2",
+      "(10101100)_2"
+    ],
+    "a": 2,
+    "e": "9 = `1001`, C (12) = `1100` -> `10011100`."
+  },
+  "q8": {
+    "q": "Which base conversion strategy makes converting between Octal and Hexadecimal easiest on paper?",
+    "o": [
+      "Divide repeatedly by 100",
+      "Add the digits directly without changing base",
+      "Reverse the digits from right to left",
+      "Convert to Binary first (3 bits/octal digit or 4 bits/hex digit), then regroup into 4s or 3s"
+    ],
+    "a": 3,
+    "e": "Using Binary as an intermediate bridge avoids long division/multiplication."
+  }
+};
+</script>
+<script src="../assets/lesson.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="../../../js/firebase-config.js"></script>
+<script src="../../../js/comments.js?v=20261130_05"></script>
+</body>
+</html>

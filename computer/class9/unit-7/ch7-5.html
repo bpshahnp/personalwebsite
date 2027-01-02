@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lesson 7.5: Compiler &amp; Interpreter · Grade 9 Computer Science</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-lesson="0">
+<header>
+  <div class="top wrap">
+    <a class="ghost" href="index.html">← Unit 7 Hub</a>
+    <span class="brand">Unit 7 · Lesson 7.5 · Grade 9</span>
+    <nav class="sel" aria-label="Lessons">
+      <button class="on" type="button" data-l="0">Overview</button>
+      <button type="button" data-l="1">7.5.1 Compiler vs Interpreter</button>
+      <button type="button" data-l="2">Review Quiz</button>
+    </nav>
+    <div class="tools">
+      <span class="score-pill" id="scorePill">MCQs: 0 / 20</span>
+      <span class="count" id="count">1 / --</span>
+      <button class="ghost" id="tocBtn" type="button" aria-haspopup="dialog">Contents</button>
+      <button class="ghost" id="fsBtn" type="button">Full screen</button>
+    </div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<main class="wrap" id="main">
+
+<!-- ==================== 0. OVERVIEW ==================== -->
+<section class="slide active" data-lesson="0" data-title="Overview">
+  <span class="eyebrow">Lesson 7.5 · CDC Grade 9 Computer Science</span>
+  <h1>Compiler &amp; Interpreter</h1>
+  <p class="lead">Language translators compared side by side: Assembler, Compiler (C/C++), Interpreter (Python), and hybrid bytecode.</p>
+  <div class="lessons">
+    <button class="card a" type="button" data-go="L1">
+      <span class="eyebrow" style="color:var(--blue)">Part 1 · Translators</span>
+      <h3 style="color:var(--blue)">Compiler vs. Interpreter</h3>
+      <p style="color:var(--fg);font-size:.92em">Whole-program ahead-of-time compilation versus line-by-line interpretation.</p>
+    </button>
+    <button class="card b" type="button" data-go="L2">
+      <span class="eyebrow" style="color:var(--violet)">Part 2 · Assessment</span>
+      <h3 style="color:var(--violet)">Review &amp; Practice Quiz</h3>
+      <p style="color:var(--fg);font-size:.92em">20 interactive textbook MCQs (checkpoints + final review) &amp; model Q&amp;A.</p>
+    </button>
+  </div>
+</section>
+
+<!-- ==================== 1. COMPILER VS. INTERPRETER ==================== -->
+<section class="slide" data-lesson="1" data-title="How Language Translators Work">
+  <span class="eyebrow">7.5 · Compiler vs. Interpreter</span>
+  <h2>Compiler vs. Interpreter Side-by-Side</h2>
+  <div class="scroll"><table>
+  <thead><tr><th>Aspect</th><th>Compiler</th><th>Interpreter</th></tr></thead>
+  <tbody>
+    <tr class="hirow"><td><b>Translation Unit</b></td><td>Translates the <b>entire program at once</b> into machine code</td><td>Translates and runs <b>one line/statement at a time</b></td></tr>
+    <tr><td><b>Execution Speed</b></td><td><b>Very fast</b> compiled binary (.exe / object code)</td><td>Slightly slower due to on-the-fly translation</td></tr>
+    <tr><td><b>Error Reporting</b></td><td>Lists all syntax errors together after scanning full file</td><td>Stops immediately at the first syntax error encountered</td></tr>
+    <tr class="hirow"><td><b>Examples</b></td><td>C, C++, Rust, Go</td><td><b>Python</b>, Ruby, PHP, JavaScript</td></tr>
+  </tbody>
+</table></div>
+<p class="note"><b>Assembler</b> converts 2GL Assembly mnemonics into machine code.</p>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c1"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c2"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c3"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c4"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c5"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c6"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c7"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c8"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c9"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c10"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c11"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c12"></section>
+
+<!-- ==================== 2. REVIEW & QUIZ ==================== -->
+<section class="slide" data-lesson="2" data-title="Textbook Q&amp;A Summary">
+  <span class="eyebrow">CDC Curriculum Review · Grade 9</span>
+  <h2>Key Questions &amp; Exam Revision</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Core Concepts</h3>
+      <p><b>Q: Which translator generates an independent executable machine-code file before execution?</b><br>A Compiler.</p>
+      <p><b>Q: Does Python primarily behave as a compiled or interpreted language?</b><br>Interpreted — Python executes scripts statement by statement via its interpreter (compiling internally to .pyc bytecode).</p>
+    </div>
+    <div class="box">
+      <h3>Key Takeaways</h3>
+      <p><b>Q: Why is an Interpreter handy during classroom debugging?</b><br>It stops immediately on the very first error and lets students test lines interactively in a REPL shell.</p>
+      <p><b>Q: What does an Assembler translate?</b><br>Assembly language mnemonic code (2GL) into machine binary code.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="2" data-q="q1"></section>
+<section class="slide mcq" data-lesson="2" data-q="q2"></section>
+<section class="slide mcq" data-lesson="2" data-q="q3"></section>
+<section class="slide mcq" data-lesson="2" data-q="q4"></section>
+<section class="slide mcq" data-lesson="2" data-q="q5"></section>
+<section class="slide mcq" data-lesson="2" data-q="q6"></section>
+<section class="slide mcq" data-lesson="2" data-q="q7"></section>
+<section class="slide mcq" data-lesson="2" data-q="q8"></section>
+
+<section class="slide" data-lesson="2" data-title="Lesson 7.5 Complete">
+  <span class="eyebrow" style="color:var(--ok)">Lesson 7.5 Complete · CDC Grade 9</span>
+  <h1>Well Done!</h1>
+  <p class="lead">You have completed <b>Lesson 7.5: Compiler &amp; Interpreter</b> including all 20 checkpoint &amp; review MCQs.</p>
+  <div class="grid2">
+    <div class="box hi" style="border-color:var(--ok)">
+      <h3 style="color:var(--ok)">Your Quiz Score</h3>
+      <p><b id="finalScore">0 / 20</b></p>
+      <p>Use <kbd>←</kbd> or <b>Contents (T)</b> to revisit any MCQ or concept slide.</p>
+    </div>
+    <div class="box hi" style="border-color:var(--blue)">
+      <h3 style="color:var(--blue)">Up Next</h3>
+      <p>Continue to Lesson 7.6: Introduction to Python Programming.</p>
+    </div>
+  </div>
+  <div style="margin-top:.6em">
+    <a class="ghost" href="index.html" style="font-size:1.05em;padding:.6em 1.2em;font-weight:700">← Return to Unit 7 Hub</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="nav wrap">
+    <div class="keys">
+      <span><kbd>←</kbd> <kbd>→</kbd> Navigate slides</span>
+      <span><kbd>1</kbd>–<kbd>4</kbd> / <kbd>A</kbd>–<kbd>D</kbd> Answer MCQ</span>
+      <span><kbd>T</kbd> Table of contents</span>
+      <span><kbd>F</kbd> Fullscreen</span>
+    </div>
+    <div style="display:flex;gap:.5em">
+      <button class="ghost" id="prevBtn" type="button">Previous</button>
+      <button class="ghost" id="nextBtn" type="button" style="border-color:var(--accent,var(--blue));font-weight:700">Next</button>
+    </div>
+  </div>
+</footer>
+
+<div class="toc" id="toc" hidden>
+  <div class="toc-panel" id="tocPanel"></div>
+</div>
+
+<script>
+window.LESSONS = {"0":"Overview & Objectives","1":"7.5 Compiler vs. Interpreter","2":"Review Exercises & Quiz"};
+window.MCQ = {
+  "c1": {
+    "q": "Why are Language Translators (Compilers and Interpreters) necessary for high-level programs like Python or C++?",
+    "o": [
+      "Because keyboards produce SQL tables natively",
+      "Because monitors only read English prose directly",
+      "CPUs understand only binary machine code (0s and 1s), so human-readable high-level source code must be translated into machine-executable form",
+      "To convert color images into sound waves"
+    ],
+    "a": 2,
+    "e": "Section 7.5 (p.229): Translators bridge human high-level syntax and CPU hardware instructions."
+  },
+  "c2": {
+    "q": "What is 'Source Code' vs 'Object Code / Machine Code' (p.229)?",
+    "o": [
+      "Object code means printed paper books",
+      "Object code is written in Notepad by beginners; Source code is monitor pixels",
+      "Both describe hardware motherboard buses",
+      "Source code is human-readable text written by programmers; Object/Machine code is the translated binary form ready for linking/execution"
+    ],
+    "a": 3,
+    "e": "p.229 defines compilation as converting human Source Code into machine-level Object Code."
+  },
+  "c3": {
+    "q": "How does an 'Interpreter' translate and execute a program?",
+    "o": [
+      "Translates high-level code line by line (statement by statement), executing each line immediately before translating the next",
+      "Translates the entire source file upfront into a standalone `.exe` binary",
+      "Translates only assembly mnemonics once",
+      "Skips execution completely forever"
+    ],
+    "a": 0,
+    "e": "p.229 comparison table: Interpreter goes one line at a time and reports errors immediately at the failing line."
+  },
+  "c4": {
+    "q": "How does a 'Compiler' translate a high-level program differently from an Interpreter?",
+    "o": [
+      "Translates one word at a time and forgets everything immediately",
+      "Reads and translates the ENTIRE source program all at once into machine/object code, reporting all syntax errors together at the end of compilation",
+      "Requires manual CPU socket switching per line",
+      "Cannot detect syntax errors"
+    ],
+    "a": 1,
+    "e": "Once compiled successfully into an executable, compiled programs run without re-translating."
+  },
+  "c5": {
+    "q": "What happens during execution if an Interpreted program hits an error on line 8 after running lines 1–7 successfully?",
+    "o": [
+      "The monitor disconnects automatically",
+      "It prints lines 1–100 ignoring line 8 silently",
+      "All syntax errors across lines 1–100 were listed before line 1 started",
+      "Execution halts immediately at line 8 and reports the error; after fixing it, the script runs again from the beginning"
+    ],
+    "a": 3,
+    "e": "Immediate line-by-line error reporting helps beginners debug incrementally."
+  },
+  "c6": {
+    "q": "Which language group traditionally relies on Compilers vs Interpreters according to textbook p.229?",
+    "o": [
+      "Neither group uses translators",
+      "Compiled: Python, BASIC; Interpreted: C, C++",
+      "Compiled: C, C++, COBOL (also Java/C#/Go toolchains); Interpreted: Python, BASIC, LOGO (and JavaScript)",
+      "Compiled: HTML, CSS; Interpreted: SQL DDL"
+    ],
+    "a": 2,
+    "e": "Table p.229 explicitly gives C/COBOL as compiler examples and Python/BASIC as interpreter examples."
+  },
+  "c7": {
+    "q": "Why does a Compiled executable usually run significantly faster in production than a purely Interpreted script?",
+    "o": [
+      "Because machine translation happened upfront once—the CPU executes native object instructions directly without re-translating loops on every iteration",
+      "Because compilers overclock CPU GHz speed physically",
+      "Because compiled executables skip RAM completely",
+      "Because interpreters pause 1 second after every keyword"
+    ],
+    "a": 0,
+    "e": "Removing runtime translation overhead yields higher raw throughput for heavy games or OS kernels."
+  },
+  "c8": {
+    "q": "Why must an Interpreted program be re-translated every time a user runs it?",
+    "o": [
+      "Because RAM prevents execution",
+      "Because Python cannot load libraries twice",
+      "Because the interpreter translates source instructions freshly during each execution rather than saving a standalone native binary executable",
+      "Because interpreters delete files right after closing"
+    ],
+    "a": 2,
+    "e": "Compare Table p.229 Row 3: 'No need for re-translation once compiled' vs 'Must be translated every time execution is required.'"
+  },
+  "c9": {
+    "q": "Why do many teachers and students prefer Interpreted languages like Python for learning programming and rapid prototyping?",
+    "o": [
+      "Because Python rejects variables",
+      "Because compilers prohibit loops",
+      "Easy instant interactive testing (IDLE Shell REPL), immediate feedback per line, and no extra manual compile-link build cycle",
+      "Because Python runs slower on purpose for exams"
+    ],
+    "a": 2,
+    "e": "Immediate interactive execution simplifies experimenting and debugging for learners."
+  },
+  "c10": {
+    "q": "What does 'Bytecode Compilation + VM Interpretation' (which Python's CPython and Java use under the hood) combine?",
+    "o": [
+      "Source code compiles quickly into compact platform-independent bytecode (`.pyc` / `.class`), which a Virtual Machine then executes/interprets cleanly",
+      "Combines laser printing with inkjet nozzles",
+      "Mixes HTML with MySQL tables",
+      "Replaces CPU registers with DVDs"
+    ],
+    "a": 0,
+    "e": "Hybrid bytecode combines decent speed, error checking, and cross-platform portability."
+  },
+  "c11": {
+    "q": "If a C programmer forgets five semicolons in a 200-line file and compiles it, when does the Compiler show errors?",
+    "o": [
+      "Never—C ignores missing semicolons",
+      "During compilation—listing syntax errors found across the file at the end of compiling before any executable runs",
+      "Only when clicking line 199 two hours later",
+      "Line 1 executes first anyway"
+    ],
+    "a": 1,
+    "e": "Table p.229 Row 2 contrasts Compiler ('lists errors at end of compilation') vs Interpreter ('reports error at each line')."
+  },
+  "c12": {
+    "q": "Does a Computer running a compiled C `.exe` game still require the C Compiler software installed on the player's home PC?",
+    "o": [
+      "Yes, unless Notepad is open",
+      "Yes, every player must recompile C source before playing",
+      "Yes, only on Linux",
+      "No — once compiled into machine object/executable code, users run the standalone executable directly without needing the compiler"
+    ],
+    "a": 3,
+    "e": "Deploying standalone binaries protects source code and simplifies end-user execution."
+  },
+  "q1": {
+    "q": "Does running a raw `.py` Python script on someone else's laptop require a compatible Python interpreter installed (unless packaged)?",
+    "o": [
+      "No, web browsers run Python `.py` natively without tools",
+      "No, CPUs natively understand English `print()` keywords",
+      "Only printers need interpreters",
+      "Yes — raw interpreted scripts need the language interpreter present on the target system to read and execute them"
+    ],
+    "a": 3,
+    "e": "The target device needs the runtime/interpreter unless bundled with tools like PyInstaller."
+  },
+  "q2": {
+    "q": "What is the third Language Processor (alongside Compiler and Interpreter) introduced earlier in Section 1.7 (p.66)?",
+    "o": [
+      "Defragmenter",
+      "Plotter",
+      "Assembler (translates low-level Assembly mnemonics into machine code)",
+      "Hyperlink"
+    ],
+    "a": 2,
+    "e": "All three translators convert programming text down to binary machine instructions."
+  },
+  "q3": {
+    "q": "Which translator creates larger persistent executable files on disk (`a.exe` / `program.out`) vs running straight from `.py` text?",
+    "o": [
+      "Interpreter saves 100 MB `.exe` automatically per `print()`",
+      "Compiler creates standalone object/executable machine files; Interpreter executes source directly in memory",
+      "Assembler deletes source code after running",
+      "Both require physical optical CDs"
+    ],
+    "a": 1,
+    "e": "Interpreted source stays tiny and editable; compiled binaries store full machine instructions."
+  },
+  "q4": {
+    "q": "What is 'Debugging Ease' according to textbook p.66 & p.229 comparison?",
+    "o": [
+      "Interpreters hide line numbers",
+      "Interpreters pause right on the offending instruction, making beginner interactive debugging easier; Compilers optimize whole-program speed",
+      "Compilers run slower than BASIC",
+      "Compilers make errors invisible forever"
+    ],
+    "a": 1,
+    "e": "Each approach trades interactive development convenience against maximum runtime speed."
+  },
+  "q5": {
+    "q": "When distributing commercial closed-source software, why do vendors favor Compiled executables over shipping raw Interpreted source scripts?",
+    "o": [
+      "Because computers cannot read ASCII files",
+      "Because compilers add CSS backgrounds",
+      "Shipping compiled binary object machine code hides readable proprietary source algorithms while running at peak speed",
+      "Because binary binaries hold fewer 0s and 1s"
+    ],
+    "a": 2,
+    "e": "Compiled machine binaries protect proprietary logic without shipping readable code."
+  },
+  "q6": {
+    "q": "Which translation error catches mismatched quotes (`print(\"Hi)`) during translation before logic runs?",
+    "o": [
+      "Hardware RAM failure",
+      "Syntax Error caught by the parser/compiler or interpreter front end",
+      "ZeroDivisionError",
+      "Logical formula error"
+    ],
+    "a": 1,
+    "e": "Both compilers and interpreters check grammar syntax before executing invalid statements."
+  },
+  "q7": {
+    "q": "In summary table p.229, which statement belongs strictly in the COMPILER column?",
+    "o": [
+      "Example: BASIC and LOGO only",
+      "Translates a whole block/program of source code at once into machine code; faster and more efficient at runtime",
+      "Translates one line at a time and re-translates every run",
+      "Slower during loop-heavy number crunching"
+    ],
+    "a": 1,
+    "e": "Verify all 5 rows of textbook table 'Differentiate between compiler and interpreter' (p.229)."
+  },
+  "q8": {
+    "q": "Which statement belongs strictly in the INTERPRETER column in Table p.229?",
+    "o": [
+      "Translates entire program at once before executing line 1",
+      "Translates one line of instruction at a time, reports error immediately per line, slower execution; examples: Python, BASIC",
+      "Example: C and COBOL",
+      "Produces standalone compiled `.exe` without re-translation"
+    ],
+    "a": 1,
+    "e": "Clean understanding of Compiler vs Interpreter is a core Grade 9 SEE exam staple."
+  }
+};
+</script>
+<script src="../assets/lesson.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="../../../js/firebase-config.js"></script>
+<script src="../../../js/comments.js?v=20261130_05"></script>
+</body>
+</html>

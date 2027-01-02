@@ -77,61 +77,61 @@ kbd{background:var(--card);border:1.5px solid var(--line);border-radius:4px;padd
   <span class="eyebrow">Rising School Level · Grade 9 (CDC Curriculum)</span>
 </div>
 <h1>Computer Science · <span>Grade 9</span></h1>
-<p class="lead">Interactive classroom slides with mid-topic quizzes, diagrams, and textbook exercises based on the CDC Nepal syllabus.</p>
+<p class="lead">39 interactive classroom slide decks with <b>800 checkpoint &amp; review MCQs</b>, diagrams, code examples, and textbook Q&amp;A across all 7 units of the CDC Nepal syllabus.</p>
 
 <div class="list">
   <a class="unit u1" href="unit-1/index.html" data-num="1">
     <span class="num">1</span>
-    <div><h2 class="t">Computer System</h2><p class="d">Introduction, hardware, CPU, motherboard, data bus, memory, I/O devices, and software.</p></div>
-    <div class="meta"><span class="status ready">Ready</span><span class="count">7 lessons</span></div>
+    <div><h2 class="t">Computer System</h2><p class="d">Introduction, input devices, CPU, motherboard, data bus, memory, output devices, and software.</p></div>
+    <div class="meta"><span class="status ready">Ready</span><span class="count">7 lessons · 160 MCQs</span></div>
   </a>
 
-  <div class="unit u2 soon" data-num="2">
+  <a class="unit u2" href="unit-2/index.html" data-num="2">
     <span class="num">2</span>
     <div><h2 class="t">Number System</h2><p class="d">Binary, octal, decimal, hexadecimal calculations and number base conversions.</p></div>
-    <div class="meta"><span class="status">Coming Soon</span><span class="count">3 lessons</span></div>
-  </div>
+    <div class="meta"><span class="status ready">Ready</span><span class="count">3 lessons · 60 MCQs</span></div>
+  </a>
 
-  <div class="unit u3 soon" data-num="3">
+  <a class="unit u3" href="unit-3/index.html" data-num="3">
     <span class="num">3</span>
     <div><h2 class="t">Block Programming</h2><p class="d">Scratch coding interface, components, Micro:bit physical computing, and Arduino UNO.</p></div>
-    <div class="meta"><span class="status">Coming Soon</span><span class="count">5 lessons</span></div>
-  </div>
+    <div class="meta"><span class="status ready">Ready</span><span class="count">5 lessons · 100 MCQs</span></div>
+  </a>
 
-  <div class="unit u4 soon" data-num="4">
+  <a class="unit u4" href="unit-4/index.html" data-num="4">
     <span class="num">4</span>
     <div><h2 class="t">Web Technology</h2><p class="d">UI/UX wireframing, HTML structural tags, tables, forms, and CSS styling.</p></div>
-    <div class="meta"><span class="status">Coming Soon</span><span class="count">4 lessons</span></div>
-  </div>
+    <div class="meta"><span class="status ready">Ready</span><span class="count">4 lessons · 80 MCQs</span></div>
+  </a>
 
-  <div class="unit u5 soon" data-num="5">
+  <a class="unit u5" href="unit-5/index.html" data-num="5">
     <span class="num">5</span>
     <div><h2 class="t">Internet and Social Media</h2><p class="d">WWW, web browsers, remote login, HTTP/HTTPS protocols, email, conferencing, and blogs.</p></div>
-    <div class="meta"><span class="status">Coming Soon</span><span class="count">7 lessons</span></div>
-  </div>
+    <div class="meta"><span class="status ready">Ready</span><span class="count">7 lessons · 140 MCQs</span></div>
+  </a>
 
-  <div class="unit u6 soon" data-num="6">
+  <a class="unit u6" href="unit-6/index.html" data-num="6">
     <span class="num">6</span>
     <div><h2 class="t">Cyber Security and Digital Citizenship</h2><p class="d">Cybersecurity, cybercrime prevention, safe browsing, netiquette, and digital footprint.</p></div>
-    <div class="meta"><span class="status">Coming Soon</span><span class="count">7 lessons</span></div>
-  </div>
+    <div class="meta"><span class="status ready">Ready</span><span class="count">7 lessons · 140 MCQs</span></div>
+  </a>
 
-  <div class="unit u7 soon" data-num="7">
+  <a class="unit u7" href="unit-7/index.html" data-num="7">
     <span class="num">7</span>
     <div><h2 class="t">Programming Concept (Python)</h2><p class="d">Algorithms, flowcharts, testing &amp; debugging, compilers, and Python fundamentals.</p></div>
-    <div class="meta"><span class="status">Coming Soon</span><span class="count">6 lessons</span></div>
-  </div>
+    <div class="meta"><span class="status ready">Ready</span><span class="count">6 lessons · 120 MCQs</span></div>
+  </a>
 </div>
 
-<footer>Press <kbd>1</kbd> to open Unit 1. Press <kbd>F</kbd> for full screen.</footer>
+<footer>Press <kbd>1</kbd> to <kbd>7</kbd> to open any unit. Press <kbd>F</kbd> for full screen.</footer>
 </main>
 
 <script>
 document.addEventListener("keydown", function(e){
   if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-  if (e.key === "1") {
-    var u1 = document.querySelector('a.unit[data-num="1"]');
-    if (u1) window.location.href = u1.href;
+  if (e.key >= "1" && e.key <= "7") {
+    var u = document.querySelector('a.unit[data-num="' + e.key + '"]');
+    if (u) window.location.href = u.href;
   }
   if (e.key === "f" || e.key === "F") {
     if (!document.fullscreenElement) {

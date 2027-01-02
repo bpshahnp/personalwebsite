@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lesson 2.2: Binary Calculation · Grade 9 Computer Science</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-lesson="0">
+<header>
+  <div class="top wrap">
+    <a class="ghost" href="index.html">← Unit 2 Hub</a>
+    <span class="brand">Unit 2 · Lesson 2.2 · Grade 9</span>
+    <nav class="sel" aria-label="Lessons">
+      <button class="on" type="button" data-l="0">Overview</button>
+      <button type="button" data-l="1">2.2.1 Addition &amp; Subtraction</button>
+      <button type="button" data-l="2">2.2.2 Multiplication &amp; Division</button>
+      <button type="button" data-l="3">Review Quiz</button>
+    </nav>
+    <div class="tools">
+      <span class="score-pill" id="scorePill">MCQs: 0 / 20</span>
+      <span class="count" id="count">1 / --</span>
+      <button class="ghost" id="tocBtn" type="button" aria-haspopup="dialog">Contents</button>
+      <button class="ghost" id="fsBtn" type="button">Full screen</button>
+    </div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<main class="wrap" id="main">
+
+<!-- ==================== 0. OVERVIEW ==================== -->
+<section class="slide active" data-lesson="0" data-title="Overview">
+  <span class="eyebrow">Lesson 2.2 · CDC Grade 9 Computer Science</span>
+  <h1>Binary Calculation</h1>
+  <p class="lead">Binary addition, borrow subtraction, binary multiplication, and binary division with step-by-step worked examples.</p>
+  <div class="lessons">
+    <button class="card a" type="button" data-go="L1">
+      <span class="eyebrow" style="color:var(--blue)">Part 1 · Add &amp; Sub</span>
+      <h3 style="color:var(--blue)">Binary Addition &amp; Subtraction</h3>
+      <p style="color:var(--fg);font-size:.92em">Truth rules for adding bits (1+1=10₂) and borrowing across bits in binary subtraction.</p>
+    </button>
+    <button class="card b" type="button" data-go="L2">
+      <span class="eyebrow" style="color:var(--green)">Part 2 · Mul &amp; Div</span>
+      <h3 style="color:var(--green)">Binary Multiplication &amp; Division</h3>
+      <p style="color:var(--fg);font-size:.92em">Shift-and-add binary multiplication and repeated shift-and-subtract binary long division.</p>
+    </button>
+    <button class="card c" type="button" data-go="L3">
+      <span class="eyebrow" style="color:var(--violet)">Part 3 · Assessment</span>
+      <h3 style="color:var(--violet)">Review &amp; Practice Quiz</h3>
+      <p style="color:var(--fg);font-size:.92em">20 interactive textbook MCQs (checkpoints + final review) &amp; model Q&amp;A.</p>
+    </button>
+  </div>
+</section>
+
+<!-- ==================== 1. BINARY ADDITION & SUBTRACTION ==================== -->
+<section class="slide" data-lesson="1" data-title="Binary Addition Rules">
+  <span class="eyebrow">2.2 · Binary Addition &amp; Subtraction</span>
+  <h2>Binary Addition Table &amp; Example</h2>
+  <div class="grid2">
+  <div class="box hi"><h3>Four Addition Rules</h3><ul><li><code>0 + 0 = 0</code></li><li><code>0 + 1 = 1</code></li><li><code>1 + 0 = 1</code></li><li><code>1 + 1 = 10₂</code> (Write 0, carry 1)</li><li><code>1 + 1 + 1 = 11₂</code> (Write 1, carry 1)</li></ul></div>
+  <div class="box"><h3>Worked Example</h3><pre class="code">  1011₂   (11)
++ 0110₂   ( 6)
+-------
+ 10001₂   (17)</pre></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c1"></section>
+
+<section class="slide" data-lesson="1" data-title="Binary Subtraction Rules">
+  <span class="eyebrow">2.2 · Binary Addition &amp; Subtraction</span>
+  <h2>Subtraction &amp; Borrowing 2</h2>
+  <div class="grid2">
+  <div class="box"><h3>Four Subtraction Rules</h3><ul><li><code>0 - 0 = 0</code></li><li><code>1 - 0 = 1</code></li><li><code>1 - 1 = 0</code></li><li><code>0 - 1 = 1</code> (Borrow <b>1</b> worth <code>2</code> or <code>10₂</code> from left neighbor)</li></ul></div>
+  <div class="box hi"><h3>Worked Example</h3><pre class="code">  1100₂   (12)
+- 0101₂   ( 5)
+-------
+  0111₂   ( 7)</pre></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c2"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c3"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c4"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c5"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c6"></section>
+
+<!-- ==================== 2. BINARY MULTIPLICATION & DIVISION ==================== -->
+<section class="slide" data-lesson="2" data-title="Binary Multiplication &amp; Division">
+  <span class="eyebrow">2.2 · Binary Multiplication &amp; Division</span>
+  <h2>Multiplying and Dividing Binary Numbers</h2>
+  <div class="grid2">
+  <div class="box hi"><h3>Binary Multiplication</h3><p>Same shift-and-add steps as decimal using: <code>0×0=0, 0×1=0, 1×0=0, 1×1=1</code>.</p><pre class="code">   101₂ (5) × 11₂ (3)
+   101
+ +1010
+ -----
+  1111₂ (15)</pre></div>
+  <div class="box"><h3>Binary Division</h3><p>Standard long division comparing divisor against bits from left to right. <code>1100₂ ÷ 10₂ = 110₂</code> (12 ÷ 2 = 6). Dividing by zero is undefined.</p></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="2" data-q="c7"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c8"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c9"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c10"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c11"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c12"></section>
+
+<!-- ==================== 3. REVIEW & QUIZ ==================== -->
+<section class="slide" data-lesson="3" data-title="Textbook Q&amp;A Summary">
+  <span class="eyebrow">CDC Curriculum Review · Grade 9</span>
+  <h2>Key Questions &amp; Exam Revision</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Core Concepts</h3>
+      <p><b>Q: What is 101₂ + 111₂?</b><br>1100₂ (5 + 7 = 12).</p>
+      <p><b>Q: In binary subtraction, borrowing 1 from the column immediately to the left adds how much?</b><br>2 in decimal (represented as 10₂ in binary).</p>
+    </div>
+    <div class="box">
+      <h3>Key Takeaways</h3>
+      <p><b>Q: What happens when you shift a binary number one place to the left and insert a trailing 0?</b><br>Its value doubles (multiplies by 2), e.g., 101₂ (5) becomes 1010₂ (10).</p>
+      <p><b>Q: Calculate 1010₂ × 10₂.</b><br>10100₂ (10 × 2 = 20).</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="3" data-q="q1"></section>
+<section class="slide mcq" data-lesson="3" data-q="q2"></section>
+<section class="slide mcq" data-lesson="3" data-q="q3"></section>
+<section class="slide mcq" data-lesson="3" data-q="q4"></section>
+<section class="slide mcq" data-lesson="3" data-q="q5"></section>
+<section class="slide mcq" data-lesson="3" data-q="q6"></section>
+<section class="slide mcq" data-lesson="3" data-q="q7"></section>
+<section class="slide mcq" data-lesson="3" data-q="q8"></section>
+
+<section class="slide" data-lesson="3" data-title="Lesson 2.2 Complete">
+  <span class="eyebrow" style="color:var(--ok)">Lesson 2.2 Complete · CDC Grade 9</span>
+  <h1>Well Done!</h1>
+  <p class="lead">You have completed <b>Lesson 2.2: Binary Calculation</b> including all 20 checkpoint &amp; review MCQs.</p>
+  <div class="grid2">
+    <div class="box hi" style="border-color:var(--ok)">
+      <h3 style="color:var(--ok)">Your Quiz Score</h3>
+      <p><b id="finalScore">0 / 20</b></p>
+      <p>Use <kbd>←</kbd> or <b>Contents (T)</b> to revisit any MCQ or concept slide.</p>
+    </div>
+    <div class="box hi" style="border-color:var(--blue)">
+      <h3 style="color:var(--blue)">Up Next</h3>
+      <p>Continue to Lesson 2.3: Number Conversion to master conversions between Decimal, Binary, Octal, and Hex.</p>
+    </div>
+  </div>
+  <div style="margin-top:.6em">
+    <a class="ghost" href="index.html" style="font-size:1.05em;padding:.6em 1.2em;font-weight:700">← Return to Unit 2 Hub</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="nav wrap">
+    <div class="keys">
+      <span><kbd>←</kbd> <kbd>→</kbd> Navigate slides</span>
+      <span><kbd>1</kbd>–<kbd>4</kbd> / <kbd>A</kbd>–<kbd>D</kbd> Answer MCQ</span>
+      <span><kbd>T</kbd> Table of contents</span>
+      <span><kbd>F</kbd> Fullscreen</span>
+    </div>
+    <div style="display:flex;gap:.5em">
+      <button class="ghost" id="prevBtn" type="button">Previous</button>
+      <button class="ghost" id="nextBtn" type="button" style="border-color:var(--accent,var(--blue));font-weight:700">Next</button>
+    </div>
+  </div>
+</footer>
+
+<div class="toc" id="toc" hidden>
+  <div class="toc-panel" id="tocPanel"></div>
+</div>
+
+<script>
+window.LESSONS = {"0":"Overview & Objectives","1":"2.2 Binary Addition & Subtraction","2":"2.2 Binary Multiplication & Division","3":"Review Exercises & Quiz"};
+window.MCQ = {
+  "c1": {
+    "q": "According to Binary Addition rules, what is `1 + 1` in binary?",
+    "o": [
+      "2",
+      "11",
+      "01",
+      "10 (sum 0 with carry 1 to the next column)"
+    ],
+    "a": 3,
+    "e": "Exercise Q18: In binary, 1 + 1 equals 2 decimal, which is written `10` (0, carry 1)."
+  },
+  "c2": {
+    "q": "What are the four basic rules of single-bit Binary Addition?",
+    "o": [
+      "0+0=0, 0+1=1, 1+0=1, 1+1=10 (sum 0, carry 1)",
+      "0+0=0, 0+1=1, 1+0=1, 1+1=11",
+      "0+0=1, 0+1=0, 1+0=0, 1+1=2",
+      "1+1=1 with carry 0"
+    ],
+    "a": 0,
+    "e": "Whenever column sum reaches 2 (binary 10), write 0 and carry 1 left."
+  },
+  "c3": {
+    "q": "What is the binary result of `1 + 1 + 1` (e.g., adding two 1 bits plus a carry-in of 1)?",
+    "o": [
+      "3",
+      "11 (sum 1 with carry 1)",
+      "100",
+      "10"
+    ],
+    "a": 1,
+    "e": "Three 1s sum to decimal 3, written `11` in binary (sum 1, carry 1)."
+  },
+  "c4": {
+    "q": "Compute the binary addition: `(101)_2 + (11)_2`",
+    "o": [
+      "(1010)_2",
+      "(111)_2",
+      "(1000)_2",
+      "(110)_2"
+    ],
+    "a": 2,
+    "e": "5 + 3 = 8 in decimal = `(1000)_2` (step-by-step: 1+1=10, 0+1+1=10, 1+1=10 -> 1000)."
+  },
+  "c5": {
+    "q": "Compute the binary addition: `(1011)_2 + (101)_2`",
+    "o": [
+      "(1100)_2",
+      "(10000)_2",
+      "(10100)_2",
+      "(1111)_2"
+    ],
+    "a": 1,
+    "e": "11 + 5 = 16 decimal = `(10000)_2`."
+  },
+  "c6": {
+    "q": "What happens during Binary Subtraction when calculating `0 - 1`?",
+    "o": [
+      "Result is 0 with zero borrow",
+      "You borrow 1 from the next higher bit column, turning the current `0` into `10` (decimal 2), so `10 - 1 = 1`",
+      "Binary subtraction cannot handle 0 - 1",
+      "Result is simply -1 written inside the same bit"
+    ],
+    "a": 1,
+    "e": "Borrowing 1 from the 2^k column brings value 2 (written 10_2) into the current column, giving 2 - 1 = 1."
+  },
+  "c7": {
+    "q": "Evaluate the binary subtraction: `(1101)_2 - (101)_2`",
+    "o": [
+      "(0100)_2",
+      "(1010)_2",
+      "(0111)_2",
+      "(1000)_2"
+    ],
+    "a": 3,
+    "e": "13 - 5 = 8 = `(1000)_2` (units: 1-1=0; twos: 0-0=0; fours: 1-1=0; eights: 1-0=1)."
+  },
+  "c8": {
+    "q": "Evaluate the binary subtraction: `(1000)_2 - (1)_2`",
+    "o": [
+      "(1001)_2",
+      "(0101)_2",
+      "(111)_2",
+      "(0110)_2"
+    ],
+    "a": 2,
+    "e": "8 - 1 = 7 = `(111)_2` via cascading borrow across zeros."
+  },
+  "c9": {
+    "q": "What are the four single-bit rules for Binary Multiplication?",
+    "o": [
+      "0x0=1, 0x1=1, 1x0=1, 1x1=0",
+      "0x0=0, 0x1=0, 1x0=0, 1x1=1",
+      "0x1=1",
+      "1x1=10"
+    ],
+    "a": 1,
+    "e": "Binary multiplication mirrors decimal multiplication for digits 0 and 1, followed by binary addition of shifted partial products."
+  },
+  "c10": {
+    "q": "Compute the binary multiplication: `(101)_2 x (11)_2`",
+    "o": [
+      "(1001)_2",
+      "(1011)_2",
+      "(1111)_2",
+      "(1101)_2"
+    ],
+    "a": 2,
+    "e": "Decimal check: 5 x 3 = 15 = `(1111)_2` (101 + 1010 = 1111)."
+  },
+  "c11": {
+    "q": "Compute `(110)_2 x (10)_2` in binary.",
+    "o": [
+      "(1100)_2",
+      "(1000)_2",
+      "(110)_2",
+      "(1010)_2"
+    ],
+    "a": 0,
+    "e": "Multiplying any binary number by `(10)_2` (decimal 2) shifts every bit left by one position with a trailing 0 (6 x 2 = 12 = 1100)."
+  },
+  "c12": {
+    "q": "Compute the binary division: `(1100)_2 / (11)_2`",
+    "o": [
+      "(101)_2",
+      "(10)_2",
+      "(11)_2",
+      "(100)_2"
+    ],
+    "a": 3,
+    "e": "12 / 3 = 4 = `(100)_2`."
+  },
+  "q1": {
+    "q": "Compute the quotient when dividing `(1010)_2` by `(10)_2`",
+    "o": [
+      "(101)_2",
+      "(110)_2",
+      "(11)_2",
+      "(100)_2"
+    ],
+    "a": 0,
+    "e": "10 / 2 = 5 = `(101)_2` (dividing by 2 removes one trailing 0)."
+  },
+  "q2": {
+    "q": "What is the result of `(111)_2 + (1)_2`?",
+    "o": [
+      "(1111)_2",
+      "(1000)_2",
+      "(112)_2",
+      "(1001)_2"
+    ],
+    "a": 1,
+    "e": "7 + 1 = 8 = `(1000)_2`."
+  },
+  "q3": {
+    "q": "Evaluate `(1010)_2 - (110)_2`",
+    "o": [
+      "(101)_2",
+      "(100)_2",
+      "(110)_2",
+      "(11)_2"
+    ],
+    "a": 1,
+    "e": "10 - 6 = 4 = `(100)_2`."
+  },
+  "q4": {
+    "q": "When performing `(1101)_2 / (100)_2`, what are the quotient and remainder in binary?",
+    "o": [
+      "Quotient `(100)_2`, Remainder `(0)_2`",
+      "Quotient `(11)_2`, Remainder `(0)_2`",
+      "Quotient `(11)_2`, Remainder `(1)_2`",
+      "Quotient `(10)_2`, Remainder `(11)_2`"
+    ],
+    "a": 2,
+    "e": "13 divided by 4 gives quotient 3 (`11_2`) and remainder 1 (`1_2`)."
+  },
+  "q5": {
+    "q": "Compute `(1101)_2 + (1011)_2`",
+    "o": [
+      "(10110)_2",
+      "(10000)_2",
+      "(11100)_2",
+      "(11000)_2"
+    ],
+    "a": 3,
+    "e": "13 + 11 = 24 decimal = 16 + 8 = `(11000)_2`."
+  },
+  "q6": {
+    "q": "Which arithmetic rule differs most from decimal subtraction when doing binary subtraction?",
+    "o": [
+      "1 - 0 equals 0 in binary",
+      "0 - 0 equals 1 in binary",
+      "You cannot subtract smaller binary numbers from larger ones",
+      "A borrowed `1` from the next left column contributes `2` (`10_2`) instead of `10` decimal"
+    ],
+    "a": 3,
+    "e": "In Base-2, each column left is worth 2x more, so borrowing yields decimal value 2."
+  },
+  "q7": {
+    "q": "Compute `(111)_2 x (10)_2`",
+    "o": [
+      "(1111)_2",
+      "(1000)_2",
+      "(1101)_2",
+      "(1110)_2"
+    ],
+    "a": 3,
+    "e": "7 x 2 = 14 = `(1110)_2`."
+  },
+  "q8": {
+    "q": "What does `(1111)_2 - (1010)_2` equal?",
+    "o": [
+      "(100)_2",
+      "(101)_2",
+      "(110)_2",
+      "(11)_2"
+    ],
+    "a": 1,
+    "e": "15 - 10 = 5 = `(101)_2`."
+  }
+};
+</script>
+<script src="../assets/lesson.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="../../../js/firebase-config.js"></script>
+<script src="../../../js/comments.js?v=20261130_05"></script>
+</body>
+</html>

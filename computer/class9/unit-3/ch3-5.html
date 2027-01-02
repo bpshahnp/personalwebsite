@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lesson 3.5: Concept of Arduino &amp; UNO · Grade 9 Computer Science</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-lesson="0">
+<header>
+  <div class="top wrap">
+    <a class="ghost" href="index.html">← Unit 3 Hub</a>
+    <span class="brand">Unit 3 · Lesson 3.5 · Grade 9</span>
+    <nav class="sel" aria-label="Lessons">
+      <button class="on" type="button" data-l="0">Overview</button>
+      <button type="button" data-l="1">3.5.1 Arduino UNO Pins</button>
+      <button type="button" data-l="2">Review Quiz</button>
+    </nav>
+    <div class="tools">
+      <span class="score-pill" id="scorePill">MCQs: 0 / 20</span>
+      <span class="count" id="count">1 / --</span>
+      <button class="ghost" id="tocBtn" type="button" aria-haspopup="dialog">Contents</button>
+      <button class="ghost" id="fsBtn" type="button">Full screen</button>
+    </div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<main class="wrap" id="main">
+
+<!-- ==================== 0. OVERVIEW ==================== -->
+<section class="slide active" data-lesson="0" data-title="Overview">
+  <span class="eyebrow">Lesson 3.5 · CDC Grade 9 Computer Science</span>
+  <h1>Concept of Arduino &amp; UNO</h1>
+  <p class="lead">Open-source Arduino ecosystem, Arduino UNO ATmega328P board, digital/analog pins, PWM, and setup()/loop() sketches.</p>
+  <div class="lessons">
+    <button class="card a" type="button" data-go="L1">
+      <span class="eyebrow" style="color:var(--blue)">Part 1 · Board</span>
+      <h3 style="color:var(--blue)">Arduino UNO Hardware Overview</h3>
+      <p style="color:var(--fg);font-size:.92em">ATmega328P microcontroller, 14 digital pins, 6 analog inputs, PWM (~), USB power, and GND.</p>
+    </button>
+    <button class="card b" type="button" data-go="L2">
+      <span class="eyebrow" style="color:var(--violet)">Part 2 · Assessment</span>
+      <h3 style="color:var(--violet)">Review &amp; Practice Quiz</h3>
+      <p style="color:var(--fg);font-size:.92em">20 interactive textbook MCQs (checkpoints + final review) &amp; model Q&amp;A.</p>
+    </button>
+  </div>
+</section>
+
+<!-- ==================== 1. ARDUINO UNO HARDWARE OVERVIEW ==================== -->
+<section class="slide" data-lesson="1" data-title="What is Arduino UNO?">
+  <span class="eyebrow">3.5 · Arduino UNO Hardware Overview</span>
+  <h2>Open-Source Microcontroller Board</h2>
+  <p class="def"><small>Textbook Definition</small><b>Arduino</b> is an open-source electronics platform combining easy-to-use hardware and IDE software. The <b>Arduino UNO</b> uses the <b>ATmega328P</b> microcontroller to read sensors and drive LEDs, relays, and motors.</p>
+<div class="grid3">
+  <div class="box hi"><h3>Digital Pins (0–13)</h3><p>14 digital I/O pins reading or writing HIGH (5V) / LOW (0V). Pins marked <code>~</code> support <b>PWM</b> (3, 5, 6, 9, 10, 11).</p></div>
+  <div class="box"><h3>Analog Input (A0–A5)</h3><p>6 analog pins with a 10-bit ADC converting variable voltage (0–5V) into values from <b>0 to 1023</b>.</p></div>
+  <div class="box"><h3>Power &amp; USB</h3><p>USB Type-B uploads code and supplies 5V; Barrel Jack accepts 7–12V DC; built-in LED sits on Pin 13.</p></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c1"></section>
+
+<section class="slide" data-lesson="1" data-title="Arduino Sketch &amp; Functions">
+  <span class="eyebrow">3.5 · Arduino UNO Hardware Overview</span>
+  <h2>Structure of an Arduino Sketch</h2>
+  <div class="grid2">
+  <div class="box hi"><h3>setup() &amp; loop()</h3><pre class="code">void setup() {
+  pinMode(13, OUTPUT); // Runs ONCE
+}
+void loop() {
+  digitalWrite(13, HIGH);
+  delay(1000);         // 1000 ms = 1s
+  digitalWrite(13, LOW);
+  delay(1000);
+}</pre></div>
+  <div class="box"><h3>Key Functions</h3><ul><li><code>pinMode(pin, INPUT/OUTPUT)</code> sets pin mode.</li><li><code>digitalWrite(pin, HIGH/LOW)</code> turns pins ON/OFF.</li><li><code>analogRead(A0)</code> reads 0–1023 sensor values.</li><li><code>analogWrite(9, 128)</code> outputs 0–255 PWM wave.</li></ul></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c2"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c3"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c4"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c5"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c6"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c7"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c8"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c9"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c10"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c11"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c12"></section>
+
+<!-- ==================== 2. REVIEW & QUIZ ==================== -->
+<section class="slide" data-lesson="2" data-title="Textbook Q&amp;A Summary">
+  <span class="eyebrow">CDC Curriculum Review · Grade 9</span>
+  <h2>Key Questions &amp; Exam Revision</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Core Concepts</h3>
+      <p><b>Q: What microcontroller chip powers the standard Arduino UNO?</b><br>The 8-bit ATmega328P microcontroller.</p>
+      <p><b>Q: What range of values does analogRead(A0) return on an Arduino UNO?</b><br>0 to 1023 (because of its 10-bit Analog-to-Digital Converter).</p>
+    </div>
+    <div class="box">
+      <h3>Key Takeaways</h3>
+      <p><b>Q: Contrast void setup() and void loop().</b><br>setup() runs exactly once when the board powers up or resets; loop() repeats endlessly afterward.</p>
+      <p><b>Q: Which file extension do modern Arduino IDE sketches use?</b><br>.ino.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="2" data-q="q1"></section>
+<section class="slide mcq" data-lesson="2" data-q="q2"></section>
+<section class="slide mcq" data-lesson="2" data-q="q3"></section>
+<section class="slide mcq" data-lesson="2" data-q="q4"></section>
+<section class="slide mcq" data-lesson="2" data-q="q5"></section>
+<section class="slide mcq" data-lesson="2" data-q="q6"></section>
+<section class="slide mcq" data-lesson="2" data-q="q7"></section>
+<section class="slide mcq" data-lesson="2" data-q="q8"></section>
+
+<section class="slide" data-lesson="2" data-title="Lesson 3.5 Complete">
+  <span class="eyebrow" style="color:var(--ok)">Lesson 3.5 Complete · CDC Grade 9</span>
+  <h1>Well Done!</h1>
+  <p class="lead">You have completed <b>Lesson 3.5: Concept of Arduino &amp; UNO</b> including all 20 checkpoint &amp; review MCQs.</p>
+  <div class="grid2">
+    <div class="box hi" style="border-color:var(--ok)">
+      <h3 style="color:var(--ok)">Your Quiz Score</h3>
+      <p><b id="finalScore">0 / 20</b></p>
+      <p>Use <kbd>←</kbd> or <b>Contents (T)</b> to revisit any MCQ or concept slide.</p>
+    </div>
+    <div class="box hi" style="border-color:var(--blue)">
+      <h3 style="color:var(--blue)">Up Next</h3>
+      <p>Unit 3 complete! Open Unit 4: Web Technology from the Grade 9 Units Dashboard.</p>
+    </div>
+  </div>
+  <div style="margin-top:.6em">
+    <a class="ghost" href="index.html" style="font-size:1.05em;padding:.6em 1.2em;font-weight:700">← Return to Unit 3 Hub</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="nav wrap">
+    <div class="keys">
+      <span><kbd>←</kbd> <kbd>→</kbd> Navigate slides</span>
+      <span><kbd>1</kbd>–<kbd>4</kbd> / <kbd>A</kbd>–<kbd>D</kbd> Answer MCQ</span>
+      <span><kbd>T</kbd> Table of contents</span>
+      <span><kbd>F</kbd> Fullscreen</span>
+    </div>
+    <div style="display:flex;gap:.5em">
+      <button class="ghost" id="prevBtn" type="button">Previous</button>
+      <button class="ghost" id="nextBtn" type="button" style="border-color:var(--accent,var(--blue));font-weight:700">Next</button>
+    </div>
+  </div>
+</footer>
+
+<div class="toc" id="toc" hidden>
+  <div class="toc-panel" id="tocPanel"></div>
+</div>
+
+<script>
+window.LESSONS = {"0":"Overview & Objectives","1":"3.5 Arduino UNO Hardware Overview","2":"Review Exercises & Quiz"};
+window.MCQ = {
+  "c1": {
+    "q": "What is 'Arduino'?",
+    "o": [
+      "An open-source electronics platform combining easy-to-use microcontroller circuit boards and software IDE for building interactive hardware projects",
+      "A closed proprietary cinema animation package",
+      "A relational MySQL server tool",
+      "A word processing file format"
+    ],
+    "a": 0,
+    "e": "Section 3.5 defines Arduino as an open-source hardware/software prototyping ecosystem."
+  },
+  "c2": {
+    "q": "Why is Arduino's open-source nature an important advantage for students, makers, and engineers (Exercise Q24)?",
+    "o": [
+      "Because it requires paid annual per-pin subscriptions",
+      "Because it costs ten times more than proprietary labs",
+      "Because nobody can view example libraries",
+      "Hardware schematics and software tools are freely open for customization, learning, sharing, and affordable compatible boards"
+    ],
+    "a": 3,
+    "e": "Exercise Q24: Open-source accessibility fosters huge community libraries, shields, and low cost."
+  },
+  "c3": {
+    "q": "What is the software application used to write, compile, and upload code to an Arduino board called?",
+    "o": [
+      "XAMPP Control Panel",
+      "Adobe Premiere Pro",
+      "IDLE Shell only",
+      "Arduino IDE (Integrated Development Environment)"
+    ],
+    "a": 3,
+    "e": "Exercise Q22: Sketches are written, compiled, and flashed to the board via USB using Arduino IDE."
+  },
+  "c4": {
+    "q": "Which programming language is Arduino's sketch syntax primarily based on?",
+    "o": [
+      "A simplified version of C++ (and C)",
+      "HTML and CSS",
+      "Logo Turtle only",
+      "SQL DDL"
+    ],
+    "a": 0,
+    "e": "p.108 states Arduino software uses a simplified C/C++ language with helpful hardware libraries."
+  },
+  "c5": {
+    "q": "Which feature makes Arduino particularly popular and accessible for beginners (Exercise Q21)?",
+    "o": [
+      "Total lack of online tutorials",
+      "Extreme difficulty requiring PhD assembly skills",
+      "High licensing fees",
+      "Low cost, ease of use, USB upload simplicity, and rich community support"
+    ],
+    "a": 3,
+    "e": "Exercise Q21 emphasizes Arduino's ease of use and affordability compared to raw industrial controllers."
+  },
+  "c6": {
+    "q": "Which two standard functions MUST appear in almost every Arduino sketch?",
+    "o": [
+      "`setup()` (runs once on boot/reset) and `loop()` (runs continuously forever)",
+      "`main()` and `exit()` only",
+      "`head()` and `body()`",
+      "`SELECT` and `FROM`"
+    ],
+    "a": 0,
+    "e": "`setup()` configures pins (`pinMode`), while `loop()` continuously reads sensors and updates actuators."
+  },
+  "c7": {
+    "q": "What are the pins along the edges of an Arduino UNO board used for?",
+    "o": [
+      "Inserting floppy discs",
+      "Cooling the desk surface",
+      "Storing 1 TB audio recordings",
+      "Connecting external electronic components—inputs (sensors, buttons) and outputs (LEDs, motors, buzzers, displays)"
+    ],
+    "a": 3,
+    "e": "Digital I/O pins (0–13) and Analog Input pins (A0–A5) interface directly with circuits."
+  },
+  "c8": {
+    "q": "How is an Arduino UNO board typically powered during classroom coding vs standalone projects?",
+    "o": [
+      "It runs with zero electricity",
+      "By plugging RJ45 CAT6 Ethernet without power",
+      "Via USB cable from a PC during coding, or via a battery/DC power barrel jack when running independently",
+      "Strictly by solar flares only"
+    ],
+    "a": 2,
+    "e": "Hardware section (p.108) lists USB connector and dedicated power jack."
+  },
+  "c9": {
+    "q": "What are two of the most common real-world application areas for Arduino highlighted in the textbook (Exercise Q23)?",
+    "o": [
+      "Newspaper print typesetting and word processing",
+      "Playing Hollywood 4K movies",
+      "Hosting public banking web portals",
+      "Robotics (autonomous cars/arms) and Internet of Things (smart home/weather stations)"
+    ],
+    "a": 3,
+    "e": "Robotics and IoT automation are centerpiece Arduino applications."
+  },
+  "c10": {
+    "q": "Why are Arduino 'Libraries' helpful when connecting complex devices like ultrasonic sensors, LCD screens, or servo motors?",
+    "o": [
+      "They replace physical resistors with software",
+      "They provide pre-written, tested C++ helper code so beginners don't have to write low-level timing protocols from scratch",
+      "They delete unused sensors automatically",
+      "They physically mail free wires to students"
+    ],
+    "a": 1,
+    "e": "Software section (p.108) notes built-in and community libraries simplify sensor/motor control."
+  },
+  "c11": {
+    "q": "Which Arduino pin group reads continuously varying sensor voltages (such as temperature probes, light sensors/LDRs, or soil moisture meters)?",
+    "o": [
+      "5V constant rails",
+      "Analog Input pins (`A0` to `A5` on UNO)",
+      "GND pins only",
+      "Reset pins"
+    ],
+    "a": 1,
+    "e": "Analog pins measure variable voltage levels via an internal ADC (0–1023), whereas digital pins read HIGH/LOW."
+  },
+  "c12": {
+    "q": "In Arduino, which type of pin signal sets an LED simply ON (`HIGH` / 5V) or OFF (`LOW` / 0V)?",
+    "o": [
+      "Optical mouse scroll",
+      "SQL DML",
+      "Digital output (`digitalWrite`)",
+      "Analog microphone"
+    ],
+    "a": 2,
+    "e": "Digital pins switch cleanly between two states: HIGH (on) and LOW (off)."
+  },
+  "q1": {
+    "q": "Which textbook Practical Exercise (#4 & #6 p.113) shows how Arduino UNO builds a smart system?",
+    "o": [
+      "Drawing a portrait in MS Paint",
+      "Smart home lighting/temperature control OR weather station collecting temperature, humidity, and pressure data",
+      "Editing audio clips in AudioMass",
+      "Sorting student GPA in SQL"
+    ],
+    "a": 1,
+    "e": "Sensors feed live environmental metrics to Arduino to trigger fans, lights, alarms, or data logs."
+  },
+  "q2": {
+    "q": "What is the difference between a Sensor and an Actuator connected to Arduino?",
+    "o": [
+      "Sensors provide electrical power batteries",
+      "Both only display HTML tags",
+      "Actuators read temperature; Sensors spin wheels",
+      "Sensors read physical conditions (light, temperature, motion) INTO Arduino; Actuators act ON the world (motors, LEDs, relays) from Arduino signals"
+    ],
+    "a": 3,
+    "e": "Sensors act as Arduino's 'input organs'; actuators serve as its physical 'hands/voice/lights'."
+  },
+  "q3": {
+    "q": "On an Arduino UNO, which popular 8-bit microcontroller chip sits in the central socket/chip?",
+    "o": [
+      "Apple M3",
+      "ATmega328P",
+      "Intel Core i9",
+      "AMD Ryzen"
+    ],
+    "a": 1,
+    "e": "Arduino UNO uses the Microchip AVR ATmega328P microcontroller."
+  },
+  "q4": {
+    "q": "What does the 'Breadboard' commonly paired alongside Arduino kits allow students to do?",
+    "o": [
+      "Clean dust off laptop screens",
+      "Bake breakfast bread while coding",
+      "Store `.csv` database tables",
+      "Build and test electronic circuits with LEDs, resistors, and sensors cleanly WITHOUT permanent soldering"
+    ],
+    "a": 3,
+    "e": "Solderless breadboards make prototyping safe, reversible, and fast."
+  },
+  "q5": {
+    "q": "How do the Micro:bit and Arduino differ in typical classroom projects?",
+    "o": [
+      "Micro:bit runs Linux while Arduino runs Windows 11",
+      "Arduino has a built-in 5x5 LED screen while Micro:bit has zero pins",
+      "Micro:bit packs built-in LED matrix, buttons, and sensors ready out-of-the-box for beginners; Arduino provides flexible raw I/O pins ideal for custom wiring, robotics, and IoT",
+      "Neither can run programmable instructions"
+    ],
+    "a": 2,
+    "e": "Micro:bit shines with all-in-one onboard features + block coding; Arduino scales smoothly into custom electronics and robotics."
+  },
+  "q6": {
+    "q": "What does uploading (flashing) a sketch in Arduino IDE actually do?",
+    "o": [
+      "Posts your code onto social media",
+      "Prints the code out on an inkjet printer",
+      "Compiles your C++ text code into binary machine instructions and transfers them into the microcontroller's flash memory over USB",
+      "Installs Microsoft Office onto the Arduino"
+    ],
+    "a": 2,
+    "e": "Once flashed, the Arduino runs your compiled program autonomously whenever powered."
+  },
+  "q7": {
+    "q": "Which Arduino pin label provides the 0-volt reference path (`GND`) required to complete every electronic circuit?",
+    "o": [
+      "TX",
+      "VIN",
+      "AREF",
+      "GND (Ground)"
+    ],
+    "a": 3,
+    "e": "Every external sensor or LED circuit must connect back to Ground (`GND`) to form a closed electrical loop."
+  },
+  "q8": {
+    "q": "What file extension is used when saving an Arduino sketch inside the Arduino IDE?",
+    "o": [
+      ".css",
+      ".py",
+      ".ino",
+      ".sb3"
+    ],
+    "a": 2,
+    "e": "Arduino sketches save with the `.ino` extension inside a matching folder name."
+  }
+};
+</script>
+<script src="../assets/lesson.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="../../../js/firebase-config.js"></script>
+<script src="../../../js/comments.js?v=20261130_05"></script>
+</body>
+</html>

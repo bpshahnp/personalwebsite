@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lesson 5.3: Web Protocols: HTTP &amp; HTTPS · Grade 9 Computer Science</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-lesson="0">
+<header>
+  <div class="top wrap">
+    <a class="ghost" href="index.html">← Unit 5 Hub</a>
+    <span class="brand">Unit 5 · Lesson 5.3 · Grade 9</span>
+    <nav class="sel" aria-label="Lessons">
+      <button class="on" type="button" data-l="0">Overview</button>
+      <button type="button" data-l="1">5.3.1 HTTP vs HTTPS</button>
+      <button type="button" data-l="2">Review Quiz</button>
+    </nav>
+    <div class="tools">
+      <span class="score-pill" id="scorePill">MCQs: 0 / 20</span>
+      <span class="count" id="count">1 / --</span>
+      <button class="ghost" id="tocBtn" type="button" aria-haspopup="dialog">Contents</button>
+      <button class="ghost" id="fsBtn" type="button">Full screen</button>
+    </div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<main class="wrap" id="main">
+
+<!-- ==================== 0. OVERVIEW ==================== -->
+<section class="slide active" data-lesson="0" data-title="Overview">
+  <span class="eyebrow">Lesson 5.3 · CDC Grade 9 Computer Science</span>
+  <h1>Web Protocols: HTTP &amp; HTTPS</h1>
+  <p class="lead">Network protocols, HTTP request/response, status codes (200/404), TCP ports 80 vs 443, and TLS/SSL encryption.</p>
+  <div class="lessons">
+    <button class="card a" type="button" data-go="L1">
+      <span class="eyebrow" style="color:var(--blue)">Part 1 · Protocols</span>
+      <h3 style="color:var(--blue)">HTTP, HTTPS &amp; SSL/TLS Security</h3>
+      <p style="color:var(--fg);font-size:.92em">How browsers talk to web servers and why HTTPS padlock encryption protects logins &amp; payments.</p>
+    </button>
+    <button class="card b" type="button" data-go="L2">
+      <span class="eyebrow" style="color:var(--violet)">Part 2 · Assessment</span>
+      <h3 style="color:var(--violet)">Review &amp; Practice Quiz</h3>
+      <p style="color:var(--fg);font-size:.92em">20 interactive textbook MCQs (checkpoints + final review) &amp; model Q&amp;A.</p>
+    </button>
+  </div>
+</section>
+
+<!-- ==================== 1. HTTP, HTTPS & SSL/TLS SECURITY ==================== -->
+<section class="slide" data-lesson="1" data-title="HTTP vs. HTTPS">
+  <span class="eyebrow">5.3 · HTTP, HTTPS &amp; SSL/TLS Security</span>
+  <h2>HyperText Transfer Protocol vs. Secure HTTP</h2>
+  <div class="scroll"><table>
+  <thead><tr><th>Feature</th><th>HTTP</th><th>HTTPS</th></tr></thead>
+  <tbody>
+    <tr><td><b>Full Name</b></td><td>HyperText Transfer Protocol</td><td>HyperText Transfer Protocol Secure</td></tr>
+    <tr><td><b>Default Port</b></td><td>Port <b>80</b></td><td>Port <b>443</b></td></tr>
+    <tr class="hirow"><td><b>Security</b></td><td>Unencrypted plaintext — vulnerable to eavesdropping</td><td>Encrypted with <b>SSL / TLS</b> certificates + Padlock icon</td></tr>
+    <tr><td><b>Required For</b></td><td>Non-sensitive local tests</td><td>Logins, e-Banking, Forms, E-Commerce, Modern Web</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c1"></section>
+
+<section class="slide" data-lesson="1" data-title="Requests &amp; Status Codes">
+  <span class="eyebrow">5.3 · HTTP, HTTPS &amp; SSL/TLS Security</span>
+  <h2>HTTP Methods &amp; Common Status Codes</h2>
+  <div class="grid2">
+  <div class="box"><h3>Common Methods</h3><ul><li><b>GET:</b> Requests a webpage or image from server.</li><li><b>POST:</b> Submits form data (login/upload) to server.</li></ul></div>
+  <div class="box hi"><h3>Status Codes</h3><ul><li><b>200 OK:</b> Page loaded successfully.</li><li><b>404 Not Found:</b> Requested page does not exist.</li><li><b>500:</b> Internal server error.</li></ul></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c2"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c3"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c4"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c5"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c6"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c7"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c8"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c9"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c10"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c11"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c12"></section>
+
+<!-- ==================== 2. REVIEW & QUIZ ==================== -->
+<section class="slide" data-lesson="2" data-title="Textbook Q&amp;A Summary">
+  <span class="eyebrow">CDC Curriculum Review · Grade 9</span>
+  <h2>Key Questions &amp; Exam Revision</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Core Concepts</h3>
+      <p><b>Q: What does the 'S' in HTTPS stand for and what technology powers it?</b><br>Secure — powered by TLS/SSL digital certificates encrypting traffic between browser and server.</p>
+      <p><b>Q: Which standard ports do HTTP and HTTPS use?</b><br>HTTP uses Port 80; HTTPS uses Port 443.</p>
+    </div>
+    <div class="box">
+      <h3>Key Takeaways</h3>
+      <p><b>Q: What does HTTP status code 404 mean?</b><br>Not Found — the server could not find the requested URL.</p>
+      <p><b>Q: Why is submitting a password over plain HTTP dangerous on public Wi-Fi?</b><br>Data travels unencrypted and attackers sniffing the Wi-Fi network can read passwords directly.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="2" data-q="q1"></section>
+<section class="slide mcq" data-lesson="2" data-q="q2"></section>
+<section class="slide mcq" data-lesson="2" data-q="q3"></section>
+<section class="slide mcq" data-lesson="2" data-q="q4"></section>
+<section class="slide mcq" data-lesson="2" data-q="q5"></section>
+<section class="slide mcq" data-lesson="2" data-q="q6"></section>
+<section class="slide mcq" data-lesson="2" data-q="q7"></section>
+<section class="slide mcq" data-lesson="2" data-q="q8"></section>
+
+<section class="slide" data-lesson="2" data-title="Lesson 5.3 Complete">
+  <span class="eyebrow" style="color:var(--ok)">Lesson 5.3 Complete · CDC Grade 9</span>
+  <h1>Well Done!</h1>
+  <p class="lead">You have completed <b>Lesson 5.3: Web Protocols: HTTP &amp; HTTPS</b> including all 20 checkpoint &amp; review MCQs.</p>
+  <div class="grid2">
+    <div class="box hi" style="border-color:var(--ok)">
+      <h3 style="color:var(--ok)">Your Quiz Score</h3>
+      <p><b id="finalScore">0 / 20</b></p>
+      <p>Use <kbd>←</kbd> or <b>Contents (T)</b> to revisit any MCQ or concept slide.</p>
+    </div>
+    <div class="box hi" style="border-color:var(--blue)">
+      <h3 style="color:var(--blue)">Up Next</h3>
+      <p>Continue to Lesson 5.4: Email and Its Uses.</p>
+    </div>
+  </div>
+  <div style="margin-top:.6em">
+    <a class="ghost" href="index.html" style="font-size:1.05em;padding:.6em 1.2em;font-weight:700">← Return to Unit 5 Hub</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="nav wrap">
+    <div class="keys">
+      <span><kbd>←</kbd> <kbd>→</kbd> Navigate slides</span>
+      <span><kbd>1</kbd>–<kbd>4</kbd> / <kbd>A</kbd>–<kbd>D</kbd> Answer MCQ</span>
+      <span><kbd>T</kbd> Table of contents</span>
+      <span><kbd>F</kbd> Fullscreen</span>
+    </div>
+    <div style="display:flex;gap:.5em">
+      <button class="ghost" id="prevBtn" type="button">Previous</button>
+      <button class="ghost" id="nextBtn" type="button" style="border-color:var(--accent,var(--blue));font-weight:700">Next</button>
+    </div>
+  </div>
+</footer>
+
+<div class="toc" id="toc" hidden>
+  <div class="toc-panel" id="tocPanel"></div>
+</div>
+
+<script>
+window.LESSONS = {"0":"Overview & Objectives","1":"5.3 HTTP, HTTPS & SSL/TLS Security","2":"Review Exercises & Quiz"};
+window.MCQ = {
+  "c1": {
+    "q": "What is a 'Protocol' in computer networking (Exercise Q12)?",
+    "o": [
+      "An animated movie frame",
+      "A standardized set of rules and formats governing how devices communicate, format, and exchange data reliably over a network",
+      "A physical USB connector",
+      "A type of CSS gradient"
+    ],
+    "a": 1,
+    "e": "Exercise Q12 & p.185: Like a shared language, protocols ensure diverse devices understand each other accurately."
+  },
+  "c2": {
+    "q": "What does HTTP stand for, and what does it transmit (Exercise Q13)?",
+    "o": [
+      "Hyperlink Testing Program — checks broken cables",
+      "Hypertext Transfer Protocol — transmits web documents (HTML, images, audio, video) between web browsers and web servers",
+      "High Transfer Text Protocol — sends SMS only",
+      "Hardware Transport Port — connects mice"
+    ],
+    "a": 1,
+    "e": "HTTP is the foundational application protocol of the World Wide Web, initiated by Tim Berners-Lee in 1989."
+  },
+  "c3": {
+    "q": "What does HTTPS stand for, and how does it improve upon HTTP (Exercise Q14)?",
+    "o": [
+      "Hardware TCP Protocol — replaces IP addresses",
+      "Hyperlink Text Print Service — sends documents directly to printers",
+      "High Terminal Password System — disables web browsers",
+      "Hypertext Transfer Protocol Secure — adds SSL/TLS encryption and server authentication to protect privacy and integrity in transit"
+    ],
+    "a": 3,
+    "e": "HTTPS protects logins, banking, and personal forms against eavesdropping and Man-in-the-Middle tampering."
+  },
+  "c4": {
+    "q": "How can an everyday user visually verify in a browser address bar that a connection uses HTTPS?",
+    "o": [
+      "The font automatically turns bold italic",
+      "A printer icon pops up",
+      "The screen border turns bright neon red with 'Not Secure'",
+      "The URL begins with `https://` alongside a padlock security icon"
+    ],
+    "a": 3,
+    "e": "Seeing `https://` and the padlock confirms encrypted communication with an authenticated server certificate."
+  },
+  "c5": {
+    "q": "In `TCP/IP`, what distinct role does `TCP` vs `IP` perform (Exercise Q15)?",
+    "o": [
+      "IP encrypts emails while TCP edits photos",
+      "Both only assign Wi-Fi passwords",
+      "TCP sends files strictly to printers while IP powers screens",
+      "TCP ensures reliable, ordered, error-checked delivery of data packets; IP handles logical addressing and routing packets across networks"
+    ],
+    "a": 3,
+    "e": "Exercise Q15 confirms TCP guarantees reliable delivery, while IP addresses and routes packets."
+  },
+  "c6": {
+    "q": "Which protocol is used specifically for transferring files between a client and a remote server over a network (Exercise Q16)?",
+    "o": [
+      "SMTP",
+      "POP3",
+      "DHCP",
+      "FTP (File Transfer Protocol)"
+    ],
+    "a": 3,
+    "e": "Exercise Q16: FTP transfers uploaded/downloaded files between hosts (with SFTP providing encrypted transfer)."
+  },
+  "c7": {
+    "q": "Which protocol is responsible for SENDING outgoing email messages across mail servers?",
+    "o": [
+      "SMTP (Simple Mail Transfer Protocol)",
+      "HTTP",
+      "POP3",
+      "IMAP"
+    ],
+    "a": 0,
+    "e": "p.185: SMTP pushes outgoing emails; POP3 and IMAP retrieve incoming emails from mail servers."
+  },
+  "c8": {
+    "q": "Which two protocols are used to RETRIEVE incoming emails from a mail server to an email client app?",
+    "o": [
+      "HTTP and HDMI",
+      "POP3 (Post Office Protocol 3) and IMAP (Internet Message Access Protocol)",
+      "SQL and CSS",
+      "FTP and DHCP"
+    ],
+    "a": 1,
+    "e": "IMAP keeps emails synced across multiple devices, whereas POP3 traditionally downloads copies locally."
+  },
+  "c9": {
+    "q": "What does 'DHCP' stand for, and what automatic network job does it perform?",
+    "o": [
+      "Domain Host Checking Port — blocks spam emails",
+      "Digital HTML Compiler Program — builds webpages",
+      "Dynamic Hyperlink Control — scrolls animations",
+      "Dynamic Host Configuration Protocol — automatically assigns IP addresses and network settings to devices joining a network"
+    ],
+    "a": 3,
+    "e": "Thanks to DHCP inside home/school routers, devices connect to Wi-Fi immediately without manual IP typing."
+  },
+  "c10": {
+    "q": "Why is entering bank passwords or credit card details on an unencrypted `http://` website risky?",
+    "o": [
+      "Plain HTTP sends data unencrypted across networks, allowing attackers on public Wi-Fi to eavesdrop or tamper with credentials",
+      "HTTP deletes bank accounts automatically",
+      "HTTP converts passwords into high-resolution PNG files",
+      "HTTP refuses numeric inputs"
+    ],
+    "a": 0,
+    "e": "Plain HTTP offers zero confidentiality or protection against Man-in-the-Middle attacks."
+  },
+  "c11": {
+    "q": "Which cryptographic security protocol layer works underneath HTTPS to encrypt traffic?",
+    "o": [
+      "TLS / SSL (Transport Layer Security / Secure Sockets Layer)",
+      "JPEG",
+      "ASCII",
+      "RJ45"
+    ],
+    "a": 0,
+    "e": "HTTPS runs HTTP over encrypted TLS/SSL tunnels."
+  },
+  "c12": {
+    "q": "Which default TCP port numbers are normally used by HTTP vs HTTPS?",
+    "o": [
+      "Port 3306 for HTTP; Port 80 for HTTPS",
+      "Port 53 for both",
+      "Port 80 for HTTP; Port 443 for HTTPS",
+      "Port 21 for HTTP; Port 25 for HTTPS"
+    ],
+    "a": 2,
+    "e": "Standard well-known web ports are 80 (HTTP) and 443 (HTTPS)."
+  },
+  "q1": {
+    "q": "Why can devices running completely different Operating Systems (Windows, Android, macOS, Linux) still browse the same websites smoothly?",
+    "o": [
+      "Because websites compile separate physical keyboards per OS",
+      "Because Apple owns all Linux laptops",
+      "Because all systems follow standardized open Internet communication protocols (TCP/IP, HTTP/HTTPS, DNS)",
+      "Because CSS ignores protocols"
+    ],
+    "a": 2,
+    "e": "Open agreed protocols enable universal cross-platform interoperability."
+  },
+  "q2": {
+    "q": "What is a 'Man-in-the-Middle (MitM)' attack that HTTPS protects against?",
+    "o": [
+      "Two students sitting in the middle row of class",
+      "Running `ORDER BY` in MySQL",
+      "An attacker secretly intercepting, reading, or altering network packets traveling between a user and a server",
+      "Inserting a USB flash drive upside down"
+    ],
+    "a": 2,
+    "e": "p.185 explicitly notes HTTPS encryption protects confidentiality and prevents MitM tampering."
+  },
+  "q3": {
+    "q": "When a website uses a valid HTTPS SSL/TLS certificate, what two guarantees does a browser get?",
+    "o": [
+      "Faster CPU clock GHz",
+      "Free unlimited computer storage",
+      "Server identity authentication (you reached the genuine site) and encrypted integrity in transit",
+      "Guarantee that the company never deletes user posts"
+    ],
+    "a": 2,
+    "e": "Certificates prove site authenticity via Certificate Authorities and establish encrypted session keys."
+  },
+  "q4": {
+    "q": "Which protocol sends emails OUT vs fetches emails IN?",
+    "o": [
+      "HTTP sends out; FTP fetches in",
+      "FTP sends out; DHCP fetches in",
+      "SMTP sends out; IMAP/POP3 fetch in",
+      "POP3 sends out; SMTP fetches in"
+    ],
+    "a": 2,
+    "e": "Keep mail protocols distinct: SMTP (Sending), POP3/IMAP (Receiving)."
+  },
+  "q5": {
+    "q": "In `IMAP` vs `POP3`, why do smartphone and laptop users today prefer `IMAP`?",
+    "o": [
+      "IMAP keeps folders and read/unread status synchronized on the mail server across all your devices",
+      "IMAP prints paper letters automatically",
+      "IMAP translates emails into Python scripts",
+      "POP3 runs over fiber while IMAP only runs over USB"
+    ],
+    "a": 0,
+    "e": "IMAP synchronizes state dynamically across phone, tablet, and webmail."
+  },
+  "q6": {
+    "q": "Which foundational Internet protocol suite enables global device-to-device communication?",
+    "o": [
+      "TCP/IP (Exercise Q1 & Q15)",
+      "HTML5 only",
+      "Photoshop CS6",
+      "DDL"
+    ],
+    "a": 0,
+    "e": "Exercise Q1 confirms TCP/IP allows devices to communicate seamlessly across the Internet."
+  },
+  "q7": {
+    "q": "If a school router assigns your laptop `192.168.1.45` automatically the moment you join school Wi-Fi, which protocol assigned it?",
+    "o": [
+      "DHCP",
+      "FTP",
+      "CSS",
+      "SMTP"
+    ],
+    "a": 0,
+    "e": "The router's DHCP server leases temporary private IPs dynamically."
+  },
+  "q8": {
+    "q": "Without network protocols, what would happen to computer networks like the Internet?",
+    "o": [
+      "SSDs would erase locally",
+      "Pages would simply change background color to pink",
+      "Devices would not know how to format, address, transmit, or interpret incoming bits, making communication impossible",
+      "Microphones would work twice as fast"
+    ],
+    "a": 2,
+    "e": "Protocols establish shared syntax, timing, and error handling needed for any network."
+  }
+};
+</script>
+<script src="../assets/lesson.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="../../../js/firebase-config.js"></script>
+<script src="../../../js/comments.js?v=20261130_05"></script>
+</body>
+</html>

@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lesson 5.2: Remote Login (AnyDesk, TeamViewer) · Grade 9 Computer Science</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-lesson="0">
+<header>
+  <div class="top wrap">
+    <a class="ghost" href="index.html">← Unit 5 Hub</a>
+    <span class="brand">Unit 5 · Lesson 5.2 · Grade 9</span>
+    <nav class="sel" aria-label="Lessons">
+      <button class="on" type="button" data-l="0">Overview</button>
+      <button type="button" data-l="1">5.2.1 Remote Desktop</button>
+      <button type="button" data-l="2">Review Quiz</button>
+    </nav>
+    <div class="tools">
+      <span class="score-pill" id="scorePill">MCQs: 0 / 20</span>
+      <span class="count" id="count">1 / --</span>
+      <button class="ghost" id="tocBtn" type="button" aria-haspopup="dialog">Contents</button>
+      <button class="ghost" id="fsBtn" type="button">Full screen</button>
+    </div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<main class="wrap" id="main">
+
+<!-- ==================== 0. OVERVIEW ==================== -->
+<section class="slide active" data-lesson="0" data-title="Overview">
+  <span class="eyebrow">Lesson 5.2 · CDC Grade 9 Computer Science</span>
+  <h1>Remote Login (AnyDesk, TeamViewer)</h1>
+  <p class="lead">Remote desktop access, Telnet vs SSH, AnyDesk/TeamViewer IDs, session permissions, and security precautions.</p>
+  <div class="lessons">
+    <button class="card a" type="button" data-go="L1">
+      <span class="eyebrow" style="color:var(--blue)">Part 1 · Remote Access</span>
+      <h3 style="color:var(--blue)">Remote Login &amp; Support Software</h3>
+      <p style="color:var(--fg);font-size:.92em">Viewing and controlling distant computers securely via AnyDesk, TeamViewer, RDP, or SSH.</p>
+    </button>
+    <button class="card b" type="button" data-go="L2">
+      <span class="eyebrow" style="color:var(--violet)">Part 2 · Assessment</span>
+      <h3 style="color:var(--violet)">Review &amp; Practice Quiz</h3>
+      <p style="color:var(--fg);font-size:.92em">20 interactive textbook MCQs (checkpoints + final review) &amp; model Q&amp;A.</p>
+    </button>
+  </div>
+</section>
+
+<!-- ==================== 1. REMOTE LOGIN & SUPPORT SOFTWARE ==================== -->
+<section class="slide" data-lesson="1" data-title="What is Remote Login?">
+  <span class="eyebrow">5.2 · Remote Login &amp; Support Software</span>
+  <h2>Remote Desktop &amp; Access</h2>
+  <p class="def"><small>Networking Concept</small><b>Remote login (remote desktop)</b> lets an authorized user connect over the Internet or LAN to view the screen, move the cursor, transfer files, and operate another computer located elsewhere in real time.</p>
+<div class="grid2">
+  <div class="box hi"><h3>GUI Tools: AnyDesk &amp; TeamViewer</h3><p>Generate a unique <b>9–10 digit Session ID</b> and one-time password. The remote user must explicitly click <b>Accept</b> before control is granted.</p></div>
+  <div class="box"><h3>CLI Tools: SSH vs. Telnet</h3><p><b>SSH (Port 22)</b> encrypts remote terminal commands safely; legacy <b>Telnet (Port 23)</b> sends plaintext and is insecure.</p></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c1"></section>
+
+<section class="slide" data-lesson="1" data-title="Safe Remote Access">
+  <span class="eyebrow">5.2 · Remote Login &amp; Support Software</span>
+  <h2>Security Best Practices</h2>
+  <div class="grid2">
+  <div class="box hi"><h3>Never Share Codes with Strangers</h3><p>Tech-support scammers ask victims to install AnyDesk/TeamViewer to steal banking sessions. Only allow trusted IT/teachers.</p></div>
+  <div class="box"><h3>Terminate After Support</h3><p>Watch the cursor live, restrict unattended access passwords, and end the session immediately once troubleshooting finishes.</p></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c2"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c3"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c4"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c5"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c6"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c7"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c8"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c9"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c10"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c11"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c12"></section>
+
+<!-- ==================== 2. REVIEW & QUIZ ==================== -->
+<section class="slide" data-lesson="2" data-title="Textbook Q&amp;A Summary">
+  <span class="eyebrow">CDC Curriculum Review · Grade 9</span>
+  <h2>Key Questions &amp; Exam Revision</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Core Concepts</h3>
+      <p><b>Q: Name two popular graphical remote-support applications.</b><br>AnyDesk and TeamViewer (also Chrome Remote Desktop or Microsoft RDP).</p>
+      <p><b>Q: Why should SSH always replace legacy Telnet?</b><br>Telnet sends usernames, passwords, and commands in plain readable text, while SSH encrypts the entire session.</p>
+    </div>
+    <div class="box">
+      <h3>Key Takeaways</h3>
+      <p><b>Q: Why do remote login apps require explicit Accept confirmation?</b><br>To prevent unauthorized remote control unless the local owner approves the exact incoming ID.</p>
+      <p><b>Q: How can remote desktop scams happen?</b><br>Scammers pose as bank/tech staff and persuade users to grant remote control, then transfer funds or steal data.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="2" data-q="q1"></section>
+<section class="slide mcq" data-lesson="2" data-q="q2"></section>
+<section class="slide mcq" data-lesson="2" data-q="q3"></section>
+<section class="slide mcq" data-lesson="2" data-q="q4"></section>
+<section class="slide mcq" data-lesson="2" data-q="q5"></section>
+<section class="slide mcq" data-lesson="2" data-q="q6"></section>
+<section class="slide mcq" data-lesson="2" data-q="q7"></section>
+<section class="slide mcq" data-lesson="2" data-q="q8"></section>
+
+<section class="slide" data-lesson="2" data-title="Lesson 5.2 Complete">
+  <span class="eyebrow" style="color:var(--ok)">Lesson 5.2 Complete · CDC Grade 9</span>
+  <h1>Well Done!</h1>
+  <p class="lead">You have completed <b>Lesson 5.2: Remote Login (AnyDesk, TeamViewer)</b> including all 20 checkpoint &amp; review MCQs.</p>
+  <div class="grid2">
+    <div class="box hi" style="border-color:var(--ok)">
+      <h3 style="color:var(--ok)">Your Quiz Score</h3>
+      <p><b id="finalScore">0 / 20</b></p>
+      <p>Use <kbd>←</kbd> or <b>Contents (T)</b> to revisit any MCQ or concept slide.</p>
+    </div>
+    <div class="box hi" style="border-color:var(--blue)">
+      <h3 style="color:var(--blue)">Up Next</h3>
+      <p>Continue to Lesson 5.3: HTTP and HTTPS Protocols.</p>
+    </div>
+  </div>
+  <div style="margin-top:.6em">
+    <a class="ghost" href="index.html" style="font-size:1.05em;padding:.6em 1.2em;font-weight:700">← Return to Unit 5 Hub</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="nav wrap">
+    <div class="keys">
+      <span><kbd>←</kbd> <kbd>→</kbd> Navigate slides</span>
+      <span><kbd>1</kbd>–<kbd>4</kbd> / <kbd>A</kbd>–<kbd>D</kbd> Answer MCQ</span>
+      <span><kbd>T</kbd> Table of contents</span>
+      <span><kbd>F</kbd> Fullscreen</span>
+    </div>
+    <div style="display:flex;gap:.5em">
+      <button class="ghost" id="prevBtn" type="button">Previous</button>
+      <button class="ghost" id="nextBtn" type="button" style="border-color:var(--accent,var(--blue));font-weight:700">Next</button>
+    </div>
+  </div>
+</footer>
+
+<div class="toc" id="toc" hidden>
+  <div class="toc-panel" id="tocPanel"></div>
+</div>
+
+<script>
+window.LESSONS = {"0":"Overview & Objectives","1":"5.2 Remote Login & Support Software","2":"Review Exercises & Quiz"};
+window.MCQ = {
+  "c1": {
+    "q": "What is 'Remote Login / Remote Desktop Access' (Exercise Q11)?",
+    "o": [
+      "Mailing a printed flash drive across cities",
+      "Typing local HTML into Notepad",
+      "Accessing and controlling a distant computer securely over a network or the Internet as if sitting directly in front of it",
+      "Walking physically to a nearby computer lab"
+    ],
+    "a": 2,
+    "e": "Section 5.2 (p.184): Remote login enables viewing screens, transferring files, and running programs on distant machines."
+  },
+  "c2": {
+    "q": "Which popular software applications are specifically used for remote desktop login and technical support?",
+    "o": [
+      "AnyDesk, TeamViewer, Chrome Remote Desktop, and Windows Remote Desktop Connection",
+      "MySQL Workbench and XAMPP",
+      "CapCut, Filmora, and Audacity",
+      "Scratch, Blockly, and Alice"
+    ],
+    "a": 0,
+    "e": "Textbook p.184 highlights AnyDesk, TeamViewer, and Remote Desktop Connection."
+  },
+  "c3": {
+    "q": "Who commonly relies on Remote Login tools in real life?",
+    "o": [
+      "IT technicians giving remote troubleshooting support, network administrators managing servers, and remote/office workers accessing work PCs",
+      "Only paper bookbinders",
+      "Students playing offline chess on paper",
+      "Only offline carpenters"
+    ],
+    "a": 0,
+    "e": "Remote login solves computer bugs across cities without traveling physically."
+  },
+  "c4": {
+    "q": "In the textbook's AnyDesk guide (p.184), what identifies the remote computer you want to connect to?",
+    "o": [
+      "A MySQL table column name",
+      "The monitor's serial sticker in inches",
+      "Its unique 9-digit AnyDesk Address / ID (e.g., `123 456 789`) or Alias",
+      "The user's citizenship number"
+    ],
+    "a": 2,
+    "e": "Entering the remote partner's AnyDesk ID sends a connection request to that device."
+  },
+  "c5": {
+    "q": "Before control begins in AnyDesk or TeamViewer, what essential safety step must occur on the remote computer?",
+    "o": [
+      "Both computers must plug into the same keyboard cable",
+      "The monitor must be turned off",
+      "The remote user must explicitly click 'Accept' (or enter a configured unattended password) and grant interaction permissions",
+      "No permission or acceptance is ever needed from anyone on Earth"
+    ],
+    "a": 2,
+    "e": "p.184 Step 4 shows the Accept Window and permission toggles (mouse/keyboard, clipboard, audio, file transfer)."
+  },
+  "c6": {
+    "q": "What security danger occurs if you accept an unsolicited AnyDesk or TeamViewer request from an unknown phone caller claiming to be 'bank/tech support'?",
+    "o": [
+      "Scammers gain full control of your screen, files, passwords, and online banking session",
+      "Your display resolution upgrades to 8K",
+      "Your Wi-Fi password gets printed neatly",
+      "Your computer gains extra free RAM automatically"
+    ],
+    "a": 0,
+    "e": "Never grant remote desktop access or share AnyDesk/TeamViewer codes with unverified strangers!"
+  },
+  "c7": {
+    "q": "What network protocol traditionally provides secure encrypted command-line remote login to Linux/Unix servers?",
+    "o": [
+      "HTML",
+      "SSH (Secure Shell)",
+      "MP3",
+      "HTTP plain text"
+    ],
+    "a": 1,
+    "e": "SSH encrypts remote terminal sessions over TCP/IP, replacing insecure unencrypted Telnet."
+  },
+  "c8": {
+    "q": "What can an administrator configure inside AnyDesk's 'Permissions' panel during an active support session (Fig p.184)?",
+    "o": [
+      "Install laser printer toner",
+      "Change physical CPU silicon size",
+      "Paint room walls",
+      "Control whether the remote helper may move the mouse/keyboard, access clipboard, hear audio, lock input, or transfer files"
+    ],
+    "a": 3,
+    "e": "Granular session permissions let owners restrict file transfers or input control safely."
+  },
+  "c9": {
+    "q": "Once a remote technical support session is finished in AnyDesk, what button closes the remote connection cleanly?",
+    "o": [
+      "Format the hard disk",
+      "Click the red `Disconnect` button",
+      "Unplug the neighborhood power transformer",
+      "Delete C:\\Windows"
+    ],
+    "a": 1,
+    "e": "Clicking Disconnect immediately ends remote viewing and mouse/keyboard control."
+  },
+  "c10": {
+    "q": "Why is Remote Login valuable for school computer teachers or IT helpdesks helping distant students (Practical p.193)?",
+    "o": [
+      "It lets teachers print physical paper through Wi-Fi automatically",
+      "They can inspect exact settings, demonstrate fixes live on screen, and guide students safely without physical travel",
+      "It runs without internet or LAN connections",
+      "It increases battery capacity physically"
+    ],
+    "a": 1,
+    "e": "Interactive remote support resolves software/configuration issues fast across distances."
+  },
+  "c11": {
+    "q": "What prerequisite is required on BOTH the local and remote computers when using AnyDesk or TeamViewer?",
+    "o": [
+      "Both devices turned completely powered off",
+      "A physical VGA cord stretching between two cities",
+      "An identical screen monitor brand",
+      "Compatible remote desktop software installed/running and an active network/Internet connection on both ends"
+    ],
+    "a": 3,
+    "e": "Both sides need the client software active and network connectivity."
+  },
+  "c12": {
+    "q": "How do you stop strangers from connecting repeatedly later after a one-time remote support session?",
+    "o": [
+      "Leave AnyDesk open with password `1234` forever",
+      "Do not enable unattended password access permanently, disconnect immediately after help, and only accept trusted requests",
+      "Disable Windows firewall permanently",
+      "Post your AnyDesk ID on public Facebook comments"
+    ],
+    "a": 1,
+    "e": "Never leave unattended permanent access enabled unless strictly protected and needed."
+  },
+  "q1": {
+    "q": "Which Windows built-in remote login tool lets users access another Windows Pro computer over a LAN or VPN?",
+    "o": [
+      "Remote Desktop Connection (RDP)",
+      "Windows Paint",
+      "Notepad++",
+      "Windows Media Player"
+    ],
+    "a": 0,
+    "e": "Section 5.2 lists Remote Desktop Connection alongside AnyDesk and TeamViewer."
+  },
+  "q2": {
+    "q": "In a typical remote login diagram (Terminal -> Local PC -> Network -> Remote PC), what bridges the two distant machines?",
+    "o": [
+      "An interconnected network / Internet using communication protocols",
+      "An inkjet cartridge",
+      "A wooden ruler",
+      "A mechanical joystick cable"
+    ],
+    "a": 0,
+    "e": "Encrypted remote display frames and keystrokes travel across TCP/IP networks."
+  },
+  "q3": {
+    "q": "Which feature in AnyDesk/TeamViewer helps if a remote technician needs to send a small installer patch or screenshot?",
+    "o": [
+      "DVD laser burning",
+      "3D rigging",
+      "Paintbrush bitmap drawing",
+      "Built-in File Transfer and Session Chat"
+    ],
+    "a": 3,
+    "e": "Fig p.184 shows Open Chat Log and File Transfer tabs right inside the AnyDesk session bar."
+  },
+  "q4": {
+    "q": "If your internet connection drops completely in the middle of a TeamViewer session, what happens?",
+    "o": [
+      "Your laptop continues controlling the office PC magically offline",
+      "All files on both computers are erased",
+      "The live remote session disconnects until network connectivity returns",
+      "Both computers swap hard disks"
+    ],
+    "a": 2,
+    "e": "Remote control requires continuous network packets."
+  },
+  "q5": {
+    "q": "Which remote-access use case allows an employee to work securely from home on their office workstation?",
+    "o": [
+      "Print Spooling",
+      "Data Redundancy",
+      "Telecommuting / Remote Work",
+      "Disk Defragmentation"
+    ],
+    "a": 2,
+    "e": "Remote desktop lets employees access office-restricted files and specialized tools securely."
+  },
+  "q6": {
+    "q": "Why is 'Session Logging / Consent Acceptance' crucial for corporate remote login?",
+    "o": [
+      "Audits who accessed systems when and guarantees transparent authorization",
+      "Translates English text into Octal",
+      "Slows down typing speeds intentionally",
+      "Replaces antivirus software"
+    ],
+    "a": 0,
+    "e": "Audit logs and user confirmation enforce security accountability."
+  },
+  "q7": {
+    "q": "If a student shares ONLY their AnyDesk ID by accident without clicking 'Accept' or setting a password, can someone silently control their PC?",
+    "o": [
+      "Only if using CSS",
+      "Only on Sundays",
+      "No — incoming sessions still require clicking Accept (unless unattended access password was separately configured)",
+      "Yes, anyone on Earth instantly owns the PC automatically"
+    ],
+    "a": 2,
+    "e": "Manual acceptance acts as a primary safeguard against unauthorized intrusion."
+  },
+  "q8": {
+    "q": "Which pair contains ONLY Remote Login / Remote Desktop software?",
+    "o": [
+      "Zoom and Moodle",
+      "Photoshop and GIMP",
+      "AnyDesk and TeamViewer",
+      "WordPress and Blogger"
+    ],
+    "a": 2,
+    "e": "AnyDesk, TeamViewer, and RDP control remote machines; Zoom/Meet handle video conferencing."
+  }
+};
+</script>
+<script src="../assets/lesson.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="../../../js/firebase-config.js"></script>
+<script src="../../../js/comments.js?v=20261130_05"></script>
+</body>
+</html>

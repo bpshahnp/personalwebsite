@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lesson 1.3: Central Processing Unit (CPU) · Grade 9 Computer Science</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-lesson="0">
+<header>
+  <div class="top wrap">
+    <a class="ghost" href="index.html">← Unit 1 Hub</a>
+    <span class="brand">Unit 1 · Lesson 1.3 · Grade 9</span>
+    <nav class="sel" aria-label="Lessons">
+      <button class="on" type="button" data-l="0">Overview</button>
+      <button type="button" data-l="1">1.3.1 CPU Role &amp; Units</button>
+      <button type="button" data-l="2">1.3.2 Registers &amp; Cache</button>
+      <button type="button" data-l="3">1.3.3 Performance</button>
+      <button type="button" data-l="4">Review Quiz</button>
+    </nav>
+    <div class="tools">
+      <span class="score-pill" id="scorePill">MCQs: 0 / 20</span>
+      <span class="count" id="count">1 / --</span>
+      <button class="ghost" id="tocBtn" type="button" aria-haspopup="dialog">Contents</button>
+      <button class="ghost" id="fsBtn" type="button">Full screen</button>
+    </div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<main class="wrap" id="main">
+
+<!-- ==================== 0. OVERVIEW ==================== -->
+<section class="slide active" data-lesson="0" data-title="Overview">
+  <span class="eyebrow">Lesson 1.3 · CDC Grade 9 Computer Science</span>
+  <h1>Central Processing Unit (CPU)</h1>
+  <p class="lead">ALU, Control Unit (CU), CPU registers, clock speed, multi-core processors, and the Fetch-Decode-Execute cycle.</p>
+  <div class="lessons">
+    <button class="card a" type="button" data-go="L1">
+      <span class="eyebrow" style="color:var(--blue)">Part 1 · Architecture</span>
+      <h3 style="color:var(--blue)">Internal Components of CPU</h3>
+      <p style="color:var(--fg);font-size:.92em">CPU as the computer brain and its three core building blocks: ALU, CU, and Registers.</p>
+    </button>
+    <button class="card b" type="button" data-go="L2">
+      <span class="eyebrow" style="color:var(--green)">Part 2 · Registers</span>
+      <h3 style="color:var(--green)">Registers &amp; Instruction Cycle</h3>
+      <p style="color:var(--fg);font-size:.92em">High-speed CPU registers (MAR, MDR, PC, Accumulator, IR) and the Fetch-Decode-Execute cycle.</p>
+    </button>
+    <button class="card c" type="button" data-go="L3">
+      <span class="eyebrow" style="color:var(--amber)">Part 3 · Performance</span>
+      <h3 style="color:var(--amber)">Clock Speed, Cache &amp; Cores</h3>
+      <p style="color:var(--fg);font-size:.92em">Gigahertz clock frequency, dual/quad/octa-core parallelism, L1/L2/L3 cache, and word size.</p>
+    </button>
+    <button class="card d" type="button" data-go="L4">
+      <span class="eyebrow" style="color:var(--violet)">Part 4 · Assessment</span>
+      <h3 style="color:var(--violet)">Review &amp; Practice Quiz</h3>
+      <p style="color:var(--fg);font-size:.92em">20 interactive textbook MCQs (checkpoints + final review) &amp; model Q&amp;A.</p>
+    </button>
+  </div>
+</section>
+
+<!-- ==================== 1. INTERNAL COMPONENTS OF CPU ==================== -->
+<section class="slide" data-lesson="1" data-title="What is the CPU?">
+  <span class="eyebrow">1.3 · Internal Components of CPU</span>
+  <h2>Central Processing Unit (Processor)</h2>
+  <p class="def"><small>Core Concept</small>The <b>Central Processing Unit (CPU)</b> is the integrated microchip ("brain of the computer") that fetches instructions from memory, decodes them, performs calculations, and directs all system operations.</p>
+<div class="diagram-flow">
+  <div class="flow-step">Control Unit (CU)<br><small>Directs &amp; coordinates</small></div>
+  <span class="flow-arrow">⇄</span>
+  <div class="flow-step">ALU<br><small>Math &amp; Logic</small></div>
+  <span class="flow-arrow">⇄</span>
+  <div class="flow-step">Registers<br><small>Instant internal storage</small></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c1"></section>
+
+<section class="slide" data-lesson="1" data-title="ALU and Control Unit">
+  <span class="eyebrow">1.3 · Internal Components of CPU</span>
+  <h2>ALU vs. Control Unit (CU)</h2>
+  <div class="grid2">
+  <div class="box hi"><h3>Arithmetic Logic Unit (ALU)</h3><ul><li><b>Arithmetic:</b> Addition (+), subtraction (−), multiplication (×), division (÷).</li><li><b>Logic:</b> Comparisons (&lt;, &gt;, =) and Boolean logic (AND, OR, NOT).</li></ul></div>
+  <div class="box"><h3>Control Unit (CU)</h3><ul><li>Acts like a traffic controller for signals inside the system.</li><li>Reads program instructions from RAM, decodes them, and sends timing/control signals to ALU, memory, and I/O devices.</li></ul></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c2"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c3"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c4"></section>
+
+<!-- ==================== 2. REGISTERS & INSTRUCTION CYCLE ==================== -->
+<section class="slide" data-lesson="2" data-title="CPU Registers">
+  <span class="eyebrow">1.3 · Registers &amp; Instruction Cycle</span>
+  <h2>Essential CPU Registers</h2>
+  <div class="scroll"><table>
+  <thead><tr><th>Register</th><th>Full Name</th><th>Role Inside CPU</th></tr></thead>
+  <tbody>
+    <tr class="hirow"><td><b>PC</b></td><td>Program Counter</td><td>Holds memory address of the <i>next</i> instruction to execute</td></tr>
+    <tr><td><b>MAR</b></td><td>Memory Address Register</td><td>Holds address of the memory location being read or written</td></tr>
+    <tr><td><b>MDR</b></td><td>Memory Data Register</td><td>Temporarily holds data transferred to or from RAM</td></tr>
+    <tr><td><b>IR</b></td><td>Instruction Register</td><td>Stores the current instruction being decoded</td></tr>
+    <tr><td><b>AC</b></td><td>Accumulator</td><td>Holds intermediate results produced by the ALU</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+<section class="slide mcq" data-lesson="2" data-q="c5"></section>
+
+<section class="slide" data-lesson="2" data-title="Fetch-Decode-Execute Cycle">
+  <span class="eyebrow">1.3 · Registers &amp; Instruction Cycle</span>
+  <h2>The Machine Instruction Cycle</h2>
+  <div class="diagram-flow">
+  <div class="flow-step">1. Fetch<br><small>CU loads instruction from RAM</small></div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-step">2. Decode<br><small>CU interprets opcode</small></div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-step">3. Execute<br><small>ALU performs operation</small></div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-step">4. Store<br><small>Result saved in register/RAM</small></div>
+</div>
+<p class="note">This cycle repeats millions or billions of times every second, synchronized by the system clock.</p>
+</section>
+
+<section class="slide mcq" data-lesson="2" data-q="c6"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c7"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c8"></section>
+
+<!-- ==================== 3. CLOCK SPEED, CACHE & CORES ==================== -->
+<section class="slide" data-lesson="3" data-title="Factors Affecting CPU Speed">
+  <span class="eyebrow">1.3 · Clock Speed, Cache &amp; Cores</span>
+  <h2>Measuring CPU Performance</h2>
+  <div class="grid3">
+  <div class="box hi"><h3>Clock Speed (GHz)</h3><p>Number of ticks per second driven by the quartz clock. 1 GHz = 1 billion cycles per second.</p></div>
+  <div class="box"><h3>Multiple Cores</h3><p>Dual-core (2), Quad-core (4), and Octa-core (8) CPUs contain independent processing cores for true parallel multitasking.</p></div>
+  <div class="box"><h3>Cache &amp; Word Size</h3><p>Ultra-fast L1/L2/L3 SRAM cache cuts RAM waiting time; 64-bit word size handles larger numbers per cycle than 32-bit.</p></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="3" data-q="c9"></section>
+
+<section class="slide mcq" data-lesson="3" data-q="c10"></section>
+
+<section class="slide mcq" data-lesson="3" data-q="c11"></section>
+
+<section class="slide mcq" data-lesson="3" data-q="c12"></section>
+
+<!-- ==================== 4. REVIEW & QUIZ ==================== -->
+<section class="slide" data-lesson="4" data-title="Textbook Q&amp;A Summary">
+  <span class="eyebrow">CDC Curriculum Review · Grade 9</span>
+  <h2>Key Questions &amp; Exam Revision</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Core Concepts</h3>
+      <p><b>Q: Why are registers faster than RAM and Cache?</b><br>Registers are built right inside the CPU silicon circuitry and hold only a few bytes, giving zero external bus latency.</p>
+      <p><b>Q: What is the role of the Program Counter (PC)?</b><br>It always tracks the RAM address of the next instruction waiting to be fetched by the Control Unit.</p>
+    </div>
+    <div class="box">
+      <h3>Key Takeaways</h3>
+      <p><b>Q: How does a multi-core CPU improve multitasking?</b><br>Each physical core can fetch, decode, and execute an independent instruction thread simultaneously.</p>
+      <p><b>Q: What does a 3.5 GHz clock speed mean?</b><br>The CPU's internal clock ticks 3.5 billion times per second to synchronize instruction steps.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="4" data-q="q1"></section>
+<section class="slide mcq" data-lesson="4" data-q="q2"></section>
+<section class="slide mcq" data-lesson="4" data-q="q3"></section>
+<section class="slide mcq" data-lesson="4" data-q="q4"></section>
+<section class="slide mcq" data-lesson="4" data-q="q5"></section>
+<section class="slide mcq" data-lesson="4" data-q="q6"></section>
+<section class="slide mcq" data-lesson="4" data-q="q7"></section>
+<section class="slide mcq" data-lesson="4" data-q="q8"></section>
+
+<section class="slide" data-lesson="4" data-title="Lesson 1.3 Complete">
+  <span class="eyebrow" style="color:var(--ok)">Lesson 1.3 Complete · CDC Grade 9</span>
+  <h1>Well Done!</h1>
+  <p class="lead">You have completed <b>Lesson 1.3: Central Processing Unit (CPU)</b> including all 20 checkpoint &amp; review MCQs.</p>
+  <div class="grid2">
+    <div class="box hi" style="border-color:var(--ok)">
+      <h3 style="color:var(--ok)">Your Quiz Score</h3>
+      <p><b id="finalScore">0 / 20</b></p>
+      <p>Use <kbd>←</kbd> or <b>Contents (T)</b> to revisit any MCQ or concept slide.</p>
+    </div>
+    <div class="box hi" style="border-color:var(--blue)">
+      <h3 style="color:var(--blue)">Up Next</h3>
+      <p>Continue to Lesson 1.4: Motherboard and Data Bus to see how the CPU communicates with memory.</p>
+    </div>
+  </div>
+  <div style="margin-top:.6em">
+    <a class="ghost" href="index.html" style="font-size:1.05em;padding:.6em 1.2em;font-weight:700">← Return to Unit 1 Hub</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="nav wrap">
+    <div class="keys">
+      <span><kbd>←</kbd> <kbd>→</kbd> Navigate slides</span>
+      <span><kbd>1</kbd>–<kbd>4</kbd> / <kbd>A</kbd>–<kbd>D</kbd> Answer MCQ</span>
+      <span><kbd>T</kbd> Table of contents</span>
+      <span><kbd>F</kbd> Fullscreen</span>
+    </div>
+    <div style="display:flex;gap:.5em">
+      <button class="ghost" id="prevBtn" type="button">Previous</button>
+      <button class="ghost" id="nextBtn" type="button" style="border-color:var(--accent,var(--blue));font-weight:700">Next</button>
+    </div>
+  </div>
+</footer>
+
+<div class="toc" id="toc" hidden>
+  <div class="toc-panel" id="tocPanel"></div>
+</div>
+
+<script>
+window.LESSONS = {"0":"Overview & Objectives","1":"1.3 Internal Components of CPU","2":"1.3 Registers & Instruction Cycle","3":"1.3 Clock Speed, Cache & Cores","4":"Review Exercises & Quiz"};
+window.MCQ = {
+  "c1": {
+    "q": "Why is the Central Processing Unit (CPU) commonly called the 'brain' of the computer?",
+    "o": [
+      "Because it prints invoices automatically",
+      "Because it displays 4K colors on the monitor glass",
+      "Because it stores 10 TB of permanent videos without electricity",
+      "Because it fetches, decodes, executes instructions, performs arithmetic/logic, and coordinates all other components"
+    ],
+    "a": 3,
+    "e": "The CPU directs instruction flow and carries out all processing tasks inside the computer system."
+  },
+  "c2": {
+    "q": "What are the four repeating steps of the CPU Instruction Cycle?",
+    "o": [
+      "Input -> Print -> Delete -> Close",
+      "Open -> Save -> Upload -> Reset",
+      "Read -> Format -> Plug -> Boot",
+      "Fetch -> Decode -> Execute -> Store"
+    ],
+    "a": 3,
+    "e": "Textbook Fig 1.3.1 illustrates the continuous 4-step CPU cycle: 1. Fetch, 2. Decode, 3. Execute, 4. Store."
+  },
+  "c3": {
+    "q": "What are the three primary internal hardware components inside a CPU?",
+    "o": [
+      "Control Unit (CU), Arithmetic Logic Unit (ALU), and Registers",
+      "LED Monitor, Inkjet Printer, and Speaker",
+      "Hard Disk, SSD, and Pen Drive",
+      "Keyboard, Mouse, and Scanner"
+    ],
+    "a": 0,
+    "e": "Section 1.3.2 details the three CPU units: CU ('The Manager'), ALU ('Calculator & Decision Maker'), and Registers ('High-speed Notepads')."
+  },
+  "c4": {
+    "q": "What is the role of the Control Unit (CU) inside the CPU?",
+    "o": [
+      "Converts RGB signals into printer ink",
+      "Stores 500 GB of photos permanently",
+      "Fetches and decodes instructions, then directs and coordinates data flow between ALU, memory, and I/O devices without doing calculations itself",
+      "Performs all floating-point multiplication and division directly"
+    ],
+    "a": 2,
+    "e": "The Control Unit acts like a traffic manager telling every unit what to do and when."
+  },
+  "c5": {
+    "q": "Which CPU unit executes mathematical calculations (+, -, *, /) and logical comparisons (<, >, =, AND, OR)?",
+    "o": [
+      "BIOS ROM",
+      "Control Unit (CU)",
+      "Arithmetic Logic Unit (ALU)",
+      "Northbridge Heat Sink"
+    ],
+    "a": 2,
+    "e": "The ALU handles all arithmetic operations and boolean decision comparisons."
+  },
+  "c6": {
+    "q": "What are CPU 'Registers', and why are they faster than main RAM?",
+    "o": [
+      "Software menus in Windows Control Panel",
+      "Tiny high-speed temporary storage cells built directly inside the CPU holding active instructions and operands",
+      "Magnetic platters spinning inside an HDD",
+      "External USB drives plugged into the motherboard"
+    ],
+    "a": 1,
+    "e": "Registers sit directly inside the CPU silicon, providing almost instant single-cycle access."
+  },
+  "c7": {
+    "q": "During the 'Fetch' stage of the machine cycle, what does the CPU do?",
+    "o": [
+      "Saves a Word file to a cloud server",
+      "Outputs finished text onto laser printer paper",
+      "Retrieves the next program instruction and needed data from memory",
+      "Erases the operating system BIOS"
+    ],
+    "a": 2,
+    "e": "Fetch loads the instruction address and instruction bits into CPU registers from cache/RAM."
+  },
+  "c8": {
+    "q": "What happens during the 'Decode' step of the CPU cycle?",
+    "o": [
+      "The user types on the keyboard",
+      "A backup CD is burned",
+      "The monitor converts pixels into sound",
+      "The Control Unit translates/interprets the fetched binary instruction to determine which operation and hardware signals are needed"
+    ],
+    "a": 3,
+    "e": "Decoding identifies the opcode and prepares the ALU and buses for execution."
+  },
+  "c9": {
+    "q": "What happens in the 'Execute' step of the CPU cycle?",
+    "o": [
+      "RAM loses all stored variables",
+      "A printer paper tray refills",
+      "The power button shuts down the desktop",
+      "The ALU or designated CPU circuitry carries out the decoded operation (such as adding two numbers)"
+    ],
+    "a": 3,
+    "e": "Execution performs the actual calculation, comparison, or memory movement specified by the instruction."
+  },
+  "c10": {
+    "q": "Where are processed intermediate results placed during the 'Store' stage of the CPU cycle?",
+    "o": [
+      "Posted to social media automatically",
+      "Written back into a CPU register or main memory (RAM)",
+      "Deleted permanently from all circuits",
+      "Ejected onto an empty CD-ROM"
+    ],
+    "a": 1,
+    "e": "Writing back saves the result to a destination register or memory location for subsequent instructions."
+  },
+  "c11": {
+    "q": "What determines how many instructions a single-core CPU can cycle per second?",
+    "o": [
+      "Monitor diagonal width in inches",
+      "Length of the mouse cable",
+      "Weight of the PC tower case",
+      "Clock Speed (measured in GHz)"
+    ],
+    "a": 3,
+    "e": "A higher clock rate (e.g., 3.8 GHz vs 2.0 GHz) ticks more cycles per second, alongside core count and cache."
+  },
+  "c12": {
+    "q": "What does a 'Multi-core Processor' (such as Dual-Core or Quad-Core CPU) offer?",
+    "o": [
+      "Removing the need for an ALU",
+      "Extra ink cartridges inside the CPU socket",
+      "Multiple independent processing cores on one chip executing multiple threads/tasks simultaneously in parallel",
+      "Multiple monitor power cables"
+    ],
+    "a": 2,
+    "e": "Multi-core CPUs handle heavy multitasking, video editing, and modern software much faster than single cores."
+  },
+  "q1": {
+    "q": "What does FLOPS measure in scientific computing and supercomputers?",
+    "o": [
+      "Floating-point Operations Per Second",
+      "File Load Operations Per Session",
+      "Firmware Logic Output Signal",
+      "Flash Optical Processing Speed"
+    ],
+    "a": 0,
+    "e": "FLOPS benchmarks heavy scientific/AI floating-point math speed."
+  },
+  "q2": {
+    "q": "Why are CPUs fitted with a metal heat sink and cooling fan?",
+    "o": [
+      "To trap dust inside the motherboard",
+      "High-speed switching of billions of transistors generates intense heat that must be dissipated to prevent damage or throttling",
+      "To spin optical DVD discs",
+      "To amplify speaker volume"
+    ],
+    "a": 1,
+    "e": "Thermal management prevents overheating and keeps clock frequencies stable under load."
+  },
+  "q3": {
+    "q": "What type of decision is handled by the Logic section of the ALU?",
+    "o": [
+      "Cleaning dust off motherboard slots",
+      "Evaluating comparisons like `marks >= 40` or `x == y` to yield True or False",
+      "Pumping water into agricultural soil",
+      "Formatting paragraphs in Microsoft Word"
+    ],
+    "a": 1,
+    "e": "Logical operations test conditions enabling program branching (`if`, `while`)."
+  },
+  "q4": {
+    "q": "What is the purpose of the Program Counter (PC) register inside a CPU?",
+    "o": [
+      "Measures power supply voltage",
+      "Displays the desktop clock on screen",
+      "Counts how many printers are connected in a school",
+      "Holds the memory address of the next instruction to be fetched"
+    ],
+    "a": 3,
+    "e": "The Program Counter tracks sequential instruction execution and updates on branches/jumps."
+  },
+  "q5": {
+    "q": "Which analogy from the textbook best pairs the CPU units: Control Unit, ALU, and Registers?",
+    "o": [
+      "CU = Keyboard, ALU = Speaker, Registers = HDMI cable",
+      "CU = Printer, ALU = Scanner, Registers = USB Drive",
+      "CU = Manager, ALU = Calculator & Decision Maker, Registers = Quick-access Notepads",
+      "CU = Hard Disk, ALU = Monitor, Registers = Modem"
+    ],
+    "a": 2,
+    "e": "Section 1.3.2 literally subtitles CU [The Manager], ALU [The calculator and decision maker], and Registers [High-speed notepads]."
+  },
+  "q6": {
+    "q": "If a CPU has 4 cores, how can an Operating System take advantage of them?",
+    "o": [
+      "Use only 1 core for music while printing offline",
+      "Turn all cores into USB ports",
+      "Force 3 cores to remain permanently switched off",
+      "Assign separate running programs or threads concurrently across the four cores"
+    ],
+    "a": 3,
+    "e": "OS task schedulers distribute concurrent threads across available CPU cores for responsiveness."
+  },
+  "q7": {
+    "q": "Which statement accurately compares Registers to RAM?",
+    "o": [
+      "RAM sits inside the monitor while Registers sit in the mouse",
+      "RAM is faster than CPU registers",
+      "Registers hold terabytes of video while RAM holds 8 bytes",
+      "Registers are much smaller in total bytes but far faster because they sit inside the CPU chip itself"
+    ],
+    "a": 3,
+    "e": "Registers offer tiny, fastest CPU-internal storage; RAM offers gigabytes of slightly slower main workspace."
+  },
+  "q8": {
+    "q": "Who directly manufactures popular desktop and laptop CPUs using x86/ARM architectures?",
+    "o": [
+      "Epson, Canon, and Logitech",
+      "Photoshop and Canva",
+      "Oracle, MySQL, and XAMPP",
+      "Intel, AMD, and Apple (M-series)"
+    ],
+    "a": 3,
+    "e": "Intel Core, AMD Ryzen, and Apple Silicon processors power modern personal computers."
+  }
+};
+</script>
+<script src="../assets/lesson.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="../../../js/firebase-config.js"></script>
+<script src="../../../js/comments.js?v=20261130_05"></script>
+</body>
+</html>

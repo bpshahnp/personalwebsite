@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lesson 7.6: Introduction to Python Programming · Grade 9 Computer Science</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-lesson="0">
+<header>
+  <div class="top wrap">
+    <a class="ghost" href="index.html">← Unit 7 Hub</a>
+    <span class="brand">Unit 7 · Lesson 7.6 · Grade 9</span>
+    <nav class="sel" aria-label="Lessons">
+      <button class="on" type="button" data-l="0">Overview</button>
+      <button type="button" data-l="1">7.6.1 Data Types &amp; I/O</button>
+      <button type="button" data-l="2">7.6.2 Conditions, Loops &amp; Lists</button>
+      <button type="button" data-l="3">Review Quiz</button>
+    </nav>
+    <div class="tools">
+      <span class="score-pill" id="scorePill">MCQs: 0 / 20</span>
+      <span class="count" id="count">1 / --</span>
+      <button class="ghost" id="tocBtn" type="button" aria-haspopup="dialog">Contents</button>
+      <button class="ghost" id="fsBtn" type="button">Full screen</button>
+    </div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<main class="wrap" id="main">
+
+<!-- ==================== 0. OVERVIEW ==================== -->
+<section class="slide active" data-lesson="0" data-title="Overview">
+  <span class="eyebrow">Lesson 7.6 · CDC Grade 9 Computer Science</span>
+  <h1>Introduction to Python Programming</h1>
+  <p class="lead">Python syntax, indentation, variables &amp; data types, input()/print(), operators, if/elif/else, loops (for/while), lists, and def functions.</p>
+  <div class="lessons">
+    <button class="card a" type="button" data-go="L1">
+      <span class="eyebrow" style="color:var(--blue)">Part 1 · Basics</span>
+      <h3 style="color:var(--blue)">Python Basics, Data Types &amp; Operators</h3>
+      <p style="color:var(--fg);font-size:.92em">Variables, int/float/str/bool types, input(), type casting, print(), and operators.</p>
+    </button>
+    <button class="card b" type="button" data-go="L2">
+      <span class="eyebrow" style="color:var(--green)">Part 2 · Flow &amp; Loops</span>
+      <h3 style="color:var(--green)">Conditionals, Loops, Lists &amp; Functions</h3>
+      <p style="color:var(--fg);font-size:.92em">if/elif/else decisions, range() with for loops, while loops, lists, and def functions.</p>
+    </button>
+    <button class="card c" type="button" data-go="L3">
+      <span class="eyebrow" style="color:var(--violet)">Part 3 · Assessment</span>
+      <h3 style="color:var(--violet)">Review &amp; Practice Quiz</h3>
+      <p style="color:var(--fg);font-size:.92em">20 interactive textbook MCQs (checkpoints + final review) &amp; model Q&amp;A.</p>
+    </button>
+  </div>
+</section>
+
+<!-- ==================== 1. PYTHON BASICS, DATA TYPES & OPERATORS ==================== -->
+<section class="slide" data-lesson="1" data-title="Variables, Data Types &amp; I/O">
+  <span class="eyebrow">7.6 · Python Basics, Data Types &amp; Operators</span>
+  <h2>Getting Started in Python</h2>
+  <div class="grid2">
+  <div class="box hi"><h3>Data Types &amp; Variables</h3><pre class="code">age = 15          # int
+gpa = 3.85        # float
+name = "Aarav"    # str
+passed = True     # bool</pre><p>Python uses dynamic typing and meaningful <b>4-space indentation</b> instead of curly braces <code>{ }</code>.</p></div>
+  <div class="box"><h3>Input &amp; Type Casting</h3><pre class="code">n = int(input("Enter number: "))
+print("Square:", n ** 2)</pre><p><code>input()</code> always returns a <code>str</code> — wrap in <code>int()</code> or <code>float()</code> for math! <code>//</code> is integer floor division; <code>%</code> is remainder.</p></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c1"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c2"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c3"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c4"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c5"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c6"></section>
+
+<!-- ==================== 2. CONDITIONALS, LOOPS, LISTS & FUNCTIONS ==================== -->
+<section class="slide" data-lesson="2" data-title="Decisions &amp; Loops">
+  <span class="eyebrow">7.6 · Conditionals, Loops, Lists &amp; Functions</span>
+  <h2>if/elif/else, for &amp; while Loops</h2>
+  <div class="grid2">
+  <div class="box"><h3>Conditionals (if / elif / else)</h3><pre class="code">marks = 78
+if marks &gt;= 80:
+    print("Distinction")
+elif marks &gt;= 40:
+    print("Pass")
+else:
+    print("Try again")</pre></div>
+  <div class="box hi"><h3>Loops &amp; range()</h3><pre class="code">for i in range(1, 6):
+    print(i)  # Prints 1..5
+
+# Lists &amp; Functions
+nums = [10, 20, 30]
+def add(a, b):
+    return a + b</pre></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="2" data-q="c7"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c8"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c9"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c10"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c11"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c12"></section>
+
+<!-- ==================== 3. REVIEW & QUIZ ==================== -->
+<section class="slide" data-lesson="3" data-title="Textbook Q&amp;A Summary">
+  <span class="eyebrow">CDC Curriculum Review · Grade 9</span>
+  <h2>Key Questions &amp; Exam Revision</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Core Concepts</h3>
+      <p><b>Q: What is the output of 17 // 5 and 17 % 5 in Python?</b><br>17 // 5 gives 3 (floor quotient) and 17 % 5 gives 2 (modulo remainder).</p>
+      <p><b>Q: What numbers does range(1, 5) produce in a for loop?</b><br>1, 2, 3, 4 (the stop value 5 is always excluded).</p>
+    </div>
+    <div class="box">
+      <h3>Key Takeaways</h3>
+      <p><b>Q: Why does name = input('Enter marks: '); print(name + 5) fail with a TypeError?</b><br>input() always returns a string (str), so you must convert it first with int(name) or float(name).</p>
+      <p><b>Q: How does Python mark blocks inside if, for, and def statements?</b><br>By a trailing colon (:) followed by consistent indentation (typically 4 spaces).</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="3" data-q="q1"></section>
+<section class="slide mcq" data-lesson="3" data-q="q2"></section>
+<section class="slide mcq" data-lesson="3" data-q="q3"></section>
+<section class="slide mcq" data-lesson="3" data-q="q4"></section>
+<section class="slide mcq" data-lesson="3" data-q="q5"></section>
+<section class="slide mcq" data-lesson="3" data-q="q6"></section>
+<section class="slide mcq" data-lesson="3" data-q="q7"></section>
+<section class="slide mcq" data-lesson="3" data-q="q8"></section>
+
+<section class="slide" data-lesson="3" data-title="Lesson 7.6 Complete">
+  <span class="eyebrow" style="color:var(--ok)">Lesson 7.6 Complete · CDC Grade 9</span>
+  <h1>Well Done!</h1>
+  <p class="lead">You have completed <b>Lesson 7.6: Introduction to Python Programming</b> including all 20 checkpoint &amp; review MCQs.</p>
+  <div class="grid2">
+    <div class="box hi" style="border-color:var(--ok)">
+      <h3 style="color:var(--ok)">Your Quiz Score</h3>
+      <p><b id="finalScore">0 / 20</b></p>
+      <p>Use <kbd>←</kbd> or <b>Contents (T)</b> to revisit any MCQ or concept slide.</p>
+    </div>
+    <div class="box hi" style="border-color:var(--blue)">
+      <h3 style="color:var(--blue)">Up Next</h3>
+      <p>Congratulations — you completed all 7 Grade 9 Computer Science units! Try a timed test on MCQ Hub next.</p>
+    </div>
+  </div>
+  <div style="margin-top:.6em">
+    <a class="ghost" href="index.html" style="font-size:1.05em;padding:.6em 1.2em;font-weight:700">← Return to Unit 7 Hub</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="nav wrap">
+    <div class="keys">
+      <span><kbd>←</kbd> <kbd>→</kbd> Navigate slides</span>
+      <span><kbd>1</kbd>–<kbd>4</kbd> / <kbd>A</kbd>–<kbd>D</kbd> Answer MCQ</span>
+      <span><kbd>T</kbd> Table of contents</span>
+      <span><kbd>F</kbd> Fullscreen</span>
+    </div>
+    <div style="display:flex;gap:.5em">
+      <button class="ghost" id="prevBtn" type="button">Previous</button>
+      <button class="ghost" id="nextBtn" type="button" style="border-color:var(--accent,var(--blue));font-weight:700">Next</button>
+    </div>
+  </div>
+</footer>
+
+<div class="toc" id="toc" hidden>
+  <div class="toc-panel" id="tocPanel"></div>
+</div>
+
+<script>
+window.LESSONS = {"0":"Overview & Objectives","1":"7.6 Python Basics, Data Types & Operators","2":"7.6 Conditionals, Loops, Lists & Functions","3":"Review Exercises & Quiz"};
+window.MCQ = {
+  "c1": {
+    "q": "Who created Python, and in which year was it first released (p.230 & Short Answer Q1)?",
+    "o": [
+      "Bjarne Stroustrup in 1983",
+      "James Gosling in 1995",
+      "Tim Berners-Lee in 1989",
+      "Guido van Rossum in 1991"
+    ],
+    "a": 3,
+    "e": "Short Answer Q1 p.240: Guido van Rossum created Python and released it in 1991."
+  },
+  "c2": {
+    "q": "What command-line command checks the installed Python version on Windows Command Prompt vs Linux/Mac Terminal (p.230)?",
+    "o": [
+      "`python check`",
+      "`version python`",
+      "`pip test`",
+      "`python --version`"
+    ],
+    "a": 3,
+    "e": "p.230 shows `python --version` (or `python -V`), and downloads from `https://www.python.org/`."
+  },
+  "c3": {
+    "q": "Which built-in GUI environment comes bundled with Python for writing scripts and testing commands in an interactive Shell (shown in textbook screenshots like p.285)?",
+    "o": [
+      "Arduino IDE",
+      "Adobe Dreamweaver",
+      "MySQL Workbench",
+      "Python IDLE (Integrated Development and Learning Environment)"
+    ],
+    "a": 3,
+    "e": "Textbook screenshots showcase Python IDLE Shell (`>>>` interactive prompt and script `.py` files)."
+  },
+  "c4": {
+    "q": "What does the `print()` function do in Python (Exercise Q15)?",
+    "o": [
+      "Deletes a variable from RAM",
+      "Displays output text or evaluated values onto the console screen",
+      "Reads keyboard input from the user",
+      "Compiles C++ binaries"
+    ],
+    "a": 1,
+    "e": "Exercise Q15: `print()` sends text/values to standard output (`end='\\n'` by default)."
+  },
+  "c5": {
+    "q": "Which built-in Python function pauses to read keyboard text typed by the user (Exercise Q11)?",
+    "o": [
+      "`get_input()`",
+      "`input()` (always returns a `str` string)",
+      "`read()`",
+      "`scan()`"
+    ],
+    "a": 1,
+    "e": "Exercise Q11: Wrap `input()` in `int(...)` or `float(...)` when numeric math is required."
+  },
+  "c6": {
+    "q": "What is the output of this Grade 9 textbook Exercise Q12 code?\n`name = \"Tez\"; grade = 9; print(f\"He is {name} and studies in grade {grade}.\")`",
+    "o": [
+      "He is Tez and studies in grade 9.",
+      "He is Tez and studies in grade {9}.",
+      "He is {Tez} and studies in grade {9}.",
+      "He is {name} and studies in grade {grade}."
+    ],
+    "a": 0,
+    "e": "Exercise Q12: Python `f\"...\"` formatted string literals evaluate `{name}` and `{grade}` inside curly braces cleanly."
+  },
+  "c7": {
+    "q": "What symbol starts a Single-line comment vs quotes used for Multi-line comments/docstrings in Python (Exercise Q13 & p.235)?",
+    "o": [
+      "`//` single-line; `/* ... */` multi-line",
+      "`<!--` single-line; `-->` multi-line",
+      "`%` single-line; `&` multi-line",
+      "`#` starts single-line comments; triple quotes `''' ... '''` or `\"\"\" ... \"\"\"` span multi-line comments"
+    ],
+    "a": 3,
+    "e": "Exercise Q13 & p.235 specifically test triple quotes `''' ... '''` vs wrong C/HTML comment styles."
+  },
+  "c8": {
+    "q": "Which of the following is a VALID Python variable name (Exercise Q14)?",
+    "o": [
+      "`variable name`",
+      "`1variable`",
+      "`variable-name`",
+      "`variable_name`"
+    ],
+    "a": 3,
+    "e": "Exercise Q14: Variable names must start with a letter or `_` and contain no spaces, hyphens, or leading digits."
+  },
+  "c9": {
+    "q": "Which four built-in primitive/collection categories are listed under 'Python Data Types' on p.235?",
+    "o": [
+      "Hardcopy and Softcopy only",
+      "Only ASCII characters",
+      "Text (`str`), Numeric (`int`, `float`, `complex`), Sequence (`list`, `tuple`, `range`), plus Mapping (`dict`) and Boolean (`bool`)",
+      "DIV, SPAN, and HREF"
+    ],
+    "a": 2,
+    "e": "p.235 lists `str`, `int/float/complex`, `list/tuple/range` explicitly alongside Booleans and dictionaries."
+  },
+  "c10": {
+    "q": "How do 'Implicit' vs 'Explicit Type Casting' differ in Python (Long Answer Q6 p.240)?",
+    "o": [
+      "Implicit casting is Python automatically promoting compatible types (like `5 + 2.5 -> 7.5` float); Explicit casting uses constructors like `int(\"42\")` or `str(9)` manually",
+      "Both convert strings into photos",
+      "Explicit happens invisibly; Implicit throws TypeError always",
+      "Python forbids converting `\"5\"` to `int`"
+    ],
+    "a": 0,
+    "e": "Understanding automatic widening vs `int()`/`float()`/`str()` casting solves input errors."
+  },
+  "c11": {
+    "q": "What does 'Indentation' (consistent leading spaces under `if`, `for`, `while`, `def`) define in Python (Long Answer Q1 p.240)?",
+    "o": [
+      "Defines which statements belong inside a block/body—missing or inconsistent indentation causes `IndentationError`",
+      "Changes text color in Notepad",
+      "Comments out lines automatically",
+      "Only adds decorative visual margins ignored by the interpreter"
+    ],
+    "a": 0,
+    "e": "Unlike C/Java curly braces `{}`, Python enforces block ownership strictly via indentation."
+  },
+  "c12": {
+    "q": "Which key characteristics describe a Python `List` (`marks = [70, 80, 90, 85]`, p.260)?",
+    "o": [
+      "Only accepts integers with zero duplicates",
+      "Ordered, mutable (elements changeable via `marks[1] = 88`, `.append()`), allows duplicates and mixed types, enclosed in square brackets `[ ]`",
+      "Unordered and completely unchangeable after creation",
+      "Enclosed strictly in angle brackets `< >`"
+    ],
+    "a": 1,
+    "e": "Textbook p.260 covers list mutability, `len(list)`, mixed-type items, and zero-based indexing (`marks[0]` is 70)."
+  },
+  "q1": {
+    "q": "If `marks = [70, 80, 90, 85]` (p.260), what is the value of `marks[1]` and `len(marks)`?",
+    "o": [
+      "`marks[1]` raises IndexError",
+      "`marks[1]` is `80`, and `len(marks)` is `4`",
+      "`marks[1]` is `90`, and `len(marks)` is `4`",
+      "`marks[1]` is `70`, and `len(marks)` is `3`"
+    ],
+    "a": 1,
+    "e": "List indexes start at `0` (`marks[0]=70`, `marks[1]=80`), while `len()` counts total elements (`4`)."
+  },
+  "q2": {
+    "q": "In the Grade 9 textbook 'Simple Number Guessing Game' (p.285), what does `secret_number = random.randint(1, 100)` do?",
+    "o": [
+      "Asks the user to type 100 numbers",
+      "Prints `'Too high'` 100 times",
+      "Generates a random secret integer from 1 to 100 inclusive using Python's built-in `random` module",
+      "Creates a list of 100 zeros"
+    ],
+    "a": 2,
+    "e": "Ch 7 sample project 1 combines `random.randint(1, 100)` with a `while guess != secret_number:` loop and `if/elif/else` hints."
+  },
+  "q3": {
+    "q": "In the 'To-do List Program' sample project (p.287), what do `tasks.append(task)` and `tasks.pop(task_num - 1)` do?",
+    "o": [
+      "`append()` adds a new task at the end of list `tasks`; `pop(index)` removes and returns the selected task",
+      "Both print numbered prompts without modifying `tasks`",
+      "`pop()` adds duplicate items",
+      "`append()` saves to `.csv`; `pop()` reverses the list"
+    ],
+    "a": 0,
+    "e": "p.287 demonstrates dynamic list management plus saving tasks permanently using `with open(\"tasks.txt\", \"w\")`."
+  },
+  "q4": {
+    "q": "What does `enumerate(tasks, 1)` accomplish inside the To-do List loop (`for i, task in enumerate(tasks, 1):`, p.287)?",
+    "o": [
+      "Generates both a human-friendly 1-based counter `i` (`1, 2, 3...`) and the item `task` together during iteration",
+      "Sorts strings in reverse",
+      "Encrypts each task",
+      "Deletes odd-numbered items"
+    ],
+    "a": 0,
+    "e": "`enumerate(seq, start=1)` numbers displayed menu items cleanly."
+  },
+  "q5": {
+    "q": "In an Armstrong number check (Exercise Q21/Q45 p.282, e.g., `153`), what condition defines a 3-digit Armstrong number?",
+    "o": [
+      "The number is divisible only by 1 and itself (Prime)",
+      "The number reads identically backward (`121` — that is a Palindrome)",
+      "The sum of cubes of its digits equals the number itself (`1^3 + 5^3 + 3^3 = 1 + 125 + 27 = 153`)",
+      "All digits add up to 10"
+    ],
+    "a": 2,
+    "e": "Grades 9 & 10 practice Armstrong, Palindrome, Prime, Reverse (`% 10` & `// 10`), and Fibonacci loops."
+  },
+  "q6": {
+    "q": "In nested loop patterns like Floyd's triangle or inverted right-triangle stars (p.283–284), what role do outer vs inner loops play?",
+    "o": [
+      "Both print single newline characters endlessly",
+      "Nested loops cannot exist in Python",
+      "Inner loop chooses variable names; outer loop prints comments",
+      "The outer loop controls each row; the inner loop prints columns/stars across that current row"
+    ],
+    "a": 3,
+    "e": "Pattern printing builds mastery over nested `for` loop bounds and `print(..., end=\" \")`."
+  },
+  "q7": {
+    "q": "Which Python operators perform Integer Floor Division (`//`), Remainder Modulus (`%`), and Power/Exponent (`**`)?",
+    "o": [
+      "`17 // 5 -> 3`, `17 % 5 -> 2`, `2 ** 3 -> 8`",
+      "`17 % 5 -> 3.4`, `17 // 5 -> 2`",
+      "`17 / 5 -> 3`, `17 ^ 5 -> 2`, `2 * 3 -> 8`",
+      "`17 \\ 5 -> 3`"
+    ],
+    "a": 0,
+    "e": "Distinct `/` (float division), `//` (floor integer division), `%` (remainder), and `**` (power) are essential basics."
+  },
+  "q8": {
+    "q": "Which keyword immediately exits an infinite `while True:` menu loop when the user chooses Exit (`choice == '6'`, p.286/287)?",
+    "o": [
+      "`pass`",
+      "`continue`",
+      "`exit_loop`",
+      "`break`"
+    ],
+    "a": 3,
+    "e": "`break` terminates the enclosing loop cleanly; `continue` skips straight to the next iteration."
+  }
+};
+</script>
+<script src="../assets/lesson.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="../../../js/firebase-config.js"></script>
+<script src="../../../js/comments.js?v=20261130_05"></script>
+</body>
+</html>

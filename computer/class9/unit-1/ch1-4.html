@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lesson 1.4: Motherboard and Data Bus · Grade 9 Computer Science</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-lesson="0">
+<header>
+  <div class="top wrap">
+    <a class="ghost" href="index.html">← Unit 1 Hub</a>
+    <span class="brand">Unit 1 · Lesson 1.4 · Grade 9</span>
+    <nav class="sel" aria-label="Lessons">
+      <button class="on" type="button" data-l="0">Overview</button>
+      <button type="button" data-l="1">1.4.1 Motherboard Parts</button>
+      <button type="button" data-l="2">1.4.2 System Buses</button>
+      <button type="button" data-l="3">Review Quiz</button>
+    </nav>
+    <div class="tools">
+      <span class="score-pill" id="scorePill">MCQs: 0 / 20</span>
+      <span class="count" id="count">1 / --</span>
+      <button class="ghost" id="tocBtn" type="button" aria-haspopup="dialog">Contents</button>
+      <button class="ghost" id="fsBtn" type="button">Full screen</button>
+    </div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<main class="wrap" id="main">
+
+<!-- ==================== 0. OVERVIEW ==================== -->
+<section class="slide active" data-lesson="0" data-title="Overview">
+  <span class="eyebrow">Lesson 1.4 · CDC Grade 9 Computer Science</span>
+  <h1>Motherboard and Data Bus</h1>
+  <p class="lead">Motherboard components, CPU socket, chipset, BIOS/UEFI, expansion slots, I/O ports, and the 3 system buses.</p>
+  <div class="lessons">
+    <button class="card a" type="button" data-go="L1">
+      <span class="eyebrow" style="color:var(--blue)">Part 1 · Motherboard</span>
+      <h3 style="color:var(--blue)">The Motherboard (Mainboard)</h3>
+      <p style="color:var(--fg);font-size:.92em">Printed circuit board linking CPU, RAM, storage, power connectors, chipset, and firmware.</p>
+    </button>
+    <button class="card b" type="button" data-go="L2">
+      <span class="eyebrow" style="color:var(--green)">Part 2 · System Bus</span>
+      <h3 style="color:var(--green)">Data, Address &amp; Control Buses</h3>
+      <p style="color:var(--fg);font-size:.92em">How electrical bus lines carry binary data, memory addresses, and timing commands.</p>
+    </button>
+    <button class="card c" type="button" data-go="L3">
+      <span class="eyebrow" style="color:var(--violet)">Part 3 · Assessment</span>
+      <h3 style="color:var(--violet)">Review &amp; Practice Quiz</h3>
+      <p style="color:var(--fg);font-size:.92em">20 interactive textbook MCQs (checkpoints + final review) &amp; model Q&amp;A.</p>
+    </button>
+  </div>
+</section>
+
+<!-- ==================== 1. THE MOTHERBOARD (MAINBOARD) ==================== -->
+<section class="slide" data-lesson="1" data-title="What is a Motherboard?">
+  <span class="eyebrow">1.4 · The Motherboard (Mainboard)</span>
+  <h2>Central Backbone of the Computer</h2>
+  <p class="def"><small>Textbook Definition</small>The <b>motherboard</b> (system board) is the large Printed Circuit Board (PCB) inside the system unit that physically mounts and electrically interconnects the CPU, RAM, chipset, ROM BIOS/UEFI, storage interfaces, and expansion cards.</p>
+<div class="grid2">
+  <div class="box"><h3>CPU Socket &amp; RAM Slots</h3><p>Sockets (LGA/PGA) hold the processor; DIMM slots hold primary memory modules directly close to the CPU.</p></div>
+  <div class="box hi"><h3>Chipset &amp; CMOS Battery</h3><p>The chipset manages data traffic between CPU, RAM, and peripherals; the CR2032 CMOS battery keeps the system clock running while powered off.</p></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c1"></section>
+
+<section class="slide" data-lesson="1" data-title="Slots, Ports &amp; Connectors">
+  <span class="eyebrow">1.4 · The Motherboard (Mainboard)</span>
+  <h2>Expansion Slots &amp; External Ports</h2>
+  <div class="scroll"><table>
+  <thead><tr><th>Interface</th><th>Purpose</th></tr></thead>
+  <tbody>
+    <tr class="hirow"><td><b>PCIe (PCI Express)</b></td><td>High-speed expansion slots for graphics cards (GPU), NVMe SSDs, and network cards</td></tr>
+    <tr><td><b>SATA / M.2</b></td><td>Connects internal HDDs and high-speed NVMe SSD storage drives</td></tr>
+    <tr><td><b>USB (Type-A / Type-C)</b></td><td>Universal port for keyboards, drives, printers, and fast data/power delivery</td></tr>
+    <tr><td><b>HDMI / DisplayPort</b></td><td>Carries uncompressed digital video and audio signals to monitors/projectors</td></tr>
+    <tr><td><b>RJ-45 Ethernet</b></td><td>Wired Local Area Network (LAN) port connecting twisted-pair cables</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c2"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c3"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c4"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c5"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c6"></section>
+
+<!-- ==================== 2. DATA, ADDRESS & CONTROL BUSES ==================== -->
+<section class="slide" data-lesson="2" data-title="What is a Computer Bus?">
+  <span class="eyebrow">1.4 · Data, Address &amp; Control Buses</span>
+  <h2>The Three System Buses</h2>
+  <p class="def"><small>Bus Concept</small>A <b>bus</b> is a set of parallel copper traces/wires on the motherboard that serves as a shared communication pathway transmitting electrical binary signals between the CPU, memory, and I/O controllers.</p>
+<div class="grid3">
+  <div class="box hi"><h3>1. Data Bus</h3><p><b>Bidirectional</b> pathway carrying actual binary data (e.g., 32-bit or 64-bit wide) back and forth between CPU, RAM, and I/O.</p></div>
+  <div class="box"><h3>2. Address Bus</h3><p><b>Unidirectional</b> pathway (from CPU → RAM/I/O) specifying the exact memory address to read from or write to.</p></div>
+  <div class="box"><h3>3. Control Bus</h3><p>Carries timing and coordination signals such as Read, Write, Clock, and Interrupt Requests (IRQ) so devices do not collide.</p></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="2" data-q="c7"></section>
+
+<section class="slide" data-lesson="2" data-title="Bus Width &amp; Addressing">
+  <span class="eyebrow">1.4 · Data, Address &amp; Control Buses</span>
+  <h2>Why Bus Width Matters</h2>
+  <div class="grid2">
+  <div class="box"><h3>Data Bus Width</h3><p>A <b>64-bit data bus</b> transfers 64 bits (8 bytes) in one cycle — twice as much data per cycle as a 32-bit bus.</p></div>
+  <div class="box hi"><h3>Address Bus Width</h3><p>An <i>n</i>-bit address bus can uniquely address <b>2<sup>n</sup></b> memory locations. For example, 32-bit addressing reaches 4 GB, while 64-bit reaches vast terabytes.</p></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="2" data-q="c8"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c9"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c10"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c11"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c12"></section>
+
+<!-- ==================== 3. REVIEW & QUIZ ==================== -->
+<section class="slide" data-lesson="3" data-title="Textbook Q&amp;A Summary">
+  <span class="eyebrow">CDC Curriculum Review · Grade 9</span>
+  <h2>Key Questions &amp; Exam Revision</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Core Concepts</h3>
+      <p><b>Q: Why is the Address Bus unidirectional?</b><br>Only the CPU decides which memory or port location to access, so addresses flow one way from CPU to memory/I/O.</p>
+      <p><b>Q: What does the CMOS battery do on a motherboard?</b><br>It supplies standby power to the CMOS RAM chip so the Real-Time Clock (date/time) and BIOS settings are preserved when the PC is unplugged.</p>
+    </div>
+    <div class="box">
+      <h3>Key Takeaways</h3>
+      <p><b>Q: Why is the Data Bus bidirectional?</b><br>The CPU both reads data from RAM/input devices and writes processed data back out to RAM/output devices.</p>
+      <p><b>Q: Name two modern display ports found on motherboards.</b><br>HDMI (High-Definition Multimedia Interface) and DisplayPort (or USB-C Alt Mode).</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="3" data-q="q1"></section>
+<section class="slide mcq" data-lesson="3" data-q="q2"></section>
+<section class="slide mcq" data-lesson="3" data-q="q3"></section>
+<section class="slide mcq" data-lesson="3" data-q="q4"></section>
+<section class="slide mcq" data-lesson="3" data-q="q5"></section>
+<section class="slide mcq" data-lesson="3" data-q="q6"></section>
+<section class="slide mcq" data-lesson="3" data-q="q7"></section>
+<section class="slide mcq" data-lesson="3" data-q="q8"></section>
+
+<section class="slide" data-lesson="3" data-title="Lesson 1.4 Complete">
+  <span class="eyebrow" style="color:var(--ok)">Lesson 1.4 Complete · CDC Grade 9</span>
+  <h1>Well Done!</h1>
+  <p class="lead">You have completed <b>Lesson 1.4: Motherboard and Data Bus</b> including all 20 checkpoint &amp; review MCQs.</p>
+  <div class="grid2">
+    <div class="box hi" style="border-color:var(--ok)">
+      <h3 style="color:var(--ok)">Your Quiz Score</h3>
+      <p><b id="finalScore">0 / 20</b></p>
+      <p>Use <kbd>←</kbd> or <b>Contents (T)</b> to revisit any MCQ or concept slide.</p>
+    </div>
+    <div class="box hi" style="border-color:var(--blue)">
+      <h3 style="color:var(--blue)">Up Next</h3>
+      <p>Continue to Lesson 1.5: Memory (Primary &amp; Secondary) to study RAM, ROM, Cache, HDD, and SSD.</p>
+    </div>
+  </div>
+  <div style="margin-top:.6em">
+    <a class="ghost" href="index.html" style="font-size:1.05em;padding:.6em 1.2em;font-weight:700">← Return to Unit 1 Hub</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="nav wrap">
+    <div class="keys">
+      <span><kbd>←</kbd> <kbd>→</kbd> Navigate slides</span>
+      <span><kbd>1</kbd>–<kbd>4</kbd> / <kbd>A</kbd>–<kbd>D</kbd> Answer MCQ</span>
+      <span><kbd>T</kbd> Table of contents</span>
+      <span><kbd>F</kbd> Fullscreen</span>
+    </div>
+    <div style="display:flex;gap:.5em">
+      <button class="ghost" id="prevBtn" type="button">Previous</button>
+      <button class="ghost" id="nextBtn" type="button" style="border-color:var(--accent,var(--blue));font-weight:700">Next</button>
+    </div>
+  </div>
+</footer>
+
+<div class="toc" id="toc" hidden>
+  <div class="toc-panel" id="tocPanel"></div>
+</div>
+
+<script>
+window.LESSONS = {"0":"Overview & Objectives","1":"1.4 The Motherboard (Mainboard)","2":"1.4 Data, Address & Control Buses","3":"Review Exercises & Quiz"};
+window.MCQ = {
+  "c1": {
+    "q": "What is the 'Motherboard' in a computer system?",
+    "o": [
+      "A secondary magnetic backup disk",
+      "A cooling fan inside a mouse",
+      "The main Printed Circuit Board (PCB) that houses the CPU, memory slots, chipset, BIOS, and connectors linking all hardware together",
+      "A visual web browser window"
+    ],
+    "a": 2,
+    "e": "Also called the main board, system board, or logic board (Apple), it connects every hardware subsystem."
+  },
+  "c2": {
+    "q": "By what special name is the main circuit board known in Apple computers?",
+    "o": [
+      "Control Strip",
+      "Logic Board",
+      "Power Board",
+      "Laser Board"
+    ],
+    "a": 1,
+    "e": "Textbook Section 1.4.1 notes that Apple refers to the motherboard as a logic board."
+  },
+  "c3": {
+    "q": "What does the 'Chipset' (such as Northbridge/Southbridge controllers) on a motherboard do?",
+    "o": [
+      "Cools the room using air conditioning",
+      "Prints colorful PDF pages",
+      "Stores student essay files permanently",
+      "Manages and directs data flow between the CPU, RAM, storage drives, graphics slots, and peripheral I/O"
+    ],
+    "a": 3,
+    "e": "The motherboard chipset acts as the traffic controller coordinating bus transfers across board components."
+  },
+  "c4": {
+    "q": "What is the 'CPU Socket' on a motherboard?",
+    "o": [
+      "An Ethernet internet jack",
+      "The specialized receptacle where the processor chip is securely installed and connected electrically to motherboard traces",
+      "A slot exclusively for optical DVD discs",
+      "The hole where wall AC power cords plug in"
+    ],
+    "a": 1,
+    "e": "CPU sockets hold processor pins/pads accurately aligned with power and data buses."
+  },
+  "c5": {
+    "q": "What is the purpose of the small coin-shaped CMOS Battery (Mainboard Battery) mounted on the motherboard?",
+    "o": [
+      "Replaces the CPU when RAM fails",
+      "Powers the CMOS chip so BIOS settings and the real-time system clock persist even when the PC is unplugged",
+      "Supplies power to USB printers only",
+      "Drives the main cooling fans at 240V"
+    ],
+    "a": 1,
+    "e": "The CR2032 CMOS coin battery preserves hardware settings, date, and time when wall power is off."
+  },
+  "c6": {
+    "q": "What is a 'Bus' inside computer hardware architecture?",
+    "o": [
+      "A set of shared electrical communication pathways carrying data, addresses, and control signals between CPU, memory, and peripherals",
+      "A vehicle transporting students to computer labs",
+      "A security firewall blocking viruses",
+      "An application software program for spreadsheets"
+    ],
+    "a": 0,
+    "e": "Think of system buses as high-speed internal digital highways connecting components."
+  },
+  "c7": {
+    "q": "What are the three primary types of system buses based on the signals they carry?",
+    "o": [
+      "USB Bus, HDMI Bus, and Audio Bus",
+      "LAN Bus, MAN Bus, and WAN Bus",
+      "Data Bus, Address Bus, and Control Bus",
+      "Input Bus, Output Bus, and Printer Bus"
+    ],
+    "a": 2,
+    "e": "The system bus splits cleanly into Data Bus (actual data), Address Bus (locations), and Control Bus (read/write timing commands)."
+  },
+  "c8": {
+    "q": "Is the Data Bus unidirectional or bidirectional, and what does it carry?",
+    "o": [
+      "Unidirectional — carries power only",
+      "Bidirectional — transmits paper receipts",
+      "Bidirectional — transfers actual binary data and instructions back and forth between CPU, memory, and I/O devices",
+      "Unidirectional — only sends clock ticks from monitor to wall"
+    ],
+    "a": 2,
+    "e": "Because CPU both reads from and writes to memory/I/O, the Data Bus is bidirectional."
+  },
+  "c9": {
+    "q": "What does 'Data Bus Width' (such as 32-bit vs 64-bit) refer to?",
+    "o": [
+      "The number of bits that can travel simultaneously in parallel over the bus at once",
+      "The storage capacity of a DVD",
+      "The screen height in pixels",
+      "The physical length of the motherboard in centimeters"
+    ],
+    "a": 0,
+    "e": "A wider 64-bit data bus carries twice as many bits per transfer cycle as a 32-bit bus."
+  },
+  "c10": {
+    "q": "Which bus carries memory location numbers from the CPU to locate where data should be read from or written to?",
+    "o": [
+      "Address Bus (unidirectional from CPU)",
+      "Audio Bus",
+      "Power Rail",
+      "Control Bus"
+    ],
+    "a": 0,
+    "e": "The CPU outputs the target memory address onto the unidirectional Address Bus."
+  },
+  "c11": {
+    "q": "What role does the 'Control Bus' serve on the motherboard?",
+    "o": [
+      "Carries high-definition video frames to HDMI monitors",
+      "Moves mechanical printer rollers",
+      "Stores permanent software installers",
+      "Carries timing and command signals (such as Read, Write, Interrupt, Clock) synchronizing hardware actions"
+    ],
+    "a": 3,
+    "e": "The Control Bus ensures memory and devices know whether a transfer is a read or write and when lines are valid."
+  },
+  "c12": {
+    "q": "Which internal motherboard expansion slots typically connect dedicated high-speed Graphics Cards (GPUs) or Wi-Fi adapters?",
+    "o": [
+      "Audio mic jacks",
+      "PCI Express (PCIe x16 / PCIe x1) slots",
+      "SATA HDD ports",
+      "PS/2 green mouse ports"
+    ],
+    "a": 1,
+    "e": "Modern boards provide high-bandwidth PCIe x16 slots for graphics cards and PCIe x1/PCI slots for add-on cards."
+  },
+  "q1": {
+    "q": "Which motherboard connectors attach internal Hard Disk Drives (HDD) and 2.5-inch SSDs or M.2 NVMe SSDs?",
+    "o": [
+      "3.5mm audio jacks",
+      "SATA ports and M.2 slots",
+      "PS/2 keyboard ports",
+      "VGA and DVI ports"
+    ],
+    "a": 1,
+    "e": "SATA cables connect standard HDDs/optical drives, while compact M.2 slots host ultra-fast NVMe SSD sticks."
+  },
+  "q2": {
+    "q": "Which modern external peripheral port carries both high-definition digital video AND multi-channel digital audio on a single cable to TVs or monitors?",
+    "o": [
+      "Serial DB-9",
+      "HDMI (or DisplayPort)",
+      "Parallel port",
+      "PS/2"
+    ],
+    "a": 1,
+    "e": "HDMI replaced older analog VGA cables by transmitting crisp digital video and audio simultaneously."
+  },
+  "q3": {
+    "q": "What is the legacy 15-pin blue video connector primarily limited to carrying analog video signals to older monitors and projectors?",
+    "o": [
+      "RJ-45 LAN port",
+      "VGA (D-sub) port",
+      "M.2 slot",
+      "USB 3.0 port"
+    ],
+    "a": 1,
+    "e": "VGA sends analog RGB display signals, while DVI, HDMI, and DisplayPort handle digital displays."
+  },
+  "q4": {
+    "q": "Which standard hot-pluggable port connects mice, keyboards, flash drives, webcams, and printers universally today?",
+    "o": [
+      "Legacy Parallel Port",
+      "USB (Universal Serial Bus)",
+      "PS/2 round port",
+      "Floppy ribbon connector"
+    ],
+    "a": 1,
+    "e": "USB provides standardized plug-and-play data and power over ports like USB 2.0, USB 3.0 (often blue), and USB-C."
+  },
+  "q5": {
+    "q": "Which rectangular 8-pin port on the back of a desktop or side of a laptop connects a CAT6 wired Ethernet network cable?",
+    "o": [
+      "VGA port",
+      "RJ-45 LAN port",
+      "3.5mm Line-Out jack",
+      "HDMI port"
+    ],
+    "a": 1,
+    "e": "RJ-45 Ethernet ports provide reliable wired LAN/Internet connectivity."
+  },
+  "q6": {
+    "q": "Which older 6-pin round color-coded motherboard ports (purple and green) were traditionally dedicated to keyboards and mice?",
+    "o": [
+      "SATA ports",
+      "PS/2 ports",
+      "DisplayPorts",
+      "PCIe slots"
+    ],
+    "a": 1,
+    "e": "Legacy desktops used purple PS/2 for keyboard and green PS/2 for mouse before USB became standard."
+  },
+  "q7": {
+    "q": "Why would a computer fail completely to function if its internal Data Bus were disconnected or damaged?",
+    "o": [
+      "Speakers would play louder music",
+      "Only the screen wallpaper would turn black while everything ran normally",
+      "Hard drives would triple in storage",
+      "The CPU, RAM, and I/O controllers would be unable to exchange instructions or data"
+    ],
+    "a": 3,
+    "e": "Without buses, interconnected chips cannot communicate, halting the entire system."
+  },
+  "q8": {
+    "q": "What does the motherboard's BIOS/UEFI chip hold?",
+    "o": [
+      "Downloaded movies and playlists",
+      "Temporary Python variables",
+      "Spreadsheets edited in MS Excel",
+      "Low-level startup firmware that checks hardware (POST) and loads the Operating System when powered on"
+    ],
+    "a": 3,
+    "e": "BIOS/UEFI ROM mounted on the motherboard initializes hardware and hands control to the OS bootloader."
+  }
+};
+</script>
+<script src="../assets/lesson.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="../../../js/firebase-config.js"></script>
+<script src="../../../js/comments.js?v=20261130_05"></script>
+</body>
+</html>

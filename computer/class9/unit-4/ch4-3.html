@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lesson 4.3: HTML (HyperText Markup Language) · Grade 9 Computer Science</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body data-lesson="0">
+<header>
+  <div class="top wrap">
+    <a class="ghost" href="index.html">← Unit 4 Hub</a>
+    <span class="brand">Unit 4 · Lesson 4.3 · Grade 9</span>
+    <nav class="sel" aria-label="Lessons">
+      <button class="on" type="button" data-l="0">Overview</button>
+      <button type="button" data-l="1">4.3.1 Boilerplate &amp; Links</button>
+      <button type="button" data-l="2">4.3.2 Lists, Tables &amp; Forms</button>
+      <button type="button" data-l="3">Review Quiz</button>
+    </nav>
+    <div class="tools">
+      <span class="score-pill" id="scorePill">MCQs: 0 / 20</span>
+      <span class="count" id="count">1 / --</span>
+      <button class="ghost" id="tocBtn" type="button" aria-haspopup="dialog">Contents</button>
+      <button class="ghost" id="fsBtn" type="button">Full screen</button>
+    </div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<main class="wrap" id="main">
+
+<!-- ==================== 0. OVERVIEW ==================== -->
+<section class="slide active" data-lesson="0" data-title="Overview">
+  <span class="eyebrow">Lesson 4.3 · CDC Grade 9 Computer Science</span>
+  <h1>HTML (HyperText Markup Language)</h1>
+  <p class="lead">Document boilerplate, headings, links, images, ordered/unordered lists, tables, semantic layout tags, and forms.</p>
+  <div class="lessons">
+    <button class="card a" type="button" data-go="L1">
+      <span class="eyebrow" style="color:var(--blue)">Part 1 · Core Tags</span>
+      <h3 style="color:var(--blue)">HTML Structure, Links &amp; Media</h3>
+      <p style="color:var(--fg);font-size:.92em">DOCTYPE html, head/body, h1–h6 headings, anchor hyperlinks, and image alt attributes.</p>
+    </button>
+    <button class="card b" type="button" data-go="L2">
+      <span class="eyebrow" style="color:var(--green)">Part 2 · Lists &amp; Tables</span>
+      <h3 style="color:var(--green)">Lists, Tables, Forms &amp; Semantics</h3>
+      <p style="color:var(--fg);font-size:.92em">&lt;ul&gt; vs &lt;ol&gt;, &lt;table&gt; rows/cells, &lt;form&gt; inputs, and semantic HTML5 landmarks.</p>
+    </button>
+    <button class="card c" type="button" data-go="L3">
+      <span class="eyebrow" style="color:var(--violet)">Part 3 · Assessment</span>
+      <h3 style="color:var(--violet)">Review &amp; Practice Quiz</h3>
+      <p style="color:var(--fg);font-size:.92em">20 interactive textbook MCQs (checkpoints + final review) &amp; model Q&amp;A.</p>
+    </button>
+  </div>
+</section>
+
+<!-- ==================== 1. HTML STRUCTURE, LINKS & MEDIA ==================== -->
+<section class="slide" data-lesson="1" data-title="HTML Document Skeleton">
+  <span class="eyebrow">4.3 · HTML Structure, Links &amp; Media</span>
+  <h2>Standard HTML5 Boilerplate</h2>
+  <div class="grid2">
+  <div class="box hi"><h3>Minimal HTML5 Page</h3><pre class="code">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;My First Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Welcome&lt;/h1&gt;
+  &lt;p&gt;Hello World!&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div>
+  <div class="box"><h3>Common Elements</h3><ul><li><code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code>: Heading hierarchy.</li><li><code>&lt;a href="..."&gt;</code>: Hyperlink.</li><li><code>&lt;img src="..." alt="..."&gt;</code>: Image with accessible alt text.</li><li><b>Void tags</b> (<code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code>, <code>&lt;img&gt;</code>) need no closing tag.</li></ul></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="1" data-q="c1"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c2"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c3"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c4"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c5"></section>
+
+<section class="slide mcq" data-lesson="1" data-q="c6"></section>
+
+<!-- ==================== 2. LISTS, TABLES, FORMS & SEMANTICS ==================== -->
+<section class="slide" data-lesson="2" data-title="Lists &amp; Tables">
+  <span class="eyebrow">4.3 · Lists, Tables, Forms &amp; Semantics</span>
+  <h2>Structured Lists &amp; HTML Tables</h2>
+  <div class="grid2">
+  <div class="box"><h3>Ordered &amp; Unordered Lists</h3><pre class="code">&lt;ul&gt;&lt;li&gt;CPU&lt;/li&gt;&lt;li&gt;RAM&lt;/li&gt;&lt;/ul&gt;
+&lt;ol&gt;&lt;li&gt;Step 1&lt;/li&gt;&lt;li&gt;Step 2&lt;/li&gt;&lt;/ol&gt;</pre><p><code>&lt;ul&gt;</code> gives bullets; <code>&lt;ol&gt;</code> gives numbered steps.</p></div>
+  <div class="box hi"><h3>HTML Table Tags</h3><pre class="code">&lt;table&gt;
+  &lt;tr&gt;&lt;th&gt;Unit&lt;/th&gt;&lt;th&gt;Bits&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Byte&lt;/td&gt;&lt;td&gt;8&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</pre><p><code>colspan</code> merges columns; <code>rowspan</code> merges rows.</p></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="2" data-q="c7"></section>
+
+<section class="slide" data-lesson="2" data-title="Forms &amp; Semantic Tags">
+  <span class="eyebrow">4.3 · Lists, Tables, Forms &amp; Semantics</span>
+  <h2>Interactive Forms &amp; HTML5 Semantics</h2>
+  <div class="grid2">
+  <div class="box hi"><h3>Form Elements</h3><p><code>&lt;form&gt;</code> collects input via <code>&lt;input type="text|email|password|radio|checkbox|submit"&gt;</code>, <code>&lt;textarea&gt;</code>, and <code>&lt;select&gt;</code>.</p></div>
+  <div class="box"><h3>Semantic Landmarks</h3><p><code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, and <code>&lt;footer&gt;</code> clarify document meaning for screen readers and SEO.</p></div>
+</div>
+</section>
+
+<section class="slide mcq" data-lesson="2" data-q="c8"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c9"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c10"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c11"></section>
+
+<section class="slide mcq" data-lesson="2" data-q="c12"></section>
+
+<!-- ==================== 3. REVIEW & QUIZ ==================== -->
+<section class="slide" data-lesson="3" data-title="Textbook Q&amp;A Summary">
+  <span class="eyebrow">CDC Curriculum Review · Grade 9</span>
+  <h2>Key Questions &amp; Exam Revision</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Core Concepts</h3>
+      <p><b>Q: Why should every &lt;img&gt; tag include an alt attribute?</b><br>It provides readable fallback text if the image fails to load and is announced aloud by screen readers for blind users.</p>
+      <p><b>Q: Distinguish between radio buttons and checkboxes in HTML forms.</b><br>Radio buttons sharing the same name let the user pick only one option; checkboxes let the user toggle multiple choices.</p>
+    </div>
+    <div class="box">
+      <h3>Key Takeaways</h3>
+      <p><b>Q: Which attribute merges multiple columns in a table cell?</b><br>colspan (e.g., &lt;td colspan='2'&gt;).</p>
+      <p><b>Q: What is the purpose of &lt;!DOCTYPE html&gt; at line 1?</b><br>It tells web browsers to parse the file in modern HTML5 standards mode.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide mcq" data-lesson="3" data-q="q1"></section>
+<section class="slide mcq" data-lesson="3" data-q="q2"></section>
+<section class="slide mcq" data-lesson="3" data-q="q3"></section>
+<section class="slide mcq" data-lesson="3" data-q="q4"></section>
+<section class="slide mcq" data-lesson="3" data-q="q5"></section>
+<section class="slide mcq" data-lesson="3" data-q="q6"></section>
+<section class="slide mcq" data-lesson="3" data-q="q7"></section>
+<section class="slide mcq" data-lesson="3" data-q="q8"></section>
+
+<section class="slide" data-lesson="3" data-title="Lesson 4.3 Complete">
+  <span class="eyebrow" style="color:var(--ok)">Lesson 4.3 Complete · CDC Grade 9</span>
+  <h1>Well Done!</h1>
+  <p class="lead">You have completed <b>Lesson 4.3: HTML (HyperText Markup Language)</b> including all 20 checkpoint &amp; review MCQs.</p>
+  <div class="grid2">
+    <div class="box hi" style="border-color:var(--ok)">
+      <h3 style="color:var(--ok)">Your Quiz Score</h3>
+      <p><b id="finalScore">0 / 20</b></p>
+      <p>Use <kbd>←</kbd> or <b>Contents (T)</b> to revisit any MCQ or concept slide.</p>
+    </div>
+    <div class="box hi" style="border-color:var(--blue)">
+      <h3 style="color:var(--blue)">Up Next</h3>
+      <p>Continue to Lesson 4.4: CSS (Cascading Style Sheet) to style HTML pages.</p>
+    </div>
+  </div>
+  <div style="margin-top:.6em">
+    <a class="ghost" href="index.html" style="font-size:1.05em;padding:.6em 1.2em;font-weight:700">← Return to Unit 4 Hub</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="nav wrap">
+    <div class="keys">
+      <span><kbd>←</kbd> <kbd>→</kbd> Navigate slides</span>
+      <span><kbd>1</kbd>–<kbd>4</kbd> / <kbd>A</kbd>–<kbd>D</kbd> Answer MCQ</span>
+      <span><kbd>T</kbd> Table of contents</span>
+      <span><kbd>F</kbd> Fullscreen</span>
+    </div>
+    <div style="display:flex;gap:.5em">
+      <button class="ghost" id="prevBtn" type="button">Previous</button>
+      <button class="ghost" id="nextBtn" type="button" style="border-color:var(--accent,var(--blue));font-weight:700">Next</button>
+    </div>
+  </div>
+</footer>
+
+<div class="toc" id="toc" hidden>
+  <div class="toc-panel" id="tocPanel"></div>
+</div>
+
+<script>
+window.LESSONS = {"0":"Overview & Objectives","1":"4.3 HTML Structure, Links & Media","2":"4.3 Lists, Tables, Forms & Semantics","3":"Review Exercises & Quiz"};
+window.MCQ = {
+  "c1": {
+    "q": "What does HTML stand for?",
+    "o": [
+      "Hardware Transfer Markup Link",
+      "Hyperlink Text Machine Language",
+      "High Text Markup Language",
+      "HyperText Markup Language"
+    ],
+    "a": 3,
+    "e": "Exercise Q5: HTML stands for HyperText Markup Language, the standard markup language for structuring web pages."
+  },
+  "c2": {
+    "q": "Why is HTML classified as a 'Markup Language' rather than a programming language?",
+    "o": [
+      "Because HTML requires binary C compilation",
+      "Because HTML cannot run inside computers",
+      "HTML uses tags to structure and present content rather than performing calculations, variables, or logical loops",
+      "Because HTML only writes audio files"
+    ],
+    "a": 2,
+    "e": "p.118 emphasizes HTML defines webpage structure and presentation—it is not a computational programming language."
+  },
+  "c3": {
+    "q": "What characters enclose HTML tag names?",
+    "o": [
+      "Square brackets `[ ]`",
+      "Curly braces `{ }`",
+      "Parentheses `( )`",
+      "Angle brackets `< >` (e.g., `<html>`, `<p>`)"
+    ],
+    "a": 3,
+    "e": "Exercise Q9: Tags are keywords surrounded by angle brackets `< >`."
+  },
+  "c4": {
+    "q": "What are the two categories of HTML tags based on whether they require a closing tag?",
+    "o": [
+      "Static tags and Dynamic tags",
+      "Container (Paired) tags like `<p>...</p>` and Empty (Singular/Void) tags like `<br>`, `<hr>`, `<img>`",
+      "Volatile tags and Non-volatile tags",
+      "DDL tags and DML tags"
+    ],
+    "a": 1,
+    "e": "Exercise Q10 & Q18: Container tags wrap content between opening and closing tags; empty tags have no closing end tag."
+  },
+  "c5": {
+    "q": "Which HTML tag is an Empty (non-paired) tag rather than a Container tag?",
+    "o": [
+      "`<table>`",
+      "`<h1>`",
+      "`<br>` (or `<hr>` / `<img>`)",
+      "`<p>`"
+    ],
+    "a": 2,
+    "e": "Exercise Q18: `<p>` is a container tag (`<p>...</p>`), while `<img>`, `<br>`, and `<hr>` are empty tags."
+  },
+  "c6": {
+    "q": "Which root and document structure tags wrap the visible page content vs metadata/page title?",
+    "o": [
+      "`<body>` holds `<head>`; `<title>` replaces `<html>`",
+      "`<html>` wraps the whole document; `<head>` holds `<title>`/metadata; `<body>` holds visible page contents",
+      "`<div>` holds `<html>` outside",
+      "Only `<p>` is needed with no document tags"
+    ],
+    "a": 1,
+    "e": "p.121 illustrates `<HTML><HEAD><TITLE>...</TITLE></HEAD><BODY>...</BODY></HTML>`."
+  },
+  "c7": {
+    "q": "Which HTML heading level displays the LARGEST heading vs the SMALLEST heading among `<h1>`–`<h6>`?",
+    "o": [
+      "`<h3>` is the largest",
+      "All six display identical size",
+      "`<h1>` is the largest; `<h6>` is the smallest",
+      "`<h6>` is the largest; `<h1>` is the smallest"
+    ],
+    "a": 2,
+    "e": "Exercise Q2: Headings scale down in visual importance from `<h1>` (largest) to `<h6>` (smallest)."
+  },
+  "c8": {
+    "q": "Which HTML tag creates a clickable hyperlink to another webpage or URL (e.g., `<a href=\"...\">`)?",
+    "o": [
+      "`<img>`",
+      "`<li>`",
+      "`<link_url>`",
+      "`<a>` (Anchor tag with `href` attribute)"
+    ],
+    "a": 3,
+    "e": "Exercise Q3: The `<a>` tag with `href=\"url\"` creates hypertext links."
+  },
+  "c9": {
+    "q": "Which HTML tag embeds an image into a webpage (Exercise Q4)?",
+    "o": [
+      "`<marquee>`",
+      "`<img>` (with `src` and `alt` attributes)",
+      "`<pic>`",
+      "`<image>`"
+    ],
+    "a": 1,
+    "e": "Exercise Q4: `<img>` is the standard empty tag using `src=\"file.jpg\"`."
+  },
+  "c10": {
+    "q": "What do HTML 'Attributes' (such as `href`, `src`, `alt`, or `align`) provide inside an opening tag?",
+    "o": [
+      "Additional properties/information modifying how a tag behaves or displays",
+      "Audio voiceovers",
+      "Compiler errors",
+      "Backup files on USB drives"
+    ],
+    "a": 0,
+    "e": "Exercise Q19: Attributes sit as `name=\"value\"` pairs inside the opening tag."
+  },
+  "c11": {
+    "q": "Which simple built-in Windows text editor can create raw `.html` documents as shown in textbook p.121?",
+    "o": [
+      "Excel only",
+      "MS Paint",
+      "Notepad (saving with `.html` or `.htm` extension)",
+      "VLC Media Player"
+    ],
+    "a": 2,
+    "e": "Exercise Q1 & Q11: Plain text editors like Notepad, Notepad++, or VS Code write clean `.html` source files."
+  },
+  "c12": {
+    "q": "How do `<ol>` and `<ul>` lists differ in HTML?",
+    "o": [
+      "`<ol>` creates horizontal rules",
+      "Both require `<td>` instead of `<li>`",
+      "`<ol>` creates a numbered Ordered List (`1, 2, 3`); `<ul>` creates a bulleted Unordered List (both use `<li>` items)",
+      "`<ul>` numbers items sequentially; `<ol>` uses square bullets"
+    ],
+    "a": 2,
+    "e": "`<ol>` = Ordered List, `<ul>` = Unordered List, `<li>` = List Item."
+  },
+  "q1": {
+    "q": "In an HTML `<table>`, what do `<tr>`, `<th>`, and `<td>` define?",
+    "o": [
+      "`<tr>` = Title, `<th>` = Hyperlink, `<td>` = Delete",
+      "`<tr>` = Table Row, `<th>` = Table Header cell, `<td>` = Table Data cell",
+      "`<tr>` = Table Right, `<th>` = Theme, `<td>` = Table Drop",
+      "`<tr>` = Text Color, `<th>` = Bold, `<td>` = Italic"
+    ],
+    "a": 1,
+    "e": "Tables structure grid rows (`<tr>`) containing header (`<th>`) and normal (`<td>`) cells."
+  },
+  "q2": {
+    "q": "Which HTML formatting tags display chemical subscripts like `H₂O` vs mathematical superscripts like `a² + b²`?",
+    "o": [
+      "`<subsc>` and `<super>`",
+      "`<down>` and `<up>`",
+      "`<sub>` for subscript (`H<sub>2</sub>O`) and `<sup>` for superscript (`a<sup>2</sup>`)",
+      "`<u>` and `<i>`"
+    ],
+    "a": 2,
+    "e": "Textbook p.131 shows `H <sub>2</sub> O` and `(a+b)<sup>2</sup>`."
+  },
+  "q3": {
+    "q": "What does the `<hr>` tag insert across an HTML page?",
+    "o": [
+      "Bold underlined text",
+      "A table header row",
+      "A hypertext redirect",
+      "A horizontal rule (divider line)"
+    ],
+    "a": 3,
+    "e": "`<hr>` draws a thematic horizontal divider line; `<br>` inserts a single line break."
+  },
+  "q4": {
+    "q": "What was the legacy `<marquee>` tag traditionally used for in school HTML exercises?",
+    "o": [
+      "Encrypting HTTPS traffic",
+      "Sending emails via SMTP",
+      "Creating database foreign keys",
+      "Making text or images scroll horizontally/vertically across the screen"
+    ],
+    "a": 3,
+    "e": "Review Q12 & Q15d cover `<marquee>` scrolling text (note CSS animations replace it in modern HTML5)."
+  },
+  "q5": {
+    "q": "What does the HTML `<div>` container tag help developers do (p.164)?",
+    "o": [
+      "Divide two integers and return remainder",
+      "Group related HTML elements into clean logical sections (header, content, footer) so layouts can be styled with CSS",
+      "Play `.mp3` files",
+      "Draw vector circles directly"
+    ],
+    "a": 1,
+    "e": "`<div>` groups block sections cleanly for CSS layout and styling."
+  },
+  "q6": {
+    "q": "How are HTML Entities written to display special reserved symbols like a non-breaking space or ampersand `&` or `<`?",
+    "o": [
+      "`&nbsp;` (space), `&amp;` (`&`), and `&lt;` (`<`)",
+      "`<span>`, `<amp>`, `<less>`",
+      "`/s`, `/&`, `/<`",
+      "`#space`, `#and`, `#less`"
+    ],
+    "a": 0,
+    "e": "p.131 lists special character codes starting with `&` and ending with `;`."
+  },
+  "q7": {
+    "q": "Which HTML tag creates interactive user input forms (with text inputs, radio buttons, checkboxes, and submit buttons)?",
+    "o": [
+      "`<form>` (containing `<input>`, `<label>`, `<button>`) ",
+      "`<marquee>`",
+      "`<font>`",
+      "`<table>`"
+    ],
+    "a": 0,
+    "e": "`<form>` collects user feedback, login credentials, or quiz choices."
+  },
+  "q8": {
+    "q": "When saving an HTML file in Notepad so a web browser opens it as a webpage instead of plain text, which filename extension must you choose?",
+    "o": [
+      ".html or .htm",
+      ".txt",
+      ".docx",
+      ".py"
+    ],
+    "a": 0,
+    "e": "Files saved as `index.html` or `page.htm` open directly in browsers like Edge and Chrome."
+  }
+};
+</script>
+<script src="../assets/lesson.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="../../../js/firebase-config.js"></script>
+<script src="../../../js/comments.js?v=20261130_05"></script>
+</body>
+</html>
