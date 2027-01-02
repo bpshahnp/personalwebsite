@@ -103,7 +103,7 @@ if (!window.docx) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="mcqmaker.css?v=2.2">
+<link rel="stylesheet" href="mcqmaker.css?v=2.3">
 <style>
 /* Remove the static bar above the MCQ page completely */
 .preview-toolbar {
@@ -352,9 +352,24 @@ if (!window.docx) {
     <div class="field" style="font-size:11.5px;color:var(--mute);margin-bottom:8px">
       <span id="storage-usage-label">Storage: Calculating...</span>
     </div>
-    <div class="btn-group">
+    <div class="btn-group" style="margin-bottom:14px">
       <button class="btn btn-sm" id="btn-backup-library">📥 Export All Papers (.json)</button>
       <label class="btn btn-sm">📤 Restore All Papers<input type="file" id="input-restore-library" accept=".json,application/json" hidden></label>
+    </div>
+
+    <div class="section-hdr">☁️ Google Drive Cloud Sync</div>
+    <div class="drive-sync-box">
+      <div class="drive-status-row">
+        <span id="drive-auth-status" class="drive-status-text">Not connected to Google Drive</span>
+        <button type="button" class="btn btn-sm" id="btn-drive-connect">Connect</button>
+      </div>
+      <div class="btn-group" style="margin-top:8px">
+        <button type="button" class="btn btn-sm btn-primary" id="btn-drive-save-json">☁️ Save Paper to Drive</button>
+        <button type="button" class="btn btn-sm" id="btn-drive-list-json">📂 Open from Drive</button>
+        <button type="button" class="btn btn-sm" id="btn-drive-backup-all">🗄️ Backup All</button>
+      </div>
+      <div id="drive-library-status" class="drive-note"></div>
+      <div id="drive-files-list" class="drive-files-list"></div>
     </div>
   </div>
 
@@ -602,10 +617,20 @@ if (!window.docx) {
   <!-- Tab 4: Export & OMR -->
   <div class="tab-pane" id="tab-export">
     <div class="section-hdr">Primary Export Options</div>
-    <div class="btn-group" style="margin-bottom:16px">
+    <div class="btn-group" style="margin-bottom:12px">
       <button class="btn btn-primary" id="bprint" style="flex:1">🖨️ Print Paper</button>
       <button class="btn btn-primary" id="bpdf" style="flex:1">📑 Save as PDF</button>
       <button class="btn" id="bdoc" style="flex:1">📝 Word (.docx)</button>
+    </div>
+
+    <div class="section-hdr">☁️ Save Directly to Google Drive</div>
+    <div class="drive-sync-box" style="margin-bottom:16px">
+      <div class="btn-group">
+        <button type="button" class="btn btn-sm btn-primary" id="btn-drive-pdf" style="flex:1">☁️ PDF to Drive</button>
+        <button type="button" class="btn btn-sm" id="btn-drive-docx" style="flex:1">☁️ Word to Drive</button>
+        <button type="button" class="btn btn-sm" id="btn-drive-json-export" style="flex:1">☁️ JSON to Drive</button>
+      </div>
+      <div id="drive-export-status" class="drive-note"></div>
     </div>
 
     <div class="section-hdr">Answer Key Settings</div>
@@ -772,6 +797,11 @@ if (!window.docx) {
 <!-- Toast notification container -->
 <div class="toast-container" id="toasts"></div>
 
-<script src="mcqmaker.js?v=2.2"></script>
+<!-- Firebase Auth for Google Drive Integration -->
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
+<script src="../js/firebase-config.js"></script>
+<script src="mcqmaker.js?v=2.3"></script>
 </body>
 </html>

@@ -1583,7 +1583,7 @@ window.addEventListener("resize", debouncedPreview);
    PDF Auto-Download — html2canvas + jsPDF (page-by-page capture)
    ========================================================================= */
 
-async function downloadPDF() {
+async function buildPdfBlob() {
   preview();
   const s = S();
 
@@ -1602,49 +1602,40 @@ async function downloadPDF() {
   const modeLabel = s.mode === "teacher" ? "AnswerKey" : "StudentCopy";
   const filename = safeTitle + "_" + modeLabel + ".pdf";
 
-  const fab = $("btn-top-print");
-  const bpdfBtn = $("bpdf");
-  if (fab) { fab.style.opacity = "0.45"; fab.style.pointerEvents = "none"; }
-  if (bpdfBtn) { bpdfBtn.disabled = true; bpdfBtn.textContent = "\u23f3 Generating\u2026"; }
+  if (document.fonts && document.fonts.ready) {
+    await document.fonts.ready;
+  }
+  let attempts = 0;
+  while ((typeof html2canvas === "undefined" || typeof window.jspdf === "undefined") && attempts < 40) {
+    await new Promise(r => setTimeout(r, 200));
+    attempts++;
+  }
+  if (typeof html2canvas === "undefined") throw new Error("html2canvas library not loaded.");
+  if (!window.jspdf || !window.jspdf.jsPDF) throw new Error("jsPDF library not loaded.");
 
+  const sheets = Array.from($("wrap").querySelectorAll(".sheet"));
+  if (!sheets.length) throw new Error("No sheets found. Please generate a preview first.");
+
+  const savedTransforms = sheets.map(sh => sh.style.transform);
+  const wrappers = sheets.map(sh => sh.closest(".sw") || sh.parentElement);
+  const savedWrappers = wrappers.map(sw => ({
+    w: sw.style.width, h: sw.style.height, ov: sw.style.overflow
+  }));
+
+  sheets.forEach(sh => {
+    sh.style.transform = "scale(1)";
+    sh.style.transformOrigin = "top left";
+  });
+  wrappers.forEach(sw => {
+    sw.style.width = pdfW + "mm";
+    sw.style.height = pdfH + "mm";
+    sw.style.overflow = "visible";
+  });
+
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+  const canvases = [];
   try {
-    if (document.fonts && document.fonts.ready) {
-      await document.fonts.ready;
-    }
-    // Wait for libraries to be available (CDN may still be loading)
-    let attempts = 0;
-    while ((typeof html2canvas === "undefined" || typeof window.jspdf === "undefined") && attempts < 40) {
-      await new Promise(r => setTimeout(r, 200));
-      attempts++;
-    }
-    if (typeof html2canvas === "undefined") throw new Error("html2canvas library not loaded.");
-    if (!window.jspdf || !window.jspdf.jsPDF) throw new Error("jsPDF library not loaded.");
-
-    const sheets = Array.from($("wrap").querySelectorAll(".sheet"));
-    if (!sheets.length) throw new Error("No sheets found. Please generate a preview first.");
-
-    // Save and reset transforms to 1:1
-    const savedTransforms = sheets.map(sh => sh.style.transform);
-    const wrappers = sheets.map(sh => sh.closest(".sw") || sh.parentElement);
-    const savedWrappers = wrappers.map(sw => ({
-      w: sw.style.width, h: sw.style.height, ov: sw.style.overflow
-    }));
-
-    sheets.forEach(sh => {
-      sh.style.transform = "scale(1)";
-      sh.style.transformOrigin = "top left";
-    });
-    wrappers.forEach(sw => {
-      sw.style.width = pdfW + "mm";
-      sw.style.height = pdfH + "mm";
-      sw.style.overflow = "visible";
-    });
-
-    // Wait 2 frames for layout to settle
-    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-
-    // Capture each sheet with html2canvas
-    const canvases = [];
     for (const sh of sheets) {
       const c = await html2canvas(sh, {
         scale: 2,
@@ -1659,34 +1650,50 @@ async function downloadPDF() {
       });
       canvases.push(c);
     }
-
-    // Restore transforms and wrapper sizes
+  } finally {
     sheets.forEach((sh, i) => { sh.style.transform = savedTransforms[i]; });
     wrappers.forEach((sw, i) => {
       sw.style.width = savedWrappers[i].w;
       sw.style.height = savedWrappers[i].h;
       sw.style.overflow = savedWrappers[i].ov;
     });
+  }
 
-    // Build PDF page by page
-    const { jsPDF } = window.jspdf;
-    const orient = isLandscape ? "landscape" : "portrait";
-    const pdf = new jsPDF({ unit: "mm", format: [pdfW, pdfH], orientation: orient });
+  const { jsPDF } = window.jspdf;
+  const orient = isLandscape ? "landscape" : "portrait";
+  const pdf = new jsPDF({ unit: "mm", format: [pdfW, pdfH], orientation: orient });
 
-    canvases.forEach((canvas, i) => {
-      if (i > 0) pdf.addPage([pdfW, pdfH], orient);
-      pdf.addImage(canvas.toDataURL("image/jpeg", 0.97), "JPEG", 0, 0, pdfW, pdfH);
-    });
+  canvases.forEach((canvas, i) => {
+    if (i > 0) pdf.addPage([pdfW, pdfH], orient);
+    pdf.addImage(canvas.toDataURL("image/jpeg", 0.97), "JPEG", 0, 0, pdfW, pdfH);
+  });
 
-    pdf.save(filename);
+  return { blob: pdf.output("blob"), filename };
+}
 
+async function downloadPDF() {
+  const fab = $("btn-top-print");
+  const bpdfBtn = $("bpdf");
+  if (fab) { fab.style.opacity = "0.45"; fab.style.pointerEvents = "none"; }
+  if (bpdfBtn) { bpdfBtn.disabled = true; bpdfBtn.textContent = "\u23f3 Generating\u2026"; }
+
+  try {
+    const { blob, filename } = await buildPdfBlob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2500);
   } catch (err) {
     console.error("PDF generation failed:", err);
     alert("PDF download failed: " + err.message + "\n\nOpening browser print dialog instead.");
     window.print();
   } finally {
     if (fab) { fab.style.opacity = ""; fab.style.pointerEvents = ""; }
-    if (bpdfBtn) { bpdfBtn.disabled = false; bpdfBtn.textContent = "\ud83d\udcbe Save as PDF"; }
+    if (bpdfBtn) { bpdfBtn.disabled = false; bpdfBtn.textContent = "\ud83d\udcd1 Save as PDF"; }
   }
 }
 
@@ -1728,435 +1735,428 @@ async function mathPNG(tex, disp, fpx) {
   return { data: new Uint8Array(await blob.arrayBuffer()), w, h };
 }
 
-$("bdoc").onclick = async () => {
-  // If local bundle didn't load, try CDN on demand
-  if (!window.docx) {
-    const btn2 = $("bdoc");
-    btn2.disabled = true;
-    btn2.textContent = "Loading library...";
-    await new Promise((res, rej) => {
-      const s = document.createElement('script');
-      s.src = 'https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js';
-      s.onload = res;
-      s.onerror = () => rej(new Error('Failed to load DOCX library. Please check your internet connection.'));
-      document.head.appendChild(s);
-    }).catch(err => { alert(err.message); btn2.disabled = false; btn2.textContent = "📄 Word (.docx)"; throw err; });
+async function ensureDocxLib() {
+  if (window.docx) return;
+  await new Promise((res, rej) => {
+    const s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js";
+    s.onload = res;
+    s.onerror = () => rej(new Error("Failed to load DOCX library. Please check your internet connection."));
+    document.head.appendChild(s);
+  });
+}
+
+async function buildDocxBlob() {
+  await ensureDocxLib();
+  const D = docx;
+  const s = S();
+  const sz = s.fs * 2;
+  const fpx = (s.fs * 96) / 72;
+
+  const ui = getPaperUI(s);
+
+  // Resolve fonts for Microsoft Word (including Complex Script / Devanagari & legacy Nepali fonts)
+  let fontName = "Times New Roman";
+  if (s.font.includes("Preeti")) fontName = "Preeti";
+  else if (s.font.includes("Kantipur")) fontName = "Kantipur";
+  else if (s.font.includes("Fontasy")) fontName = "Fontasy Himali";
+  else if (s.font.includes("Sagarmatha")) fontName = "Sagarmatha";
+  else if (s.font.includes("Noto Sans Devanagari")) fontName = "Noto Sans Devanagari";
+  else if (s.font.includes("Noto Serif Devanagari")) fontName = "Noto Serif Devanagari";
+  else if (s.font.includes("Mangal")) fontName = "Mangal";
+  else if (s.font.includes("Kokila")) fontName = "Kokila";
+  else if (s.font.includes("Arial")) fontName = "Arial";
+  else if (s.font.includes("Calibri")) fontName = "Calibri";
+  else if (s.font.includes("Georgia")) fontName = "Georgia";
+  else if (s.font.includes("Cambria")) fontName = "Cambria";
+  else if (s.font.includes("Garamond")) fontName = "Garamond";
+  else if (s.font.includes("Courier")) fontName = "Courier New";
+
+  const isLeg = isLegacyNepaliFont(s);
+  const csFontName = /Devanagari|Mangal|Kokila/i.test(fontName) ? fontName : "Mangal";
+  const wordFont = {
+    ascii: fontName,
+    hAnsi: fontName,
+    eastAsia: fontName,
+    cs: csFontName
+  };
+  const uiFont = isLeg
+    ? { ascii: "Times New Roman", hAnsi: "Times New Roman", eastAsia: "Times New Roman", cs: "Mangal" }
+    : wordFont;
+
+  const nb = { style: D.BorderStyle.NONE, size: 0, color: "FFFFFF" };
+  const nob = { top: nb, bottom: nb, left: nb, right: nb, insideHorizontal: nb, insideVertical: nb };
+  const dims = s.size === "A4" ? [11906, 16838] : [12240, 15840];
+  const page = {
+    size: {
+      width: dims[0],
+      height: dims[1],
+      orientation: s.or === "l" ? D.PageOrientation.LANDSCAPE : D.PageOrientation.PORTRAIT
+    },
+    margin: { top: 720, bottom: 720, left: 720, right: 720 }
+  };
+
+  const U = (s.or === "l" ? dims[1] : dims[0]) - 1440;
+  const tc = tileCols(s);
+  const inner = s.copies === 1 ? Math.floor((U - 420 * (s.cols - 1)) / s.cols) : Math.floor(U / tc) - 280;
+  const avail = (inner / 15) * 0.95;
+  const DXA = D.WidthType.DXA;
+
+  // Full Marks display logic
+  const calculatedMarks = totalMarksCalc();
+  const fullMarksText = s.marks && s.marks.toLowerCase() !== "auto"
+    ? numLabel(s.marks, s)
+    : `${numLabel(calculatedMarks, s)} ${ui.marksUnit}`;
+
+  const head = () => {
+    const hList = [];
+    if (s.inst) {
+      hList.push(new D.Paragraph({
+        alignment: D.AlignmentType.CENTER,
+        children: [new D.TextRun({ text: isLeg ? s.inst : s.inst.toUpperCase(), bold: true, size: sz + 6, font: wordFont })],
+        spacing: { before: 0, after: 20 }
+      }));
+    }
+    hList.push(new D.Paragraph({
+      alignment: D.AlignmentType.CENTER,
+      children: [new D.TextRun({ text: s.title || ui.examFallback, bold: true, size: sz + 2, font: wordFont })],
+      spacing: { before: 0, after: 30 }
+    }));
+
+    const metaRuns = [];
+    const addMetaItem = (lbl, val, addSep) => {
+      if (addSep) metaRuns.push(new D.TextRun({ text: "    |    ", bold: true, size: sz - 2, font: uiFont }));
+      metaRuns.push(new D.TextRun({ text: `${lbl}: `, bold: true, size: sz - 2, font: uiFont }));
+      metaRuns.push(new D.TextRun({ text: String(val), bold: true, size: sz - 2, font: wordFont }));
+    };
+    if (s.subject) addMetaItem(ui.subject, s.subject, false);
+    if (s.grade) addMetaItem(ui.grade, s.grade, metaRuns.length > 0);
+    if (s.time) addMetaItem(ui.time, s.time, metaRuns.length > 0);
+    addMetaItem(ui.fullMarks, fullMarksText, metaRuns.length > 0);
+
+    hList.push(new D.Paragraph({
+      alignment: D.AlignmentType.CENTER,
+      children: metaRuns,
+      spacing: { before: 0, after: 50 },
+      border: {
+        bottom: { style: D.BorderStyle.SINGLE, size: 8, color: "000000", space: 4 }
+      }
+    }));
+
+    if (s.instructions) {
+      hList.push(new D.Paragraph({
+        children: [
+          new D.TextRun({ text: `${ui.instructions}: `, italics: true, size: sz - 2, font: uiFont }),
+          new D.TextRun({ text: s.instructions, italics: true, size: sz - 2, font: wordFont })
+        ],
+        spacing: { before: 40, after: 60 }
+      }));
+    }
+
+    const hasStudent = s.showName || s.showRoll || s.showSec || s.showDate;
+    if (hasStudent) {
+      if (s.copies === 1) {
+        const parts = [];
+        if (s.showName) parts.push(`${ui.name}: _______________________________`);
+        if (s.showRoll) parts.push(`${ui.roll}: _________`);
+        if (s.showSec) parts.push(`${ui.sec}: _______`);
+        if (s.showDate) parts.push(`${ui.date}: _________`);
+        hList.push(new D.Paragraph({
+          children: [new D.TextRun({ text: parts.join("    "), size: sz - 2, font: uiFont })],
+          spacing: { before: 30, after: 90 }
+        }));
+      } else {
+        if (s.showName) {
+          hList.push(new D.Paragraph({
+            children: [new D.TextRun({ text: `${ui.name}: _______________________________________`, size: sz - 2, font: uiFont })],
+            spacing: { before: 20, after: 20 }
+          }));
+        }
+        const subParts = [];
+        if (s.showRoll) subParts.push(`${ui.roll}: ________`);
+        if (s.showSec) subParts.push(`${ui.sec}: ______`);
+        if (s.showDate) subParts.push(`${ui.date}: ________`);
+        if (subParts.length) {
+          hList.push(new D.Paragraph({
+            children: [new D.TextRun({ text: subParts.join("     "), size: sz - 2, font: uiFont })],
+            spacing: { before: 0, after: 80 }
+          }));
+        }
+      }
+    }
+    return hList;
+  };
+
+  const rp = async (t, o = {}) => {
+    const out = [];
+    let first = true;
+    let runs = o.pre ? [new D.TextRun({ text: o.pre, bold: !!o.bp, font: uiFont, size: sz })] : [];
+
+    const flush = al => {
+      out.push(new D.Paragraph({
+        children: runs.length ? runs : [new D.TextRun({ text: "", font: wordFont, size: sz })],
+        alignment: al,
+        spacing: { before: first ? (o.before || 0) : 0, after: o.after ?? 40 },
+        keepNext: !!o.kn
+      }));
+      runs = [];
+      first = false;
+    };
+
+    for (const g of segs(t || "")) {
+      if (g.t !== undefined) {
+        const mdParts = g.t.split(/(\*\*.*?\*\*|\*.*?\*)/g);
+        for (const part of mdParts) {
+          if (!part) continue;
+          let isB = false, isIt = false, clean = part;
+          if (part.startsWith("**") && part.endsWith("**") && part.length >= 4) {
+            isB = true;
+            clean = part.slice(2, -2);
+          } else if (part.startsWith("*") && part.endsWith("*") && part.length >= 2) {
+            isIt = true;
+            clean = part.slice(1, -1);
+          }
+          clean.split("\n").forEach((ln, i) => {
+            runs.push(new D.TextRun({
+              text: ln,
+              bold: isB,
+              italics: isIt,
+              font: wordFont,
+              size: sz,
+              break: i ? 1 : 0
+            }));
+          });
+        }
+        continue;
+      }
+      let m = null;
+      if (mj()) {
+        try { m = await mathPNG(g.m, g.d && !o.inl, fpx); } catch (e) {}
+      }
+      if (!m) {
+        runs.push(new D.TextRun({ text: "$" + g.m + "$", font: wordFont, size: sz }));
+        continue;
+      }
+      const im = new D.ImageRun({
+        data: m.data,
+        type: "png",
+        transformation: { width: Math.max(1, Math.round(m.w)), height: Math.max(1, Math.round(m.h)) }
+      });
+      if (g.d && !o.inl) {
+        if (runs.length) flush();
+        runs.push(im);
+        flush(D.AlignmentType.CENTER);
+      } else {
+        runs.push(im);
+      }
+    }
+    if (runs.length || !out.length) flush();
+    return out;
+  };
+
+  const qImg = q => {
+    if (!q.img) return [];
+    const data = Uint8Array.from(atob(q.img.src.split(",")[1]), c => c.charCodeAt(0));
+    const w = Math.min((q.img.wmm * 96) / 25.4, avail);
+    const hh = (w * q.img.nh) / q.img.nw;
+    return [new D.Paragraph({
+      alignment: D.AlignmentType.CENTER,
+      keepNext: true,
+      spacing: { after: 40 },
+      children: [new D.ImageRun({ data, type: "png", transformation: { width: Math.round(w), height: Math.round(hh) } })]
+    })];
+  };
+
+  const body = async () => {
+    const out = [];
+    const isTeacher = s.mode === "teacher";
+
+    for (const [i, q] of qs.entries()) {
+      const marksVal = Number(q.marks) || 1;
+      const marksTxt = marksVal !== 1 ? `  [${ui.marksBracket(marksVal)}]` : "";
+      out.push(...await rp((q.q || "") + marksTxt, {
+        pre: `${numLabel(i + 1, s)}. `,
+        bp: 1,
+        before: 80,
+        kn: 1,
+        after: 35
+      }));
+      out.push(...qImg(q));
+
+      const ly = lay(q, s);
+      const optCount = q.o ? q.o.length : 0;
+
+      if (ly === "col") {
+        for (let j = 0; j < optCount; j++) {
+          const isAns = isTeacher && q.a === j;
+          const mark = isAns ? " [✓]" : "";
+          out.push(...await rp((q.o[j] || "") + mark, {
+            pre: `(${optLabel(j, s)}) `,
+            bp: isAns,
+            inl: 1,
+            after: 20
+          }));
+        }
+      } else {
+        const n = ly.includes("row") ? Math.max(1, optCount) : 2;
+        const rows = [];
+        const colWidth = Math.floor(inner / n);
+
+        for (let k = 0; k < optCount; k += n) {
+          const cells = [];
+          for (let j = k; j < k + n; j++) {
+            if (j < optCount) {
+              const isAns = isTeacher && q.a === j;
+              const mark = isAns ? " [✓]" : "";
+              cells.push(new D.TableCell({
+                width: { size: colWidth, type: DXA },
+                borders: nob,
+                margins: { top: 30, bottom: 30, left: 40, right: 40 },
+                children: await rp((q.o[j] || "") + mark, {
+                  pre: `(${optLabel(j, s)}) `,
+                  bp: isAns,
+                  inl: 1,
+                  after: 0
+                })
+              }));
+            } else {
+              cells.push(new D.TableCell({
+                width: { size: colWidth, type: DXA },
+                borders: nob,
+                margins: { top: 0, bottom: 0, left: 0, right: 0 },
+                children: [new D.Paragraph({ spacing: { before: 0, after: 0 }, children: [] })]
+              }));
+            }
+          }
+          rows.push(new D.TableRow({ cantSplit: true, children: cells }));
+        }
+
+        out.push(new D.Table({
+          width: { size: colWidth * n, type: DXA },
+          columnWidths: Array(n).fill(colWidth),
+          layout: D.TableLayoutType.FIXED,
+          borders: nob,
+          rows
+        }));
+      }
+    }
+
+    if (s.keyMode !== "none" && qs.length) {
+      const keyItems = qs.map((q, i) => `${numLabel(i + 1, s)}. (${optLabel(q.a, s)})`).join("    ");
+      const keyBoxBorder = { style: D.BorderStyle.SINGLE, size: 8, color: "334155" };
+      const keyTable = new D.Table({
+        width: { size: inner, type: DXA },
+        columnWidths: [inner],
+        layout: D.TableLayoutType.FIXED,
+        borders: {
+          top: keyBoxBorder, bottom: keyBoxBorder, left: keyBoxBorder, right: keyBoxBorder,
+          insideHorizontal: nb, insideVertical: nb
+        },
+        rows: [
+          new D.TableRow({
+            children: [
+              new D.TableCell({
+                width: { size: inner, type: DXA },
+                shading: { fill: "F8FAFC", type: D.ShadingType.SOLID, color: "auto" },
+                margins: { top: 80, bottom: 80, left: 100, right: 100 },
+                children: [
+                  new D.Paragraph({
+                    children: [new D.TextRun({ text: ui.answerKey, bold: true, size: sz - 2, font: uiFont, color: "0F172A" })],
+                    spacing: { before: 0, after: 40 }
+                  }),
+                  new D.Paragraph({
+                    children: [new D.TextRun({ text: keyItems, bold: true, size: sz - 2, font: uiFont, color: "1E293B" })],
+                    spacing: { before: 0, after: 0 }
+                  })
+                ]
+              })
+            ]
+          })
+        ]
+      });
+      out.push(new D.Paragraph({ spacing: { before: 120, after: 0 }, children: [] }));
+      out.push(keyTable);
+    }
+
+    return out;
+  };
+
+  let sections;
+  if (s.copies === 1) {
+    sections = [
+      { properties: { page }, children: head() },
+      { properties: { page, type: D.SectionType.CONTINUOUS, column: { count: s.cols, space: 420 } }, children: await body() }
+    ];
+  } else {
+    const rows = [];
+    const cw = Math.floor(U / tc);
+    const cutBorder = { style: D.BorderStyle.DASHED, size: 6, color: "94A3B8" };
+
+    for (let r = 0; r < s.copies / tc; r++) {
+      const cells = [];
+      for (let c = 0; c < tc; c++) {
+        const isRightCol = c < tc - 1;
+        const cellBorders = {
+          top: nb, bottom: nb, left: nb,
+          right: isRightCol ? cutBorder : nb,
+          insideHorizontal: nb, insideVertical: nb
+        };
+
+        cells.push(new D.TableCell({
+          width: { size: cw, type: DXA },
+          borders: cellBorders,
+          margins: { top: 60, bottom: 60, left: 100, right: 100 },
+          children: [...head(), ...await body()]
+        }));
+      }
+      rows.push(new D.TableRow({ children: cells }));
+    }
+    sections = [
+      {
+        properties: { page },
+        children: [
+          new D.Table({
+            width: { size: cw * tc, type: DXA },
+            columnWidths: Array(tc).fill(cw),
+            layout: D.TableLayoutType.FIXED,
+            borders: nob,
+            rows
+          })
+        ]
+      }
+    ];
   }
+
+  const doc = new D.Document({
+    styles: {
+      default: {
+        document: {
+          run: {
+            font: wordFont,
+            size: sz,
+            color: "000000"
+          }
+        }
+      }
+    },
+    sections
+  });
+
+  const blob = await D.Packer.toBlob(doc);
+  const filename = safeFileName(s.title, "mcq_exam") + ".docx";
+  return { blob, filename };
+}
+
+$("bdoc").onclick = async () => {
   const btn = $("bdoc");
   btn.disabled = true;
   btn.textContent = "Generating Word Document...";
 
   try {
-    const D = docx;
-    const s = S();
-    const sz = s.fs * 2;
-    const fpx = (s.fs * 96) / 72;
-
-    const ui = getPaperUI(s);
-
-    // Resolve fonts for Microsoft Word (including Complex Script / Devanagari & legacy Nepali fonts)
-    let fontName = "Times New Roman";
-    if (s.font.includes("Preeti")) fontName = "Preeti";
-    else if (s.font.includes("Kantipur")) fontName = "Kantipur";
-    else if (s.font.includes("Fontasy")) fontName = "Fontasy Himali";
-    else if (s.font.includes("Sagarmatha")) fontName = "Sagarmatha";
-    else if (s.font.includes("Noto Sans Devanagari")) fontName = "Noto Sans Devanagari";
-    else if (s.font.includes("Noto Serif Devanagari")) fontName = "Noto Serif Devanagari";
-    else if (s.font.includes("Mangal")) fontName = "Mangal";
-    else if (s.font.includes("Kokila")) fontName = "Kokila";
-    else if (s.font.includes("Arial")) fontName = "Arial";
-    else if (s.font.includes("Calibri")) fontName = "Calibri";
-    else if (s.font.includes("Georgia")) fontName = "Georgia";
-    else if (s.font.includes("Cambria")) fontName = "Cambria";
-    else if (s.font.includes("Garamond")) fontName = "Garamond";
-    else if (s.font.includes("Courier")) fontName = "Courier New";
-
-    const isLeg = isLegacyNepaliFont(s);
-    const csFontName = /Devanagari|Mangal|Kokila/i.test(fontName) ? fontName : "Mangal";
-    const wordFont = {
-      ascii: fontName,
-      hAnsi: fontName,
-      eastAsia: fontName,
-      cs: csFontName
-    };
-    const uiFont = isLeg
-      ? { ascii: "Times New Roman", hAnsi: "Times New Roman", eastAsia: "Times New Roman", cs: "Mangal" }
-      : wordFont;
-
-    const nb = { style: D.BorderStyle.NONE, size: 0, color: "FFFFFF" };
-    const nob = { top: nb, bottom: nb, left: nb, right: nb, insideHorizontal: nb, insideVertical: nb };
-    const dims = s.size === "A4" ? [11906, 16838] : [12240, 15840];
-    const page = {
-      size: {
-        width: dims[0],
-        height: dims[1],
-        orientation: s.or === "l" ? D.PageOrientation.LANDSCAPE : D.PageOrientation.PORTRAIT
-      },
-      margin: { top: 720, bottom: 720, left: 720, right: 720 }
-    };
-
-    const U = (s.or === "l" ? dims[1] : dims[0]) - 1440;
-    const tc = tileCols(s);
-    const inner = s.copies === 1 ? Math.floor((U - 420 * (s.cols - 1)) / s.cols) : Math.floor(U / tc) - 280;
-    const avail = (inner / 15) * 0.95;
-    const DXA = D.WidthType.DXA;
-
-    // Full Marks display logic
-    const calculatedMarks = totalMarksCalc();
-    const fullMarksText = s.marks && s.marks.toLowerCase() !== "auto"
-      ? numLabel(s.marks, s)
-      : `${numLabel(calculatedMarks, s)} ${ui.marksUnit}`;
-
-    const P = (t, o = {}) => new D.Paragraph({
-      children: [new D.TextRun({ text: t, size: sz, bold: !!o.b, italics: !!o.it, font: wordFont })],
-      spacing: { before: o.before || 0, after: o.after ?? 40 },
-      alignment: o.al || D.AlignmentType.LEFT
-    });
-
-    const head = () => {
-      const hList = [];
-      if (s.inst) {
-        hList.push(new D.Paragraph({
-          alignment: D.AlignmentType.CENTER,
-          children: [new D.TextRun({ text: isLeg ? s.inst : s.inst.toUpperCase(), bold: true, size: sz + 6, font: wordFont })],
-          spacing: { before: 0, after: 20 }
-        }));
-      }
-      hList.push(new D.Paragraph({
-        alignment: D.AlignmentType.CENTER,
-        children: [new D.TextRun({ text: s.title || ui.examFallback, bold: true, size: sz + 2, font: wordFont })],
-        spacing: { before: 0, after: 30 }
-      }));
-
-      // Meta Row: Subject | Class | Time | Full Marks (keep UI boilerplate in uiFont so legacy Preeti never scrambles labels/separators)
-      const metaRuns = [];
-      const addMetaItem = (lbl, val, addSep) => {
-        if (addSep) metaRuns.push(new D.TextRun({ text: "    |    ", bold: true, size: sz - 2, font: uiFont }));
-        metaRuns.push(new D.TextRun({ text: `${lbl}: `, bold: true, size: sz - 2, font: uiFont }));
-        metaRuns.push(new D.TextRun({ text: String(val), bold: true, size: sz - 2, font: wordFont }));
-      };
-      if (s.subject) addMetaItem(ui.subject, s.subject, false);
-      if (s.grade) addMetaItem(ui.grade, s.grade, metaRuns.length > 0);
-      if (s.time) addMetaItem(ui.time, s.time, metaRuns.length > 0);
-      addMetaItem(ui.fullMarks, fullMarksText, metaRuns.length > 0);
-
-      hList.push(new D.Paragraph({
-        alignment: D.AlignmentType.CENTER,
-        children: metaRuns,
-        spacing: { before: 0, after: 50 },
-        border: {
-          bottom: { style: D.BorderStyle.SINGLE, size: 8, color: "000000", space: 4 }
-        }
-      }));
-
-      if (s.instructions) {
-        hList.push(new D.Paragraph({
-          children: [
-            new D.TextRun({ text: `${ui.instructions}: `, italics: true, size: sz - 2, font: uiFont }),
-            new D.TextRun({ text: s.instructions, italics: true, size: sz - 2, font: wordFont })
-          ],
-          spacing: { before: 40, after: 60 }
-        }));
-      }
-
-      // Student info row: formatted cleanly to never wrap awkwardly
-      const hasStudent = s.showName || s.showRoll || s.showSec || s.showDate;
-      if (hasStudent) {
-        if (s.copies === 1) {
-          const parts = [];
-          if (s.showName) parts.push(`${ui.name}: _______________________________`);
-          if (s.showRoll) parts.push(`${ui.roll}: _________`);
-          if (s.showSec) parts.push(`${ui.sec}: _______`);
-          if (s.showDate) parts.push(`${ui.date}: _________`);
-          hList.push(new D.Paragraph({
-            children: [new D.TextRun({ text: parts.join("    "), size: sz - 2, font: uiFont })],
-            spacing: { before: 30, after: 90 }
-          }));
-        } else {
-          // Compact 2-line layout for half-sheet / multi-copy mode
-          if (s.showName) {
-            hList.push(new D.Paragraph({
-              children: [new D.TextRun({ text: `${ui.name}: _______________________________________`, size: sz - 2, font: uiFont })],
-              spacing: { before: 20, after: 20 }
-            }));
-          }
-          const subParts = [];
-          if (s.showRoll) subParts.push(`${ui.roll}: ________`);
-          if (s.showSec) subParts.push(`${ui.sec}: ______`);
-          if (s.showDate) subParts.push(`${ui.date}: ________`);
-          if (subParts.length) {
-            hList.push(new D.Paragraph({
-              children: [new D.TextRun({ text: subParts.join("     "), size: sz - 2, font: uiFont })],
-              spacing: { before: 0, after: 80 }
-            }));
-          }
-        }
-      }
-      return hList;
-    };
-
-    const rp = async (t, o = {}) => {
-      const out = [];
-      let first = true;
-      let runs = o.pre ? [new D.TextRun({ text: o.pre, bold: !!o.bp, font: uiFont, size: sz })] : [];
-
-      const flush = al => {
-        out.push(new D.Paragraph({
-          children: runs.length ? runs : [new D.TextRun({ text: "", font: wordFont, size: sz })],
-          alignment: al,
-          spacing: { before: first ? (o.before || 0) : 0, after: o.after ?? 40 },
-          keepNext: !!o.kn
-        }));
-        runs = [];
-        first = false;
-      };
-
-      for (const g of segs(t || "")) {
-        if (g.t !== undefined) {
-          // Markdown bold **text** and italic *text* parsing for Word
-          const mdParts = g.t.split(/(\*\*.*?\*\*|\*.*?\*)/g);
-          for (const part of mdParts) {
-            if (!part) continue;
-            let isB = false, isIt = false, clean = part;
-            if (part.startsWith("**") && part.endsWith("**") && part.length >= 4) {
-              isB = true;
-              clean = part.slice(2, -2);
-            } else if (part.startsWith("*") && part.endsWith("*") && part.length >= 2) {
-              isIt = true;
-              clean = part.slice(1, -1);
-            }
-            clean.split("\n").forEach((ln, i) => {
-              runs.push(new D.TextRun({
-                text: ln,
-                bold: isB,
-                italics: isIt,
-                font: wordFont,
-                size: sz,
-                break: i ? 1 : 0
-              }));
-            });
-          }
-          continue;
-        }
-        let m = null;
-        if (mj()) {
-          try { m = await mathPNG(g.m, g.d && !o.inl, fpx); } catch (e) {}
-        }
-        if (!m) {
-          runs.push(new D.TextRun({ text: "$" + g.m + "$", font: wordFont, size: sz }));
-          continue;
-        }
-        const im = new D.ImageRun({
-          data: m.data,
-          type: "png",
-          transformation: { width: Math.max(1, Math.round(m.w)), height: Math.max(1, Math.round(m.h)) }
-        });
-        if (g.d && !o.inl) {
-          if (runs.length) flush();
-          runs.push(im);
-          flush(D.AlignmentType.CENTER);
-        } else {
-          runs.push(im);
-        }
-      }
-      if (runs.length || !out.length) flush();
-      return out;
-    };
-
-    const qImg = q => {
-      if (!q.img) return [];
-      const data = Uint8Array.from(atob(q.img.src.split(",")[1]), c => c.charCodeAt(0));
-      const w = Math.min((q.img.wmm * 96) / 25.4, avail);
-      const hh = (w * q.img.nh) / q.img.nw;
-      return [new D.Paragraph({
-        alignment: D.AlignmentType.CENTER,
-        keepNext: true,
-        spacing: { after: 40 },
-        children: [new D.ImageRun({ data, type: "png", transformation: { width: Math.round(w), height: Math.round(hh) } })]
-      })];
-    };
-
-    const body = async () => {
-      const out = [];
-      const isTeacher = s.mode === "teacher";
-
-      for (const [i, q] of qs.entries()) {
-        const marksVal = Number(q.marks) || 1;
-        const marksTxt = marksVal !== 1 ? `  [${ui.marksBracket(marksVal)}]` : '';
-        out.push(...await rp((q.q || "") + marksTxt, {
-          pre: `${numLabel(i + 1, s)}. `,
-          bp: 1,
-          before: 80,
-          kn: 1,
-          after: 35
-        }));
-        out.push(...qImg(q));
-
-        const ly = lay(q, s);
-        const optCount = q.o ? q.o.length : 0;
-
-        if (ly === "col") {
-          for (let j = 0; j < optCount; j++) {
-            const isAns = isTeacher && q.a === j;
-            const mark = isAns ? " [✓]" : "";
-            out.push(...await rp((q.o[j] || "") + mark, {
-              pre: `(${optLabel(j, s)}) `,
-              bp: isAns,
-              inl: 1,
-              after: 20
-            }));
-          }
-        } else {
-          const n = ly.includes("row") ? Math.max(1, optCount) : 2;
-          const rows = [];
-          const colWidth = Math.floor(inner / n);
-
-          for (let k = 0; k < optCount; k += n) {
-            const cells = [];
-            for (let j = k; j < k + n; j++) {
-              if (j < optCount) {
-                const isAns = isTeacher && q.a === j;
-                const mark = isAns ? " [✓]" : "";
-                cells.push(new D.TableCell({
-                  width: { size: colWidth, type: DXA },
-                  borders: nob,
-                  margins: { top: 30, bottom: 30, left: 40, right: 40 },
-                  children: await rp((q.o[j] || "") + mark, {
-                    pre: `(${optLabel(j, s)}) `,
-                    bp: isAns,
-                    inl: 1,
-                    after: 0
-                  })
-                }));
-              } else {
-                // Empty padding cell to keep table columns strictly balanced in Microsoft Word
-                cells.push(new D.TableCell({
-                  width: { size: colWidth, type: DXA },
-                  borders: nob,
-                  margins: { top: 0, bottom: 0, left: 0, right: 0 },
-                  children: [new D.Paragraph({ spacing: { before: 0, after: 0 }, children: [] })]
-                }));
-              }
-            }
-            rows.push(new D.TableRow({ cantSplit: true, children: cells }));
-          }
-
-          out.push(new D.Table({
-            width: { size: colWidth * n, type: DXA },
-            columnWidths: Array(n).fill(colWidth),
-            layout: D.TableLayoutType.FIXED,
-            borders: nob,
-            rows
-          }));
-        }
-      }
-
-      // Professional Answer Key Box at end of paper
-      if (s.keyMode !== "none" && qs.length) {
-        const keyItems = qs.map((q, i) => `${numLabel(i + 1, s)}. (${optLabel(q.a, s)})`).join("    ");
-        const keyBoxBorder = { style: D.BorderStyle.SINGLE, size: 8, color: "334155" };
-        const keyTable = new D.Table({
-          width: { size: inner, type: DXA },
-          columnWidths: [inner],
-          layout: D.TableLayoutType.FIXED,
-          borders: {
-            top: keyBoxBorder, bottom: keyBoxBorder, left: keyBoxBorder, right: keyBoxBorder,
-            insideHorizontal: nb, insideVertical: nb
-          },
-          rows: [
-            new D.TableRow({
-              children: [
-                new D.TableCell({
-                  width: { size: inner, type: DXA },
-                  shading: { fill: "F8FAFC", type: D.ShadingType.SOLID, color: "auto" },
-                  margins: { top: 80, bottom: 80, left: 100, right: 100 },
-                  children: [
-                    new D.Paragraph({
-                      children: [new D.TextRun({ text: ui.answerKey, bold: true, size: sz - 2, font: uiFont, color: "0F172A" })],
-                      spacing: { before: 0, after: 40 }
-                    }),
-                    new D.Paragraph({
-                      children: [new D.TextRun({ text: keyItems, bold: true, size: sz - 2, font: uiFont, color: "1E293B" })],
-                      spacing: { before: 0, after: 0 }
-                    })
-                  ]
-                })
-              ]
-            })
-          ]
-        });
-        out.push(new D.Paragraph({ spacing: { before: 120, after: 0 }, children: [] }));
-        out.push(keyTable);
-      }
-
-      return out;
-    };
-
-    let sections;
-    if (s.copies === 1) {
-      sections = [
-        { properties: { page }, children: head() },
-        { properties: { page, type: D.SectionType.CONTINUOUS, column: { count: s.cols, space: 420 } }, children: await body() }
-      ];
-    } else {
-      const rows = [];
-      const cw = Math.floor(U / tc);
-      const cutBorder = { style: D.BorderStyle.DASHED, size: 6, color: "94A3B8" };
-
-      for (let r = 0; r < s.copies / tc; r++) {
-        const cells = [];
-        for (let c = 0; c < tc; c++) {
-          const isRightCol = c < tc - 1;
-          const cellBorders = {
-            top: nb, bottom: nb, left: nb,
-            right: isRightCol ? cutBorder : nb,
-            insideHorizontal: nb, insideVertical: nb
-          };
-
-          cells.push(new D.TableCell({
-            width: { size: cw, type: DXA },
-            borders: cellBorders,
-            margins: { top: 60, bottom: 60, left: 100, right: 100 },
-            children: [...head(), ...await body()]
-          }));
-        }
-        rows.push(new D.TableRow({ children: cells }));
-      }
-      sections = [
-        {
-          properties: { page },
-          children: [
-            new D.Table({
-              width: { size: cw * tc, type: DXA },
-              columnWidths: Array(tc).fill(cw),
-              layout: D.TableLayoutType.FIXED,
-              borders: nob,
-              rows
-            })
-          ]
-        }
-      ];
-    }
-
-    const doc = new D.Document({
-      styles: {
-        default: {
-          document: {
-            run: {
-              font: wordFont,
-              size: sz,
-              color: "000000"
-            }
-          }
-        }
-      },
-      sections
-    });
-
-    const blob = await D.Packer.toBlob(doc);
+    const { blob, filename } = await buildDocxBlob();
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = safeFileName(s.title, "mcq_exam") + ".docx";
+    a.download = filename;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     showToast("DOCX file generated and downloaded!");
@@ -3482,3 +3482,417 @@ try {
       setMeta('meta[name="twitter:image"]', 'content', imgUrl);
     }
   } catch (err) {}
+
+/* =========================================================================
+   Google Drive Cloud Save & Open Integration
+   Uses Firebase GoogleAuthProvider with drive.file scope so users only
+   grant access to files created by MCQ Paper Maker.
+   ========================================================================= */
+(() => {
+  const DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.file";
+  const DRIVE_FOLDER_NAME = "MCQ Paper Maker";
+  let driveAccessToken = null;
+  let driveTokenExpiresAt = 0;
+  let driveUserEmail = "";
+  let cachedFolderId = null;
+
+  const setDriveAuthUI = () => {
+    const statusEl = $("drive-auth-status");
+    const btn = $("btn-drive-connect");
+    if (!statusEl || !btn) return;
+    if (driveAccessToken && Date.now() < driveTokenExpiresAt) {
+      statusEl.textContent = driveUserEmail ? `Connected: ${driveUserEmail}` : "Connected to Google Drive";
+      statusEl.classList.add("is-connected");
+      btn.textContent = "Disconnect";
+    } else {
+      statusEl.textContent = "Not connected to Google Drive";
+      statusEl.classList.remove("is-connected");
+      btn.textContent = "Connect";
+    }
+  };
+
+  const formatDriveError = err => {
+    const msg = String((err && err.message) || err || "Unknown Google Drive error");
+    if (/accessNotConfigured|has not been used in project|API has not been enabled/i.test(msg)) {
+      return "Google Drive API is not enabled on the Firebase Google Cloud project (bprasadshah-np). Enable 'Google Drive API' in Google Cloud Console to use Drive sync.";
+    }
+    if (/popup-closed-by-user|cancelled-popup-request/i.test(msg)) {
+      return "Google sign-in popup was closed.";
+    }
+    if (/popup-blocked/i.test(msg)) {
+      return "Browser blocked the Google sign-in popup. Please allow popups for this site.";
+    }
+    return msg;
+  };
+
+  async function ensureDriveToken(forcePrompt = false) {
+    if (!forcePrompt && driveAccessToken && Date.now() < driveTokenExpiresAt) {
+      return driveAccessToken;
+    }
+    if (typeof firebase === "undefined" || !firebase.apps || !firebase.apps.length) {
+      throw new Error("Google Drive integration requires loading the site over HTTPS (Firebase Auth unavailable offline).");
+    }
+    const provider = new firebase.auth.GoogleAuthProvider();
+    provider.addScope(DRIVE_SCOPE);
+    const params = { prompt: forcePrompt ? "select_account consent" : "consent" };
+    if (!forcePrompt && driveUserEmail) params.login_hint = driveUserEmail;
+    else if (forcePrompt) params.prompt = "select_account consent";
+    provider.setCustomParameters(params);
+
+    const res = await firebase.auth().signInWithPopup(provider);
+    const token = res && res.credential ? res.credential.accessToken : "";
+    if (!token) throw new Error("Google did not return a Drive access token.");
+    driveAccessToken = token;
+    driveTokenExpiresAt = Date.now() + 50 * 60 * 1000;
+    driveUserEmail = (res.user && res.user.email) || "";
+    cachedFolderId = null;
+    setDriveAuthUI();
+    return token;
+  }
+
+  async function driveFetch(url, options = {}, retryAuth = true) {
+    const token = await ensureDriveToken(false);
+    const headers = new Headers(options.headers || {});
+    headers.set("Authorization", "Bearer " + token);
+
+    const resp = await fetch(url, { ...options, headers });
+    if (resp.status === 401 && retryAuth) {
+      driveAccessToken = null;
+      driveTokenExpiresAt = 0;
+      return driveFetch(url, options, false);
+    }
+    if (!resp.ok) {
+      let detail = "";
+      try {
+        const j = await resp.json();
+        detail = (j.error && j.error.message) || JSON.stringify(j);
+      } catch (e) {
+        detail = await resp.text();
+      }
+      throw new Error(detail || `Google Drive HTTP ${resp.status}`);
+    }
+    return resp;
+  }
+
+  async function ensureDriveFolder() {
+    if (cachedFolderId) return cachedFolderId;
+    const q = encodeURIComponent(
+      `mimeType='application/vnd.google-apps.folder' and name='${DRIVE_FOLDER_NAME}' and trashed=false`
+    );
+    const listResp = await driveFetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)&pageSize=5`);
+    const data = await listResp.json();
+    if (data.files && data.files.length) {
+      cachedFolderId = data.files[0].id;
+      return cachedFolderId;
+    }
+    const createResp = await driveFetch("https://www.googleapis.com/drive/v3/files?fields=id,name", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: DRIVE_FOLDER_NAME,
+        mimeType: "application/vnd.google-apps.folder"
+      })
+    });
+    const folder = await createResp.json();
+    cachedFolderId = folder.id;
+    return cachedFolderId;
+  }
+
+  async function findExistingFileInFolder(folderId, filename) {
+    const escaped = String(filename).replace(/'/g, "\\'");
+    const q = encodeURIComponent(`'${folderId}' in parents and name='${escaped}' and trashed=false`);
+    const resp = await driveFetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)&pageSize=1`);
+    const data = await resp.json();
+    return data.files && data.files.length ? data.files[0].id : null;
+  }
+
+  async function uploadToGoogleDrive({ blob, filename, mimeType, overwriteByName = true }) {
+    const folderId = await ensureDriveFolder();
+    const existingId = overwriteByName ? await findExistingFileInFolder(folderId, filename) : null;
+
+    const metadata = existingId
+      ? { name: filename, mimeType }
+      : { name: filename, mimeType, parents: [folderId] };
+
+    const boundary = "mcqmaker_" + Math.random().toString(36).slice(2);
+    const body = new Blob([
+      `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n`,
+      JSON.stringify(metadata),
+      `\r\n--${boundary}\r\nContent-Type: ${mimeType}\r\n\r\n`,
+      blob,
+      `\r\n--${boundary}--`
+    ], { type: `multipart/related; boundary=${boundary}` });
+
+    const endpoint = existingId
+      ? `https://www.googleapis.com/upload/drive/v3/files/${encodeURIComponent(existingId)}?uploadType=multipart&fields=id,name,webViewLink,modifiedTime`
+      : `https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,webViewLink,modifiedTime`;
+
+    const resp = await driveFetch(endpoint, {
+      method: existingId ? "PATCH" : "POST",
+      body
+    });
+    return { ...(await resp.json()), updated: Boolean(existingId) };
+  }
+
+  function renderDriveStatus(targetId, result) {
+    const el = $(targetId);
+    if (!el) return;
+    const action = result.updated ? "Updated" : "Saved";
+    const linkHtml = result.webViewLink
+      ? ` <a href="${esc(result.webViewLink)}" target="_blank" rel="noopener noreferrer">Open in Drive ↗</a>`
+      : "";
+    el.innerHTML = `${action} <b>${esc(result.name)}</b> in <i>${DRIVE_FOLDER_NAME}</i>.${linkHtml}`;
+  }
+
+  function renderDriveError(targetId, err) {
+    const el = $(targetId);
+    const msg = formatDriveError(err);
+    if (el) el.innerHTML = `<span style="color:var(--danger)">${esc(msg)}</span>`;
+    showToast(msg, 3600);
+  }
+
+  async function runDriveAction({ btnId, statusId, busyText, idleText, task }) {
+    const btn = $(btnId);
+    const statusEl = $(statusId);
+    if (btn) { btn.disabled = true; btn.textContent = busyText; }
+    if (statusEl) statusEl.textContent = busyText;
+    try {
+      await task();
+    } catch (err) {
+      console.error("Google Drive action failed:", err);
+      renderDriveError(statusId, err);
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = idleText; }
+    }
+  }
+
+  function currentPaperJsonBlob(suffix = ".mcq.json") {
+    const data = snapshot();
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const filename = safeFileName(S().title, "mcq_exam") + suffix;
+    return { blob, filename };
+  }
+
+  async function refreshDriveFilesList() {
+    const listEl = $("drive-files-list");
+    const folderId = await ensureDriveFolder();
+    const q = encodeURIComponent(`'${folderId}' in parents and trashed=false and mimeType!='application/vnd.google-apps.folder'`);
+    const resp = await driveFetch(`https://www.googleapis.com/drive/v3/files?q=${q}&orderBy=modifiedTime desc&fields=files(id,name,modifiedTime,webViewLink,mimeType)&pageSize=25`);
+    const data = await resp.json();
+    const files = (data.files || []).filter(f => /\.json$/i.test(f.name));
+
+    if (!listEl) return files;
+    if (!files.length) {
+      listEl.innerHTML = '<div style="font-size:11.5px;color:var(--mute);padding:6px">No saved .mcq.json papers found in Drive yet.</div>';
+      return files;
+    }
+
+    listEl.innerHTML = files.map(f => {
+      const dt = f.modifiedTime ? timeAgo(new Date(f.modifiedTime)) : "";
+      return `
+        <div class="drive-file-item">
+          <div class="drive-file-meta">
+            <div class="drive-file-name" title="${esc(f.name)}">${esc(f.name)}</div>
+            <div class="drive-file-date">${esc(dt)}</div>
+          </div>
+          <div style="display:flex;gap:4px;flex-shrink:0">
+            <button type="button" class="btn btn-sm btn-primary" data-drive-load="${esc(f.id)}" data-drive-name="${esc(f.name)}">Open</button>
+            ${f.webViewLink ? `<a class="btn btn-sm" href="${esc(f.webViewLink)}" target="_blank" rel="noopener noreferrer" title="View in Google Drive">↗</a>` : ""}
+          </div>
+        </div>
+      `;
+    }).join("");
+    return files;
+  }
+
+  if ($("btn-drive-connect")) {
+    $("btn-drive-connect").onclick = async () => {
+      if (driveAccessToken && Date.now() < driveTokenExpiresAt) {
+        driveAccessToken = null;
+        driveTokenExpiresAt = 0;
+        driveUserEmail = "";
+        cachedFolderId = null;
+        setDriveAuthUI();
+        if ($("drive-files-list")) $("drive-files-list").innerHTML = "";
+        if ($("drive-library-status")) $("drive-library-status").textContent = "Disconnected from Google Drive.";
+        return;
+      }
+      await runDriveAction({
+        btnId: "btn-drive-connect",
+        statusId: "drive-library-status",
+        busyText: "Connecting…",
+        idleText: "Connect",
+        task: async () => {
+          await ensureDriveToken(true);
+          $("drive-library-status").textContent = `Connected to Google Drive (${driveUserEmail || "ready"}).`;
+          showToast("Connected to Google Drive!");
+        }
+      });
+    };
+  }
+
+  if ($("btn-drive-save-json")) {
+    $("btn-drive-save-json").onclick = () => runDriveAction({
+      btnId: "btn-drive-save-json",
+      statusId: "drive-library-status",
+      busyText: "Saving to Drive…",
+      idleText: "☁️ Save Paper to Drive",
+      task: async () => {
+        const { blob, filename } = currentPaperJsonBlob();
+        const result = await uploadToGoogleDrive({ blob, filename, mimeType: "application/json" });
+        renderDriveStatus("drive-library-status", result);
+        showToast("Saved paper to Google Drive!");
+        if ($("drive-files-list") && $("drive-files-list").children.length) {
+          refreshDriveFilesList().catch(() => {});
+        }
+      }
+    });
+  }
+
+  if ($("btn-drive-list-json")) {
+    $("btn-drive-list-json").onclick = () => runDriveAction({
+      btnId: "btn-drive-list-json",
+      statusId: "drive-library-status",
+      busyText: "Loading Drive files…",
+      idleText: "📂 Open from Drive",
+      task: async () => {
+        const files = await refreshDriveFilesList();
+        $("drive-library-status").textContent = `Loaded ${files.length} paper file${files.length === 1 ? "" : "s"} from Drive (${DRIVE_FOLDER_NAME}).`;
+      }
+    });
+  }
+
+  if ($("btn-drive-backup-all")) {
+    $("btn-drive-backup-all").onclick = () => runDriveAction({
+      btnId: "btn-drive-backup-all",
+      statusId: "drive-library-status",
+      busyText: "Backing up all…",
+      idleText: "🗄️ Backup All",
+      task: async () => {
+        const all = await Storage.getAllPapers();
+        const backup = {
+          app: "MCQ Paper Maker Pro",
+          version: 3,
+          exportedAt: new Date().toISOString(),
+          papers: all
+        };
+        const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+        const filename = `mcq_all_papers_backup_${new Date().toISOString().slice(0, 10)}.json`;
+        const result = await uploadToGoogleDrive({ blob, filename, mimeType: "application/json" });
+        renderDriveStatus("drive-library-status", result);
+        showToast(`Backed up ${all.length} papers to Google Drive!`);
+      }
+    });
+  }
+
+  if ($("drive-files-list")) {
+    $("drive-files-list").addEventListener("click", async e => {
+      const btn = e.target.closest("[data-drive-load]");
+      if (!btn) return;
+      const fileId = btn.dataset.driveLoad;
+      const fileName = btn.dataset.driveName || "Drive paper";
+      btn.disabled = true;
+      btn.textContent = "Loading…";
+      try {
+        const resp = await driveFetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?alt=media`);
+        const parsed = await resp.json();
+
+        // Support both single paper snapshots and full multi-paper backups
+        if (parsed && Array.isArray(parsed.papers) && parsed.papers.length) {
+          let importedCount = 0;
+          for (const p of parsed.papers) {
+            if (p.id && p.data && Array.isArray(p.data.qs)) {
+              await Storage.savePaper(p);
+              importedCount++;
+            }
+          }
+          if (!importedCount) throw new Error("Backup file contained no valid papers.");
+          const firstPaper = parsed.papers[0];
+          await Storage.setActiveId(firstPaper.id);
+          applyState(firstPaper.data);
+          renderList();
+          preview();
+          renderLibrary();
+          $("drive-library-status").textContent = `Restored ${importedCount} papers from ${fileName}.`;
+          showToast(`Restored ${importedCount} papers from Drive!`);
+        } else if (applyState(parsed)) {
+          const newId = "paper_" + Date.now();
+          const newTitle = (parsed.settings && parsed.settings.title) || fileName.replace(/\.mcq\.json$/i, "");
+          const newRecord = {
+            id: newId,
+            title: newTitle,
+            subject: (parsed.settings && parsed.settings.subject) || "",
+            grade: (parsed.settings && parsed.settings.grade) || "",
+            qCount: qs.length,
+            totalMarks: totalMarksCalc(),
+            updatedAt: new Date().toISOString(),
+            data: parsed
+          };
+          await Storage.savePaper(newRecord);
+          await Storage.setActiveId(newId);
+          renderList();
+          preview();
+          renderLibrary();
+          $("drive-library-status").textContent = `Opened "${newTitle}" from Google Drive.`;
+          showToast(`Loaded "${newTitle}" from Drive!`);
+        } else {
+          throw new Error("Selected Drive file is not a valid MCQ Maker paper.");
+        }
+      } catch (err) {
+        console.error("Could not open Drive paper:", err);
+        renderDriveError("drive-library-status", err);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Open";
+      }
+    });
+  }
+
+  if ($("btn-drive-pdf")) {
+    $("btn-drive-pdf").onclick = () => runDriveAction({
+      btnId: "btn-drive-pdf",
+      statusId: "drive-export-status",
+      busyText: "Generating & uploading PDF…",
+      idleText: "☁️ PDF to Drive",
+      task: async () => {
+        const { blob, filename } = await buildPdfBlob();
+        const result = await uploadToGoogleDrive({ blob, filename, mimeType: "application/pdf" });
+        renderDriveStatus("drive-export-status", result);
+        showToast("PDF saved to Google Drive!");
+      }
+    });
+  }
+
+  if ($("btn-drive-docx")) {
+    $("btn-drive-docx").onclick = () => runDriveAction({
+      btnId: "btn-drive-docx",
+      statusId: "drive-export-status",
+      busyText: "Generating & uploading Word…",
+      idleText: "☁️ Word to Drive",
+      task: async () => {
+        const { blob, filename } = await buildDocxBlob();
+        const docxMime = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+        const result = await uploadToGoogleDrive({ blob, filename, mimeType: docxMime });
+        renderDriveStatus("drive-export-status", result);
+        showToast("Word document saved to Google Drive!");
+      }
+    });
+  }
+
+  if ($("btn-drive-json-export")) {
+    $("btn-drive-json-export").onclick = () => runDriveAction({
+      btnId: "btn-drive-json-export",
+      statusId: "drive-export-status",
+      busyText: "Uploading JSON…",
+      idleText: "☁️ JSON to Drive",
+      task: async () => {
+        const { blob, filename } = currentPaperJsonBlob();
+        const result = await uploadToGoogleDrive({ blob, filename, mimeType: "application/json" });
+        renderDriveStatus("drive-export-status", result);
+        showToast("Project saved to Google Drive!");
+      }
+    });
+  }
+
+  setDriveAuthUI();
+})();
