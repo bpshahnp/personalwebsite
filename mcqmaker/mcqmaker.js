@@ -3491,10 +3491,67 @@ try {
 (() => {
   const DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.file";
   const DRIVE_FOLDER_NAME = "MCQ Paper Maker";
+  const DRIVE_SESSION_KEY = "mcqmaker_drive_session";
   let driveAccessToken = null;
   let driveTokenExpiresAt = 0;
   let driveUserEmail = "";
   let cachedFolderId = null;
+  let driveChannel = null;
+  try {
+    if (typeof BroadcastChannel !== "undefined") {
+      driveChannel = new BroadcastChannel("mcqmaker_drive_channel");
+    }
+  } catch (e) {}
+
+  const saveDriveSession = (broadcast = true) => {
+    try {
+      if (driveAccessToken && Date.now() < driveTokenExpiresAt) {
+        sessionStorage.setItem(DRIVE_SESSION_KEY, JSON.stringify({
+          accessToken: driveAccessToken,
+          expiresAt: driveTokenExpiresAt,
+          email: driveUserEmail,
+          folderId: cachedFolderId
+        }));
+      } else {
+        sessionStorage.removeItem(DRIVE_SESSION_KEY);
+      }
+    } catch (e) {}
+    if (broadcast && driveChannel) {
+      try {
+        driveChannel.postMessage({
+          accessToken: driveAccessToken,
+          expiresAt: driveTokenExpiresAt,
+          email: driveUserEmail,
+          folderId: cachedFolderId
+        });
+      } catch (e) {}
+    }
+  };
+
+  const restoreDriveSession = () => {
+    try {
+      const raw = sessionStorage.getItem(DRIVE_SESSION_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (saved && saved.accessToken && saved.expiresAt && Date.now() < saved.expiresAt) {
+        driveAccessToken = saved.accessToken;
+        driveTokenExpiresAt = saved.expiresAt;
+        driveUserEmail = saved.email || "";
+        cachedFolderId = saved.folderId || null;
+      } else {
+        sessionStorage.removeItem(DRIVE_SESSION_KEY);
+      }
+    } catch (e) {}
+  };
+
+  const clearDriveSession = () => {
+    driveAccessToken = null;
+    driveTokenExpiresAt = 0;
+    driveUserEmail = "";
+    cachedFolderId = null;
+    saveDriveSession(true);
+    setDriveAuthUI();
+  };
 
   const setDriveAuthUI = () => {
     const statusEl = $("drive-auth-status");
@@ -3510,6 +3567,25 @@ try {
       btn.textContent = "Connect";
     }
   };
+
+  if (driveChannel) {
+    driveChannel.onmessage = e => {
+      const data = e.data || {};
+      if (data.accessToken && data.expiresAt && Date.now() < data.expiresAt) {
+        driveAccessToken = data.accessToken;
+        driveTokenExpiresAt = data.expiresAt;
+        driveUserEmail = data.email || "";
+        cachedFolderId = data.folderId || null;
+      } else {
+        driveAccessToken = null;
+        driveTokenExpiresAt = 0;
+        driveUserEmail = "";
+        cachedFolderId = null;
+      }
+      saveDriveSession(false);
+      setDriveAuthUI();
+    };
+  }
 
   const formatDriveError = err => {
     const msg = String((err && err.message) || err || "Unknown Google Drive error");
@@ -3546,6 +3622,7 @@ try {
     driveTokenExpiresAt = Date.now() + 50 * 60 * 1000;
     driveUserEmail = (res.user && res.user.email) || "";
     cachedFolderId = null;
+    saveDriveSession(true);
     setDriveAuthUI();
     return token;
   }
@@ -3559,6 +3636,8 @@ try {
     if (resp.status === 401 && retryAuth) {
       driveAccessToken = null;
       driveTokenExpiresAt = 0;
+      saveDriveSession(true);
+      setDriveAuthUI();
       return driveFetch(url, options, false);
     }
     if (!resp.ok) {
@@ -3583,6 +3662,7 @@ try {
     const data = await listResp.json();
     if (data.files && data.files.length) {
       cachedFolderId = data.files[0].id;
+      saveDriveSession(true);
       return cachedFolderId;
     }
     const createResp = await driveFetch("https://www.googleapis.com/drive/v3/files?fields=id,name", {
@@ -3595,6 +3675,7 @@ try {
     });
     const folder = await createResp.json();
     cachedFolderId = folder.id;
+    saveDriveSession(true);
     return cachedFolderId;
   }
 
@@ -3662,7 +3743,10 @@ try {
       console.error("Google Drive action failed:", err);
       renderDriveError(statusId, err);
     } finally {
-      if (btn) { btn.disabled = false; btn.textContent = idleText; }
+      if (btn) {
+        btn.disabled = false;
+        if (idleText !== null) btn.textContent = idleText;
+      }
     }
   }
 
@@ -3708,11 +3792,7 @@ try {
   if ($("btn-drive-connect")) {
     $("btn-drive-connect").onclick = async () => {
       if (driveAccessToken && Date.now() < driveTokenExpiresAt) {
-        driveAccessToken = null;
-        driveTokenExpiresAt = 0;
-        driveUserEmail = "";
-        cachedFolderId = null;
-        setDriveAuthUI();
+        clearDriveSession();
         if ($("drive-files-list")) $("drive-files-list").innerHTML = "";
         if ($("drive-library-status")) $("drive-library-status").textContent = "Disconnected from Google Drive.";
         return;
@@ -3721,13 +3801,14 @@ try {
         btnId: "btn-drive-connect",
         statusId: "drive-library-status",
         busyText: "Connecting…",
-        idleText: "Connect",
+        idleText: null,
         task: async () => {
           await ensureDriveToken(true);
           $("drive-library-status").textContent = `Connected to Google Drive (${driveUserEmail || "ready"}).`;
           showToast("Connected to Google Drive!");
         }
       });
+      setDriveAuthUI();
     };
   }
 
@@ -3894,5 +3975,6 @@ try {
     });
   }
 
+  restoreDriveSession();
   setDriveAuthUI();
 })();
